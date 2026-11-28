@@ -109,9 +109,9 @@ NOTES.U743 = {
     toolkit: ["Plan: from above", "Front elevation: from the front", "Side elevation: from the side"],
     sections: [
       { name: "Section A – Fluency", note: "One square on the grid = one cube.", qs: [
-        { q: "Draw the plan, front elevation and side elevation.", svg: iso(S1) + blankGrid(), a: "", asvg: viewSvg(S1) },
-        { q: "Draw the plan, front elevation and side elevation.", svg: iso(T1) + blankGrid(), a: "", asvg: viewSvg(T1) },
-        { q: "Draw the plan, front elevation and side elevation.", svg: iso(K1) + blankGrid(), a: "", asvg: viewSvg(K1) }
+        { q: "Draw the plan, front elevation and side elevation.", svg: iso(S1) + blankGrid(), a: "See the views", asvg: viewSvg(S1) },
+        { q: "Draw the plan, front elevation and side elevation.", svg: iso(T1) + blankGrid(), a: "See the views", asvg: viewSvg(T1) },
+        { q: "Draw the plan, front elevation and side elevation.", svg: iso(K1) + blankGrid(), a: "See the views", asvg: viewSvg(K1) }
       ] },
       { name: "Section B – Complete the table", table: { head: ["Solid", "Plan", "Front elevation"], rows: [
         { cells: ["Cylinder standing on its end", null, null], ans: [null, "circle", "rectangle"] },
