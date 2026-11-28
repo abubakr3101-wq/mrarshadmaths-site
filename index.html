@@ -194,6 +194,8 @@ svg.dg { width: 100%; height: auto; display: block; font-family: var(--font); ov
 .ext h3 { margin-top: 0; }
 .answers .wk { display: block; }
 .answers strong { display: block; }
+.sheet.answers strong, .sheet.answers strong * { color: #d10000; }
+@media print { .sheet.answers strong, .sheet.answers strong * { color: #d10000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 @page { size: A4; margin: 6mm; }
 @media print {
   body { background: none; font-size: 13pt; }

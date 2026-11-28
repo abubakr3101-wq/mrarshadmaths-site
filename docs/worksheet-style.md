@@ -29,5 +29,5 @@ Content lives in `content/notes/y<year>-<term>.js`, keyed by Sparx code (`NOTES.
 
 ## Answers
 - Title "<Title> – Answers", same section letters.
-- Working lines for anything beyond one step, final answer in bold. Tables are filled in.
+- Working lines in black for anything beyond one step; final answer in bold RED. Filled-in table answers are red too.
 - Every answer is checked by calculation before publishing.
