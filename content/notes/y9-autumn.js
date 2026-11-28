@@ -10,7 +10,7 @@ const { sectorFig, svg, t, ln, dot, arc, sector, pol, PEN } = window.D;
 // Parts of a circle, with one sector shaded.
 const circleParts = (() => {
   const cx = 170, cy = 125, R = 95;
-  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#000000" stroke-width="2"/>`;
+  let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#17223b" stroke-width="2"/>`;
   s += sector(cx, cy, R, 20, 95, { fill: "rgba(29,78,216,0.12)", w: 2 });
   s += arc(cx, cy, R, 20, 95, { c: PEN, w: 5 });
   s += arc(cx, cy, 24, 20, 95, { w: 1.5 });
