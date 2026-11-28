@@ -15,15 +15,16 @@
   }
   .side a { display: block; padding: 5px 10px; border-radius: 8px; color: var(--ink-2); text-decoration: none; }
   .side a:hover { background: var(--pen-soft); color: var(--ink); }
-  .side a.open { color: var(--ink); font-weight: 700; }
   .side a[aria-current="page"] { background: var(--ink); color: var(--paper); font-weight: 700; }
-  .side-h { font-weight: 700; color: var(--ink); font-size: 1.05rem; padding: 0 10px; margin: 18px 0 4px; }
-  .side-h:first-child { margin-top: 0; }
-  .side-h a { padding: 0; color: inherit; display: inline; }
-  .side-h a:hover { background: none; text-decoration: underline; }
+  .side summary { cursor: pointer; list-style: none; padding: 7px 10px; border-radius: 8px; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+  .side summary::-webkit-details-marker { display: none; }
+  .side summary::after { content: "\25B8"; color: var(--ink-2); transition: transform .15s ease; }
+  .side details[open] > summary::after { transform: rotate(90deg); }
+  .side summary:hover { background: var(--pen-soft); }
+  .side .lvl > summary { font-size: 1.05rem; }
+  .side .term > summary { font-weight: 400; color: var(--ink-2); }
+  .side .term[open] > summary { color: var(--ink); font-weight: 700; }
   .side-sub { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 2px solid var(--line); }
-  .side-t { font-size: 0.8rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.06em; padding: 0 10px; margin: 10px 0 2px; }
-  .side-t:first-child { margin-top: 4px; }
 
   #app, footer .wrap { margin-left: var(--side-w); max-width: none; }
   #app { display: grid; grid-template-columns: minmax(0, 1080px); justify-content: center; align-content: start; padding-inline: 40px; min-height: calc(100vh - var(--head-h, 58px) - 60px); }
