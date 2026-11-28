@@ -95,7 +95,7 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .steps button { font: inherit; font-weight: 700; flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
 .steps button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
 .card { margin-top: 18px; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 22px; display: grid; gap: 14px; }
-.count { color: var(--ink-2); font-size: 0.95rem; }
+.count { display: block; color: var(--ink-2); font-size: 0.95rem; }
 .card h2 { font-size: 1.4rem; }
 .working { padding: 12px 16px; background: var(--pen-soft); border-radius: 10px; line-height: 1.9; overflow-x: auto; }
 .working .lbl { display: block; font-weight: 700; color: var(--pen); font-size: 0.9rem; }
@@ -127,6 +127,57 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .paper-name small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-2); }
 .paper-btns { display: flex; gap: 8px; flex-shrink: 0; }
 .paper-btns .btn { padding: 6px 14px; font-size: 0.95rem; }
+
+
+/* Notes and worksheets */
+.steps a { font-weight: 700; flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); text-align: center; text-decoration: none; }
+.steps a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.topic-h { margin-top: 4px; }
+.quiz-link { margin-top: 26px; padding-top: 20px; border-top: 2px dashed var(--line); }
+.notes { gap: 16px; }
+.notes h3, .sheet h3 { margin: 10px 0 0; font-size: 1.2rem; color: var(--pen); }
+.notes h3:first-child { margin-top: 0; }
+.notes ul, .notes ol { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.notes .method li::marker { font-weight: 700; color: var(--pen); }
+.key { border-left: 6px solid var(--hi); background: #fffbe0; padding: 10px 14px; border-radius: 4px 10px 10px 4px; display: grid; gap: 6px; font-weight: 700; }
+.tip { background: var(--warn-soft); padding: 10px 14px; border-radius: 10px; }
+.tip .lbl { display: block; font-weight: 700; color: var(--warn); font-size: 0.9rem; }
+.working .exq { font-weight: 700; margin-bottom: 4px; }
+figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+figcaption { font-size: 0.9rem; color: var(--ink-2); text-align: center; max-width: 50ch; }
+svg.dg { width: 100%; height: auto; display: block; font-family: var(--font); overflow: visible; }
+.working svg.dg { margin: 8px auto; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; margin: 0 auto; background: var(--paper); }
+.tbl th, .tbl td { border: 1.5px solid var(--ink); padding: 6px 14px; text-align: center; }
+.tbl th { background: var(--pen-soft); }
+.ws-name { display: none; }
+.ws-head { text-align: center; display: grid; gap: 2px; }
+.ws-head h2 { font-size: 1.35rem; }
+.ws-head p { color: var(--ink-2); font-size: 0.95rem; }
+.toolkit { border: 1.5px solid var(--ink); padding: 10px 14px; display: grid; gap: 4px; }
+.sheet h3 { color: var(--ink); font-size: 1.05rem; margin: 6px 0 0; }
+.sec-note { font-weight: 400; color: var(--ink); }
+.sheet ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.sheet li { display: flex; gap: 8px; align-items: baseline; }
+.sheet .no { font-weight: 700; min-width: 1.9em; flex-shrink: 0; }
+.sheet .q { flex: 1; min-width: 0; }
+.sheet .q svg.dg { margin: 8px 0 0; max-height: 190px; width: auto; max-width: 100%; }
+.sec.cols ol { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.ext { border: 1.5px solid var(--ink); padding: 10px 14px 14px; }
+.ext h3 { margin-top: 0; }
+.answers .wk { display: block; }
+.answers strong { display: block; }
+@media print {
+  body { background: none; font-size: 13pt; }
+  body > header, footer, .back, .count, .steps, .nav, body:has(.sheet) .topic-h { display: none !important; }
+  .ws-name { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; margin-bottom: 8px; }
+  .ws-name i { display: inline-block; border-bottom: 1.5px solid #000; width: 150px; }
+  .sheet ol { gap: 28px; }
+  main { padding: 0; }
+  .card { border: none; padding: 0; }
+  .sec { break-inside: avoid-page; }
+}
 
 footer { border-top: 2px solid var(--line); background: var(--paper); }
 footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
@@ -162,6 +213,8 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
   <div class="wrap">KS3 follows the Sparx Maths order. The notes and questions are our own. IAL past papers &copy; Pearson Education Ltd.</div>
 </footer>
 
+<script src="content/diagrams.js"></script>
+<script src="content/notes/y9-autumn.js"></script>
 <script src="content/y7-autumn.js"></script>
 <script src="content/y7-spring.js"></script>
 <script src="content/y7-summer.js"></script>
