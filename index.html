@@ -43,8 +43,8 @@ a { color: var(--pen); }
 .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 2px solid var(--line); }
-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+body > header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 2px solid var(--line); }
+body > header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
 .brand { font-weight: 700; font-size: 1.4rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
 header nav { display: flex; gap: 4px; }
 header nav a { font-weight: 700; text-decoration: none; color: var(--ink-2); padding: 4px 12px; border-radius: 999px; }
@@ -95,10 +95,10 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .steps button { font: inherit; font-weight: 700; flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
 .steps button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
 .card { margin-top: 18px; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 22px; display: grid; gap: 14px; }
-.count { color: var(--ink-2); font-size: 0.95rem; }
+.count { display: block; color: var(--ink-2); font-size: 0.95rem; }
 .card h2 { font-size: 1.4rem; }
 .working { padding: 12px 16px; background: var(--pen-soft); border-radius: 10px; line-height: 1.9; overflow-x: auto; }
-.working .lbl { display: block; font-weight: 700; color: var(--pen); font-size: 0.9rem; }
+.working .lbl { display: block; font-weight: 700; color: #000; font-size: 0.9rem; }
 .qtext { font-size: 1.2rem; }
 .answer { padding: 12px 16px; background: var(--good-soft); border-radius: 10px; }
 .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
@@ -127,6 +127,96 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .paper-name small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-2); }
 .paper-btns { display: flex; gap: 8px; flex-shrink: 0; }
 .paper-btns .btn { padding: 6px 14px; font-size: 0.95rem; }
+
+
+/* Notes and worksheets */
+.steps a { font-weight: 700; flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); text-align: center; text-decoration: none; }
+.steps a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+.topic-h { margin-top: 4px; }
+.quiz-link { margin-top: 26px; padding-top: 20px; border-top: 2px dashed var(--line); }
+.notes { gap: 16px; }
+.notes h3, .sheet h3 { margin: 10px 0 0; font-size: 1.2rem; color: #000; }
+.notes h3 { color: var(--pen); }
+.notes .working .lbl { color: var(--pen); }
+.notes h3:first-child { margin-top: 0; }
+.notes ul, .notes ol { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.notes .method li::marker { font-weight: 700; color: #000; }
+.key { border-left: 6px solid var(--hi); background: #fffbe0; padding: 10px 14px; border-radius: 4px 10px 10px 4px; display: grid; gap: 6px; font-weight: 700; }
+.tip { background: var(--warn-soft); padding: 10px 14px; border-radius: 10px; }
+.tip .lbl { display: block; font-weight: 700; color: var(--warn); font-size: 0.9rem; }
+.working .exq { font-weight: 700; margin-bottom: 4px; }
+figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+figcaption { font-size: 0.9rem; color: var(--ink-2); text-align: center; max-width: 50ch; }
+svg.dg { width: 100%; height: auto; display: block; font-family: var(--font); overflow: visible; }
+.working svg.dg { margin: 8px auto; }
+.tbl { overflow-x: auto; }
+.tbl table { border-collapse: collapse; margin: 0 auto; background: var(--paper); }
+.tbl th, .tbl td { border: 1.5px solid var(--ink); padding: 6px 14px; text-align: center; }
+.tbl th { background: var(--pen-soft); }
+.ws-name { display: none; }
+.pframe { width: 100%; border-collapse: collapse; margin-top: 18px; }
+.pframe td { padding: 0; }
+.pframe .card { margin-top: 0; }
+.pspace { display: none; }
+.nw { white-space: nowrap; }
+sup { font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
+.toolkit .gap { display: inline-block; width: 2.2em; }
+.sheet, .sheet * { color: #000; }
+.card.sheet { border: 2px solid #000; border-radius: 0; }
+.sheet svg [stroke="#1d4ed8"] { stroke: #000; }
+.sheet svg [fill="#1d4ed8"] { fill: #000; }
+.sheet svg [fill^="rgba(29,78,216"] { fill: #eeeeee; }
+.sheet .toolkit, .sheet .ext { border-color: #000; }
+.sheet svg [stroke="#17223b"] { stroke: #000; }
+.ws-head { text-align: center; display: grid; gap: 2px; }
+.ws-head h2 { font-size: 1.35rem; }
+.ws-head p { color: #000; font-size: 0.95rem; }
+.toolkit { border: 1.5px solid var(--ink); padding: 10px 14px; display: grid; gap: 4px; }
+.sheet h3 { color: #000; font-size: 1.05rem; margin: 6px 0 0; }
+.sec-note { font-weight: 400; color: #000; }
+.sheet ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.sheet li { display: flex; gap: 8px; align-items: baseline; }
+.sheet .no { font-weight: 700; min-width: 1.9em; flex-shrink: 0; }
+.sheet .q { flex: 1; min-width: 0; }
+.sheet .q svg.dg { margin: 8px 0 0; max-height: 190px; width: auto; max-width: 100%; }
+.sec.cols ol { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.ws-tbl { margin-top: 8px; }
+.ws-tbl table { width: 100%; }
+.ws-tbl th, .ws-tbl td { border-color: #000; padding: 8px 10px; }
+.ws-tbl th { background: #fff; font-size: 0.95rem; }
+.ws-tbl td.blank { height: 3.2em; }
+.ws-tbl td.rn { font-weight: 700; width: 2.4em; }
+.stud { border-left: 3px solid #000; padding: 4px 12px; margin: 6px 0; display: grid; gap: 2px; font-style: italic; }
+.sec.cols .q { text-align: left; }
+.sec.cols li { align-items: flex-start; }
+.sheet svg text { fill: #000; }
+.ws-tbl td { white-space: nowrap; }
+.sec.cols .q svg.dg { max-height: 150px; }
+.ext { border: 1.5px solid var(--ink); padding: 10px 14px 14px; }
+.ext h3 { margin-top: 0; }
+.answers .wk { display: block; }
+.answers strong { display: block; }
+.sheet.answers strong, .sheet.answers strong * { color: #d10000; }
+@media print { .sheet.answers strong, .sheet.answers strong * { color: #d10000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@page { size: A4; margin: 6mm; }
+@media print {
+  body { background: none; font-size: 13pt; }
+  body > header, footer, .back, .count, .steps, .nav, body:has(.sheet) .topic-h { display: none !important; }
+  .ws-name { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; margin-bottom: 8px; }
+  .ws-name span { white-space: nowrap; }
+  .ws-name i { display: inline-block; border-bottom: 1.5px solid #000; width: 110px; }
+  .card.sheet { -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 0; }
+  .sheet ol { gap: 28px; }
+  main { padding: 0; }
+  .card { border: none; padding: 0; }
+  .card.sheet { border: none !important; padding: 0; }
+  body:has(.sheet)::after { content: ""; position: fixed; inset: 0; border: 2px solid #000; pointer-events: none; }
+  .pframe td { padding: 0 9mm; }
+  .pspace { display: block; height: 8mm; }
+  .notes svg [stroke="#1d4ed8"] { stroke: #000; }
+  .sheet li, .ws-tbl, .sheet h3, .ext { break-inside: avoid; }
+  .sheet h3 { break-after: avoid; }
+}
 
 footer { border-top: 2px solid var(--line); background: var(--paper); }
 footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
@@ -162,6 +252,18 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
   <div class="wrap">KS3 follows the Sparx Maths order. The notes and questions are our own. IAL past papers &copy; Pearson Education Ltd.</div>
 </footer>
 
+<script src="content/diagrams.js"></script>
+<script src="content/notes/y9/fdp-review.js"></script>
+<script src="content/notes/y9/percentage-change.js"></script>
+<script src="content/notes/y9/probability.js"></script>
+<script src="content/notes/y9/standard-form.js"></script>
+<script src="content/notes/y9/inequalities.js"></script>
+<script src="content/notes/y9/quadratic-equations.js"></script>
+<script src="content/notes/y9/rearranging-formulae.js"></script>
+<script src="content/notes/y9/constructions.js"></script>
+<script src="content/notes/y9/circles-cylinders.js"></script>
+<script src="content/notes/y9/error-intervals.js"></script>
+<script src="content/notes/y9/plans-elevations.js"></script>
 <script src="content/y7-autumn.js"></script>
 <script src="content/y7-spring.js"></script>
 <script src="content/y7-summer.js"></script>

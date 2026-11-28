@@ -1,0 +1,33 @@
+# KS3 notes and worksheet style guide
+
+Approved by Mr Arshad on 28 November 2026 (sample: Year 9, Arc length of sectors, Sparx U221).
+Every KS3 subtopic (one per Sparx code) gets **Notes**, a **Worksheet** and an **Answers** sheet.
+Content lives in `content/notes/y<year>-<term>.js`, keyed by Sparx code (`NOTES.U221 = { notes, sheet }`).
+
+## Notes (keep exactly as approved)
+- Site colours: blue section headings, blue highlighted arcs and lines in diagrams, yellow key-fact boxes.
+- Blocks: `{h}` heading, `{p}` paragraph, `{key}` key fact box, `{list}`, `{steps}` method,
+  `{table}`, `{svg, cap}` diagram, `{ex: {q, svg, w}}` worked example, `{tip}` "Watch out" box.
+- Order: what the words mean (with a diagram) → key fact → method → 3 to 5 worked examples, easy to hard →
+  a "Watch out" box with the common mistakes.
+- Draw a diagram whenever the topic is visual (geometry, graphs, number lines, trees, constructions).
+
+## Worksheet
+- All black text and black diagrams (diagram shading light grey). Comic Sans.
+- Printed: identical frame 6 mm from every page edge, header with **Name** and **Date** only,
+  centred title, one-line instruction, boxed **Toolkit** with the key formulas.
+- Sections that get harder, each with a short instruction after the title:
+  - **Section A – Fluency**: short direct questions, often labelled diagrams in a 2-column grid.
+  - **Section B**: a fill-in table, or "rewrite/convert" practice.
+  - **Section C**: applying it to shapes and real contexts (diagrams where they help).
+  - **Section D**: working backwards / multi-step.
+  - **Section E – Spot the mistake**: a student's working shown in a side-ruled box; explain and correct.
+- **Extension** box at the end with 3 to 5 harder problems (E1, E2, ...), including a "show that".
+  The box never splits across pages.
+- Maths expressions never wrap: wrap them in `~...~`.
+- Questions must be varied and diagram-led, never a list of near-identical word questions.
+
+## Answers
+- Title "<Title> – Answers", same section letters.
+- Working lines in black for anything beyond one step; final answer in bold RED. Filled-in table answers are red too.
+- Every answer is checked by calculation before publishing.

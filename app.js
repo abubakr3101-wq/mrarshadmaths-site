@@ -5,6 +5,7 @@
 const YEARS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
 const IGCSE = window.IGCSE || [];
 const IAL = window.IAL || [];
+const NOTES = window.NOTES || {};
 const TERMS = ["Autumn", "Spring", "Summer"];
 const app = document.getElementById("app");
 
@@ -18,6 +19,11 @@ function fmt(s) {
   s = String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   s = s.replace(/\{\{([^{},]+),([^{}]+)\}\}/g, '<span class="vec"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
+  s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/~([^~]+)~/g, '<span class="nw">$1</span>');
+  // Unicode superscripts (10⁻³, x², 10ⁿ) → <sup> so they render the same size in every font.
+  const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "−", "⁺": "+", "ⁿ": "n", "ᵐ": "m", "ᵇ": "b", "ˣ": "x" };
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵐᵇˣ]+/g, m => `<sup>${[...m].map(c => SUP[c]).join("")}</sup>`);
   return s;
 }
 
@@ -121,7 +127,7 @@ function runFinder(input) {
   const hits = [];
   [7, 8, 9].forEach(y => YEARS[y].forEach(L => L.topics.forEach((t, i) => { if (t.code === q) hits.push({ y, L, t, i }); })));
   box.innerHTML = hits.length
-    ? hits.map(h => `<a class="choice" href="#y${h.y}-${h.L.id}" data-topic="${h.i}"><span>${h.t.name}<small>Year ${h.y} · ${h.L.title}</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`).join("")
+    ? hits.map(h => `<a class="choice" href="#y${h.y}-${h.L.id}${NOTES[h.t.code] ? "/" + h.i : ""}" data-topic="${h.i}"><span>${h.t.name}<small>Year ${h.y} · ${h.L.title}</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`).join("")
     : `<p class="none">We couldn't find ${fmt(q)}. Check the code on your homework.</p>`;
 }
 
@@ -129,10 +135,137 @@ function runFinder(input) {
 let view = { mode: "learn", i: 0 };
 
 function findLesson(h) {
-  const m = h.match(/^y([789])-(.+)$/);
-  if (m) { const L = YEARS[m[1]].find(x => x.id === m[2]); if (L) return { L, back: "#y" + m[1], backText: "Year " + m[1], key: "wo:" + h }; }
-  if (h.startsWith("igcse-")) { const L = IGCSE.find(x => "igcse-" + x.id === h); if (L) return { L, back: "#igcse", backText: "IGCSE", key: "wo:" + h }; }
-  return null;
+  const [base, a, b] = h.split("/");
+  let ctx = null;
+  const m = base.match(/^y([789])-(.+)$/);
+  if (m) { const L = YEARS[m[1]].find(x => x.id === m[2]); if (L) ctx = { L, back: "#y" + m[1], backText: "Year " + m[1], key: "wo:" + base }; }
+  if (base.startsWith("igcse-")) { const L = IGCSE.find(x => "igcse-" + x.id === base); if (L) ctx = { L, back: "#igcse", backText: "IGCSE", key: "wo:" + base }; }
+  if (!ctx) return null;
+  ctx.hash = "#" + base;
+  ctx.hasNotes = ctx.L.topics.some(t => NOTES[t.code]);
+  if (a === "quiz") ctx.sub = "quiz";
+  else if (a !== undefined && NOTES[(ctx.L.topics[+a] || {}).code]) ctx.sub = { i: +a, tab: b || "notes" };
+  return ctx;
+}
+
+/* ---------- Lesson overview: list of subtopics, each with notes and a worksheet ---------- */
+function overview(ctx) {
+  const { L } = ctx, n = L.practice.length, got = gotCount(ctx.key);
+  const items = L.topics.map((t, i) => NOTES[t.code]
+    ? choice(`${ctx.hash}/${i}`, `${i + 1}. ${fmt(t.name)}`, NOTES[t.code].sheet ? "Notes and worksheet" : "Notes")
+    : soon(`${i + 1}. ${fmt(t.name)}`)).join("");
+  return `
+    <a class="back" href="${ctx.back}">&larr; ${ctx.backText}</a>
+    <h1>${L.title}</h1>
+    ${L.intro ? `<p class="lede">${fmt(L.intro)}</p>` : ""}
+    <div class="list">${items}</div>
+    <div class="list quiz-link">
+      <a class="choice" href="${ctx.hash}/quiz"><span>Quick quiz<small>${n} questions on the whole lesson</small></span>${got === n ? `<span class="tick">&#10003; Done</span>` : `<span class="arrow" aria-hidden="true">&rarr;</span>`}</a>
+    </div>`;
+}
+
+/* ---------- Notes blocks ---------- */
+function block(b) {
+  if (b.h) return `<h3>${fmt(b.h)}</h3>`;
+  if (b.p) return `<p>${fmt(b.p)}</p>`;
+  if (b.key) return `<div class="key">${[].concat(b.key).map(k => `<p>${fmt(k)}</p>`).join("")}</div>`;
+  if (b.tip) return `<div class="tip"><span class="lbl">Watch out</span>${fmt(b.tip)}</div>`;
+  if (b.list) return `<ul>${b.list.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>`;
+  if (b.steps) return `<ol class="method">${b.steps.map(x => `<li>${fmt(x)}</li>`).join("")}</ol>`;
+  if (b.svg) return `<figure>${b.svg}${b.cap ? `<figcaption>${fmt(b.cap)}</figcaption>` : ""}</figure>`;
+  if (b.table) return `<div class="tbl"><table>${b.table.head ? `<thead><tr>${b.table.head.map(c => `<th>${fmt(c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${b.table.rows.map(r => `<tr>${r.map(c => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  if (b.ex) return `<div class="working"><span class="lbl">${b.ex.title || "Worked example"}</span><p class="exq">${fmt(b.ex.q)}</p>${b.ex.svg || ""}${b.ex.w.map(fmt).join("<br>")}</div>`;
+  return "";
+}
+
+/* ---------- One subtopic: Notes, then Worksheet, then Answers ---------- */
+// Worksheets follow Mr Arshad's house style: Toolkit box, Sections A to D getting harder,
+// a boxed Extension, and a separate answer sheet with working for the harder questions.
+function numbered(S) {
+  let n = 0;
+  const num = Q => ({ ...Q, no: String(++n) });
+  return S.sections.map(sec => sec.table
+      ? { ...sec, table: { ...sec.table, rows: sec.table.rows.map(num) } }
+      : { ...sec, qs: sec.qs.map(num) })
+    .concat(S.ext ? [{ name: S.ext.name || "Extension", ext: true, qs: S.ext.qs.map((Q, k) => ({ ...Q, no: "E" + (k + 1) })) }] : []);
+}
+
+// A fill-in table section. Rows give cells (null = blank for students) and ans (the filled-in values).
+function sheetTable(T, answers) {
+  return `<div class="tbl ws-tbl"><table><thead><tr><th></th>${T.head.map(h => `<th>${fmt(h)}</th>`).join("")}</tr></thead><tbody>${T.rows.map(R =>
+    `<tr><td class="rn">${R.no}</td>${R.cells.map((c, j) => c == null
+      ? `<td class="blank">${answers ? `<strong>${fmt(R.ans[j])}</strong>` : ""}</td>`
+      : `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+const studentWork = Q => Q.lines ? `<div class="stud">${Q.lines.map(l => `<span>${fmt(l)}</span>`).join("")}</div>${Q.after ? `<p>${fmt(Q.after)}</p>` : ""}` : "";
+
+// On paper, a fixed frame is drawn on every page and these repeating header/footer
+// spacers keep the content off the frame at the top and bottom of each page.
+const paper = inner => `<table class="pframe"><thead><tr><td><div class="pspace"></div></td></tr></thead><tfoot><tr><td><div class="pspace"></div></td></tr></tfoot><tbody><tr><td>${inner}</td></tr></tbody></table>`;
+
+function worksheet(t, S) {
+  const secs = numbered(S).map(sec => {
+    const head = `<h3>${fmt(sec.name)}${sec.note ? ` <span class="sec-note">${fmt(sec.note)}</span>` : ""}</h3>`;
+    if (sec.table) return `<section class="sec">${head}${sheetTable(sec.table, false)}</section>`;
+    const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? fmt(Q.q) : ""}${studentWork(Q)}${Q.svg || ""}</div></li>`).join("");
+    return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" : ""}">${head}<ol>${items}</ol></section>`;
+  }).join("");
+  return `
+    <article class="card sheet">
+      <div class="ws-name"><span>Name: <i></i></span><span>Date: <i></i></span></div>
+      <header class="ws-head"><h2>${fmt(S.title || t.name)}</h2>${S.intro ? `<p>${fmt(S.intro)}</p>` : ""}</header>
+      ${S.toolkit ? `<div class="toolkit">${S.toolkit.map((k, j) => `<p>${j === 0 ? "<b>Toolkit</b> " : ""}${fmt(k).replace(/ {3,}/g, '<span class="gap"></span>')}</p>`).join("")}</div>` : ""}
+      ${secs}
+    </article>`;
+}
+
+function answerSheet(t, S) {
+  const secs = numbered(S).map(sec => sec.table ? `
+    <section class="sec"><h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>${sheetTable(sec.table, true)}</section>` : `
+    <section class="${sec.ext ? "ext" : "sec"}${sec.cols ? " cols" : ""}">
+      <h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>
+      <ol>${sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${(Q.w || []).map(l => `<span class="wk">${fmt(l)}</span>`).join("")}<strong>${fmt(Q.a)}</strong>${Q.asvg || ""}</div></li>`).join("")}</ol>
+    </section>`).join("");
+  return `
+    <article class="card sheet answers">
+      <header class="ws-head"><h2>${fmt(S.title || t.name)} – Answers</h2>${S.ansNote ? `<p>${fmt(S.ansNote)}</p>` : ""}</header>
+      ${secs}
+    </article>`;
+}
+
+function topicPage(ctx) {
+  const { L } = ctx, { i, tab } = ctx.sub, t = L.topics[i], N = NOTES[t.code], n = L.topics.length;
+  const nextI = L.topics.findIndex((x, j) => j > i && NOTES[x.code]);
+  const next = nextI > -1 ? `<a class="btn main" href="${ctx.hash}/${nextI}">Next topic &rarr;</a>` : `<a class="btn main" href="${ctx.hash}/quiz">Quick quiz &rarr;</a>`;
+  const T = N.sheet && ["sheet", "answers"].includes(tab) ? tab : "notes";
+  const printBtn = `<button class="btn print">Print</button>`;
+  let body;
+  if (T === "notes") body = `
+      <article class="card notes">${N.notes.map(block).join("")}</article>
+      <div class="nav">
+        <a class="btn" href="${ctx.hash}">&larr; All topics</a>
+        ${N.sheet ? `<a class="btn main" href="${ctx.hash}/${i}/sheet">Now try the worksheet &rarr;</a>` : next}
+      </div>`;
+  else if (T === "sheet") body = `
+      ${paper(worksheet(t, N.sheet))}
+      <div class="nav">
+        ${printBtn}
+        <a class="btn main" href="${ctx.hash}/${i}/answers">Check your answers &rarr;</a>
+      </div>`;
+  else body = `
+      ${paper(answerSheet(t, N.sheet))}
+      <div class="nav">
+        ${printBtn}
+        ${next}
+      </div>`;
+  const tabLink = (k, label) => `<a href="${ctx.hash}/${i}${k === "notes" ? "" : "/" + k}" aria-current="${T === k ? "page" : "false"}">${label}</a>`;
+  return `
+    <a class="back" href="${ctx.hash}">&larr; ${L.title}</a>
+    <span class="count">Topic ${i + 1} of ${n}${t.code ? ` · Sparx ${t.code}` : ""}</span>
+    <h1 class="topic-h">${fmt(t.name)}</h1>
+    ${N.sheet ? `<div class="steps">${tabLink("notes", "Notes")}${tabLink("sheet", "Worksheet")}${tabLink("answers", "Answers")}</div>` : ""}
+    ${body}`;
 }
 
 function lesson(ctx) {
@@ -165,7 +298,7 @@ function lesson(ctx) {
         </div>
         <div class="nav">
           <button class="btn go" data-mode="practice" data-i="0">Try again</button>
-          <a class="btn main" href="${ctx.back}">Back to ${ctx.backText}</a>
+          ${ctx.hasNotes ? `<a class="btn main" href="${ctx.hash}">Back to the lesson</a>` : `<a class="btn main" href="${ctx.back}">Back to ${ctx.backText}</a>`}
         </div>`;
     } else {
       const Q = L.practice[view.i];
@@ -186,6 +319,10 @@ function lesson(ctx) {
         </div>`;
     }
   }
+  if (ctx.hasNotes) return `
+    <a class="back" href="${ctx.hash}">&larr; ${L.title}</a>
+    <h1>Quick quiz</h1>
+    ${body}`;
   return `
     <a class="back" href="${ctx.back}">&larr; ${ctx.backText}</a>
     <h1>${L.title}</h1>
@@ -203,7 +340,9 @@ function render(keepScroll) {
   const h = location.hash.replace("#", "") || "home";
   let html, level = null;
   const ctx = findLesson(h);
-  if (ctx) { html = lesson(ctx); level = h.startsWith("y") ? "ks3" : "igcse"; current = ctx; }
+  if (ctx) {
+    if (ctx.hasNotes && ctx.sub === "quiz" && view.mode !== "practice") view = { mode: "practice", i: 0 };
+    html = !ctx.hasNotes || ctx.sub === "quiz" ? lesson(ctx) : ctx.sub ? topicPage(ctx) : overview(ctx); level = h.startsWith("y") ? "ks3" : "igcse"; current = ctx; }
   else {
     current = null;
     if (h === "ks3") { html = ks3(); level = "ks3"; }
@@ -236,7 +375,9 @@ app.addEventListener("click", e => {
   if (term) { y9Term = term.dataset.term; store.set("wo:term", y9Term); render(true); return; }
 
   const go = e.target.closest(".go");
-  if (go && current) { view = { mode: go.dataset.mode, i: Math.max(0, +go.dataset.i) }; render(true); app.querySelector(".steps").scrollIntoView({ block: "nearest" }); return; }
+  if (go && current) { view = { mode: go.dataset.mode, i: Math.max(0, +go.dataset.i) }; render(true); (app.querySelector(".steps") || app).scrollIntoView({ block: "nearest" }); return; }
+
+  if (e.target.closest(".btn.print")) { window.print(); return; }
 
   const btn = e.target.closest(".card .btn");
   if (!btn || !current) return;
