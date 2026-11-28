@@ -21,6 +21,9 @@ function fmt(s) {
   s = s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/~([^~]+)~/g, '<span class="nw">$1</span>');
+  // Unicode superscripts (10⁻³, x², 10ⁿ) → <sup> so they render the same size in every font.
+  const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "−", "⁺": "+", "ⁿ": "n", "ᵐ": "m", "ᵇ": "b", "ˣ": "x" };
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵐᵇˣ]+/g, m => `<sup>${[...m].map(c => SUP[c]).join("")}</sup>`);
   return s;
 }
 

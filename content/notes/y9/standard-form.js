@@ -49,7 +49,7 @@ NOTES.U264 = {
         { q: "A country has a population of 6 × 10⁷. It has an area of 2 × 10⁵ km². Find the number of people per km².", a: "3 × 10² (300 people per km²)", w: ["6 ÷ 2 = 3, 10⁷ ÷ 10⁵ = 10²"] },
         { q: "A square has sides of 4 × 10³ m. Find its area.", a: "1.6 × 10⁷ m²", w: ["(4 × 10³)² = 16 × 10⁶"] }
       ] },
-      { name: "Section D – Harder", cols: true, qs: [
+      { name: "Section D – Harder", qs: [
         { q: "(4 × 10³)³", a: "6.4 × 10¹⁰", w: ["4³ = 64, (10³)³ = 10⁹"] },
         { q: "(9.6 × 10⁷) ÷ (3 × 10⁻²)", a: "3.2 × 10⁹" },
         { q: "(5 × 10⁻⁴) ÷ (2 × 10³)", a: "2.5 × 10⁻⁷" },
@@ -103,7 +103,7 @@ NOTES.U290 = {
         { q: "A city has 2.4 × 10⁶ adults and 6.5 × 10⁵ children. Find the total population.", a: "3.05 × 10⁶", w: ["2 400 000 + 650 000"] },
         { q: "A hair is 7 × 10⁻⁵ m thick. A thread is 2.5 × 10⁻⁴ m thick. How much thicker is the thread?", a: "1.8 × 10⁻⁴ m", w: ["0.00025 − 0.00007 = 0.00018"] }
       ] },
-      { name: "Section D – Harder", cols: true, qs: [
+      { name: "Section D – Harder", qs: [
         { q: "(4 × 10³) + (5 × 10²) + (6 × 10¹)", a: "4.56 × 10³" },
         { q: "(1 × 10⁶) − (1 × 10⁴)", a: "9.9 × 10⁵" },
         { q: "(2.5 × 10⁻²) + (7.5 × 10⁻³)", a: "3.25 × 10⁻²" },
@@ -155,7 +155,7 @@ NOTES.U161 = {
         { q: "One atom of carbon has a mass of 1.99 × 10⁻²³ g. Find the mass of 6.02 × 10²³ atoms. (3 s.f.)", a: "12.0 g", w: ["1.99 × 6.02 = 11.98 → 1.198 × 10¹"] },
         { q: "A year is about 3.15 × 10⁷ seconds. Light travels 3 × 10⁸ m per second. How far does light travel in a year?", a: "9.45 × 10¹⁵ m", w: ["3 × 10⁸ × 3.15 × 10⁷"] }
       ] },
-      { name: "Section D – Harder", cols: true, qs: [
+      { name: "Section D – Harder", qs: [
         { q: "{(3.6 × 10⁵) + (4.2 × 10⁴)/2 × 10⁻³}", a: "2.01 × 10⁸", w: ["402 000 ÷ 0.002"] },
         { q: "√(6.4 × 10⁹)", a: "8 × 10⁴" },
         { q: "(2.5 × 10³)³", a: "1.5625 × 10¹⁰" },
