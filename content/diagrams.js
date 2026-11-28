@@ -175,5 +175,32 @@ window.D = (() => {
     return svg(W, y + 36, s, label, W);
   }
 
-  return { bar, pie, grid, flow, markLine, sectorFig, INK, PEN, SOFT, HI, GREY, svg, t, ln, dot, poly, path, arc, sector, pol, rightAngle, ticks, plot, numberLine, defs };
+
+  // Frequency tree: total, two first branches, each splitting in two. Values can be numbers, "?" or "" (blank box).
+  // o = {total, a:[v1,v2], aLab:[l1,l2], b:[[v11,v12],[v21,v22]], bLab:[l1,l2]}
+  function freqTree(o, label) {
+    const bw = 58, bh = 32, box = (x, y, v) => `<rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="4" fill="#fff" stroke="${INK}" stroke-width="1.8"/>` + (v === "" || v == null ? "" : t(x, y, v, { size: 15, b: true }));
+    const X0 = 40, X1 = 210, X2 = 400, ys = [[150], [80, 220], [40, 120, 180, 260]];
+    let s = "";
+    const join = (x1, y1, x2, y2, lab) => ln(x1 + bw / 2, y1, x2 - bw / 2, y2, { w: 1.6 }) + (lab ? t(x1 + bw / 2 + (x2 - x1 - bw) * 0.5, y1 + (y2 - y1) * 0.5 + (y2 < y1 ? -16 : 18), lab, { size: 13, c: PEN, b: true }) : "");
+    s += join(X0, 150, X1, 80, o.aLab[0]) + join(X0, 150, X1, 220, o.aLab[1]);
+    [0, 1].forEach(i => { s += join(X1, ys[1][i], X2, ys[2][2 * i], o.bLab[0]) + join(X1, ys[1][i], X2, ys[2][2 * i + 1], o.bLab[1]); });
+    s += box(X0, 150, o.total);
+    [0, 1].forEach(i => { s += box(X1, ys[1][i], o.a[i]); s += box(X2, ys[2][2 * i], o.b[i][0]) + box(X2, ys[2][2 * i + 1], o.b[i][1]); });
+    return svg(440, 290, s, label || "A frequency tree", 440);
+  }
+  // Spinner: equal sectors with text labels. labs: array of labels going clockwise from the top.
+  function spinner(labs, o = {}) {
+    const n = labs.length, R = o.r || 70, c = R + 10;
+    let s = "";
+    labs.forEach((l, i) => {
+      const a1 = 90 - (i + 1) * 360 / n, a2 = 90 - i * 360 / n;
+      s += sector(c, c, R, a1, a2, { fill: o.fills ? o.fills[i] : "#fff", w: 1.6 });
+      const [x, y] = pol(c, c, R * 0.62, (a1 + a2) / 2); s += t(x, y, l, { size: 14, b: true });
+    });
+    s += dot(c, c, { r: 3 }) + ln(c, c, c + R * 0.25, c - R * 0.45, { w: 2.5 });
+    return svg(2 * c, 2 * c, s, o.label || "A spinner with sections " + labs.join(", "), 2 * c);
+  }
+
+  return { freqTree, spinner, bar, pie, grid, flow, markLine, sectorFig, INK, PEN, SOFT, HI, GREY, svg, t, ln, dot, poly, path, arc, sector, pol, rightAngle, ticks, plot, numberLine, defs };
 })();
