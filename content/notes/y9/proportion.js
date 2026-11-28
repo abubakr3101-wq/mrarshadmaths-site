@@ -2,7 +2,7 @@
 window.NOTES = window.NOTES || {};
 (() => {
 const NOTES = window.NOTES;
-const { plot } = window.D;
+const { plot, cards, tbl } = window.D;
 
 const petrol = plot({ xmin: 0, xmax: 10, ymin: 0, ymax: 15, ux: 30, uy: 14, xstep: 1, ystep: 3, gy: 1.5, xlab: "Litres", ylab: "Cost (£)" },
   P => P.seg(0, 0, 10, 15), "Graph of cost in pounds against litres of fuel: a straight line from (0, 0) to (10, 15).");
@@ -15,32 +15,46 @@ const conv = (ans) => plot({ xmin: 0, xmax: 50, ymin: 0, ymax: 60, ux: 8, uy: 4.
   P => P.seg(0, 0, 50, 60) + (ans ? P.seg(30, 0, 30, 36, { dash: "5 4", w: 1.6 }) + P.seg(30, 36, 0, 36, { dash: "5 4", w: 1.6 }) + P.seg(0, 48, 40, 48, { dash: "5 4", w: 1.6 }) + P.seg(40, 48, 40, 0, { dash: "5 4", w: 1.6 }) : ""),
   "Conversion graph from pounds to euros: a straight line from (0, 0) to (50, 60)." + (ans ? " Dashed lines read £30 to €36 and €48 to £40." : ""));
 
+const big = x => x.replace('class="dg"', 'class="dg big"');
+const muffins = cards([{ title: "Muffins (makes 10)", lines: ["250 g flour", "120 g sugar", "200 ml milk", "2 eggs"] }], { bw: 230 }, "Recipe for 10 muffins: 250 g flour, 120 g sugar, 200 ml milk, 2 eggs.");
+const flapjack = cards([{ title: "Flapjacks (makes 12)", lines: ["300 g oats", "150 g butter", "90 g syrup", "60 g sugar"] }], { bw: 230 }, "Recipe for 12 flapjacks: 300 g oats, 150 g butter, 90 g syrup, 60 g sugar.");
+const bars12 = cards([{ title: "Shop A", lines: ["Pack of 4", "£1.80"] }, { title: "Shop B", lines: ["Pack of 6", "£2.85"] }], { bw: 160 }, "Cereal bars. Shop A: pack of 4 for £1.80. Shop B: pack of 6 for £2.85.");
+const plants = cards([{ title: "Shop A", lines: ["£3.20 each", "20% off"] }, { title: "Shop B", lines: ["5 for £14"] }], { bw: 160 }, "Plants. Shop A: £3.20 each with 20% off. Shop B: 5 for £14.");
+const water = cards([{ title: "Shop P", lines: ["Pack of 6", "£2.70"] }, { title: "Shop Q", lines: ["Pack of 8", "£3.50"] }], { bw: 160 }, "Water bottles. Shop P: pack of 6 for £2.70. Shop Q: pack of 8 for £3.50.");
+const pens = cards([{ title: "Shop X", lines: ["£1.20 each", "25% off"] }, { title: "Shop Y", lines: ["5 for £4.80"] }], { bw: 160 }, "Pens. Shop X: £1.20 each with 25% off. Shop Y: 5 for £4.80.");
+const pasta = cards([{ title: "Pasta bake (serves 6)", lines: ["450 g pasta", "300 g sauce", "90 g cheese"] }, { title: "In the cupboard", lines: ["1 kg pasta", "600 g sauce", "200 g cheese"] }], { bw: 230 }, "Pasta bake for 6 people: 450 g pasta, 300 g sauce, 90 g cheese. In the cupboard: 1 kg pasta, 600 g sauce, 200 g cheese.");
+const sizes = cards([{ title: "Small", lines: ["250 ml", "£1.10"] }, { title: "Medium", lines: ["400 ml", "£1.68"] }, { title: "Large", lines: ["1 litre", "£4.80", "10% off"] }], { bw: 130 }, "Shampoo. Small: 250 ml for £1.10. Medium: 400 ml for £1.68. Large: 1 litre for £4.80 with 10% off.");
+
 NOTES.U721 = {
   notes: [
-    { h: "What direct proportion means" },
+    { h: "Direct proportion" },
     { p: "Two amounts are in **direct proportion** when they go up at the same rate: double one and the other doubles, halve one and the other halves." },
-    { svg: petrol, cap: "Fuel at £1.50 a litre. A direct proportion graph is a straight line through (0, 0)." },
+    { h: "Multiplying and dividing" },
+    { ex: { q: "A recipe for 4 people needs 60 g of flour. How much flour is needed for 12 people?", w: ["12 people is 4 people × 3", "60 × 3 **= 180 g**"] } },
+    { ex: { q: "A recipe for 24 biscuits needs 180 g of sugar. How many biscuits can 45 g of sugar make?", w: ["45 g is 180 g ÷ 4", "24 ÷ 4 **= 6 biscuits**"] } },
     { h: "The unitary method" },
-    { p: "Find the value of **one**, then multiply." },
-    { ex: { q: "6 pens cost £4.20. How much do 9 pens cost?", w: ["1 pen = 4.20 ÷ 6 = £0.70", "9 pens = 9 × 0.70 **= £6.30**"] } },
-    { ex: { q: "A recipe for 4 people uses 300 g of flour. How much is needed for 10 people?", w: ["1 person: 300 ÷ 4 = 75 g", "10 people: 75 × 10 **= 750 g**"] } },
+    { p: "When the numbers do not divide neatly, find the value of **one**, then multiply." },
+    { ex: { q: "8 identical mugs cost £36. How much would 5 mugs cost?", w: ["1 mug = 36 ÷ 8 = £4.50", "5 mugs = 5 × 4.50 **= £22.50**"] } },
+    { ex: { q: "Sam makes more than 10 muffins and uses 300 ml of milk. a) How many muffins does he make? b) How much sugar does he use?", svg: muffins, w: ["a) 300 ml is 200 ml × 1.5, so 10 × 1.5 **= 15 muffins**", "b) 120 × 1.5 **= 180 g**"] } },
     { h: "Best buys" },
-    { p: "To compare two deals, find the cost of the **same amount** of each." },
-    { ex: { q: "Which is better value: 500 g for £1.80 or 750 g for £2.55?", w: ["Cost of 100 g: 180 ÷ 5 = 36p and 255 ÷ 7.5 = 34p", "**750 g is better value**"] } },
+    { p: "Find the cost of **one** item (the unit cost), or work out the cost of the **same number** of items at each shop." },
+    { ex: { q: "6 rolls cost 90p at shop A. 8 rolls cost £1.12 at shop B. Which shop is better value?", w: ["Shop A: 90 ÷ 6 = 15p per roll", "Shop B: 112 ÷ 8 = 14p per roll", "**Shop B is better value**"] } },
+    { ex: { q: "Which shop is cheaper for buying 12 cereal bars?", svg: bars12, w: ["Shop A: 12 ÷ 4 = 3 packs, 3 × 1.80 = £5.40", "Shop B: 12 ÷ 6 = 2 packs, 2 × 2.85 = £5.70", "**Shop A is cheaper**"] } },
+    { ex: { q: "Is it cheaper to buy 10 plants from shop A or shop B?", svg: plants, w: ["Shop A: 10 × 3.20 = £32, then 20% off: 32 × 0.8 = £25.60", "Shop B: 10 is 2 lots of 5, 2 × 14 = £28", "**Shop A is cheaper**"] } },
     { tip: "Ask yourself: if I buy more, should the answer be bigger? If yes, it is direct proportion." }
   ],
   sheet: {
     title: "Direct Proportion",
-    intro: "Show the value of one each time.",
-    toolkit: ["Find one, then multiply", "Direct proportion graph: straight line through (0, 0)"],
+    intro: "Show the value of one, or the multiplier, each time.",
+    toolkit: ["Multiply or divide both amounts by the same number", "Unitary method: find one, then multiply"],
     sections: [
-      { name: "Section A – Fluency", cols: true, qs: [
-        { q: "5 pens cost £3. How much do 8 pens cost?", a: "£4.80", w: ["1 pen = 60p"] },
-        { q: "3 kg of apples cost £4.50. How much do 7 kg cost?", a: "£10.50", w: ["1 kg = £1.50"] },
-        { q: "4 tickets cost £26. How much do 10 tickets cost?", a: "£65", w: ["1 ticket = £6.50"] },
-        { q: "8 litres of fuel cost £12. How much do 5 litres cost?", a: "£7.50", w: ["1 litre = £1.50"] },
-        { q: "A car goes 150 miles on 6 gallons. How far does it go on 10 gallons?", a: "250 miles", w: ["1 gallon = 25 miles"] },
-        { q: "6 eggs make 15 pancakes. How many pancakes do 10 eggs make?", a: "25", w: ["1 egg = 2.5 pancakes"] }
+      { name: "Section A – Fluency", cols: 2, qs: [
+        { q: "A recipe for 3 people uses 75 g of butter. How much butter is needed for 9 people?", a: "225 g", w: ["9 = 3 × 3", "75 × 3"] },
+        { q: "30 biscuits need 240 g of flour. How many biscuits can 80 g of flour make?", a: "10", w: ["80 = 240 ÷ 3", "30 ÷ 3"] },
+        { q: "7 notebooks cost £10.50. How much do 4 notebooks cost?", a: "£6", w: ["1 notebook = 10.50 ÷ 7 = £1.50", "4 × 1.50"] },
+        { q: "5 m of fabric costs £18. How much do 8 m cost?", a: "£28.80", w: ["1 m = 18 ÷ 5 = £3.60", "8 × 3.60"] },
+        { q: "A car goes 150 miles on 6 gallons. How far does it go on 10 gallons?", a: "250 miles", w: ["1 gallon = 25 miles", "10 × 25"] },
+        { q: "6 eggs make 15 pancakes. How many pancakes do 10 eggs make?", a: "25", w: ["1 egg = 2.5 pancakes", "10 × 2.5"] }
       ] },
       { name: "Section B – Recipe", note: "This recipe makes pancakes for 4 people. Complete the table.", table: { head: ["Ingredient", "4 people", "6 people", "10 people"], rows: [
         { cells: ["Flour", "200 g", null, null], ans: [null, null, "300 g", "500 g"] },
@@ -48,54 +62,63 @@ NOTES.U721 = {
         { cells: ["Milk", "300 ml", null, null], ans: [null, null, "450 ml", "750 ml"] },
         { cells: ["Butter", "50 g", null, null], ans: [null, null, "75 g", "125 g"] }
       ] } },
-      { name: "Section C – Best buys", note: "Which is better value? Show your working.", qs: [
-        { q: "Pack A: 6 rolls for £2.40.   Pack B: 10 rolls for £3.80.", a: "Pack B", w: ["A: 40p per roll. B: 38p per roll"] },
-        { q: "Juice: 1.5 litres for £1.20, or 2 litres for £1.70.", a: "1.5 litres", w: ["80p per litre against 85p per litre"] },
-        { q: "Rice: 500 g for £1.15, or 2 kg for £4.20.", a: "2 kg", w: ["Cost of 500 g from the 2 kg bag: 4.20 ÷ 4 = £1.05"] }
+      { name: "Section C – Using a recipe", qs: [
+        { q: "Ella makes more than 12 flapjacks and uses 450 g of oats. a) How many flapjacks does she make? b) How much syrup does she use?", svg: flapjack, a: "a) 18   b) 135 g", w: ["450 g is 300 g × 1.5", "a) 12 × 1.5 = 18", "b) 90 × 1.5 = 135"] }
       ] },
-      { name: "Section D – Graphs", qs: [
-        { q: "The graph shows the cost of fuel. Use it to find the cost of 6 litres.", svg: petrol, a: "£9", asvg: petrolAns },
-        { q: "Use the graph to find how many litres you can buy for £12.", a: "8 litres" },
-        { q: "How can you tell from the graph that cost and litres are in direct proportion?", a: "It is a straight line through (0, 0)" }
+      { name: "Section D – Best buys", note: "Show your working.", qs: [
+        { q: "Pack A has 6 rolls for £2.40. Pack B has 10 rolls for £3.80. Which pack is better value?", a: "Pack B", w: ["A: 240 ÷ 6 = 40p per roll", "B: 380 ÷ 10 = 38p per roll"] },
+        { q: "Juice costs £1.20 for 1.5 litres, or £1.70 for 2 litres. Which is better value?", a: "1.5 litres", w: ["1.20 ÷ 1.5 = 80p per litre", "1.70 ÷ 2 = 85p per litre"] },
+        { q: "Which shop is cheaper for buying 24 bottles of water?", svg: water, a: "Shop Q", w: ["P: 24 ÷ 6 = 4 packs, 4 × 2.70 = £10.80", "Q: 24 ÷ 8 = 3 packs, 3 × 3.50 = £10.50"] },
+        { q: "Is it cheaper to buy 15 pens from shop X or shop Y?", svg: pens, a: "Shop X", w: ["X: 15 × 1.20 = £18, then 25% off: 18 × 0.75 = £13.50", "Y: 15 ÷ 5 = 3 lots, 3 × 4.80 = £14.40"] }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "4 books cost £18. How much do 6 books cost?", lines: ["2 more books, so 18 + 2 = £20"], a: "£27", w: ["Find one book: 18 ÷ 4 = £4.50, then × 6"] },
-        { q: "5 m of rope costs £8. How much do 2 m cost?", lines: ["8 ÷ 2 = £4"], a: "£3.20", w: ["1 m = 8 ÷ 5 = £1.60, then × 2"] }
+        { q: "4 books cost £18. How much do 6 books cost?", lines: ["2 more books, so 18 + 2 = £20"], a: "£27", w: ["Direct proportion means multiplying, not adding", "1 book = 18 ÷ 4 = £4.50", "6 × 4.50 = £27"] },
+        { q: "5 m of rope costs £8. How much do 2 m cost?", lines: ["8 ÷ 2 = £4"], a: "£3.20", w: ["Find the cost of 1 m first", "1 m = 8 ÷ 5 = £1.60", "2 × 1.60 = £3.20"] }
       ] }
     ],
     ext: { qs: [
-      { q: "y is directly proportional to x. When x = 4, y = 12. Find a formula for y, then find y when x = 9.", a: "y = 3x, so y = 27" },
-      { q: "A machine fills 240 bottles in 8 minutes. How long does it take to fill 1000 bottles? Give your answer in minutes and seconds.", a: "33 minutes 20 seconds", w: ["30 bottles per minute", "1000 ÷ 30 = 33.33… minutes"] },
-      { q: "A recipe for 6 people uses 450 g of pasta. You have 1 kg. What is the most people you can feed?", a: "13", w: ["75 g per person", "1000 ÷ 75 = 13.3…, so 13 people"] }
+      { q: "The graph shows the cost of fuel. Find the cost of 1 litre, then the cost of 40 litres.", svg: big(petrol), a: "£1.50 and £60", w: ["10 litres cost £15", "1 litre = 15 ÷ 10 = £1.50", "40 × 1.50 = £60"] },
+      { q: "What is the greatest number of people Jay can make the pasta bake for?", svg: pasta, a: "12 people", w: ["Per person: 75 g pasta, 50 g sauce, 15 g cheese", "Pasta: 1000 ÷ 75 = 13.3…   Sauce: 600 ÷ 50 = 12   Cheese: 200 ÷ 15 = 13.3…", "The sauce runs out first"] },
+      { q: "Which size of shampoo is the best value?", svg: sizes, a: "Medium", w: ["Small: 110 ÷ 2.5 = 44p per 100 ml", "Medium: 168 ÷ 4 = 42p per 100 ml", "Large: 4.80 × 0.9 = £4.32, so 43.2p per 100 ml"] }
     ] }
   }
 };
 
+const shareTbl = tbl([["x", "4", "3", "?"], ["y", "6", "?", "2"]], "Table: when x = 4, y = 6. When x = 3, y is unknown. When y = 2, x is unknown.", [70, 80, 80, 80]);
+const crew = cards([{ title: "Days 1 to 4", lines: ["10 workers"] }, { title: "From day 5", lines: ["8 workers"] }], { bw: 170 }, "A job planned for 10 workers over 12 days. 10 workers for days 1 to 4, then 8 workers from day 5.");
+const printers = cards([{ title: "Old printers", lines: ["5 printers", "24 minutes"] }, { title: "New printers", lines: ["3 printers", "16 minutes"] }], { bw: 180 }, "5 old printers take 24 minutes. 3 new printers take 16 minutes.");
+
 NOTES.U357 = {
   notes: [
-    { h: "What inverse proportion means" },
+    { h: "Inverse proportion" },
     { p: "Two amounts are in **inverse proportion** when one goes up as the other goes down at the same rate: double one and the other halves." },
-    { p: "More workers means less time. A faster speed means less time for the same journey. Multiplying the two amounts always gives the same total." },
-    { svg: inverse, cap: "24 days of work: 1 worker takes 24 days, 2 workers 12 days, 3 workers 8 days. Workers × days = 24 every time." },
-    { h: "Method: find the total, then divide" },
-    { ex: { q: "4 painters take 6 days to paint a house. How long would 3 painters take?", w: ["Total work: 4 × 6 = 24 painter-days", "3 painters: 24 ÷ 3 **= 8 days**"] } },
-    { ex: { q: "A journey takes 3 hours at 40 mph. How long does it take at 60 mph?", w: ["Distance = 40 × 3 = 120 miles", "120 ÷ 60 **= 2 hours**"] } },
-    { h: "Direct or inverse?" },
-    { table: { head: ["Situation", "Type"], rows: [["Number of items and total cost", "direct"], ["Number of workers and time taken", "inverse"], ["Speed and time for the same journey", "inverse"], ["Time and distance at a steady speed", "direct"]] } },
-    { tip: "Check your answer makes sense: fewer painters must take longer, so the answer should be more than 6 days." }
+    { p: "More workers means less time. Multiplying the two amounts always gives the same total." },
+    { svg: inverse, cap: "A job takes 24 worker-days: 1 worker takes 24 days, 2 workers 12 days, 3 workers 8 days." },
+    { h: "Using one" },
+    { ex: { q: "It takes 1 printer 12 minutes to print some leaflets. How long would 4 identical printers take?", w: ["4 times as many printers, so a quarter of the time", "12 ÷ 4 **= 3 minutes**"] } },
+    { ex: { q: "a) It takes 6 people 4 hours to paint a fence. How long would 1 person take? b) State one assumption you made.", w: ["a) 1 person does all the work alone: 6 × 4 **= 24 hours**", "b) **All the people paint at the same rate**"] } },
+    { h: "When one amount goes up or down" },
+    { ex: { q: "If 6 people share a box of chocolates, they get 10 each. How many would each get if 12 people shared the same box?", w: ["Twice as many people, so half as many each", "10 ÷ 2 **= 5 chocolates**"] } },
+    { ex: { q: "If 4 people share a bag of sweets, they get 9 each. How many would each get if only 3 people shared it?", w: ["Total sweets: 4 × 9 = 36", "36 ÷ 3 **= 12 sweets**"] } },
+    { h: "The unitary method" },
+    { p: "Find the **total** (the time for one worker), then divide." },
+    { ex: { q: "It takes 6 people 40 minutes to clean a café. How long would 8 people take?", w: ["1 person: 6 × 40 = 240 minutes", "8 people: 240 ÷ 8 **= 30 minutes**"] } },
+    { h: "Comparing" },
+    { ex: { q: "Would it be quicker to use 3 old printers or 2 new printers?", svg: printers, w: ["Old: 1 printer takes 5 × 24 = 120 minutes, so 3 take 120 ÷ 3 = 40 minutes", "New: 1 printer takes 3 × 16 = 48 minutes, so 2 take 48 ÷ 2 = 24 minutes", "**2 new printers are quicker**"] } },
+    { tip: "Check your answer makes sense: fewer workers must take longer." }
   ],
   sheet: {
     title: "Inverse Proportion",
     intro: "Find the total first, then divide.",
-    toolkit: ["One doubles → the other halves", "Total = first × second, and it never changes"],
+    toolkit: ["One doubles → the other halves", "Total = first × second, and it stays the same"],
     sections: [
-      { name: "Section A – Fluency", cols: true, qs: [
-        { q: "4 painters take 6 days. How long would 3 painters take?", a: "8 days", w: ["24 ÷ 3"] },
-        { q: "6 taps fill a tank in 20 minutes. How long would 4 taps take?", a: "30 minutes", w: ["120 ÷ 4"] },
-        { q: "5 workers build a wall in 12 hours. How long would 10 workers take?", a: "6 hours", w: ["60 ÷ 10"] },
-        { q: "A journey takes 3 hours at 40 mph. How long does it take at 60 mph?", a: "2 hours", w: ["120 ÷ 60"] },
-        { q: "Food for 8 dogs lasts 15 days. How long would it last 12 dogs?", a: "10 days", w: ["120 ÷ 12"] },
-        { q: "2 pumps empty a pool in 9 hours. How long would 3 pumps take?", a: "6 hours", w: ["18 ÷ 3"] }
+      { name: "Section A – Fluency", cols: 2, qs: [
+        { q: "It takes 1 printer 20 minutes to print a batch of posters. How long would 5 identical printers take?", a: "4 minutes", w: ["20 ÷ 5"] },
+        { q: "4 painters take 6 days. How long would 3 painters take?", a: "8 days", w: ["1 painter: 4 × 6 = 24 days", "24 ÷ 3"] },
+        { q: "If 5 people share a pizza, they get 4 slices each. How many slices each if 10 people share it?", a: "2 slices", w: ["Total: 5 × 4 = 20 slices", "20 ÷ 10"] },
+        { q: "If 6 people share some money, they get £15 each. How much each if 9 people share it?", a: "£10", w: ["Total: 6 × 15 = £90", "90 ÷ 9"] },
+        { q: "Food for 8 dogs lasts 15 days. How long would it last 12 dogs?", a: "10 days", w: ["1 dog: 8 × 15 = 120 days", "120 ÷ 12"] },
+        { q: "2 pumps empty a pool in 9 hours. How long would 3 pumps take?", a: "6 hours", w: ["1 pump: 2 × 9 = 18 hours", "18 ÷ 3"] }
       ] },
       { name: "Section B – Complete the table", note: "A job takes 36 worker-days.", table: { head: ["Workers", "Days"], rows: [
         { cells: ["1", null], ans: [null, "36"] },
@@ -105,7 +128,7 @@ NOTES.U357 = {
         { cells: ["9", null], ans: [null, "4"] },
         { cells: [null, "3"], ans: ["12", null] }
       ] } },
-      { name: "Section C – Direct or inverse?", cols: true, qs: [
+      { name: "Section C – Direct or inverse?", cols: 2, qs: [
         { q: "Number of pens and their total cost", a: "Direct" },
         { q: "Number of people sharing a pizza and the size of each share", a: "Inverse" },
         { q: "Speed and time taken for the same journey", a: "Inverse" },
@@ -114,31 +137,45 @@ NOTES.U357 = {
         { q: "Mass of potatoes and their cost", a: "Direct" }
       ] },
       { name: "Section D – Problems", qs: [
-        { q: "12 people share a prize and each gets £150. How much would each person get if 15 people shared it?", a: "£120", w: ["Prize = 12 × 150 = £1800", "1800 ÷ 15"] },
-        { q: "Rice is packed into 24 bags of 250 g. How many 200 g bags could it fill instead?", a: "30 bags", w: ["24 × 250 = 6000 g", "6000 ÷ 200"] },
+        { q: "a) It takes 3 people 8 hours to paint a hall. How long would it take 1 person? b) State one assumption you made.", a: "a) 24 hours   b) They all paint at the same rate", w: ["3 × 8 = 24"] },
+        { q: "It takes 12 people 15 days to lay a road. How long would it take 9 people to do the same job?", a: "20 days", w: ["1 person: 12 × 15 = 180 days", "180 ÷ 9"] },
+        { q: "Team A has 4 people and picks an orchard in 9 hours. Team B has 6 people and picks the same orchard in 5 hours. Which team would be quicker with 3 people?", a: "Team B", w: ["A: 1 person takes 4 × 9 = 36 hours, so 3 people take 12 hours", "B: 1 person takes 6 × 5 = 30 hours, so 3 people take 10 hours"] },
         { q: "3 machines can complete an order in 10 hours. After 4 hours, one machine breaks down. How much longer will the other two take to finish?", a: "9 hours", w: ["Work left: 3 machines × 6 hours = 18 machine-hours", "18 ÷ 2"] }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "4 builders take 6 days. How long would 8 builders take?", lines: ["Double the builders, so double the days: 12 days"], a: "3 days", w: ["More builders means less time. 24 ÷ 8 = 3"] },
-        { q: "3 pipes fill a tank in 12 minutes. How long would 4 pipes take?", lines: ["12 ÷ 3 = 4", "4 × 4 = 16 minutes"], a: "9 minutes", w: ["That is direct proportion. Total = 3 × 12 = 36, then 36 ÷ 4"] }
+        { q: "4 builders take 6 days. How long would 8 builders take?", lines: ["Double the builders, so double the days: 12 days"], a: "3 days", w: ["More builders means less time", "1 builder: 4 × 6 = 24 days", "24 ÷ 8 = 3"] },
+        { q: "3 pipes fill a tank in 12 minutes. How long would 4 pipes take?", lines: ["12 ÷ 3 = 4", "4 × 4 = 16 minutes"], a: "9 minutes", w: ["That treats it as direct proportion", "1 pipe: 3 × 12 = 36 minutes", "36 ÷ 4 = 9"] }
       ] }
     ],
     ext: { qs: [
-      { q: "y is inversely proportional to x. When x = 4, y = 6. Find y when x = 3, and x when y = 2.", a: "y = 8 and x = 12", w: ["xy = 24"] },
-      { q: "A journey takes 3 hours 12 minutes at 50 mph. How long does it take at 64 mph?", a: "2 hours 30 minutes", w: ["3.2 × 50 = 160 miles", "160 ÷ 64 = 2.5 hours"] },
-      { q: "10 workers start a job that should take 12 days. After 4 days, 2 workers leave. How many days does the whole job take?", a: "14 days", w: ["Work left: 10 × 8 = 80 worker-days", "80 ÷ 8 = 10 more days", "4 + 10"] }
+      { q: "The graph shows how many days a job takes for different numbers of workers. a) How long do 4 workers take? b) How many workers are needed to finish in 3 days?", svg: big(inverse), a: "a) 6 days   b) 8 workers", w: ["1 worker takes 24 days", "a) 24 ÷ 4 = 6", "b) 24 ÷ 3 = 8"] },
+      { q: "y is inversely proportional to x. Complete the table.", svg: shareTbl, a: "y = 8 and x = 12", w: ["x × y = 4 × 6 = 24", "24 ÷ 3 = 8", "24 ÷ 2 = 12"] },
+      { q: "A job should take 10 workers 12 days. After 4 days, 2 workers leave. How many days does the whole job take?", svg: crew, a: "14 days", w: ["Total work: 10 × 12 = 120 worker-days", "After 4 days: 120 − 40 = 80 worker-days left", "80 ÷ 8 = 10 more days", "4 + 10 = 14"] }
     ] }
   }
 };
 
+const yenRates = cards([{ title: "Bank", lines: ["£1 = ¥188"] }, { title: "Airport", lines: ["£1 = ¥182"] }], { bw: 170 }, "Bank: £1 = 188 yen. Airport: £1 = 182 yen.");
+const dollarRates = cards([{ title: "Shop A", lines: ["£1 = $1.20"] }, { title: "Shop B", lines: ["£1 = $1.25"] }], { bw: 170 }, "Shop A: £1 = $1.20. Shop B: £1 = $1.25.");
+const euroRates = cards([{ title: "Shop C", lines: ["£1 = €1.10"] }, { title: "Shop D", lines: ["£1 = €1.16"] }], { bw: 170 }, "Shop C: £1 = €1.10. Shop D: £1 = €1.16.");
+const dirhamRates = cards([{ title: "Exchange A", lines: ["£1 = 4.62 AED"] }, { title: "Exchange B", lines: ["£1 = 4.55 AED"] }], { bw: 180 }, "Exchange A: £1 = 4.62 AED. Exchange B: £1 = 4.55 AED.");
+const commission = cards([{ title: "Shop E", lines: ["£1 = €1.18", "3% commission"] }, { title: "Shop F", lines: ["£1 = €1.15", "No commission"] }], { bw: 180 }, "Shop E: £1 = €1.18, and it takes 3% commission. Shop F: £1 = €1.15 with no commission.");
+const chain = cards([{ title: "Pounds to euros", lines: ["£1 = €1.15"] }, { title: "Euros to dollars", lines: ["€1 = $1.10"] }], { bw: 190 }, "£1 = €1.15 and €1 = $1.10.");
+
 NOTES.U610 = {
   notes: [
     { h: "Exchange rates" },
-    { p: "An **exchange rate** tells you how much of one currency you get for one unit of another, for example **£1 = €1.15**." },
+    { p: "An **exchange rate** tells you how much of one currency you get for one unit of another, for example **£1 = €1.14**." },
     { key: ["Pounds → other currency: multiply by the rate", "Other currency → pounds: divide by the rate"] },
-    { ex: { q: "£1 = €1.15. Change £80 into euros.", w: ["80 × 1.15 **= €92**"] } },
-    { ex: { q: "£1 = €1.15. Change €230 into pounds.", w: ["230 ÷ 1.15 **= £200**"] } },
-    { ex: { q: "£1 = 4.6 AED (UAE dirhams). A phone costs 1150 AED in Dubai and £260 in the UK. Where is it cheaper?", w: ["1150 ÷ 4.6 = £250", "**Dubai is cheaper by £10**"] } },
+    { ex: { q: "Use £1 = €1.14 to work out a) how much £60 is worth in euros, b) how much €91.20 is worth in pounds.", w: ["a) 60 × 1.14 **= €68.40**", "b) 91.20 ÷ 1.14 **= £80**"] } },
+    { h: "Finding the rate" },
+    { p: "Divide to find how much **one** unit is worth." },
+    { ex: { q: "Ali changed $240 into €216. Complete the rate he used: $1 = €?", w: ["216 ÷ 240 = 0.9", "**$1 = €0.90**"] } },
+    { h: "Comparing prices" },
+    { ex: { q: "Headphones cost £52 on a British website and €61 on a German website. £1 = €1.16. Which website is cheaper?", w: ["Change £52 into euros: 52 × 1.16 = €60.32", "€60.32 is less than €61", "**The British website is cheaper**"] } },
+    { h: "Comparing exchange rates" },
+    { ex: { q: "Mo wants to change £200 into yen. How many more yen would he get at the bank than at the airport?", svg: yenRates, w: ["Bank: 200 × 188 = ¥37 600", "Airport: 200 × 182 = ¥36 400", "**¥1200 more**"] } },
+    { ex: { q: "Ava wants $150. How much does this cost her in the cheaper shop?", svg: dollarRates, w: ["Shop A: 150 ÷ 1.20 = £125", "Shop B: 150 ÷ 1.25 = £120", "**£120 in shop B**"] } },
     { h: "Conversion graphs" },
     { svg: conv(false), cap: "£1 = €1.20. Go up from pounds to the line, then across to read euros." },
     { tip: "Check the size of your answer. If £1 buys more than one euro, you should have more euros than pounds." }
@@ -148,9 +185,9 @@ NOTES.U610 = {
     intro: "Give money answers to 2 decimal places.",
     toolkit: ["£ → other: × rate", "Other → £: ÷ rate"],
     sections: [
-      { name: "Section A – Fluency", note: "£1 = €1.15 and £1 = $1.25.", cols: true, qs: [
-        { q: "Change £50 into euros.", a: "€57.50" }, { q: "Change £120 into euros.", a: "€138" }, { q: "Change £75 into dollars.", a: "$93.75" },
-        { q: "Change €69 into pounds.", a: "£60" }, { q: "Change $500 into pounds.", a: "£400" }, { q: "Change €23 into pounds.", a: "£20" }
+      { name: "Section A – Fluency", note: "£1 = €1.15 and £1 = $1.25.", cols: 2, qs: [
+        { q: "Change £50 into euros.", a: "€57.50", w: ["50 × 1.15"] }, { q: "Change £120 into euros.", a: "€138", w: ["120 × 1.15"] }, { q: "Change £75 into dollars.", a: "$93.75", w: ["75 × 1.25"] },
+        { q: "Change €69 into pounds.", a: "£60", w: ["69 ÷ 1.15"] }, { q: "Change $500 into pounds.", a: "£400", w: ["500 ÷ 1.25"] }, { q: "Change €23 into pounds.", a: "£20", w: ["23 ÷ 1.15"] }
       ] },
       { name: "Section B – Complete the table", note: "£1 = 4.6 AED", table: { head: ["Pounds (£)", "Dirhams (AED)"], rows: [
         { cells: ["10", null], ans: [null, "46"] },
@@ -159,25 +196,32 @@ NOTES.U610 = {
         { cells: ["75", null], ans: [null, "345"] },
         { cells: [null, "1380"], ans: ["300", null] }
       ] } },
-      { name: "Section C – Conversion graph", qs: [
-        { q: "Use the graph to change £30 into euros.", svg: conv(false), a: "€36", asvg: conv(true) },
+      { name: "Section C – Find the rate", cols: 2, qs: [
+        { q: "£50 was changed into €58. Complete: £1 = €?", a: "£1 = €1.16", w: ["58 ÷ 50"] },
+        { q: "$400 was changed into €372. Complete: $1 = €?", a: "$1 = €0.93", w: ["372 ÷ 400"] },
+        { q: "£80 was changed into 368 AED. Complete: £1 = ? AED", a: "£1 = 4.6 AED", w: ["368 ÷ 80"] },
+        { q: "£250 was changed into $315. Complete: £1 = $?", a: "£1 = $1.26", w: ["315 ÷ 250"] }
+      ] },
+      { name: "Section D – Conversion graph", qs: [
+        { q: "Use the graph to change £30 into euros.", svg: big(conv(false)), a: "€36", asvg: big(conv(true)) },
         { q: "Use the graph to change €48 into pounds.", a: "£40" },
-        { q: "Use the graph to change £150 into euros.", a: "€180", w: ["£150 = 5 × £30"] }
+        { q: "Use the graph to change £150 into euros.", a: "€180", w: ["£150 = 5 × £30", "5 × 36"] }
       ] },
-      { name: "Section D – Problems", qs: [
-        { q: "A jacket costs £64 in the UK and €78 in Spain. £1 = €1.15. Where is it cheaper, and by how much in pounds?", a: "UK, by £3.83", w: ["78 ÷ 1.15 = £67.826…", "67.83 − 64"] },
-        { q: "Lena changes £400 into dollars at £1 = $1.25. She spends $380. She changes the rest back at £1 = $1.30. How many pounds does she get back?", a: "£92.31", w: ["400 × 1.25 = $500", "500 − 380 = $120", "120 ÷ 1.30 = 92.307…"] },
-        { q: "A tablet costs 1250 AED in Dubai and £280 in the UK. £1 = 4.6 AED. Where is it cheaper, and by how much in pounds?", a: "Dubai, by £8.26", w: ["1250 ÷ 4.6 = £271.739…", "280 − 271.74"] }
+      { name: "Section E – Comparing", qs: [
+        { q: "A jacket costs £64 in the UK and €78 in Spain. £1 = €1.15. Where is it cheaper?", a: "UK", w: ["64 × 1.15 = €73.60", "€73.60 is less than €78"] },
+        { q: "A tablet costs 1250 AED in Dubai and £280 in the UK. £1 = 4.6 AED. Where is it cheaper, and by how much in pounds?", a: "Dubai, by £8.26", w: ["1250 ÷ 4.6 = £271.739…", "280 − 271.74 = 8.26"] },
+        { q: "Zara changes £150 into dirhams. How many more dirhams does she get at exchange A than at exchange B?", svg: dirhamRates, a: "10.50 AED", w: ["A: 150 × 4.62 = 693 AED", "B: 150 × 4.55 = 682.50 AED", "693 − 682.50"] },
+        { q: "Leo wants €330. How much does this cost him in the cheaper shop?", svg: euroRates, a: "£284.48 in shop D", w: ["C: 330 ÷ 1.10 = £300", "D: 330 ÷ 1.16 = £284.482…"] }
       ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "£1 = €1.15. Change €92 into pounds.", lines: ["92 × 1.15 = £105.80"], a: "£80", w: ["Changing into pounds means dividing: 92 ÷ 1.15"] },
-        { q: "£1 = ¥190. Change £40 into yen.", lines: ["40 ÷ 190 = ¥0.21"], a: "¥7600", w: ["Changing from pounds means multiplying: 40 × 190"] }
+      { name: "Section F – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "£1 = €1.15. Change €92 into pounds.", lines: ["92 × 1.15 = £105.80"], a: "£80", w: ["Changing into pounds means dividing", "92 ÷ 1.15 = 80"] },
+        { q: "£1 = ¥190. Change £40 into yen.", lines: ["40 ÷ 190 = ¥0.21"], a: "¥7600", w: ["Changing from pounds means multiplying", "40 × 190 = 7600"] }
       ] }
     ],
     ext: { qs: [
-      { q: "£1 = €1.15 and €1 = $1.10. Change £200 into dollars.", a: "$253", w: ["200 × 1.15 = €230", "230 × 1.10"] },
-      { q: "A bank takes 2% commission, then changes the rest at £1 = €1.15. How many euros do you get for £500?", a: "€563.50", w: ["98% of 500 = £490", "490 × 1.15"] },
-      { q: "£1 = $1.25. How many pounds is $1 worth?", a: "£0.80", w: ["1 ÷ 1.25"] }
+      { q: "Change £200 into dollars.", svg: chain, a: "$253", w: ["200 × 1.15 = €230", "230 × 1.10 = $253"] },
+      { q: "Kai changes £500 into euros. Which shop gives him more euros, and how many more?", svg: commission, a: "Shop F, €2.70 more", w: ["E: 3% of £500 = £15, so he changes £485", "485 × 1.18 = €572.30", "F: 500 × 1.15 = €575", "575 − 572.30 = 2.70"] },
+      { q: "Use the graph to find the exchange rate £1 = €?. Then change €300 into pounds.", svg: big(conv(false)), a: "£1 = €1.20 and £250", w: ["£50 = €60, so £1 = 60 ÷ 50 = €1.20", "300 ÷ 1.20 = £250"] }
     ] }
   }
 };
