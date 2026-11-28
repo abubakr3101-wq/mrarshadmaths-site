@@ -209,7 +209,7 @@ function worksheet(t, S) {
     const head = `<h3>${fmt(sec.name)}${sec.note ? ` <span class="sec-note">${fmt(sec.note)}</span>` : ""}</h3>`;
     if (sec.table) return `<section class="sec">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}${sheetTable(sec.table, false)}</section>`;
     const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? fmt(Q.q) : ""}${Q.svg || ""}${studentWork(Q)}</div></li>`).join("");
-    return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" : ""}">${head}<ol>${items}</ol></section>`;
+    return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" + (sec.cols === 2 ? " cols2" : "") : ""}">${head}<ol>${items}</ol></section>`;
   }).join("");
   return `
     <article class="card sheet">
@@ -223,7 +223,7 @@ function worksheet(t, S) {
 function answerSheet(t, S) {
   const secs = numbered(S).map(sec => sec.table ? `
     <section class="sec"><h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>${sheetTable(sec.table, true)}</section>` : `
-    <section class="${sec.ext ? "ext" : "sec"}${sec.cols ? " cols" : ""}">
+    <section class="${sec.ext ? "ext" : "sec"}${sec.cols ? " cols" + (sec.cols === 2 ? " cols2" : "") : ""}">
       <h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>
       <ol>${sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${(Q.w || []).map(l => `<span class="wk">${fmt(l)}</span>`).join("")}<strong>${fmt(Q.a)}</strong>${Q.asvg || ""}</div></li>`).join("")}</ol>
     </section>`).join("");
