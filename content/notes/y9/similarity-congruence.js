@@ -69,6 +69,17 @@ function nested(AD, AB, labs, label) {
   s += side(A, D, labs.AD, -26, 0) + side(D, B, labs.DB, -26, 0) + side(D, E, labs.DE, 0, -11) + side(B, C, labs.BC, 0, 16) + side(A, E, labs.AE, 26, 0) + side(E, C, labs.EC, 26, 0);
   return svg(260, 210, `<g transform="translate(40,30)">${s}</g>`, label, 260);
 }
+// Two similar triangles meeting at C (an hourglass), AB parallel to DE.
+function hourglass(labs, label) {
+  const A = [10, 24], B = [100, 24], C = [70, 92], k = 2.5, E = [C[0] + k * (C[0] - A[0]), C[1] + k * (C[1] - A[1])], D = [C[0] + k * (C[0] - B[0]), C[1] + k * (C[1] - B[1])];
+  let s = poly([A, B, C], { fill: "rgba(29,78,216,0.08)" }) + poly([C, D, E], { fill: "rgba(29,78,216,0.08)" });
+  const par = (p, q) => { const m = [(p[0] + q[0]) / 2, p[1]]; return path(`M${f(m[0] - 6)},${f(m[1] - 5)} L${f(m[0])},${f(m[1])} L${f(m[0] - 6)},${f(m[1] + 5)}`, { w: 1.6 }); };
+  s += par(A, B) + par(D, E);
+  [[A, "A", -12, -8], [B, "B", 12, -8], [C, "C", 16, 0], [D, "D", -12, 10], [E, "E", 12, 10]].forEach(([p, n, dx, dy]) => s += t(p[0] + dx, p[1] + dy, n, { size: 15, b: true }));
+  const mid = (p, q, dx, dy, lab) => lab ? t((p[0] + q[0]) / 2 + dx, (p[1] + q[1]) / 2 + dy, lab, { size: 14 }) : "";
+  s += mid(A, B, 0, -12, labs.AB) + mid(A, C, -24, 4, labs.AC) + mid(B, C, 26, 0, labs.BC) + mid(C, E, 30, 0, labs.CE) + mid(C, D, -26, 0, labs.CD) + mid(D, E, 0, 16, labs.DE);
+  return svg(330, 300, `<g transform="translate(60,4)">${s}</g>`, label, 360);
+}
 // Space to draw a construction.
 const box = (w = 320, h = 200) => svg(w, h, `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" fill="none" stroke="#000" stroke-width="1.2"/>`, "A box to draw in.", w);
 
@@ -247,9 +258,10 @@ NOTES.U578 = {
       ] }
     ],
     ext: { qs: [
-      { q: "AB is parallel to DE. The lines AE and BD cross at C. AC = 4 cm, CE = 10 cm and AB = 3 cm. Find DE.", a: "7.5 cm", w: ["Triangles ABC and EDC are similar", "Scale factor = 10 ÷ 4 = 2.5", "3 × 2.5"] },
-      { q: "A photo 10 cm by 15 cm is enlarged so that the short side is 25 cm. How long is the long side?", a: "37.5 cm", w: ["Scale factor = 2.5", "15 × 2.5"] },
-      { q: "Show that a triangle with sides 3, 4 and 5 cm is similar to a triangle with sides 7.5, 10 and 12.5 cm.", a: "Every side × 2.5", w: ["7.5 ÷ 3 = 10 ÷ 4 = 12.5 ÷ 5 = 2.5"] }
+      { q: "AB is parallel to DE. The lines AE and BD cross at C. AC = 4 cm, CE = 10 cm, AB = 3 cm and BC = 3.6 cm. Find DE and CD.", svg: hourglass({ AC: "4 cm", CE: "10 cm", AB: "3 cm", BC: "3.6 cm", DE: "x", CD: "y" }, "Two triangles meeting at C: ABC on top and EDC below, with AB parallel to DE."), a: "DE = 7.5 cm, CD = 9 cm", w: ["Triangles ABC and EDC are similar (angles in parallel lines, vertically opposite angles)", "Scale factor = 10 ÷ 4 = 2.5", "DE = 3 × 2.5, CD = 3.6 × 2.5"] },
+      { q: "DE is parallel to BC. AD = 6 cm, DE = 4 cm and BC = 10 cm. Find the length x of DB.", svg: nested(6, 15, { AD: "6 cm", DB: "x", DE: "4 cm", BC: "10 cm" }, "Triangle ABC with DE parallel to BC. AD is 6 cm, DB is x, DE is 4 cm and BC is 10 cm."), a: "9 cm", w: ["Scale factor = 10 ÷ 4 = 2.5", "AB = 6 × 2.5 = 15", "x = 15 − 6"] },
+      { q: "DE is parallel to BC. AE = 5 cm, EC = 7 cm, DE = x cm and BC = (x + 7) cm. Find x.", svg: nested(5, 12, { AE: "5 cm", EC: "7 cm", DE: "x", BC: "x + 7" }, "Triangle ABC with DE parallel to BC. AE is 5 cm, EC is 7 cm, DE is x and BC is x + 7."), a: "x = 5", w: ["AC = 12, so the scale factor is 12 ÷ 5 = 2.4", "x + 7 = 2.4x", "7 = 1.4x, so x = 5"] },
+      { q: "Rectangles A and B are similar. Rectangle B has a perimeter of 50 cm. Find the length and width of B.", svg: two(RA(3, 2, 26), { sides: ["6 cm", "4 cm", "", ""], title: "A" }, RA(3, 2, 56), { sides: ["?", "?", "", ""], title: "B" }, "Rectangle A is 6 cm by 4 cm. Rectangle B is a bigger similar rectangle with unknown sides.", 380), a: "15 cm by 10 cm", w: ["Perimeter of A = 20 cm", "Scale factor = 50 ÷ 20 = 2.5", "6 × 2.5 and 4 × 2.5"] }
     ] }
   }
 };
