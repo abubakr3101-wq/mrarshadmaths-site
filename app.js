@@ -239,7 +239,9 @@ function topicPage(ctx) {
   const nextI = L.topics.findIndex((x, j) => j > i && NOTES[x.code]);
   const next = nextI > -1 ? `<a class="btn main" href="${ctx.hash}/${nextI}">Next topic &rarr;</a>` : `<a class="btn main" href="${ctx.hash}/quiz">Quick quiz &rarr;</a>`;
   const T = N.sheet && ["sheet", "answers"].includes(tab) ? tab : "notes";
-  const printBtn = `<button class="btn print">Print</button>`;
+  const hasPdf = (window.PDFS || []).includes(t.code);
+  const dl = kind => hasPdf ? `<a class="btn" href="pdf/${t.code}-${kind}.pdf" download="${t.name.replace(/[{}~*\/:]/g, "")} - ${kind === "worksheet" ? "Worksheet" : "Answers"}.pdf">Download PDF</a>` : "";
+  const printBtn = `<span class="nav-l"><button class="btn print">Print</button>`;
   let body;
   if (T === "notes") body = `
       <article class="card notes">${N.notes.map(block).join("")}</article>
@@ -250,13 +252,13 @@ function topicPage(ctx) {
   else if (T === "sheet") body = `
       ${paper(worksheet(t, N.sheet))}
       <div class="nav">
-        ${printBtn}
+        ${printBtn}${dl("worksheet")}</span>
         <a class="btn main" href="${ctx.hash}/${i}/answers">Check your answers &rarr;</a>
       </div>`;
   else body = `
       ${paper(answerSheet(t, N.sheet))}
       <div class="nav">
-        ${printBtn}
+        ${printBtn}${dl("answers")}</span>
         ${next}
       </div>`;
   const tabLink = (k, label) => `<a href="${ctx.hash}/${i}${k === "notes" ? "" : "/" + k}" aria-current="${T === k ? "page" : "false"}">${label}</a>`;
