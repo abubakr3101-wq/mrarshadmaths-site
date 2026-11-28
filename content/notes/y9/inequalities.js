@@ -95,7 +95,7 @@ NOTES.U145 = {
     { ex: { q: "Solve 4 < x − 6 ≤ 11.", w: ["Add 6 to all three parts", "**10 < x ≤ 17**"] } },
     { ex: { q: "Solve 9 ≤ 4x + 1 < 29.", w: ["Subtract 1: 8 ≤ 4x < 28", "Divide by 4: **2 ≤ x < 7**"] } },
     { ex: { q: "List the integers that satisfy −7 < 3x + 5 ≤ 14.", w: ["Subtract 5: −12 < 3x ≤ 9", "Divide by 3: −4 < x ≤ 3", "**−3, −2, −1, 0, 1, 2, 3**"] } },
-    { ex: { q: "Solve 2 < (x + 4) ÷ 3 < 5.", w: ["Multiply all parts by 3: 6 < x + 4 < 15", "Subtract 4: **2 < x < 11**"] } },
+    { ex: { q: "Solve 2 < {x + 4/3} < 5.", w: ["Multiply all parts by 3: 6 < x + 4 < 15", "Subtract 4: **2 < x < 11**"] } },
     { tip: "When listing integers, check each end: < leaves the end number out, ≤ keeps it in." }
   ],
   sheet: {
@@ -120,8 +120,8 @@ NOTES.U145 = {
         { q: "14 ≤ x + 5 ≤ 31", a: "9 ≤ x ≤ 26" },
         { q: "11 < 3x + 2 ≤ 29", a: "3 < x ≤ 9", w: ["9 < 3x ≤ 27"] },
         { q: "−1 ≤ 4x − 9 < 15", a: "2 ≤ x < 6", w: ["8 ≤ 4x < 24"] },
-        { q: "3 < (x − 5) ÷ 2 < 8", a: "11 < x < 21", w: ["6 < x − 5 < 16"] },
-        { q: "2 ≤ (x + 7) ÷ 4 ≤ 6", a: "1 ≤ x ≤ 17", w: ["8 ≤ x + 7 ≤ 24"] }
+        { q: "3 < {x − 5/2} < 8", a: "11 < x < 21", w: ["6 < x − 5 < 16"] },
+        { q: "2 ≤ {x + 7/4} ≤ 6", a: "1 ≤ x ≤ 17", w: ["8 ≤ x + 7 ≤ 24"] }
       ] },
       { name: "Section D – Integer solutions", note: "List the integers that satisfy each inequality.", qs: [
         { q: "9 < 2x + 3 ≤ 17", a: "4, 5, 6, 7", w: ["6 < 2x ≤ 14", "3 < x ≤ 7"] },
