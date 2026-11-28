@@ -136,6 +136,8 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .quiz-link { margin-top: 26px; padding-top: 20px; border-top: 2px dashed var(--line); }
 .notes { gap: 16px; }
 .notes h3, .sheet h3 { margin: 10px 0 0; font-size: 1.2rem; color: #000; }
+.notes h3 { color: var(--pen); }
+.notes .working .lbl { color: var(--pen); }
 .notes h3:first-child { margin-top: 0; }
 .notes ul, .notes ol { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
 .notes .method li::marker { font-weight: 700; color: #000; }
@@ -152,7 +154,7 @@ svg.dg { width: 100%; height: auto; display: block; font-family: var(--font); ov
 .tbl th, .tbl td { border: 1.5px solid var(--ink); padding: 6px 14px; text-align: center; }
 .tbl th { background: var(--pen-soft); }
 .ws-name { display: none; }
-.notes, .sheet, .sheet *, .notes p, .notes li, .working { color: #000; }
+.sheet, .sheet * { color: #000; }
 .sheet { border: 2px solid #000; }
 .sheet svg [stroke="#1d4ed8"] { stroke: #000; }
 .sheet svg [fill="#1d4ed8"] { fill: #000; }
@@ -163,7 +165,7 @@ svg.dg { width: 100%; height: auto; display: block; font-family: var(--font); ov
 .ws-head h2 { font-size: 1.35rem; }
 .ws-head p { color: #000; font-size: 0.95rem; }
 .toolkit { border: 1.5px solid var(--ink); padding: 10px 14px; display: grid; gap: 4px; }
-.sheet h3 { color: var(--ink); font-size: 1.05rem; margin: 6px 0 0; }
+.sheet h3 { color: #000; font-size: 1.05rem; margin: 6px 0 0; }
 .sec-note { font-weight: 400; color: var(--ink); }
 .sheet ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
 .sheet li { display: flex; gap: 8px; align-items: baseline; }
