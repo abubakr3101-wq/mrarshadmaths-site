@@ -21,10 +21,11 @@ function angBis(th, o = {}) {
   const h = th / 2 * Math.PI / 180, r2 = Math.max(o.r2 || 55, r1 * Math.sin(h) + 22);
   const d = r1 * Math.cos(h) + Math.sqrt(r2 * r2 - r1 * r1 * Math.sin(h) ** 2);
   const Q = pol(V[0], V[1], d, rot + th / 2);
+  if (th > 180) s += arc(V[0], V[1], 20, rot, rot + th, { w: 1.4 });
   if (st >= 1) s += arc(V[0], V[1], r1, rot - 10, rot + th + 10, { c: PEN, w: 1.6 });
   if (st >= 2) s += mark(P1, Q, ang(P1, Q)) + mark(P2, Q, ang(P2, Q));
   if (st >= 3) s += ln(...V, ...pol(V[0], V[1], Math.min(L, d + 40), rot + th / 2), { c: PEN, w: 2 });
-  if (o.labels) s += lab(A, o.labels[0], 0, 14) + lab(V, o.labels[1], -12, 4) + lab(B, o.labels[2], -6, -10);
+  if (o.labels) s += lab(A, o.labels[0], 0, 14) + lab(V, o.labels[1], th > 180 ? 0 : -12, th > 180 ? 30 : 4) + lab(B, o.labels[2], -6, -10);
   return svg(W, H, s, o.label || `An angle of ${th} degrees${st >= 3 ? " with its bisector constructed" : ""}.`, o.max || W);
 }
 
@@ -112,6 +113,10 @@ NOTES.U787 = {
     { svg: angBis(70, { stage: 2, W: 230, H: 170, max: 200 }), cap: "Step 2: equal arcs from the two crossing points." },
     { svg: angBis(70, { stage: 3, W: 230, H: 170, max: 200 }), cap: "Step 3: join the vertex to the crossing point. Each half is 35°." },
     { tip: "Check with a protractor: both halves should be equal. Small mistakes come from the compasses slipping, so keep them tight." },
+    { h: "Obtuse and reflex angles" },
+    { p: "The steps are the same for any angle. For a **reflex** angle (more than 180°), draw the first arc round the reflex side, and draw the crossing arcs on that side too." },
+    { svg: angBis(130, { V: [120, 150], W: 260, H: 175, L: 120, rot: 25, stage: 3 }), cap: "An obtuse angle of 130° bisected: each half is 65°." },
+    { svg: angBis(240, { V: [150, 120], W: 300, H: 210, L: 120, rot: -30, stage: 3 }), cap: "A reflex angle of 240° bisected: each half is 120°." },
     { h: "Why it works" },
     { p: "The first arc makes two points the same distance from the vertex. The equal arcs from those points find a third point the same distance from both. That gives two matching triangles, so the two angles at the vertex are equal." }
   ],
@@ -125,27 +130,33 @@ NOTES.U787 = {
         { q: "", svg: angBis(110, { V: [110, 145], W: 240, H: 170 }), a: "Each half = 55°", asvg: angBis(110, { V: [110, 145], W: 240, H: 170, stage: 3 }) },
         { q: "", svg: angBis(150, { V: [150, 125], W: 300, H: 150, L: 140 }), a: "Each half = 75°", asvg: angBis(150, { V: [150, 125], W: 300, H: 150, L: 140, stage: 3 }) }
       ] },
-      { name: "Section B – Complete the table", table: { head: ["Angle", "Size of each half after bisecting"], rows: [
+      { name: "Section B – Reflex angles", note: "Construct the bisector of the reflex angle ABC.", qs: [
+        { q: "Reflex angle ABC = 240°", svg: angBis(240, { V: [150, 120], W: 300, H: 210, L: 120, rot: -30, labels: ["A", "B", "C"] }), a: "Each half = 120°", asvg: angBis(240, { V: [150, 120], W: 300, H: 210, L: 120, rot: -30, labels: ["A", "B", "C"], stage: 3 }) },
+        { q: "Reflex angle ABC = 290°", svg: angBis(290, { V: [150, 115], W: 300, H: 210, L: 110, rot: -55, labels: ["A", "B", "C"] }), a: "Each half = 145°", asvg: angBis(290, { V: [150, 115], W: 300, H: 210, L: 110, rot: -55, labels: ["A", "B", "C"], stage: 3 }) }
+      ] },
+      { name: "Section C – Complete the table", table: { head: ["Angle", "Size of each half after bisecting"], rows: [
         { cells: ["64°", null], ans: [null, "32°"] },
         { cells: ["90°", null], ans: [null, "45°"] },
         { cells: ["125°", null], ans: [null, "62.5°"] },
         { cells: ["180° (a straight line)", null], ans: [null, "90°"] },
+        { cells: ["250° (reflex)", null], ans: [null, "125°"] },
         { cells: [null, "38°"], ans: ["76°", null] }
       ] } },
-      { name: "Section C – Using bisectors", qs: [
+      { name: "Section D – Using bisectors", qs: [
         { q: "Construct the bisector of angle ABC.", svg: angBis(80, { rot: 10, L: 140, V: [40, 170], W: 260, H: 195, labels: ["A", "B", "C"] }), a: "Bisector drawn from B", asvg: angBis(80, { rot: 10, L: 140, V: [40, 170], W: 260, H: 195, labels: ["A", "B", "C"], stage: 3 }) },
         { q: "Angle PQR = 120°. Hassan bisects it, then bisects one of the halves. What size are the two smallest angles?", a: "30°", w: ["120 ÷ 2 = 60", "60 ÷ 2 = 30"] },
         { q: "Point X lies on the bisector of angle ABC. X is 4 cm from the line AB. How far is X from the line BC?", a: "4 cm", w: ["Every point on the bisector is the same distance from both arms"] },
         { q: "Two straight fences meet at a corner. A tree must be planted the same distance from both fences. Construct the line where the tree could go.", svg: angBis(55, { rot: 5, V: [30, 160], W: 260, H: 185, label: "Two fences meeting at a corner at an angle of 55 degrees." }), a: "Anywhere on the angle bisector", asvg: angBis(55, { rot: 5, V: [30, 160], W: 260, H: 185, stage: 3, label: "The fences with the angle bisector constructed." }) }
       ] },
-      { name: "Section D – Spot the mistake", note: "Explain the mistake.", qs: [
+      { name: "Section E – Spot the mistake", note: "Explain the mistake.", qs: [
         { q: "Ella bisected an angle.", lines: ["I opened my compasses to 5 cm for the arc from one arm,", "then 3 cm for the arc from the other arm."], a: "The two arcs must have the same radius", w: ["With different radii the crossing point is not in the middle, so the line does not split the angle equally"] },
         { q: "Sam bisected an angle accurately, then rubbed out all the arcs to make it neat.", a: "Leave the arcs showing", w: ["The arcs are the working: they prove the line was constructed, not guessed"] }
       ] }
     ],
     ext: { qs: [
       { q: "Construct the bisectors of all three angles of triangle ABC. What do you notice?", svg: triBis(false), a: "They all meet at one point", w: ["This point is the same distance from all three sides, so it is the centre of a circle that just touches every side"], asvg: triBis(true) },
-      { q: "Two walls meet at a right angle. A lamp is placed on the bisector of the corner, 3 m from each wall. How far is the lamp from the corner? Give your answer to 2 decimal places.", a: "4.24 m", w: ["The lamp, the corner and the walls make a 3 m by 3 m square", "Distance = √(3² + 3²) = √18 = 4.242…"] }
+      { q: "Two walls meet at a right angle. A lamp is placed on the bisector of the corner, 3 m from each wall. How far is the lamp from the corner? Give your answer to 2 decimal places.", svg: angBis(90, { V: [40, 190], W: 230, H: 210, L: 170, stage: 3, label: "Two walls at a right angle with the bisector of the corner drawn." }), a: "4.24 m", w: ["The lamp, the corner and the walls make a 3 m by 3 m square", "Distance = √(3² + 3²) = √18 = 4.242…"] },
+      { q: "Construct the reflex angle bisector of angle ABC below. Then explain why the reflex bisector and the bisector of the 120° angle make one straight line.", svg: angBis(240, { V: [150, 120], W: 300, H: 210, L: 120, rot: -30, labels: ["A", "B", "C"] }), a: "They point in opposite directions, so together they form a straight line", w: ["Reflex bisector: 120° from each arm", "Acute bisector: 60° from each arm", "120° + 60° = 180°"], asvg: angBis(240, { V: [150, 120], W: 300, H: 210, L: 120, rot: -30, labels: ["A", "B", "C"], stage: 3 }) }
     ] }
   }
 };
@@ -205,7 +216,7 @@ NOTES.U245 = {
     ],
     ext: { qs: [
       { q: "Construct the perpendicular bisectors of all three sides of triangle ABC. What do you notice about where they meet?", svg: triPerp(false), a: "They meet at one point", w: ["It is the same distance from A, B and C, so it is the centre of a circle through all three corners"], asvg: triPerp(true) },
-      { q: "Explain how to construct an angle of 45° using only a ruler and compasses.", a: "Construct a perpendicular (90°), then bisect the right angle", w: ["90 ÷ 2 = 45"] }
+      { q: "Explain how to construct an angle of 45° using only a ruler and compasses. Then construct it at point P.", svg: perpAt([140, 115], { W: 280, H: 140 }), a: "Construct a perpendicular (90°), then bisect the right angle", w: ["90 ÷ 2 = 45"], asvg: perpAt([140, 115], { W: 280, H: 140, stage: 3 }) }
     ] }
   }
 };
