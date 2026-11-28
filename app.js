@@ -20,6 +20,7 @@ function fmt(s) {
   s = s.replace(/\{\{([^{},]+),([^{}]+)\}\}/g, '<span class="vec"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/~([^~]+)~/g, '<span class="nw">$1</span>');
   return s;
 }
 
@@ -205,7 +206,7 @@ function worksheet(t, S) {
   }).join("");
   return `
     <article class="card sheet">
-      <div class="ws-name"><span>Name: <i></i></span><span>Class: <i></i></span><span>Date: <i></i></span></div>
+      <div class="ws-name"><span>Name: <i></i></span><span>Date: <i></i></span></div>
       <header class="ws-head"><h2>${fmt(S.title || t.name)}</h2>${S.intro ? `<p>${fmt(S.intro)}</p>` : ""}</header>
       ${S.toolkit ? `<div class="toolkit">${S.toolkit.map((k, j) => `<p>${j === 0 ? "<b>Toolkit</b> " : ""}${fmt(k)}</p>`).join("")}</div>` : ""}
       ${secs}

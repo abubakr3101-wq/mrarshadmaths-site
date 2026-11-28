@@ -138,7 +138,7 @@ NOTES.U221 = {
     ],
     ext: { qs: [
       { q: "A sector has angle 60° and perimeter 30 cm. Find its radius.", a: "9.85 cm", w: ["Perimeter = 2r + {60/360} × 2πr = 2r + {πr/3}", "r(2 + {π/3}) = 30", "r = 30 ÷ 3.0471… = 9.845…"] },
-      { q: "Show that the perimeter of a quarter circle with radius 8 cm is 4(4 + π) cm.", a: "16 + 4π = 4(4 + π) cm", w: ["Arc = {1/4} × 2 × π × 8 = 4π", "Perimeter = 4π + 8 + 8 = 16 + 4π"] },
+      { q: "Show that the perimeter of a quarter circle with radius 8 cm is ~4(4 + π) cm~.", a: "~16 + 4π = 4(4 + π) cm~", w: ["Arc = {1/4} × 2 × π × 8 = 4π", "Perimeter = 4π + 8 + 8 = 16 + 4π"] },
       { q: "Sector A has radius 6 cm and angle 150°. Sector B has radius 10 cm. Both sectors have the same arc length. Find the angle of sector B.", a: "90°", w: ["Arc of A = {150/360} × 12π = 5π", "{θ/360} × 20π = 5π", "θ = {5/20} × 360"] },
       { q: "The shape below is made by removing a small sector from a larger one with the same centre. Find its perimeter.", svg: annulusFig, a: "25.5 cm", w: ["Outer arc: {50/360} × 2 × π × 12 = 10.471…", "Inner arc: {50/360} × 2 × π × 8 = 6.981…", "Straight edges: 4 + 4 = 8", "10.471… + 6.981… + 8 = 25.453…"] },
       { q: "A sector's arc length is exactly equal to its radius. Find the angle of the sector, to 1 decimal place.", a: "57.3°", w: ["{θ/360} × 2πr = r", "θ = {360/2π} = 57.29…"] }
