@@ -2,7 +2,7 @@
 window.NOTES = window.NOTES || {};
 (() => {
 const NOTES = window.NOTES;
-const { numberLine } = window.D;
+const { numberLine, rectDim, cards } = window.D;
 // Number line from min to max with the interval lo ≤ x < hi shown (filled circle at lo, open at hi).
 const iv = (min, max, step, lo, hi, label) => numberLine({ min, max, step, u: 400 / (max - min),
   pts: lo == null ? [] : [{ v: lo }, { v: hi, open: true }], range: lo == null ? undefined : [lo, hi] },
@@ -18,7 +18,9 @@ NOTES.U657 = {
     { ex: { q: "A length is 8.6 cm, correct to 1 decimal place. Write its error interval.", w: ["Half of 0.1 is 0.05", "8.6 − 0.05 = 8.55 and 8.6 + 0.05 = 8.65", "**8.55 ≤ l < 8.65**"] } },
     { ex: { q: "A crowd is 3400, to the nearest 100. Write the error interval.", w: ["Half of 100 is 50", "**3350 ≤ n < 3450**"] } },
     { ex: { q: "x = 2.40, correct to 2 decimal places. Write the error interval.", w: ["Half of 0.01 is 0.005", "**2.395 ≤ x < 2.405**"] } },
-    { ex: { q: "y = 30, correct to 1 significant figure. Write the error interval.", w: ["The first significant figure is in the tens, so the unit is 10", "Half of 10 is 5: **25 ≤ y < 35**"] } },
+    { ex: { q: "A number n rounded to the nearest 10 is 70. Complete: ☐ ≤ n < ☐", w: ["Half of 10 is 5", "**65** ≤ n < **75**"] } },
+    { ex: { q: "y = 0.6, correct to 1 significant figure. Write the error interval.", w: ["The first significant figure is in the tenths, so the unit is 0.1", "Half of 0.1 is 0.05: **0.55 ≤ y < 0.65**"] } },
+    { ex: { q: "t = 480, correct to 2 significant figures. Write the error interval.", w: ["The second significant figure is in the tens, so the unit is 10", "Half of 10 is 5: **475 ≤ t < 485**"] } },
     { tip: "Don't add and subtract a whole unit. 4.6 to 1 d.p. is 4.55 ≤ x < 4.65, not 4.5 ≤ x < 4.7." }
   ],
   sheet: {
@@ -29,9 +31,10 @@ NOTES.U657 = {
       { name: "Section A – Fluency", note: "Write the error interval for x.", cols: true, qs: [
         { q: "x = 6, to the nearest whole number", a: "5.5 ≤ x < 6.5" }, { q: "x = 40, to the nearest 10", a: "35 ≤ x < 45" }, { q: "x = 7.3, to 1 d.p.", a: "7.25 ≤ x < 7.35" },
         { q: "x = 500, to the nearest 100", a: "450 ≤ x < 550" }, { q: "x = 0.8, to 1 d.p.", a: "0.75 ≤ x < 0.85" }, { q: "x = 4.27, to 2 d.p.", a: "4.265 ≤ x < 4.275" },
-        { q: "x = 2000, to the nearest 1000", a: "1500 ≤ x < 2500" }, { q: "x = 0.06, to 2 d.p.", a: "0.055 ≤ x < 0.065" }, { q: "x = 3.0, to 1 d.p.", a: "2.95 ≤ x < 3.05" }
+        { q: "x = 0.7, to 1 s.f.", a: "0.65 ≤ x < 0.75" }, { q: "x = 0.03, to 1 s.f.", a: "0.025 ≤ x < 0.035" }, { q: "x = 380, to 2 s.f.", a: "375 ≤ x < 385" },
+        { q: "x = 6400, to 2 s.f.", a: "6350 ≤ x < 6450" }, { q: "x = 3.0, to 1 d.p.", a: "2.95 ≤ x < 3.05" }, { q: "x = 15.36, to 2 d.p.", a: "15.355 ≤ x < 15.365" }
       ] },
-      { name: "Section B – Complete the table", table: { head: ["Measurement", "Rounded to", "Lower bound", "Upper bound"], rows: [
+      { name: "Section B – Complete the table", note: "Fill in the lower and upper bounds.", table: { head: ["Measurement", "Rounded to", "Lower bound", "Upper bound"], rows: [
         { cells: ["12 cm", "nearest cm", null, null], ans: [null, null, "11.5 cm", "12.5 cm"] },
         { cells: ["250 g", "nearest 10 g", null, null], ans: [null, null, "245 g", "255 g"] },
         { cells: ["9.4 s", "1 d.p.", null, null], ans: [null, null, "9.35 s", "9.45 s"] },
@@ -54,8 +57,8 @@ NOTES.U657 = {
       ] }
     ],
     ext: { qs: [
-      { q: "x = 8 and y = 3, both to the nearest whole number. Find the smallest possible value of x + y.", a: "10", w: ["7.5 + 2.5"] },
-      { q: "A square has sides of 5 cm, to the nearest cm. Write the error interval for its perimeter, P.", a: "18 ≤ P < 22", w: ["4.5 ≤ side < 5.5", "× 4"] },
+      { q: "The sides of this rectangle are given to the nearest cm. Find the smallest possible perimeter and the smallest possible area.", svg: rectDim({ w: 240, h: 90, top: "8 cm", side: "3 cm" }, "A rectangle 8 cm by 3 cm, each measured to the nearest cm."), a: "Perimeter 20 cm, area 18.75 cm²", w: ["7.5 ≤ length < 8.5 and 2.5 ≤ width < 3.5", "2 × (7.5 + 2.5) = 20", "7.5 × 2.5 = 18.75"] },
+      { q: "This square has sides of 5 cm, to the nearest cm. Write the error interval for its perimeter, P.", svg: rectDim({ w: 120, h: 120, top: "5 cm", side: "5 cm" }, "A square with sides 5 cm, to the nearest cm."), a: "18 ≤ P < 22", w: ["4.5 ≤ side < 5.5", "× 4"] },
       { q: "x = 0.47, correct to 2 significant figures. Write the error interval.", a: "0.465 ≤ x < 0.475", w: ["The second significant figure is in the hundredths"] }
     ] }
   }
@@ -77,9 +80,9 @@ NOTES.U108 = {
     toolkit: ["Keep the digits you need, throw away the rest", "Truncated value ≤ the original number"],
     sections: [
       { name: "Section A – Fluency", note: "Truncate:", cols: true, qs: [
-        { q: "5.687 to 1 d.p.", a: "5.6" }, { q: "12.9876 to 2 d.p.", a: "12.98" }, { q: "3.14159 to 3 d.p.", a: "3.141" },
-        { q: "8.99 to a whole number", a: "8" }, { q: "0.4567 to 2 d.p.", a: "0.45" }, { q: "27.0391 to 1 d.p.", a: "27.0" },
-        { q: "6.6666 to 3 d.p.", a: "6.666" }, { q: "99.95 to 1 d.p.", a: "99.9" }, { q: "0.0789 to 2 d.p.", a: "0.07" }
+        { q: "5.68 to 1 d.p.", a: "5.6" }, { q: "12.9876 to 2 d.p.", a: "12.98" }, { q: "3.14159 to 1 d.p.", a: "3.1" },
+        { q: "6.47 to 1 d.p.", a: "6.4" }, { q: "0.4567 to 2 d.p.", a: "0.45" }, { q: "27.0391 to 1 d.p.", a: "27.0" },
+        { q: "6.6666 to 2 d.p.", a: "6.66" }, { q: "99.95 to 1 d.p.", a: "99.9" }, { q: "0.0789 to 2 d.p.", a: "0.07" }
       ] },
       { name: "Section B – Complete the table", table: { head: ["Number", "Rounded to 1 d.p.", "Truncated to 1 d.p."], rows: [
         { cells: ["4.68", null, null], ans: [null, "4.7", "4.6"] },
@@ -94,6 +97,7 @@ NOTES.U108 = {
       ] },
       { name: "Section D – Problems", qs: [
         { q: "A bank truncates interest to whole pence. The interest worked out as £12.4875. How much is paid?", a: "£12.48" },
+        { q: "An engineer works out that a shelf can hold a maximum of 32.8 kg. The warning label only has room for a whole number of kilograms. What should the label say? Explain why it is truncated, not rounded.", a: "32 kg", w: ["Rounding gives 33 kg, which is more than the shelf can hold", "Truncating keeps the label safe"] },
         { q: "Which of these truncate to 4.3 to 1 d.p.?   4.29   4.3   4.35   4.399   4.4", a: "4.3, 4.35 and 4.399" },
         { q: "When does rounding to 1 d.p. give the same answer as truncating to 1 d.p.?", a: "When the second decimal digit is 0, 1, 2, 3 or 4", w: ["Then rounding goes down, which is the same as chopping"] }
       ] },
@@ -105,7 +109,7 @@ NOTES.U108 = {
     ext: { qs: [
       { q: "Write {2/3} as a decimal. Truncate it to 4 d.p., then round it to 4 d.p.", a: "0.6666 and 0.6667", w: ["{2/3} = 0.666666…"] },
       { q: "A number truncated to 1 d.p. is 5.2. Rounded to 1 d.p. it is 5.3. Give a possible value of the number. What are all the values it could be?", a: "e.g. 5.27. Any x with 5.25 ≤ x < 5.3", w: ["Truncating: 5.2 ≤ x < 5.3", "Rounding: 5.25 ≤ x < 5.35"] },
-      { q: "{1/7} = 0.142857142857… Truncate it to 5 d.p.", a: "0.14285" }
+      { q: "A lift can safely carry 1247.86 kg. The sign shows the maximum load to the nearest 10 kg below the safe limit. Each person is counted as 75 kg. What does the sign say, and how many people can travel at once?", svg: cards([{ title: "LIFT", lines: ["Max load: ? kg", "Max people: ?"] }], { bw: 200 }, "A lift sign with the maximum load and maximum number of people missing."), a: "1240 kg, 16 people", w: ["Truncate to the 10 below: 1240 kg", "1240 ÷ 75 = 16.53…, truncate to 16"] }
     ] }
   }
 };
@@ -118,7 +122,9 @@ NOTES.U301 = {
     { svg: iv(3.5, 3.8, 0.05, 3.55, 3.65, "Number line from 3.5 to 3.8. The error interval for 3.6 rounded runs from a filled circle at 3.55 to an open circle at 3.65."), cap: "Compare: x rounded to 1 d.p. is 3.6, so 3.55 ≤ x < 3.65." },
     { key: ["Truncated: value ≤ x < value + one unit", "Rounded: value − half a unit ≤ x < value + half a unit"] },
     { ex: { q: "x truncated to a whole number is 17. Write the error interval.", w: ["The unit is 1", "**17 ≤ x < 18**"] } },
+    { ex: { q: "b truncated to 1 d.p. is 3.4. Complete: 3.4 ≤ b < ☐", w: ["Anything from 3.4 to 3.4999… truncates to 3.4", "3.4 ≤ b < **3.5**"] } },
     { ex: { q: "y truncated to 2 d.p. is 4.21. Write the error interval.", w: ["The unit is 0.01", "**4.21 ≤ y < 4.22**"] } },
+    { ex: { q: "x truncated to 2 d.p. is 7.39. Write the error interval.", w: ["7.39 + 0.01 = 7.40", "**7.39 ≤ x < 7.4**"] } },
     { tip: "Read the question carefully: rounded and truncated give different intervals for the same number." }
   ],
   sheet: {
@@ -127,8 +133,9 @@ NOTES.U301 = {
     toolkit: ["Truncated: value ≤ x < value + one unit", "Rounded: go half a unit each way"],
     sections: [
       { name: "Section A – Fluency", note: "x has been truncated. Write the error interval.", cols: true, qs: [
-        { q: "x = 9, to a whole number", a: "9 ≤ x < 10" }, { q: "x = 4.3, to 1 d.p.", a: "4.3 ≤ x < 4.4" }, { q: "x = 7.25, to 2 d.p.", a: "7.25 ≤ x < 7.26" },
-        { q: "x = 0.6, to 1 d.p.", a: "0.6 ≤ x < 0.7" }, { q: "x = 120, to a whole number", a: "120 ≤ x < 121" }, { q: "x = 2.718, to 3 d.p.", a: "2.718 ≤ x < 2.719" }
+        { q: "x = 56.1, to 1 d.p.", a: "56.1 ≤ x < 56.2" }, { q: "x = 4.3, to 1 d.p.", a: "4.3 ≤ x < 4.4" }, { q: "x = 7.25, to 2 d.p.", a: "7.25 ≤ x < 7.26" },
+        { q: "x = 0.6, to 1 d.p.", a: "0.6 ≤ x < 0.7" }, { q: "x = 5.29, to 2 d.p.", a: "5.29 ≤ x < 5.3" }, { q: "x = 12.09, to 2 d.p.", a: "12.09 ≤ x < 12.1" },
+        { q: "Complete: 2.8 ≤ x < ☐ (x truncated to 1 d.p. is 2.8)", a: "2.9" }, { q: "Complete: ☐ ≤ x < ☐ (x truncated to 1 d.p. is 0.4)", a: "0.4 ≤ x < 0.5" }, { q: "x = 9.99, to 2 d.p.", a: "9.99 ≤ x < 10" }
       ] },
       { name: "Section B – Rounded or truncated?", table: { head: ["Value", "How it was found", "Error interval"], rows: [
         { cells: ["5.4", "rounded to 1 d.p.", null], ans: [null, null, "5.35 ≤ x < 5.45"] },
@@ -153,9 +160,9 @@ NOTES.U301 = {
       ] }
     ],
     ext: { qs: [
-      { q: "x truncated to 1 d.p. is 2.7. y rounded to 1 d.p. is 2.7. Write both error intervals. Which values could be both x and y?", a: "2.7 ≤ value < 2.75", w: ["x: 2.7 ≤ x < 2.8", "y: 2.65 ≤ y < 2.75"] },
+      { q: "x truncated to 1 d.p. is 2.7. y rounded to 1 d.p. is 2.7. Show both error intervals on the number line. Which values could be both x and y?", svg: iv(2.6, 2.85, 0.05), a: "2.7 ≤ value < 2.75", w: ["x: 2.7 ≤ x < 2.8", "y: 2.65 ≤ y < 2.75"] },
       { q: "a truncated to a whole number is 5 and b truncated to a whole number is 3. Write the error interval for a + b.", a: "8 ≤ a + b < 10", w: ["5 ≤ a < 6 and 3 ≤ b < 4"] },
-      { q: "x truncated to 1 d.p. is 0.9. Write the error interval for 10x.", a: "9 ≤ 10x < 10", w: ["0.9 ≤ x < 1"] }
+      { q: "The side of this square is measured and truncated to 1 d.p. It shows 4.2 cm. Write the error interval for the perimeter, P.", svg: rectDim({ w: 120, h: 120, top: "4.2 cm", side: "4.2 cm" }, "A square with sides 4.2 cm, truncated to 1 decimal place."), a: "16.8 ≤ P < 17.2", w: ["4.2 ≤ side < 4.3", "× 4"] }
     ] }
   }
 };
