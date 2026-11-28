@@ -174,7 +174,7 @@ function block(b) {
   if (b.steps) return `<ol class="method">${b.steps.map(x => `<li>${fmt(x)}</li>`).join("")}</ol>`;
   if (b.svg) return `<figure>${b.svg}${b.cap ? `<figcaption>${fmt(b.cap)}</figcaption>` : ""}</figure>`;
   if (b.table) return `<div class="tbl"><table>${b.table.head ? `<thead><tr>${b.table.head.map(c => `<th>${fmt(c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${b.table.rows.map(r => `<tr>${r.map(c => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  if (b.ex) return `<div class="working"><span class="lbl">${b.ex.title || "Worked example"}</span><p class="exq">${fmt(b.ex.q)}</p>${b.ex.svg || ""}${b.ex.w.map(fmt).join("<br>")}</div>`;
+  if (b.ex) return `<div class="working"><span class="lbl">${b.ex.title || "Worked example"}</span><p class="exq">${fmt(b.ex.q)}</p>${b.ex.table ? block({ table: b.ex.table }) : ""}${b.ex.svg || ""}${(b.ex.w || []).map(fmt).join("<br>")}</div>`;
   return "";
 }
 
