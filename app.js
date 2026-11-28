@@ -207,8 +207,8 @@ const paper = inner => `<table class="pframe"><thead><tr><td><div class="pspace"
 function worksheet(t, S) {
   const secs = numbered(S).map(sec => {
     const head = `<h3>${fmt(sec.name)}${sec.note ? ` <span class="sec-note">${fmt(sec.note)}</span>` : ""}</h3>`;
-    if (sec.table) return `<section class="sec">${head}${sheetTable(sec.table, false)}</section>`;
-    const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? fmt(Q.q) : ""}${studentWork(Q)}${Q.svg || ""}</div></li>`).join("");
+    if (sec.table) return `<section class="sec">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}${sheetTable(sec.table, false)}</section>`;
+    const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? fmt(Q.q) : ""}${Q.svg || ""}${studentWork(Q)}</div></li>`).join("");
     return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" : ""}">${head}<ol>${items}</ol></section>`;
   }).join("");
   return `
