@@ -145,4 +145,199 @@ NOTES.U221 = {
     ] }
   }
 };
+
+// ---------- Cylinders ----------
+// Cylinder: radius label (or diameter with o.d), height label. Hidden back edge dashed.
+function cyl(rLab, hLab, o = {}) {
+  const cx = 80, rx = o.rx || 52, ry = Math.round(rx * 0.28), y0 = 26, H = o.h || 110, y1 = y0 + H;
+  let s = `<ellipse cx="${cx}" cy="${y0}" rx="${rx}" ry="${ry}" fill="${o.top ? "rgba(29,78,216,0.12)" : "none"}" stroke="#17223b" stroke-width="2"/>`;
+  s += ln(cx - rx, y0, cx - rx, y1) + ln(cx + rx, y0, cx + rx, y1);
+  s += `<path d="M${cx - rx},${y1} A${rx},${ry} 0 0 0 ${cx + rx},${y1}" fill="none" stroke="#17223b" stroke-width="2"/>`;
+  s += `<path d="M${cx - rx},${y1} A${rx},${ry} 0 0 1 ${cx + rx},${y1}" fill="none" stroke="#17223b" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+  s += dot(cx, y0, { r: 2.5 });
+  if (o.d) s += ln(cx - rx, y0, cx + rx, y0, { w: 1.5 }) + t(cx, y0 - ry - 10, rLab, { size: 14 });
+  else s += ln(cx, y0, cx + rx, y0, { w: 1.5 }) + t(cx + rx / 2, y0 - ry - 10 + (o.labIn ? 0 : 0), rLab, { size: 14 });
+  s += t(cx + rx + 10, y0 + H / 2, hLab, { size: 14, a: "start" });
+  return svg(cx + rx + 70, y1 + ry + 8, s, o.label || `A cylinder with ${o.d ? "diameter" : "radius"} ${rLab} and height ${hLab}.`, o.max || 200);
+}
+const cylNet = (() => {
+  const x = 40, y = 70, w = 230, h = 90, r = 36;
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(29,78,216,0.08)" stroke="#17223b" stroke-width="2"/>`;
+  s += `<circle cx="${x + 40}" cy="${y - r}" r="${r}" fill="none" stroke="#17223b" stroke-width="2"/><circle cx="${x + 40}" cy="${y + h + r}" r="${r}" fill="none" stroke="#17223b" stroke-width="2"/>`;
+  s += ln(x + 40, y - r, x + 40 + r, y - r, { w: 1.5 }) + t(x + 40 + r / 2, y - r - 10, "r", { size: 15 });
+  s += t(x + w / 2 + 20, y + h / 2, "curved surface", { size: 14, c: PEN, b: true });
+  s += t(x + w / 2 + 50, y + h + 18, "length = 2πr", { size: 14 }) + t(x + w + 10, y + h / 2, "h", { size: 15, a: "start" });
+  return svg(x + w + 40, y + h + 2 * r + 10, s, "Net of a cylinder: a rectangle of length 2 pi r and height h, with a circle of radius r on the top and bottom.", 320);
+})();
+// Quarter circle with the segment cut off by the chord shaded.
+const segFig = (() => {
+  const O = [40, 170], R = 140;
+  let s = `<path d="M${O[0] + R},${O[1]} A${R},${R} 0 0 0 ${O[0]},${O[1] - R} Z" fill="rgba(29,78,216,0.14)" stroke="none"/>`;
+  s += `<polygon points="${O[0]},${O[1]} ${O[0] + R},${O[1]} ${O[0]},${O[1] - R}" fill="#fff" stroke="#17223b" stroke-width="2"/>`;
+  s += arc(O[0], O[1], R, 0, 90, {}) + path0(O) + t(O[0] + R / 2, O[1] + 16, "10 cm", { size: 14 }) + t(O[0] - 8, O[1] - R / 2, "10 cm", { size: 14, a: "end" });
+  return svg(200, 195, s, "A quarter circle of radius 10 cm. The chord joining the ends of the arc cuts off a shaded segment.", 200);
+})();
+function path0(O) { return `<path d="M${O[0] + 12},${O[1]} L${O[0] + 12},${O[1] - 12} L${O[0]},${O[1] - 12}" fill="none" stroke="#17223b" stroke-width="1.5"/>`; }
+
+NOTES.U373 = {
+  notes: [
+    { h: "A sector is a fraction of a circle" },
+    { p: "The angle at the centre tells you what fraction of the whole circle the sector is. So the sector's area is that fraction of πr²." },
+    { key: ["Area of a sector = {θ/360} × πr²"] },
+    { svg: SF({ ang: 72, r: 80, rLab: "10 cm", aLab: "72°" }, "A sector with radius 10 cm and angle 72 degrees."), cap: "72° is {72/360} = {1/5} of a full turn, so this sector is {1/5} of the circle." },
+    { ex: { q: "Find the area of a sector with radius 10 cm and angle 72°.", w: ["{72/360} × π × 10²", "= {1/5} × 100π = 20π", "**= 62.8 cm²** (1 d.p.)"] } },
+    { ex: { q: "Find the area of a sector with radius 6 cm and angle 135°. Leave your answer in terms of π.", w: ["{135/360} × π × 6²", "= {3/8} × 36π", "**= 13.5π cm²**"] } },
+    { h: "Working backwards" },
+    { ex: { q: "A sector has radius 8 cm and area 30 cm². Find its angle.", w: ["{θ/360} × π × 64 = 30", "θ = {30 × 360/64π}", "**θ = 53.7°** (1 d.p.)"] } },
+    { tip: "Arc length uses 2πr (a length, cm). Sector area uses πr² (an area, cm²). Square the radius before multiplying by π." }
+  ],
+  sheet: {
+    title: "Area of Sectors",
+    intro: "Give answers to 1 decimal place unless told otherwise.",
+    toolkit: ["Sector area = {θ/360} × πr²", "Semicircle = {1/2}πr²      Quarter circle = {1/4}πr²"],
+    sections: [
+      { name: "Section A – Fluency", note: "Find the area of each sector.", cols: true, qs: [
+        { q: "", svg: SF({ ang: 40, rLab: "9 cm", aLab: "40°" }, "Sector radius 9 cm, angle 40 degrees."), a: "28.3 cm²", w: ["{40/360} × π × 81 = 9π"] },
+        { q: "", svg: SF({ ang: 90, rLab: "5 cm", aLab: "90°" }, "Quarter circle radius 5 cm."), a: "19.6 cm²", w: ["{1/4} × π × 25"] },
+        { q: "", svg: SF({ ang: 150, rLab: "12 cm", aLab: "150°" }, "Sector radius 12 cm, angle 150 degrees."), a: "188.5 cm²", w: ["{150/360} × π × 144 = 60π"] },
+        { q: "", svg: SF({ ang: 200, rLab: "7 cm", aLab: "200°" }, "Sector radius 7 cm, angle 200 degrees."), a: "85.5 cm²", w: ["{200/360} × π × 49"] },
+        { q: "", svg: SF({ ang: 72, rLab: "4.5 cm", aLab: "72°" }, "Sector radius 4.5 cm, angle 72 degrees."), a: "12.7 cm²", w: ["{1/5} × π × 20.25"] },
+        { q: "", svg: SF({ ang: 300, rLab: "10 cm", aLab: "300°" }, "Sector radius 10 cm, angle 300 degrees."), a: "261.8 cm²", w: ["{300/360} × π × 100"] }
+      ] },
+      { name: "Section B – Complete the table", note: "Give areas in terms of π.", table: { head: ["Radius", "Angle", "Area"], rows: [
+        { cells: ["6 cm", "60°", null], ans: [null, null, "6π cm²"] },
+        { cells: ["12 cm", "30°", null], ans: [null, null, "12π cm²"] },
+        { cells: ["3 cm", "120°", null], ans: [null, null, "3π cm²"] },
+        { cells: ["8 cm", "45°", null], ans: [null, null, "8π cm²"] },
+        { cells: ["6 cm", null, "9π cm²"], ans: [null, "90°", null] }
+      ] } },
+      { name: "Section C – Shapes made from sectors", qs: [
+        { q: "Find the area of this semicircle.", svg: semiFig("14 cm"), a: "77.0 cm²", w: ["r = 7", "{1/2} × π × 49 = 24.5π"] },
+        { q: "The shape is a rectangle with a semicircle on one end. Find its area.", svg: rectSemiFig, a: "74.1 cm²", w: ["Rectangle: 10 × 6 = 60", "Semicircle: {1/2} × π × 3² = 14.137…", "60 + 14.137…"] },
+        { q: "Find the area of this shape. It is a sector of radius 12 cm with a sector of radius 8 cm removed.", svg: annulusFig, a: "34.9 cm²", w: ["{50/360} × π × 12² − {50/360} × π × 8²", "= {50/360} × 80π = 34.906…"] },
+        { q: "A pizza has radius 15 cm. It is cut into 8 equal slices. Find the area of one slice.", a: "88.4 cm²", w: ["Each slice is 45°", "{1/8} × π × 225 = 88.357…"] }
+      ] },
+      { name: "Section D – Working backwards", qs: [
+        { q: "A sector has radius 10 cm and area 50 cm². Find its angle.", a: "57.3°", w: ["{θ/360} × 100π = 50", "θ = {50 × 360/100π}"] },
+        { q: "A sector has angle 80° and area 40 cm². Find its radius to 3 significant figures.", a: "7.57 cm", w: ["{80/360} × πr² = 40", "r² = 57.29…"] },
+        { q: "A quarter circle has area 25π cm². Find its radius.", a: "10 cm", w: ["{1/4}πr² = 25π", "r² = 100"] }
+      ] },
+      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Find the area of a sector with radius 6 cm and angle 60°.", lines: ["{60/360} × 2 × π × 6 = 6.28 cm²"], a: "18.8 cm²", w: ["That is the arc length formula. Area uses πr²: {1/6} × π × 36 = 6π"] },
+        { q: "Find the area of a sector with radius 10 cm and angle 90°.", lines: ["{90/360} × π × 20 = 15.7 cm²"], a: "78.5 cm²", w: ["10² is 100, not 20: {1/4} × π × 100 = 25π"] }
+      ] }
+    ],
+    ext: { qs: [
+      { q: "A sector has radius 6 cm and area 12π cm². Find its arc length. Give your answer in terms of π.", a: "4π cm", w: ["{θ/360} × 36π = 12π, so θ = 120°", "Arc = {1/3} × 2π × 6"] },
+      { q: "Find the area of the shaded segment.", svg: segFig, a: "28.5 cm²", w: ["Quarter circle: {1/4} × π × 100 = 25π", "Triangle: {1/2} × 10 × 10 = 50", "25π − 50 = 28.539…"] },
+      { q: "Show that the area of a sector = {1/2} × arc length × radius.", a: "{1/2} × {θ/360} × 2πr × r = {θ/360} × πr²", w: ["Arc length = {θ/360} × 2πr"] }
+    ] }
+  }
+};
+
+NOTES.U464 = {
+  notes: [
+    { h: "The net of a cylinder" },
+    { p: "Unroll a cylinder and you get two circles and a rectangle. The rectangle wraps all the way round the circle, so its length is the **circumference**, 2πr." },
+    { svg: cylNet, cap: "Curved surface = 2πr × h. Each circle = πr²." },
+    { key: ["Surface area of a cylinder = 2πr² + 2πrh", "(two circles + curved surface)"] },
+    { ex: { q: "Find the surface area of a cylinder with radius 3 cm and height 8 cm.", svg: cyl("3 cm", "8 cm"), w: ["Two circles: 2 × π × 3² = 18π", "Curved surface: 2 × π × 3 × 8 = 48π", "Total: 66π **= 207.3 cm²**"] } },
+    { ex: { q: "A cylinder has diameter 10 cm and height 4 cm. Find its surface area.", w: ["Radius = 5 cm", "Two circles: 2 × π × 25 = 50π", "Curved surface: 2 × π × 5 × 4 = 40π", "Total: 90π **= 282.7 cm²**"] } },
+    { h: "Open cylinders" },
+    { p: "Read the question carefully. A cup or bin with no lid has only **one** circle. A tube or pipe open at both ends has **no** circles, only the curved surface." },
+    { tip: "Halve the diameter first. Most mistakes come from putting the diameter into the formula." }
+  ],
+  sheet: {
+    title: "Surface Area of Cylinders",
+    intro: "Give answers to 1 decimal place unless told otherwise.",
+    toolkit: ["Curved surface = 2πrh", "Each circle = πr²", "Total = 2πr² + 2πrh"],
+    sections: [
+      { name: "Section A – Fluency", note: "Find the total surface area.", cols: true, qs: [
+        { q: "", svg: cyl("2 cm", "5 cm"), a: "88.0 cm²", w: ["8π + 20π = 28π"] },
+        { q: "", svg: cyl("4 cm", "10 cm"), a: "351.9 cm²", w: ["32π + 80π = 112π"] },
+        { q: "", svg: cyl("6 cm", "3 cm", { rx: 60, h: 50 }), a: "339.3 cm²", w: ["72π + 36π = 108π"] },
+        { q: "", svg: cyl("10 cm", "12 cm", { d: true }), a: "534.1 cm²", w: ["r = 5", "50π + 120π = 170π"] }
+      ] },
+      { name: "Section B – Complete the table", note: "Give answers in terms of π.", table: { head: ["Radius", "Height", "Curved surface", "Two circles", "Total"], rows: [
+        { cells: ["1 cm", "5 cm", null, null, null], ans: [null, null, "10π", "2π", "12π"] },
+        { cells: ["3 cm", "4 cm", null, null, null], ans: [null, null, "24π", "18π", "42π"] },
+        { cells: ["5 cm", "2 cm", null, null, null], ans: [null, null, "20π", "50π", "70π"] },
+        { cells: ["10 cm", "1 cm", null, null, null], ans: [null, null, "20π", "200π", "220π"] }
+      ] } },
+      { name: "Section C – Problems", qs: [
+        { q: "A tin of beans has radius 3.5 cm and height 11 cm. The paper label covers the curved surface only. Find the area of the label.", svg: cyl("3.5 cm", "11 cm"), a: "241.9 cm²", w: ["2 × π × 3.5 × 11 = 77π"] },
+        { q: "A bin is a cylinder with no lid. It has radius 15 cm and height 40 cm. Find its outside surface area.", a: "4476.8 cm²", w: ["One circle: π × 225 = 225π", "Curved: 2 × π × 15 × 40 = 1200π", "1425π"] },
+        { q: "A pillar is a cylinder with radius 0.3 m and height 4 m. Its curved surface is painted. One tin of paint covers 2 m². How many tins are needed?", a: "4 tins", w: ["2 × π × 0.3 × 4 = 7.539… m²", "7.539… ÷ 2 = 3.77, so round up"] }
+      ] },
+      { name: "Section D – Working backwards", qs: [
+        { q: "A cylinder has radius 5 cm. Its curved surface area is 120π cm². Find its height.", a: "12 cm", w: ["2 × π × 5 × h = 120π", "10πh = 120π"] },
+        { q: "A cylinder has radius 4 cm and total surface area 200 cm². Find its height to 3 significant figures.", a: "3.96 cm", w: ["2π × 16 + 2π × 4 × h = 200", "100.53… + 25.13…h = 200", "h = 99.46… ÷ 25.13…"] }
+      ] },
+      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Find the surface area of a cylinder with radius 3 cm and height 10 cm.", lines: ["2 × π × 3² + π × 3 × 10", "= 18π + 30π = 48π"], a: "78π = 245.0 cm²", w: ["The curved surface is 2πrh, so it should be 60π"] },
+        { q: "Find the surface area of a cylinder with diameter 8 cm and height 5 cm.", lines: ["2 × π × 8² + 2 × π × 8 × 5 = 208π"], a: "72π = 226.2 cm²", w: ["Used the diameter. r = 4: 32π + 40π"] }
+      ] }
+    ],
+    ext: { qs: [
+      { q: "A cylinder's height is equal to its radius, r. Show that its surface area is 4πr².", a: "2πr² + 2πr × r = 4πr²" },
+      { q: "A cube has side 10 cm. A cylinder with radius 5 cm and height 10 cm fits exactly inside it. Which has the bigger surface area, and by how much?", a: "The cube, by 128.8 cm²", w: ["Cube: 6 × 100 = 600", "Cylinder: 50π + 100π = 150π = 471.2…"] },
+      { q: "A cylinder with radius 6 cm and length 20 cm is cut in half along its length. Find the surface area of one half.", a: "730.1 cm²", w: ["Flat face: 12 × 20 = 240", "Half the curved surface: π × 6 × 20 = 120π", "Two semicircles: π × 36 = 36π", "240 + 156π"] }
+    ] }
+  }
+};
+
+NOTES.U915 = {
+  notes: [
+    { h: "A cylinder is a circular prism" },
+    { p: "Like any prism, its volume is the area of the cross-section times the length. The cross-section is a circle." },
+    { key: ["Volume of a cylinder = πr²h", "(area of the circle × height)"] },
+    { svg: cyl("r", "h", { top: true }), cap: "The shaded circle, πr², stacked up through the height h." },
+    { ex: { q: "Find the volume of a cylinder with radius 4 cm and height 10 cm.", w: ["π × 4² × 10 = 160π", "**= 502.7 cm³**"] } },
+    { ex: { q: "A cylinder has diameter 6 cm and height 7 cm. Find its volume.", w: ["Radius = 3 cm", "π × 9 × 7 = 63π", "**= 197.9 cm³**"] } },
+    { h: "Capacity" },
+    { p: "**1 cm³ = 1 ml**, so 1000 cm³ = 1 litre. And 1 m³ = 1000 litres." },
+    { h: "Working backwards" },
+    { ex: { q: "A cylinder has volume 500 cm³ and radius 5 cm. Find its height.", w: ["π × 25 × h = 500", "h = {500/25π}", "**h = 6.37 cm** (3 s.f.)"] } },
+    { tip: "Square the radius only, not π or the height. Volumes are in cubed units: cm³ or m³." }
+  ],
+  sheet: {
+    title: "Volume of Cylinders",
+    intro: "Give answers to 1 decimal place unless told otherwise.",
+    toolkit: ["Volume = πr²h", "1000 cm³ = 1 litre      1 m³ = 1000 litres"],
+    sections: [
+      { name: "Section A – Fluency", note: "Find the volume.", cols: true, qs: [
+        { q: "", svg: cyl("3 cm", "7 cm"), a: "197.9 cm³", w: ["π × 9 × 7 = 63π"] },
+        { q: "", svg: cyl("5 cm", "12 cm"), a: "942.5 cm³", w: ["π × 25 × 12 = 300π"] },
+        { q: "", svg: cyl("1.5 cm", "4 cm"), a: "28.3 cm³", w: ["π × 2.25 × 4 = 9π"] },
+        { q: "", svg: cyl("20 cm", "8 cm", { d: true, rx: 60, h: 70 }), a: "2513.3 cm³", w: ["r = 10", "π × 100 × 8 = 800π"] }
+      ] },
+      { name: "Section B – Complete the table", note: "Give answers in terms of π.", table: { head: ["Radius", "Height", "Area of circle", "Volume"], rows: [
+        { cells: ["2 cm", "5 cm", null, null], ans: [null, null, "4π cm²", "20π cm³"] },
+        { cells: ["3 cm", "10 cm", null, null], ans: [null, null, "9π cm²", "90π cm³"] },
+        { cells: ["4 cm", "0.5 cm", null, null], ans: [null, null, "16π cm²", "8π cm³"] },
+        { cells: ["10 cm", "3 cm", null, null], ans: [null, null, "100π cm²", "300π cm³"] },
+        { cells: ["5 cm", null, null, "75π cm³"], ans: [null, "3 cm", "25π cm²", null] }
+      ] } },
+      { name: "Section C – Problems", qs: [
+        { q: "A glass is a cylinder with radius 4 cm and height 12 cm. How much water can it hold? Give your answer in ml.", a: "603.2 ml", w: ["π × 16 × 12 = 192π = 603.18… cm³"] },
+        { q: "A water tank is a cylinder with radius 0.5 m and height 1.2 m. How many litres does it hold?", svg: cyl("0.5 m", "1.2 m", { h: 90 }), a: "942.5 litres", w: ["π × 0.25 × 1.2 = 0.3π = 0.9424… m³", "× 1000"] },
+        { q: "A pipe is 100 cm long. Its outer radius is 5 cm and its inner radius is 4 cm. Find the volume of material in the pipe.", a: "2827.4 cm³", w: ["Cross-section: π × 25 − π × 16 = 9π", "9π × 100 = 900π"] }
+      ] },
+      { name: "Section D – Working backwards", qs: [
+        { q: "A cylinder has volume 500 cm³ and radius 5 cm. Find its height to 3 significant figures.", a: "6.37 cm", w: ["25πh = 500"] },
+        { q: "A cylinder has volume 1000 cm³ and height 15 cm. Find its radius to 3 significant figures.", a: "4.61 cm", w: ["15πr² = 1000", "r² = 21.22…"] },
+        { q: "A glass has radius 3 cm and height 10 cm. How many full glasses can be poured from a 2 litre bottle?", a: "7 glasses", w: ["Glass: 90π = 282.7… cm³", "2000 ÷ 282.7… = 7.07…"] }
+      ] },
+      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Find the volume of a cylinder with radius 5 cm and height 8 cm.", lines: ["π × 5 × 8 = 125.7 cm³"], a: "628.3 cm³", w: ["The radius must be squared: π × 25 × 8 = 200π"] },
+        { q: "Find the volume of a cylinder with diameter 10 cm and height 6 cm.", lines: ["π × 10² × 6 = 1885.0 cm³"], a: "471.2 cm³", w: ["Used the diameter. r = 5: π × 25 × 6 = 150π"] }
+      ] }
+    ],
+    ext: { qs: [
+      { q: "Cylinder A has radius 2 cm and height 9 cm. Cylinder B has radius 3 cm and height 4 cm. Show that they have the same volume.", a: "Both are 36π cm³", w: ["A: π × 4 × 9 = 36π", "B: π × 9 × 4 = 36π"] },
+      { q: "A cylinder has radius 6 cm and contains water. A metal cube with side 4 cm is dropped in and sinks. By how much does the water level rise? Give your answer to 2 decimal places.", a: "0.57 cm", w: ["Cube volume: 64 cm³", "36π × rise = 64", "rise = 0.565…"] },
+      { q: "The radius of a cylinder is doubled. The height stays the same. What happens to the volume? Explain.", a: "It is multiplied by 4", w: ["π(2r)²h = 4πr²h"] }
+    ] }
+  }
+};
 })();
