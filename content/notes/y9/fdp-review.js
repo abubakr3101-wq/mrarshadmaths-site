@@ -95,7 +95,7 @@ NOTES.U594 = {
       w: ["0.43 → 0.430", "{3/7} → 3 ÷ 7 = 0.4285…", "42% → 0.420", "{4/9} → 4 ÷ 9 = 0.4444…", "Order: **42%, {3/7}, 0.43, {4/9}**"] } },
     { ex: { q: "Which is larger, 0.605 or {5/8}?", w: ["{5/8} = 0.625", "Compare 0.605 and 0.625: the hundredths digit 2 is bigger than 0", "**{5/8}** is larger"] } },
     { h: "Using inequality signs" },
-    { key: ["< means 'is less than'      > means 'is greater than'", "The open end faces the bigger number: 0.6 < {5/8}"] },
+    { key: ["< means 'is less than'", "> means 'is greater than'", "The open end faces the bigger number: 0.6 < {5/8}"] },
     { tip: "More digits does not mean bigger: 0.605 is smaller than 0.62. Fill gaps with zeros (0.620) so every decimal has the same number of places." }
   ],
   sheet: {
