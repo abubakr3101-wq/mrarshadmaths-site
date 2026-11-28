@@ -225,7 +225,7 @@ function answerSheet(t, S) {
     <section class="sec"><h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>${sheetTable(sec.table, true)}</section>` : `
     <section class="${sec.ext ? "ext" : "sec"}${sec.cols ? " cols" : ""}">
       <h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>
-      <ol>${sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${(Q.w || []).map(l => `<span class="wk">${fmt(l)}</span>`).join("")}<strong>${fmt(Q.a)}</strong></div></li>`).join("")}</ol>
+      <ol>${sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${(Q.w || []).map(l => `<span class="wk">${fmt(l)}</span>`).join("")}<strong>${fmt(Q.a)}</strong>${Q.asvg || ""}</div></li>`).join("")}</ol>
     </section>`).join("");
   return `
     <article class="card sheet answers">
