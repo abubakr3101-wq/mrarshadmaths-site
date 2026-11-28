@@ -197,6 +197,10 @@ function sheetTable(T, answers) {
 
 const studentWork = Q => Q.lines ? `<div class="stud">${Q.lines.map(l => `<span>${fmt(l)}</span>`).join("")}</div>${Q.after ? `<p>${fmt(Q.after)}</p>` : ""}` : "";
 
+// On paper, a fixed frame is drawn on every page and these repeating header/footer
+// spacers keep the content off the frame at the top and bottom of each page.
+const paper = inner => `<table class="pframe"><thead><tr><td><div class="pspace"></div></td></tr></thead><tfoot><tr><td><div class="pspace"></div></td></tr></tfoot><tbody><tr><td>${inner}</td></tr></tbody></table>`;
+
 function worksheet(t, S) {
   const secs = numbered(S).map(sec => {
     const head = `<h3>${fmt(sec.name)}${sec.note ? ` <span class="sec-note">${fmt(sec.note)}</span>` : ""}</h3>`;
@@ -241,13 +245,13 @@ function topicPage(ctx) {
         ${N.sheet ? `<a class="btn main" href="${ctx.hash}/${i}/sheet">Now try the worksheet &rarr;</a>` : next}
       </div>`;
   else if (T === "sheet") body = `
-      ${worksheet(t, N.sheet)}
+      ${paper(worksheet(t, N.sheet))}
       <div class="nav">
         ${printBtn}
         <a class="btn main" href="${ctx.hash}/${i}/answers">Check your answers &rarr;</a>
       </div>`;
   else body = `
-      ${answerSheet(t, N.sheet)}
+      ${paper(answerSheet(t, N.sheet))}
       <div class="nav">
         ${printBtn}
         ${next}
