@@ -134,5 +134,46 @@ window.D = (() => {
     return svg(W, H, s, label, o.maxw || W);
   }
 
-  return { sectorFig, INK, PEN, SOFT, HI, GREY, svg, t, ln, dot, poly, path, arc, sector, pol, rightAngle, ticks, plot, numberLine, defs };
+
+  // Fraction bar: n equal parts, first k shaded. o = {w, h, labels:[...] under each part, total label}
+  function bar(n, k, o = {}) {
+    const W = o.w || 360, H = o.h || 44, x0 = 10, y0 = 10, pw = W / n;
+    let s = "";
+    for (let i = 0; i < n; i++) s += `<rect x="${r2(x0 + i * pw)}" y="${y0}" width="${r2(pw)}" height="${H}" fill="${i < k ? "rgba(29,78,216,0.28)" : "#fff"}" stroke="${INK}" stroke-width="1.6"/>`;
+    if (o.labels) o.labels.forEach((l, i) => { if (l) s += t(x0 + (i + 0.5) * pw, y0 + H / 2, l, { size: 14 }); });
+    if (o.total) s += path(`M${x0},${y0 + H + 10} v6 H${x0 + W} v-6`, { w: 1.4 }) + t(x0 + W / 2, y0 + H + 30, o.total, { size: 14 });
+    return svg(W + 20, H + (o.total ? 50 : 20), s, o.label || `A bar split into ${n} equal parts with ${k} shaded`, W + 20);
+  }
+  // Pie: n equal sectors, first k shaded.
+  function pie(n, k, o = {}) {
+    const R = o.r || 60, c = R + 8;
+    let s = "";
+    for (let i = 0; i < n; i++) s += sector(c, c, R, 90 - (i + 1) * 360 / n, 90 - i * 360 / n, { fill: i < k ? "rgba(29,78,216,0.28)" : "#fff", w: 1.6 });
+    return svg(2 * c, 2 * c, s, o.label || `A circle split into ${n} equal parts with ${k} shaded`, 2 * c);
+  }
+  // Grid of squares: rows x cols, first k shaded (row by row).
+  function grid(rows, cols, k, o = {}) {
+    const u = o.u || 18, x0 = 6, y0 = 6;
+    let s = "";
+    for (let i = 0; i < rows * cols; i++) { const r = Math.floor(i / cols), c = i % cols; s += `<rect x="${x0 + c * u}" y="${y0 + r * u}" width="${u}" height="${u}" fill="${i < k ? "rgba(29,78,216,0.28)" : "#fff"}" stroke="${INK}" stroke-width="1"/>`; }
+    return svg(cols * u + 12, rows * u + 12, s, o.label || `A ${rows} by ${cols} grid with ${k} squares shaded`, cols * u + 12);
+  }
+  // Labelled boxes joined by arrows (flow / conversion diagrams). boxes: [{x,y,w,h,text}], arrows: [{from:[x,y], to:[x,y], label, lx, ly}]
+  function flow(W, H, boxes, arrows, label) {
+    let s = defs;
+    boxes.forEach(b => { s += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10" fill="${b.fill || SOFT}" stroke="${INK}" stroke-width="2"/>` + t(b.x + b.w / 2, b.y + b.h / 2, b.text, { size: 16, b: true }); });
+    arrows.forEach(a => { s += path(a.d || `M${a.from[0]},${a.from[1]} L${a.to[0]},${a.to[1]}`, { c: PEN, w: 2, arrow: true }); if (a.label) s += t(a.lx, a.ly, a.label, { size: 13, c: PEN, a: a.a || "middle" }); });
+    return svg(W, H, s, label, W);
+  }
+  // Number line with labelled points above. o = {min,max,step,minor, pts:[{v,lab}]}
+  function markLine(o, label) {
+    const W = o.w || 520, pad = 30, y = 52, X = v => pad + (v - o.min) / (o.max - o.min) * (W - 2 * pad);
+    let s = ln(pad - 10, y, W - pad + 10, y, {});
+    if (o.minor) for (let v = o.min; v <= o.max + 1e-9; v += o.minor) s += ln(X(v), y - 4, X(v), y + 4, { w: 1 });
+    for (let v = o.min; v <= o.max + 1e-9; v += o.step) { s += ln(X(v), y - 8, X(v), y + 8, {}); s += t(X(v), y + 22, o.fmt ? o.fmt(v) : r2(v), { size: 13 }); }
+    (o.pts || []).forEach((p, i) => { const up = i % 2 ? 34 : 18; s += ln(X(p.v), y - up + 6, X(p.v), y, { c: PEN, w: 1.4 }) + dot(X(p.v), y, { c: PEN, r: 3.5 }) + t(X(p.v), y - up - 2, p.lab, { size: 13, c: PEN, b: true }); });
+    return svg(W, y + 36, s, label, W);
+  }
+
+  return { bar, pie, grid, flow, markLine, sectorFig, INK, PEN, SOFT, HI, GREY, svg, t, ln, dot, poly, path, arc, sector, pol, rightAngle, ticks, plot, numberLine, defs };
 })();

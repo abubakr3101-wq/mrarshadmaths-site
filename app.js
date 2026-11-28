@@ -212,7 +212,7 @@ function worksheet(t, S) {
     <article class="card sheet">
       <div class="ws-name"><span>Name: <i></i></span><span>Date: <i></i></span></div>
       <header class="ws-head"><h2>${fmt(S.title || t.name)}</h2>${S.intro ? `<p>${fmt(S.intro)}</p>` : ""}</header>
-      ${S.toolkit ? `<div class="toolkit">${S.toolkit.map((k, j) => `<p>${j === 0 ? "<b>Toolkit</b> " : ""}${fmt(k)}</p>`).join("")}</div>` : ""}
+      ${S.toolkit ? `<div class="toolkit">${S.toolkit.map((k, j) => `<p>${j === 0 ? "<b>Toolkit</b> " : ""}${fmt(k).replace(/ {3,}/g, '<span class="gap"></span>')}</p>`).join("")}</div>` : ""}
       ${secs}
     </article>`;
 }
