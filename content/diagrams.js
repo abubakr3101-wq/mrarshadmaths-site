@@ -2,7 +2,7 @@
 // Every helper returns an SVG string. Colours: ink for the main drawing, pen blue for
 // construction marks and highlights, so diagrams read the same as the rest of the site.
 window.D = (() => {
-  const INK = "#17223b", PEN = "#1d4ed8", SOFT = "#e6edfd", HI = "#fde65a", GREY = "#9aa6bf";
+  const INK = "#000000", PEN = "#1d4ed8", SOFT = "#e6edfd", HI = "#fde65a", GREY = "#9aa6bf";
   const r2 = v => Math.round(v * 100) / 100;
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
