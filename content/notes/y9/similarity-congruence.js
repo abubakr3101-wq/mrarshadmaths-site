@@ -202,7 +202,8 @@ NOTES.U551 = {
     ext: { qs: [
       { q: "Are all squares similar? Are all rectangles similar? Explain.", a: "All squares are similar. Rectangles are not always similar", w: ["Any square is another square × a scale factor", "A 1 by 2 and a 1 by 3 rectangle are not similar"] },
       { q: "Rectangle A is 4 cm by 6 cm. Which of these rectangles are similar to A: 2 by 3, 6 by 8, 10 by 15, 9 by 6?", a: "2 by 3, 10 by 15 and 9 by 6", w: ["2 by 3: × 0.5. 10 by 15: × 2.5", "9 by 6 is 6 by 9 turned: × 1.5", "6 by 8: 6 ÷ 4 = 1.5 but 8 ÷ 6 ≠ 1.5"] },
-      { q: "Show that a 5 cm by 12 cm rectangle and a 7.5 cm by 18 cm rectangle are similar.", a: "Both sides × 1.5", w: ["7.5 ÷ 5 = 1.5 and 18 ÷ 12 = 1.5"] }
+      { q: "Show that a 5 cm by 12 cm rectangle and a 7.5 cm by 18 cm rectangle are similar.", a: "Both sides × 1.5", w: ["7.5 ÷ 5 = 1.5 and 18 ÷ 12 = 1.5"] },
+      { q: "A photo 3 cm by 5 cm has a border 1 cm wide all the way round. Are the photo and the outer rectangle similar? Explain.", svg: gpick(null, [[at(gr(5, 7), 1, 1), ""], [at(gr(3, 5), 2, 2), "photo"]], 7, 9, "A 3 by 5 photo inside a 5 by 7 frame, with a border 1 square wide.", { max: 160 }), a: "No", w: ["Outer rectangle: 5 cm by 7 cm", "5 ÷ 3 = 1.67 but 7 ÷ 5 = 1.4: the scale factors are different"] }
     ] }
   }
 };
@@ -313,7 +314,7 @@ NOTES.U790 = {
     ],
     ext: { qs: [
       { q: "How many rectangles with whole-number sides and an area of 12 cm² are there, if congruent rectangles count as the same?", a: "3", w: ["1 by 12, 2 by 6 and 3 by 4", "4 by 3 is 3 by 4 turned, so it is congruent"] },
-      { q: "Triangles ABC and DEF are congruent, with A matching D, B matching E and C matching F. Angle A = 50° and angle E = 70°. Find angle F.", a: "60°", w: ["Angle B = angle E = 70°", "Angle C = 180 − 50 − 70 = 60°, and F matches C"] },
+      { q: "Triangles ABC and DEF are congruent, with A matching D, B matching E and C matching F. Angle A = 50° and angle E = 70°. Find angle F.", svg: two(asa(6, 50, 70, 20), { angs: ["50°", "", ""], names: ["A", "B", "C"] }, turn(asa(6, 50, 70, 20), 160, true), { angs: ["", "70°", "F = ?"], names: ["D", "E", "F"] }, "Triangle ABC with angle A 50 degrees. Congruent triangle DEF, turned over, with angle E 70 degrees and angle F unknown.", 420), a: "60°", w: ["Angle B = angle E = 70°", "Angle C = 180 − 50 − 70 = 60°, and F matches C"] },
       { q: "Two triangles have the same perimeter. Must they be congruent? Explain.", a: "No", w: ["Sides 3, 4, 5 and sides 4, 4, 4 both have perimeter 12 cm"] }
     ] }
   }
@@ -381,9 +382,9 @@ NOTES.U866 = {
       ] }
     ],
     ext: { qs: [
-      { q: "Prove that the diagonals of a rectangle ABCD are equal in length.", a: "AC = BD", w: ["In triangles ABC and BAD: AB is shared, BC = AD, angle B = angle A = 90°", "Congruent by SAS, so AC = BD"] },
+      { q: "Prove that the diagonals of a rectangle ABCD are equal in length.", svg: svg(240, 150, poly([[30, 20], [210, 20], [210, 125], [30, 125]], { fill: "rgba(29,78,216,0.08)" }) + ln(30, 20, 210, 125) + ln(210, 20, 30, 125) + t(18, 14, "A", { size: 15, b: true }) + t(222, 14, "B", { size: 15, b: true }) + t(222, 134, "C", { size: 15, b: true }) + t(18, 134, "D", { size: 15, b: true }), "Rectangle ABCD with diagonals AC and BD.", 240), a: "AC = BD", w: ["In triangles ABC and BAD: AB is shared, BC = AD, angle B = angle A = 90°", "Congruent by SAS, so AC = BD"] },
       { q: "Explain why RHS works, using Pythagoras' theorem.", a: "The third side is fixed, so it becomes SSS", w: ["Third side = √(hypotenuse² − side²), the same in both triangles"] },
-      { q: "Triangle 1 has angles 50° and 60° with 8 cm between them. Triangle 2 has angles 50° and 70° with 8 cm between them. Are they congruent? Explain.", a: "Not congruent", w: ["Both have angles 50°, 60° and 70°", "In triangle 1 the 8 cm side is opposite 70°. In triangle 2 it is opposite 60°"] }
+      { q: "Triangle 1 has angles 50° and 60° with 8 cm between them. Triangle 2 has angles 50° and 70° with 8 cm between them. Are they congruent? Explain.", svg: two(asa(8, 50, 60, 18), { sides: ["8 cm", "", ""], angs: ["50°", "60°", ""], title: "1" }, asa(8, 50, 70, 18), { sides: ["8 cm", "", ""], angs: ["50°", "70°", ""], title: "2" }, "Triangle 1: 8 cm side with angles 50 and 60 degrees at its ends. Triangle 2: 8 cm side with angles 50 and 70 degrees at its ends.", 440), a: "Not congruent", w: ["Both have angles 50°, 60° and 70°", "In triangle 1 the 8 cm side is opposite 70°. In triangle 2 it is opposite 60°"] }
     ] }
   }
 };
@@ -439,7 +440,7 @@ NOTES.U187 = {
     ],
     ext: { qs: [
       { q: "Construct a triangle with sides 5 cm, 12 cm and 13 cm. What do you notice about its largest angle? Explain.", a: "It is 90°", w: ["5² + 12² = 25 + 144 = 169 = 13²"] },
-      { q: "Construct an isosceles triangle with a base of 6 cm and two sides of 8 cm. Measure the angle at the top.", a: "About 44°", w: ["Half the base is 3 cm, and the angle is 2 × the angle whose sine is 3 ÷ 8, about 44°"] },
+      { q: "Construct an isosceles triangle with a base of 6 cm and two sides of 8 cm. Measure the angle at the top.", svg: sketch(sss(6, 8, 8, 14), { sides: ["6 cm", "8 cm", "8 cm"], angs: ["", "", "?"] }, "A sketch of an isosceles triangle with base 6 cm and two 8 cm sides."), a: "About 44°", w: ["Half the base is 3 cm, and the angle is 2 × the angle whose sine is 3 ÷ 8, about 44°"] },
       { q: "A triangle has sides 4 cm and 6 cm, and an angle of 30° opposite the 4 cm side. Show that two different triangles fit this description.", a: "The 4 cm arc crosses the line twice", w: ["Draw the 6 cm side with the 30° angle at one end", "An arc of radius 4 cm from the other end crosses the line in two places"] }
     ] }
   }
