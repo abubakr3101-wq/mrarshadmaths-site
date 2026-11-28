@@ -70,7 +70,7 @@ NOTES.U632 = {
     ext: { qs: [
       { q: "The vector from (a, b) to (5, 2) is {{3,−4}}. Find a and b.", a: "a = 2, b = 6", w: ["5 − a = 3 and 2 − b = −4"] },
       { q: "Find the length of the vector {{3,4}}.", a: "5", w: ["Pythagoras: √(3² + 4²) = √25"] },
-      { q: "The vector from A to B is {{2,1}}. ABCD is a square, labelled anticlockwise. Find the vector from B to C.", a: "{{−1,2}}", w: ["Turn {{2,1}} through 90° anticlockwise"] }
+      { q: "The vector from A to B is {{2,1}}. ABCD is a square, labelled anticlockwise. Find the vector from B to C.", a: "{{−1,2}}", w: ["Rotate {{2,1}} through 90° anticlockwise"] }
     ] }
   }
 };

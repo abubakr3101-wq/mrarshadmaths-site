@@ -54,7 +54,7 @@ NOTES.U196 = (() => {
   return {
     notes: [
       { h: "What is a translation?" },
-      { p: "A translation **slides** a shape. It does not turn, flip or change size. Every point moves the same distance in the same direction." },
+      { p: "A **translation** moves every point of a shape the same distance in the same direction. The shape is not rotated, reflected or resized." },
       { svg: grid({ x0: 0, x1: 8, y0: 0, y1: 7, label: "Triangle A translated 4 right and 3 down to triangle B." }, [{ p: A, l: "A" }, { p: B, l: "B" }], { arrows: [[1, 4, 5, 1]] }), cap: "A is translated by {{4,−3}} to B: every corner moves 4 right and 3 down." },
       { key: ["Column vector {{a,b}}", "Top number: right (+) or left (−)", "Bottom number: up (+) or down (−)"] },
       { ex: { q: "Translate the point (2, 5) by {{3,−4}}.", w: ["x: 2 + 3 = 5", "y: 5 − 4 = 1", "**(5, 1)**"] } },
@@ -113,7 +113,7 @@ NOTES.U799 = (() => {
   return {
     notes: [
       { h: "What is a reflection?" },
-      { p: "A reflection **flips** a shape over a mirror line. Each point ends up the same distance from the mirror line, on the other side. The image is the same size." },
+      { p: "A **reflection** maps a shape across a mirror line. Each point ends up the same distance from the mirror line, on the other side. The image is the same size." },
       { svg: grid({ x0: -1, x1: 7, y0: 0, y1: 5, label: "Triangle A reflected in the line x = 3 to make triangle B." }, [{ p: A, l: "A" }, { p: B, l: "B" }], { lines: [["x", 3]] }), cap: "Reflection in the line x = 3. The corner (0, 1) is 3 left of the line, so its image (6, 1) is 3 right." },
       { h: "Mirror lines to know" },
       { table: { head: ["Line", "What it looks like"], rows: [["x = a", "vertical, through a on the x-axis"], ["y = b", "horizontal, through b on the y-axis"], ["the x-axis", "the line y = 0"], ["the y-axis", "the line x = 0"], ["y = x", "diagonal through (0, 0), (1, 1), (2, 2)"], ["y = −x", "diagonal through (0, 0), (1, −1), (2, −2)"]] } },
@@ -159,7 +159,7 @@ NOTES.U799 = (() => {
       ],
       ext: { qs: [
         { q: "Reflect the point (a, b) in the line x = 5.", a: "(10 − a, b)", w: ["The distance from the line is a − 5, so the image is at 5 − (a − 5)"] },
-        { q: "Reflect (3, 1) in the x-axis, then reflect the image in the y-axis. Which single transformation does the same?", a: "Rotation 180° about (0, 0)", w: ["(3, 1) → (3, −1) → (−3, −1)", "Both signs change: a half turn about the origin"] },
+        { q: "Reflect (3, 1) in the x-axis, then reflect the image in the y-axis. Which single transformation does the same?", a: "Rotation 180° about (0, 0)", w: ["(3, 1) → (3, −1) → (−3, −1)", "Both signs change: a rotation of 180° about the origin"] },
         { q: "A triangle and its reflection share one corner. What can you say about that corner?", a: "It lies on the mirror line", w: ["Only points on the mirror line stay where they are"] }
       ] }
     }
@@ -173,16 +173,16 @@ NOTES.U696 = (() => {
   return {
     notes: [
       { h: "What is a rotation?" },
-      { p: "A rotation **turns** a shape about a fixed point called the **centre of rotation**. The shape stays the same size." },
+      { p: "A **rotation** moves every point of a shape through the same angle about a fixed point called the **centre of rotation**. The shape stays the same size." },
       { key: ["To describe a rotation give:", "1. the angle (90°, 180°, ...)", "2. the direction: clockwise or anticlockwise", "3. the centre, as a coordinate"] },
       { svg: grid({ x0: -1, x1: 5, y0: -4, y1: 5, label: "An L-shape A rotated 90 degrees clockwise about the origin to B." }, [{ p: Lsh, l: "A", at: LshAt }, { p: nL, l: "B", at: [2, -1.5] }], { dots: [[0, 0, ""]] }), cap: "Shape A rotated 90° clockwise about (0, 0) gives B." },
       { h: "Using tracing paper" },
-      { steps: ["Trace the shape and mark the centre on the tracing paper.", "Hold the centre still with your pencil point.", "Turn the paper through the angle, in the right direction. A quarter turn is 90°.", "Draw the image where the tracing now sits."] },
+      { steps: ["Trace the shape and mark the centre on the tracing paper.", "Hold the centre still with your pencil point.", "Rotate the tracing paper through the angle, in the right direction. 90° is a quarter of a full turn.", "Draw the image where the tracing now sits."] },
       { h: "Rotating about the origin" },
       { table: { head: ["Rotation about (0, 0)", "(x, y) becomes"], rows: [["90° clockwise", "(y, −x)"], ["90° anticlockwise", "(−y, x)"], ["180°", "(−x, −y)"]] } },
       { ex: { q: "Rotate (3, 1) 90° anticlockwise about (0, 0).", w: ["(x, y) → (−y, x)", "**(−1, 3)**"] } },
       { ex: { q: "Rotate (4, 2) through 180° about (1, 1).", w: ["From (1, 1), the point is 3 right and 1 up", "Go 3 left and 1 down from (1, 1): **(−2, 0)**"] } },
-      { tip: "90° clockwise is the same as 270° anticlockwise. A 180° turn is the same both ways, so it needs no direction." }
+      { tip: "90° clockwise is the same as 270° anticlockwise. A 180° rotation is the same both ways, so it needs no direction." }
     ],
     sheet: {
       title: "Rotation",
@@ -219,7 +219,7 @@ NOTES.U696 = (() => {
         ] }
       ],
       ext: { qs: [
-        { q: "The point (a, b) is rotated 90° anticlockwise about (0, 0) twice. Where does it end up?", a: "(−a, −b)", w: ["First turn: (−b, a). Second turn: (−a, −b)", "The same as a 180° rotation"] },
+        { q: "The point (a, b) is rotated 90° anticlockwise about (0, 0) twice. Where does it end up?", a: "(−a, −b)", w: ["First rotation: (−b, a). Second rotation: (−a, −b)", "The same as a 180° rotation"] },
         { q: "A square has corners (1, 1), (3, 1), (3, 3) and (1, 3). A 90° rotation maps it onto itself. Find the centre.", a: "(2, 2)", w: ["The centre of the square"] },
         { q: "A rotation maps (2, 0) to (0, 2) and (4, 0) to (0, 4). Describe it fully.", a: "Rotation 90° anticlockwise about (0, 0)", w: ["(x, y) → (−y, x) works for both points"] }
       ] }
@@ -302,9 +302,9 @@ NOTES.M881 = (() => {
       { h: "Describing a single transformation" },
       { table: { head: ["Transformation", "Details you must give"], rows: [["Translation", "the column vector"], ["Reflection", "the equation of the mirror line"], ["Rotation", "the angle, the direction and the centre"], ["Enlargement", "the scale factor and the centre"]] } },
       { p: "First decide which type it is:" },
-      { list: ["Same size, same way round, moved: **translation**", "Same size, flipped over: **reflection**", "Same size, turned: **rotation**", "Different size: **enlargement**"] },
+      { list: ["Same size, same way round, moved: **translation**", "Same size, a mirror image: **reflection**", "Same size, rotated about a point: **rotation**", "Different size: **enlargement**"] },
       { svg: grid({ label: "Triangle A with three images: B to the right, C reflected in the y-axis, D rotated 180 degrees about the origin." }, [{ p: nA, l: "A", at: [-4.2, 3.6] }, { p: nB, l: "B", at: [2.8, 3.6] }, { p: nC, l: "C", at: [4.2, 3.6] }, { p: nD, l: "D", at: [4.2, -3.6] }]), cap: "A to B: translation by {{7,0}}. A to C: reflection in the y-axis. A to D: rotation 180° about (0, 0)." },
-      { ex: { q: "Describe fully the single transformation that maps A onto C.", w: ["Same size and flipped, so a reflection", "The mirror line is halfway between them: the y-axis", "**Reflection in the y-axis (x = 0)**"] } },
+      { ex: { q: "Describe fully the single transformation that maps A onto C.", w: ["Same size and a mirror image, so a reflection", "The mirror line is halfway between them: the y-axis", "**Reflection in the y-axis (x = 0)**"] } },
       { ex: { q: "Describe fully the single transformation that maps A onto D.", w: ["Same size and upside down, so a rotation", "**Rotation 180° about (0, 0)**"] } },
       { tip: "Never describe a single transformation as two moves, like 'reflect then translate'. Give one transformation with **all** of its details." }
     ],

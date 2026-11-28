@@ -21,14 +21,14 @@ NOTES.U738 = {
       w: ["Subtract 3x: 4x − 4 ≤ 8", "Add 4: 4x ≤ 12", "Divide by 4: **x ≤ 3**"] } },
     { ex: { q: "Solve 2x + 9 < 5x − 6.", w: ["More x's on the right, so subtract 2x: 9 < 3x − 6", "Add 6: 15 < 3x", "Divide by 3: 5 < x, which is **x > 5**"] } },
     { h: "Multiplying or dividing by a negative" },
-    { p: "If you multiply or divide both sides by a negative number, you must **flip the inequality sign**. Check: 2 < 5, but −2 > −5." },
-    { ex: { q: "Solve 3 − 2x > 11.", w: ["Subtract 3: −2x > 8", "Divide by −2 and flip: **x < −4**"] } },
+    { p: "If you multiply or divide both sides by a negative number, you must **reverse the inequality sign**. Check: 2 < 5, but −2 > −5." },
+    { ex: { q: "Solve 3 − 2x > 11.", w: ["Subtract 3: −2x > 8", "Divide by −2 and reverse the sign: **x < −4**"] } },
     { tip: "Use an open circle for < and >, and a filled circle for ≤ and ≥. If you end with 5 < x, read it from the x side: x > 5." }
   ],
   sheet: {
     title: "Inequalities with Unknowns on Both Sides",
     intro: "Show every step.",
-    toolkit: ["Do the same to both sides, like an equation", "× or ÷ by a negative → flip the sign", "○ for < and >      ● for ≤ and ≥"],
+    toolkit: ["Do the same to both sides, like an equation", "× or ÷ by a negative → reverse the sign", "○ for < and >      ● for ≤ and ≥"],
     sections: [
       { name: "Section A – Fluency", note: "Solve:", cols: true, qs: [
         { q: "5x + 3 > 2x + 12", a: "x > 3" }, { q: "7x − 4 ≤ 3x + 8", a: "x ≤ 3" }, { q: "6x − 1 ≥ 2x + 11", a: "x ≥ 3" },
@@ -47,13 +47,13 @@ NOTES.U738 = {
         { q: "{2x + 1/3} ≥ x − 2", a: "x ≤ 7", w: ["2x + 1 ≥ 3x − 6", "7 ≥ x"] }
       ] },
       { name: "Section D – Negatives and integers", qs: [
-        { q: "Solve 3 − 2x > 11.", a: "x < −4", w: ["−2x > 8", "÷ −2 and flip"] },
+        { q: "Solve 3 − 2x > 11.", a: "x < −4", w: ["−2x > 8", "÷ −2 and reverse the sign"] },
         { q: "Solve 10 − 3x ≤ 2x − 5.", a: "x ≥ 3", w: ["15 ≤ 5x"] },
         { q: "Find the smallest integer that satisfies 7x − 3 > 4x + 8.", a: "4", w: ["3x > 11, x > 3.67"] },
         { q: "Find the smallest integer that satisfies 2(x + 5) < 6x − 3.", a: "4", w: ["2x + 10 < 6x − 3", "13 < 4x, so x > 3.25"] }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Solve 3 − 2x > 11.", lines: ["−2x > 8", "x > −4"], a: "x < −4", w: ["Dividing by −2 means the sign must flip"] },
+        { q: "Solve 3 − 2x > 11.", lines: ["−2x > 8", "x > −4"], a: "x < −4", w: ["Dividing by −2 means the sign must be reversed"] },
         { q: "Show x ≥ 3 on a number line.", lines: ["Drew an open circle at 3 with an arrow to the right"], a: "Filled circle at 3", w: ["≥ includes 3, so the circle must be filled in"], asvg: nl(-1, 7, 3, false, null, false) }
       ] }
     ],
@@ -113,7 +113,7 @@ NOTES.U145 = {
       ] }
     ],
     ext: { qs: [
-      { q: "Solve −1 < 5 − 2x ≤ 9.", a: "−2 ≤ x < 3", w: ["−6 < −2x ≤ 4", "÷ −2 and flip both signs: 3 > x ≥ −2"] },
+      { q: "Solve −1 < 5 − 2x ≤ 9.", a: "−2 ≤ x < 3", w: ["−6 < −2x ≤ 4", "÷ −2 and reverse both signs: 3 > x ≥ −2"] },
       { q: "Show that there are exactly 4 integers that satisfy 3 ≤ 2x − 1 < 11.", a: "~2 ≤ x < 6 → 2, 3, 4, 5~" },
       { q: "x is an integer with −3 ≤ x < 4 and y is an integer with −1 < y ≤ 2. Find the largest possible value of x − y.", a: "3", w: ["Largest x = 3, smallest y = 0", "3 − 0"] }
     ] }
