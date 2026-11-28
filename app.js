@@ -179,14 +179,28 @@ function block(b) {
 // a boxed Extension, and a separate answer sheet with working for the harder questions.
 function numbered(S) {
   let n = 0;
-  return S.sections.map(sec => ({ ...sec, qs: sec.qs.map(Q => ({ ...Q, no: String(++n) })) }))
+  const num = Q => ({ ...Q, no: String(++n) });
+  return S.sections.map(sec => sec.table
+      ? { ...sec, table: { ...sec.table, rows: sec.table.rows.map(num) } }
+      : { ...sec, qs: sec.qs.map(num) })
     .concat(S.ext ? [{ name: S.ext.name || "Extension", ext: true, qs: S.ext.qs.map((Q, k) => ({ ...Q, no: "E" + (k + 1) })) }] : []);
 }
 
+// A fill-in table section. Rows give cells (null = blank for students) and ans (the filled-in values).
+function sheetTable(T, answers) {
+  return `<div class="tbl ws-tbl"><table><thead><tr><th></th>${T.head.map(h => `<th>${fmt(h)}</th>`).join("")}</tr></thead><tbody>${T.rows.map(R =>
+    `<tr><td class="rn">${R.no}</td>${R.cells.map((c, j) => c == null
+      ? `<td class="blank">${answers ? `<strong>${fmt(R.ans[j])}</strong>` : ""}</td>`
+      : `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+const studentWork = Q => Q.lines ? `<div class="stud">${Q.lines.map(l => `<span>${fmt(l)}</span>`).join("")}</div>${Q.after ? `<p>${fmt(Q.after)}</p>` : ""}` : "";
+
 function worksheet(t, S) {
   const secs = numbered(S).map(sec => {
-    const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${fmt(Q.q)}${Q.svg || ""}</div></li>`).join("");
     const head = `<h3>${fmt(sec.name)}${sec.note ? ` <span class="sec-note">${fmt(sec.note)}</span>` : ""}</h3>`;
+    if (sec.table) return `<section class="sec">${head}${sheetTable(sec.table, false)}</section>`;
+    const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? fmt(Q.q) : ""}${studentWork(Q)}${Q.svg || ""}</div></li>`).join("");
     return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" : ""}">${head}<ol>${items}</ol></section>`;
   }).join("");
   return `
@@ -199,8 +213,9 @@ function worksheet(t, S) {
 }
 
 function answerSheet(t, S) {
-  const secs = numbered(S).map(sec => `
-    <section class="${sec.ext ? "ext" : "sec"}">
+  const secs = numbered(S).map(sec => sec.table ? `
+    <section class="sec"><h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>${sheetTable(sec.table, true)}</section>` : `
+    <section class="${sec.ext ? "ext" : "sec"}${sec.cols ? " cols" : ""}">
       <h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>
       <ol>${sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${(Q.w || []).map(l => `<span class="wk">${fmt(l)}</span>`).join("")}<strong>${fmt(Q.a)}</strong></div></li>`).join("")}</ol>
     </section>`).join("");

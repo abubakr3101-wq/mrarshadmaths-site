@@ -173,6 +173,18 @@ svg.dg { width: 100%; height: auto; display: block; font-family: var(--font); ov
 .sheet .q { flex: 1; min-width: 0; }
 .sheet .q svg.dg { margin: 8px 0 0; max-height: 190px; width: auto; max-width: 100%; }
 .sec.cols ol { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.ws-tbl { margin-top: 8px; }
+.ws-tbl table { width: 100%; }
+.ws-tbl th, .ws-tbl td { border-color: #000; padding: 8px 10px; }
+.ws-tbl th { background: #fff; font-size: 0.95rem; }
+.ws-tbl td.blank { height: 3.2em; }
+.ws-tbl td.rn { font-weight: 700; width: 2.4em; }
+.stud { border-left: 3px solid #000; padding: 4px 12px; margin: 6px 0; display: grid; gap: 2px; font-style: italic; }
+.sec.cols .q { text-align: left; }
+.sec.cols li { align-items: flex-start; }
+.sheet svg text { fill: #000; }
+.ws-tbl td { white-space: nowrap; }
+.sec.cols .q svg.dg { max-height: 150px; }
 .ext { border: 1.5px solid var(--ink); padding: 10px 14px 14px; }
 .ext h3 { margin-top: 0; }
 .answers .wk { display: block; }
@@ -189,7 +201,8 @@ svg.dg { width: 100%; height: auto; display: block; font-family: var(--font); ov
   .card { border: none; padding: 0; }
   .card.sheet { border: 2px solid #000; padding: 8mm; }
   .notes svg [stroke="#1d4ed8"] { stroke: #000; }
-  .sec { break-inside: avoid-page; }
+  .sheet li, .ws-tbl tr, .sheet h3 { break-inside: avoid; }
+  .sheet h3 { break-after: avoid; }
 }
 
 footer { border-top: 2px solid var(--line); background: var(--paper); }
