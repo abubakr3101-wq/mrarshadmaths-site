@@ -3,7 +3,9 @@
 window.NOTES = window.NOTES || {};
 (() => {
 const NOTES = window.NOTES;
-const { bar, pie, grid, flow, markLine, svg, t, ln, PEN } = window.D;
+const { bar, pie, grid, flow, markLine, svg, t, ln, PEN, rectDim, segBar, pieLab, tbl } = window.D;
+const big = x => x.replace('class="dg"', 'class="dg big"');
+const SH = "rgba(29,78,216,0.28)";
 
 // Conversion diagram: Fraction, Decimal, Percentage with the moves between them.
 const convert = flow(520, 230, [
@@ -86,9 +88,9 @@ NOTES.U888 = {
       ] }
     ],
     ext: { qs: [
-      { q: "Write 1.375 as a fraction in its simplest form and as a percentage.", a: "{11/8} (or 1{3/8}) and 137.5%", w: ["1.375 = 1 + {375/1000} = 1 + {3/8}"] },
-      { q: "Write {2/3} as a percentage to 1 decimal place.", a: "66.7%", w: ["2 ÷ 3 = 0.6666…"] },
-      { q: "Show that {3/8} = 37.5%.", a: "{3/8} = {375/1000} = 0.375 = 37.5%", w: ["× 125 on top and bottom"] }
+      { q: "What fraction of the rectangle is shaded? Write it as a fraction in its simplest form, a decimal and a percentage.", svg: grid(4, 6, 9, { u: 30 }), a: "{3/8} = 0.375 = 37.5%", w: ["9 out of 24 squares: {9/24} = {3/8}", "3 ÷ 8 = 0.375"] },
+      { q: "The pie chart is split into four parts. A is {1/8}, B is 0.35 and C is 40% of the circle. What fraction of the circle is D? Give your answer in its simplest form.", svg: big(pieLab([{ deg: 45, lab: "A" }, { deg: 126, lab: "B" }, { deg: 144, lab: "C" }, { deg: 45, lab: "D" }], {}, "A pie chart with parts A, B, C and D.")), a: "{1/8}", w: ["A = 12.5%, B = 35%, C = 40%", "100 − 12.5 − 35 − 40 = 12.5%", "12.5% = {1/8}"] },
+      { q: "The number line from 1 to 2 is split into equal parts. Write the number at P as a mixed number, a decimal and a percentage.", svg: markLine({ min: 1, max: 2, step: 1, minor: 0.125, w: 440, pts: [{ v: 1.625, lab: "P" }] }, "A number line from 1 to 2 split into 8 equal parts. P is at the fifth mark."), a: "1{5/8} = 1.625 = 162.5%", w: ["8 equal parts, so each part is {1/8}", "P is 5 parts past 1", "{5/8} = 0.625"] }
     ] }
   }
 };
@@ -141,8 +143,8 @@ NOTES.U594 = {
     ],
     ext: { qs: [
       { q: "Write in ascending order: {1/3}, 0.3, 33%, 0.34", a: "0.3, 33%, {1/3}, 0.34", w: ["{1/3} = 0.333…"] },
-      { q: "Write down a fraction between {2/5} and {1/2}.", a: "Any fraction between 0.4 and 0.5, for example {9/20}" },
-      { q: "In a quiz, Amy scores {17/20}, Ben scores 84% and Cal scores 0.845 of the marks. Who came first?", a: "Amy", w: ["{17/20} = 0.85, so 0.85 > 0.845 > 0.84"] }
+      { q: "Mark these numbers on the number line: {3/8}, 0.33, 36%, {7/20}. Then write them in order, smallest first.", svg: markLine({ min: 0.3, max: 0.4, step: 0.1, minor: 0.01, w: 460 }, "A number line from 0.3 to 0.4 with marks every 0.01."), asvg: markLine({ min: 0.3, max: 0.4, step: 0.1, minor: 0.01, w: 460, pts: [{ v: 0.33, lab: "0.33" }, { v: 0.35, lab: "7/20" }, { v: 0.36, lab: "36%" }, { v: 0.375, lab: "3/8" }] }, "The number line with 0.33, 7/20, 36% and 3/8 marked."), a: "0.33, {7/20}, 36%, {3/8}", w: ["{3/8} = 0.375, {7/20} = 0.35, 36% = 0.36"] },
+      { q: "The table shows four students' test scores. Put the students in order, highest score first.", svg: tbl([["Student", "Amy", "Ben", "Cal", "Dev"], ["Score", "34 out of 40", "84%", "0.845", "43/50"]], "Scores: Amy 34 out of 40, Ben 84%, Cal 0.845, Dev 43/50.", [96, 112, 80, 80, 80]), a: "Dev, Amy, Cal, Ben", w: ["Amy: {34/40} = 0.85", "Dev: {43/50} = 0.86", "0.86 > 0.85 > 0.845 > 0.84"] }
     ] }
   }
 };
@@ -200,9 +202,9 @@ NOTES.U881 = {
       ] }
     ],
     ext: { qs: [
-      { q: "Sam has £80. He spends {1/4} of it on Monday and {2/5} of what is left on Tuesday. How much does he have left?", a: "£36", w: ["Monday: £20, leaving £60", "Tuesday: {2/5} of 60 = £24, leaving £36"] },
-      { q: "Show that {3/8} of 64 is the same as {2/5} of 60.", a: "Both are 24", w: ["64 ÷ 8 × 3 = 24", "60 ÷ 5 × 2 = 24"] },
-      { q: "{5/9} of 360 tickets are sold on Friday. {1/4} of the rest are sold on Saturday. How many are not sold?", a: "120", w: ["Friday: 200, leaving 160", "Saturday: 40, leaving 120"] }
+      { q: "A garden is a rectangle 12 m by 8 m. {1/4} of it is a patio. {2/3} of the rest is lawn. The rest is flower beds. Find the area of the flower beds.", svg: rectDim({ w: 240, h: 160, top: "12 m", side: "8 m" }, "A rectangle 12 m by 8 m."), a: "24 m²", w: ["Area = 12 × 8 = 96 m²", "Patio: {1/4} of 96 = 24 m², leaving 72 m²", "Lawn: {2/3} of 72 = 48 m²", "72 − 48"] },
+      { q: "360 tickets are sold for a show. {5/9} are sold online. {1/4} of the rest are sold by phone. The rest are sold at the door, as the pie chart shows. How many are sold at the door? What fraction of all the tickets is this?", svg: big(pieLab([{ deg: 200, lab: "Online" }, { deg: 40, lab: "Phone" }, { deg: 120, lab: "Door" }], {}, "A pie chart: online, phone and door.")), a: "120 tickets, which is {1/3}", w: ["Online: {5/9} of 360 = 200, leaving 160", "Phone: {1/4} of 160 = 40", "Door: 160 − 40 = 120", "{120/360} = {1/3}"] },
+      { q: "{3/8} of a number is 27. Use the bar model to find {5/6} of the number.", svg: segBar([0, 1, 2].map(() => ({ v: 1, fill: SH })).concat([0, 1, 2, 3, 4].map(() => ({ v: 1 }))), { above: { v: 3, lab: "27" }, total: "?" }, "A bar split into 8 equal parts. 3 parts are shaded and labelled 27. The whole bar is labelled with a question mark."), a: "60", w: ["{1/8} = 27 ÷ 3 = 9", "Number = 9 × 8 = 72", "{1/6} of 72 = 12, so {5/6} = 60"] }
     ] }
   }
 };
@@ -251,8 +253,8 @@ NOTES.U916 = {
     ],
     ext: { qs: [
       { q: "Show that {7/13} of 845 is equal to {5/9} of 819.", a: "Both are 455" },
-      { q: "A recipe uses {3/8} of a 1.2 kg bag of flour. How many grams of flour are left?", a: "750 g", w: ["Used: 450 g", "1200 − 450"] },
-      { q: "{17/20} of a number is 61.2. Find the number.", a: "72", w: ["61.2 ÷ 17 × 20"] }
+      { q: "A field is a rectangle 245 m by 84 m. {3/7} of the field is planted with wheat. {5/12} of the rest is planted with barley. What area is left unplanted?", svg: rectDim({ w: 294, h: 100, top: "245 m", side: "84 m" }, "A rectangle 245 m by 84 m."), a: "6860 m²", w: ["Area = 245 × 84 = 20 580 m²", "Wheat: {3/7} × 20 580 = 8820 m²", "Rest: 20 580 − 8820 = 11 760 m²", "Barley: {5/12} × 11 760 = 4900 m²", "11 760 − 4900"] },
+      { q: "{17/20} of a number is 61.2. Use the bar model to find {3/16} of the number.", svg: segBar(Array(20).fill(0).map((_, i) => ({ v: 1, fill: i < 17 ? SH : "#fff" })), { above: { v: 17, lab: "61.2" }, total: "?" }, "A bar split into 20 equal parts. 17 parts are shaded and labelled 61.2. The whole bar is labelled with a question mark."), a: "13.5", w: ["{1/20} = 61.2 ÷ 17 = 3.6", "Number = 3.6 × 20 = 72", "{3/16} × 72"] }
     ] }
   }
 };
@@ -310,8 +312,8 @@ NOTES.U554 = {
     ],
     ext: { qs: [
       { q: "Show that 35% of 80 is equal to 80% of 35.", a: "Both are 28" },
-      { q: "Find 112.5% of 64.", a: "72", w: ["100% = 64, 10% = 6.4, 2.5% = 1.6"] },
-      { q: "A shop keeps 17.5% of a £240 sale as profit. How much profit is that?", a: "£42", w: ["10% = 24, 5% = 12, 2.5% = 6"] }
+      { q: "240 students were asked how they travel to school. The pie chart shows the results. How many students cycle?", svg: big(pieLab([{ deg: 126, lab: "Walk\n35%" }, { deg: 144, lab: "Bus\n40%" }, { deg: 63, lab: "Car\n17.5%" }, { deg: 27, lab: "Cycle" }], {}, "A pie chart: walk 35%, bus 40%, car 17.5%, cycle unknown.")), a: "18", w: ["Cycle = 100 − 35 − 40 − 17.5 = 7.5%", "10% = 24, 5% = 12, 2.5% = 6", "7.5% = 12 + 6"] },
+      { q: "The shaded square takes up 9% of the area of the rectangle. Find the side length of the square.", svg: rectDim({ w: 270, h: 120, top: "90 cm", side: "40 cm", inner: [{ x: 0, y: 66, w: 54, h: 54, lab: "?" }] }, "A rectangle 90 cm by 40 cm with a shaded square in the corner."), a: "18 cm", w: ["Area = 90 × 40 = 3600 cm²", "10% = 360, 1% = 36, so 9% = 324 cm²", "18 × 18 = 324"] }
     ] }
   }
 };
@@ -366,8 +368,8 @@ NOTES.U349 = {
     ],
     ext: { qs: [
       { q: "Show that 17.5% of 368 is equal to 23% of 280.", a: "Both are 64.4" },
-      { q: "71% of the Earth's surface is water. The surface is about 510 million km². How much is water?", a: "About 362 million km²", w: ["0.71 × 510 = 362.1"] },
-      { q: "x% of 250 is 41. Find x.", a: "16.4", w: ["41 ÷ 250 = 0.164"] }
+      { q: "A phone has 128 GB of storage. The bar shows how it is used: photos 37.5%, apps 22.25%, music 8.5%, and the rest is free. How many GB are free?", svg: segBar([{ v: 37.5, lab: "Photos 37.5%", fill: SH }, { v: 22.25, lab: "Apps 22.25%", fill: SH }, { v: 8.5, lab: "8.5%", fill: SH }, { v: 31.75, lab: "Free" }], { w: 500, total: "128 GB" }, "A bar: photos 37.5%, apps 22.25%, music 8.5%, free space. Total 128 GB."), a: "40.64 GB", w: ["Free = 100 − 37.5 − 22.25 − 8.5 = 31.75%", "0.3175 × 128"] },
+      { q: "The shaded rectangle is 12.3 cm by 8 cm. What percentage of the large rectangle is shaded?", svg: rectDim({ w: 256, h: 200, top: "32 cm", side: "25 cm", inner: [{ x: 80, y: 68, w: 98.4, h: 64, lab: "12.3 × 8" }] }, "A rectangle 32 cm by 25 cm with a shaded rectangle 12.3 cm by 8 cm inside."), a: "12.3%", w: ["Shaded: 12.3 × 8 = 98.4 cm²", "Rectangle: 32 × 25 = 800 cm²", "98.4 ÷ 800 × 100"] }
     ] }
   }
 };

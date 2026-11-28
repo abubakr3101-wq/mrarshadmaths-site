@@ -26,6 +26,14 @@ function ftable(rows, label, cw = 96) {
 }
 const SH = "rgba(29,78,216,0.35)";
 const shaded = (n, k, label) => spinner(Array(n).fill(""), { fills: Array(n).fill(0).map((_, i) => i % Math.ceil(n / k) === 0 && i / Math.ceil(n / k) < k ? SH : "#fff"), label });
+// Two diagrams side by side, labelled A and B.
+function pair(a, b, label) {
+  const dim = x => x.match(/viewBox="0 0 (\S+) (\S+)"/).slice(1).map(Number);
+  const [w1, h1] = dim(a), [w2, h2] = dim(b), gap = 60, H = Math.max(h1, h2) + 30;
+  const nest = (x, xo, w, h) => x.replace(/<svg class="dg"[^>]*?viewBox="([^"]+)"[^>]*>/, `<svg x="${xo}" y="28" width="${w}" height="${h}" viewBox="$1">`);
+  const body = t(w1 / 2, 12, "Spinner A", { size: 15, b: true }) + nest(a, 0, w1, h1) + t(w1 + gap + w2 / 2, 12, "Spinner B", { size: 15, b: true }) + nest(b, w1 + gap, w2, h2);
+  return svg(w1 + gap + w2, H, body, label, w1 + gap + w2);
+}
 
 NOTES.U166 = {
   notes: [
@@ -76,8 +84,8 @@ NOTES.U166 = {
       ] }
     ],
     ext: { qs: [
-      { q: "A spinner lands on red with probability 0.35 and blue with probability 0.4. Otherwise it lands on green. It is spun 160 times. How many greens would you expect?", a: "40", w: ["P(green) = 1 − 0.35 − 0.4 = 0.25", "0.25 × 160"] },
-      { q: "A fair coin is flipped 50 times. Explain why you might not get exactly 25 heads.", a: "Expected results are averages, not guarantees", w: ["Each flip is random, so results vary"] },
+      { q: "The table shows the probabilities for a biased spinner. Green is twice as likely as yellow. The spinner is spun 160 times. How many times would you expect it to land on green?", svg: ftable([["Colour", "Red", "Blue", "Green", "Yellow"], ["Probability", "0.35", "0.2", "2x", "x"]], "Red 0.35, blue 0.2, green 2x, yellow x.", 80), a: "48", w: ["0.35 + 0.2 = 0.55, so 3x = 0.45", "x = 0.15, so P(green) = 0.3", "0.3 × 160"] },
+      { q: "Spinner A and spinner B are each spun 120 times. Which spinner would you expect to land on a shaded section more often? By how many?", svg: pair(shaded(8, 3, "A"), shaded(5, 2, "B"), "Spinner A has 8 equal sections with 3 shaded. Spinner B has 5 equal sections with 2 shaded."), a: "Spinner B, by 3", w: ["A: {3/8} × 120 = 45", "B: {2/5} × 120 = 48"] },
       { q: "An outcome is expected to happen 42 times in 120 trials. Find its probability.", a: "0.35", w: ["42 ÷ 120"] }
     ] }
   }
@@ -129,7 +137,7 @@ NOTES.U580 = {
     ],
     ext: { qs: [
       { q: "Combine Dylan's and Chloe's results from question 8 to make an even better estimate.", a: "{17/70} ≈ 0.243", w: ["6 + 11 = 17 hearts in 20 + 50 = 70 picks"] },
-      { q: "A spinner has 4 equal sections. In 200 spins it lands on red 74 times. Is it biased? Explain.", a: "Probably biased", w: ["Expected about 50 reds. 74 is a lot more, over many spins"] },
+      { q: "A spinner has 4 equal sections. It is spun 200 times, with the results below. Is it biased? Explain. Then use the results to estimate how many reds there would be in 500 spins.", svg: ftable([["Colour", "Red", "Blue", "Green", "Yellow"], ["Frequency", 74, 41, 38, 47]], "Red 74, blue 41, green 38, yellow 47.", 80), a: "Probably biased, and about 185 reds", w: ["A fair spinner would give about 50 of each colour", "74 reds is a lot more, over many spins", "{74/200} × 500 = 185"] },
       { q: "The relative frequency of rain in a 30-day month was 0.4. On how many days did it rain?", a: "12", w: ["0.4 × 30"] }
     ] }
   }
@@ -176,7 +184,7 @@ NOTES.U280 = {
       ] }
     ],
     ext: { qs: [
-      { q: "Use the test tree from question 5. A student who passed science is picked at random. Find the probability that they also passed maths.", a: "{25/34}", w: ["25 + 9 = 34 passed science", "25 of them passed maths"] },
+      { q: "Use the frequency tree. A student who passed science is picked at random. Find the probability that they also passed maths.", svg: big(testTree), a: "{25/34}", w: ["25 + 9 = 34 passed science", "25 of them passed maths"] },
       { q: "200 people are surveyed. {3/8} wear glasses. 40% of the glasses wearers are under 30. 56 of the others are under 30. Draw a frequency tree and find P(a person is under 30).", svg: big(freqTree({ total: "", a: ["", ""], aLab: ["", ""], b: [["", ""], ["", ""]], bLab: ["", ""] }, "A blank frequency tree.")), a: "{86/200} = {43/100}", w: ["Glasses 75: 30 under 30, 45 not", "No glasses 125: 56 under 30, 69 not"] }
     ] }
   }

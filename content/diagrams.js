@@ -202,5 +202,64 @@ window.D = (() => {
     return svg(2 * c, 2 * c, s, o.label || "A spinner with sections " + labs.join(", "), 2 * c);
   }
 
-  return { freqTree, spinner, bar, pie, grid, flow, markLine, sectorFig, INK, PEN, SOFT, HI, GREY, svg, t, ln, dot, poly, path, arc, sector, pol, rightAngle, ticks, plot, numberLine, defs };
+  // --- Extension helpers ---
+  // Rectangle with side labels. o = {w,h (px), top, side, fill, inner:[{x,y,w,h,lab,fill}], ghost:{w,h} (dashed new outline), maxw}
+  function rectDim(o, label) {
+    const x0 = 46, y0 = 30, gw = o.ghost ? o.ghost.w : 0, gh = o.ghost ? o.ghost.h : 0;
+    const W = x0 + Math.max(o.w, gw) + 30, H = y0 + Math.max(o.h, gh) + 24;
+    let s = "";
+    if (o.ghost) s += `<rect x="${x0}" y="${y0}" width="${gw}" height="${gh}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+    s += `<rect x="${x0}" y="${y0}" width="${o.w}" height="${o.h}" fill="${o.fill || "#fff"}" fill-opacity="${o.fill ? 1 : 0}" stroke="${INK}" stroke-width="2"/>`;
+    (o.inner || []).forEach(r => { s += `<rect x="${x0 + r.x}" y="${y0 + r.y}" width="${r.w}" height="${r.h}" fill="${r.fill || "rgba(29,78,216,0.28)"}" stroke="${INK}" stroke-width="1.6"/>`; if (r.lab) s += t(x0 + r.x + r.w / 2, y0 + r.y + r.h / 2, r.lab, { size: 16, b: true }); });
+    if (o.top) s += t(x0 + o.w / 2, y0 - 13, o.top, { size: 17 });
+    if (o.side) s += t(x0 - 8, y0 + o.h / 2, o.side, { size: 17, a: "end" });
+    if (o.ghost && o.ghostTop) s += t(x0 + gw / 2, y0 + gh + 15, o.ghostTop, { size: 14 });
+    if (o.ghost && o.ghostSide) s += t(x0 + gw + 8, y0 + gh / 2, o.ghostSide, { size: 17, a: "start" });
+    return svg(W + (o.extraW || 0), H, s, label, o.maxw || W + (o.extraW || 0)).replace('class="dg"', 'class="dg big"');
+  }
+  // Bar of unequal parts. parts: [{v (relative width), lab, fill}], o = {w, total (brace label underneath), top (label above shaded part)}
+  function segBar(parts, o = {}, label) {
+    const W = o.w || 440, H = o.h || 46, x0 = 10, y0 = o.above ? 34 : 10, sum = parts.reduce((a, p) => a + p.v, 0);
+    let s = "", x = x0;
+    parts.forEach(p => { const pw = p.v / sum * W; s += `<rect x="${r2(x)}" y="${y0}" width="${r2(pw)}" height="${H}" fill="${p.fill || "#fff"}" stroke="${INK}" stroke-width="1.6"/>`; if (p.lab) s += t(x + pw / 2, y0 + H / 2, p.lab, { size: 14, b: !!p.b }); x += pw; });
+    if (o.above) { const aw = o.above.v / sum * W; s += path(`M${x0},${y0 - 6} v-6 H${r2(x0 + aw)} v6`, { w: 1.4 }) + t(x0 + aw / 2, y0 - 22, o.above.lab, { size: 14, b: true }); }
+    if (o.total) s += path(`M${x0},${y0 + H + 8} v6 H${x0 + W} v-6`, { w: 1.4 }) + t(x0 + W / 2, y0 + H + 28, o.total, { size: 14, b: true });
+    return svg(W + 20, y0 + H + (o.total ? 44 : 12), s, label, W + 20).replace('class="dg"', 'class="dg big"');
+  }
+  // Pie chart with labelled sectors. secs: [{deg, lab, fill}] clockwise from the top.
+  function pieLab(secs, o = {}, label) {
+    const R = o.r || 90, c = R + (o.pad || 70), cy = R + 16;
+    let s = "", a = 90;
+    secs.forEach(p => {
+      const a2 = a - p.deg;
+      s += sector(c, cy, R, a2, a, { fill: p.fill || "#fff", w: 1.6 });
+      const mid = (a + a2) / 2, inside = p.deg >= 50;
+      const [x, y] = pol(c, cy, inside ? R * 0.58 : R + 14, mid);
+      const anchor = inside ? "middle" : (Math.cos(mid * Math.PI / 180) >= 0 ? "start" : "end");
+      String(p.lab).split("\n").forEach((l, i, arr) => { s += t(x, y + (i - (arr.length - 1) / 2) * 20, l, { size: o.size || 17, b: true, a: anchor }); });
+      a = a2;
+    });
+    return svg(2 * c, 2 * R + 32, s, label, 2 * c);
+  }
+  // Labelled boxes in a row (price tags, accounts). items: [{title, lines:[...]}]
+  function cards(items, o = {}, label) {
+    const bw = o.bw || 150, gap = 16, lh = 24, bh = 46 + lh * Math.max(...items.map(i => i.lines.length));
+    let s = "";
+    items.forEach((it, i) => {
+      const x = 2 + i * (bw + gap);
+      s += `<rect x="${x}" y="2" width="${bw}" height="${bh}" rx="10" fill="#fff" stroke="${INK}" stroke-width="2"/>` + t(x + bw / 2, 24, it.title, { size: 18, b: true });
+      it.lines.forEach((l, j) => { s += t(x + bw / 2, 54 + j * lh, l, { size: 17 }); });
+    });
+    const W = items.length * (bw + gap) - gap + 4;
+    return svg(W, bh + 4, s, label, W).replace('class="dg"', 'class="dg big"');
+  }
+  // Simple table drawn as a diagram. rows: arrays of cells; first column shaded.
+  function tbl(rows, label, cw = 90) {
+    const rh = 36; let s = "", y = 1; const cws = Array.isArray(cw) ? cw : rows[0].map((_, j) => j === 0 ? Math.max(cw, 104) : cw);
+    rows.forEach(r => { let x = 1; r.forEach((c, j) => { s += `<rect x="${x}" y="${y}" width="${cws[j]}" height="${rh}" fill="${j === 0 ? "rgba(29,78,216,0.10)" : "#fff"}" stroke="${INK}" stroke-width="1.2"/>` + t(x + cws[j] / 2, y + rh / 2, c, { size: 16, b: j === 0 }); x += cws[j]; }); y += rh; });
+    const W = cws.reduce((a, b) => a + b) + 2;
+    return svg(W, y + 1, s, label, W).replace('class="dg"', 'class="dg big"');
+  }
+
+  return { rectDim, segBar, pieLab, cards, tbl, freqTree, spinner, bar, pie, grid, flow, markLine, sectorFig, INK, PEN, SOFT, HI, GREY, svg, t, ln, dot, poly, path, arc, sector, pol, rightAngle, ticks, plot, numberLine, defs };
 })();

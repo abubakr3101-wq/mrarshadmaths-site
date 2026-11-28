@@ -2,7 +2,7 @@
 window.NOTES = window.NOTES || {};
 (() => {
 const NOTES = window.NOTES;
-const { svg, t, ln, path, PEN } = window.D;
+const { svg, t, ln, path, PEN, rectDim, cards, tbl } = window.D;
 
 // Two bars comparing an original amount (100%) with the new amount after a change.
 function pctBars(newPct, labels = {}) {
@@ -89,8 +89,8 @@ NOTES.U773 = {
     ],
     ext: { qs: [
       { q: "A £200 price goes up by 10%, then the new price goes down by 10%. Show that it ends below £200.", a: "£198", w: ["£220, then 10% of 220 = 22", "220 − 22 = 198"] },
-      { q: "Increase £36 by 12.5%.", a: "£40.50", w: ["10% = 3.6, 2.5% = 0.9"] },
-      { q: "Which is the better deal on an £84 coat: 25% off or £20 off?", a: "25% off, by £1", w: ["25% of 84 = £21"] }
+      { q: "A rectangle is 60 cm by 40 cm. Its length is increased by 15% and its width is decreased by 15%. Does the area go up or down? By how much?", svg: rectDim({ w: 180, h: 120, top: "60 cm", side: "40 cm" }, "A rectangle 60 cm by 40 cm."), a: "Down by 54 cm²", w: ["New length: 60 + 9 = 69 cm", "New width: 40 − 6 = 34 cm", "Old area 2400 cm², new area 69 × 34 = 2346 cm²", "2400 − 2346"] },
+      { q: "Three shops sell the same coat. Which shop is cheapest? Show your working.", svg: cards([{ title: "Shop A", lines: ["£84", "25% off"] }, { title: "Shop B", lines: ["£92", "30% off"] }, { title: "Shop C", lines: ["£72", "10% off"] }], {}, "Shop A: £84 with 25% off. Shop B: £92 with 30% off. Shop C: £72 with 10% off."), a: "Shop A (£63)", w: ["A: 84 − 21 = £63", "B: 92 − 27.60 = £64.40", "C: 72 − 7.20 = £64.80"] }
     ] }
   }
 };
@@ -147,7 +147,7 @@ NOTES.U671 = {
     ],
     ext: { qs: [
       { q: "Increase 200 by 15%, then decrease the answer by 15%. Explain why you do not get back to 200.", a: "195.5", w: ["200 × 1.15 = 230, 230 × 0.85 = 195.5", "The second 15% is of a bigger amount"] },
-      { q: "A price of £64 increases by 12.5% and then by 8%. What is the final price?", a: "£77.76", w: ["64 × 1.125 × 1.08"] },
+      { q: "Each side of this 12.5 cm by 8 cm rectangle is increased by 20%. The dashed rectangle shows the new size. Find the percentage increase in the area.", svg: rectDim({ w: 175, h: 112, top: "12.5 cm", side: "8 cm", ghost: { w: 210, h: 134.4 } }, "A rectangle 12.5 cm by 8 cm, with a larger dashed rectangle around it."), a: "44%", w: ["New sides: 12.5 × 1.2 = 15 cm and 8 × 1.2 = 9.6 cm", "Old area 100 cm², new area 15 × 9.6 = 144 cm²", "Increase of 44 cm² out of 100 cm²"] },
       { q: "Which is bigger: 46 increased by 37%, or 54 increased by 17%?", a: "54 increased by 17%", w: ["46 × 1.37 = 63.02", "54 × 1.17 = 63.18"] }
     ] }
   }
@@ -205,8 +205,8 @@ NOTES.U286 = {
     ],
     ext: { qs: [
       { q: "A price is reduced by 25%, then by a further 10%. It is now £54. What was the original price?", a: "£80", w: ["54 ÷ 0.9 = 60", "60 ÷ 0.75 = 80"] },
-      { q: "A bill of £150 includes VAT at 20%. What was the price before VAT?", a: "£125", w: ["150 ÷ 1.2"] },
-      { q: "A population fell by 4.5% to 6685. What was it before?", a: "7000", w: ["6685 ÷ 0.955"] }
+      { q: "A rectangle's length was increased by 15% and its width was decreased by 10%. It is now 27.6 cm by 12.6 cm. Find the area of the original rectangle.", svg: rectDim({ w: 221, h: 101, top: "27.6 cm", side: "12.6 cm" }, "A rectangle 27.6 cm by 12.6 cm."), a: "336 cm²", w: ["Length: 27.6 ÷ 1.15 = 24 cm", "Width: 12.6 ÷ 0.9 = 14 cm", "24 × 14"] },
+      { q: "The table shows the value of a car and a house now. Which changed by more money? By how much more?", svg: tbl([["Item", "Value now", "Change"], ["Car", "£13 600", "fell by 15%"], ["House", "£262 500", "rose by 5%"]], "Car now £13 600 after falling by 15%. House now £262 500 after rising by 5%.", [96, 116, 116]), a: "The house, by £10 100", w: ["Car before: 13 600 ÷ 0.85 = £16 000, a fall of £2400", "House before: 262 500 ÷ 1.05 = £250 000, a rise of £12 500", "12 500 − 2400"] }
     ] }
   }
 };
@@ -260,8 +260,8 @@ NOTES.U278 = {
     ],
     ext: { qs: [
       { q: "A price rises by 25%. By what percentage must it now fall to get back to the original price?", a: "20%", w: ["Try £100 → £125. A fall of £25 out of £125 is 20%"] },
-      { q: "Ali's test score rises from 48 marks to 54 marks. Find the percentage increase.", a: "12.5%", w: ["6 ÷ 48 × 100"] },
-      { q: "An item is sold for £98, making a 40% profit. How much did it cost?", a: "£70", w: ["98 ÷ 1.4"] }
+      { q: "Use the population table. Find the percentage change from 2015 to 2020, to 1 decimal place. Then find the percentage change from 2010 to 2020. Explain why it is not −6% plus your first answer.", svg: town, a: "+11.7%, then +5%", w: ["2015 to 2020: 2024 ÷ 17 296 × 100 = 11.7%", "2010 to 2020: 920 ÷ 18 400 × 100 = 5%", "Each change is a percentage of a different starting amount"] },
+      { q: "Each side of a square grows from 20 cm to 23 cm, as the dashed square shows. Find the percentage increase in the length of a side, and in the area.", svg: rectDim({ w: 140, h: 140, top: "20 cm", side: "20 cm", ghost: { w: 161, h: 161 }, ghostSide: "23 cm", extraW: 40 }, "A square of side 20 cm inside a dashed square of side 23 cm."), a: "Side 15%, area 32.25%", w: ["Side: 3 ÷ 20 × 100 = 15%", "Area: 400 cm² to 529 cm²", "129 ÷ 400 × 100 = 32.25%"] }
     ] }
   }
 };
@@ -313,8 +313,8 @@ NOTES.U533 = {
     ],
     ext: { qs: [
       { q: "Show that £5000 at 2.4% for 5 years earns the same simple interest as £4000 at 3% for 5 years.", a: "Both earn £600", w: ["£120 × 5 and £120 × 5"] },
-      { q: "How many years does it take £800 to double at 5% simple interest per year?", a: "20 years", w: ["£40 a year, and £800 more is needed"] },
-      { q: "Ana invests some money at 4% simple interest per year. After 7 years she has earned £224 interest. How much did she invest?", a: "£800", w: ["£224 ÷ 7 = £32 a year", "32 is 4%: 32 ÷ 0.04"] }
+      { q: "The table shows Ana's balance. She earns simple interest and takes no money out. Find the interest rate, and her balance after 8 years.", svg: tbl([["Year", "0", "2", "5"], ["Balance", "£1200", "£1272", "£1380"]], "Year 0: £1200. Year 2: £1272. Year 5: £1380."), a: "3%, and £1488", w: ["Interest each year: 72 ÷ 2 = £36", "36 ÷ 1200 × 100 = 3%", "After 8 years: 1200 + 8 × 36"] },
+      { q: "Raj puts £2000 into one of these accounts for 4 years. In account B the £50 bonus is added at the start and also earns interest. Which account gives more interest, and by how much?", svg: cards([{ title: "Account A", lines: ["3.5% simple interest", "per year"] }, { title: "Account B", lines: ["£50 bonus at the start", "2.5% simple interest", "per year"] }], { bw: 210 }, "Account A: 3.5% simple interest per year. Account B: £50 bonus at the start, then 2.5% simple interest per year."), a: "Account A, by £25", w: ["A: 3.5% of 2000 = £70 a year, so £280", "B: 2.5% of 2050 = £51.25 a year, so £205", "B total: 205 + 50 = £255", "280 − 255"] }
     ] }
   }
 };
