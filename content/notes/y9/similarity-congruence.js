@@ -73,226 +73,9 @@ function nested(AD, AB, labs, label) {
 const box = (w = 320, h = 200) => svg(w, h, `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" fill="none" stroke="#000" stroke-width="1.2"/>`, "A box to draw in.", w);
 
 // ---------- similarity ----------
-const t345 = sss(4, 5, 3), t6810 = sss(8, 10, 6);
-
-NOTES.U551 = {
-  notes: [
-    { h: "Similar shapes" },
-    { p: "Two shapes are **similar** if one is an enlargement of the other. They have the same angles, and every length is multiplied by the same **scale factor**." },
-    { svg: row([[t345, { sides: ["4 cm", "5 cm", "3 cm"], right: [0], title: "" }], [t6810, { sides: ["8 cm", "10 cm", "6 cm"], right: [0] }]], "A 3, 4, 5 right-angled triangle and a 6, 8, 10 right-angled triangle.", 340), cap: "Every side is doubled, so the scale factor is 2. The angles stay the same." },
-    { key: ["Similar: same angles, and all sides in the same ratio", "Scale factor = new length ÷ matching old length"] },
-    { p: "All circles are similar, and so are all squares. Two rectangles are only similar if their sides are in the same ratio." },
-    { ex: { q: "Are a 3 cm by 5 cm rectangle and a 6 cm by 10 cm rectangle similar?", w: ["6 ÷ 3 = 2 and 10 ÷ 5 = 2", "The same scale factor, so **yes, they are similar**"] } },
-    { ex: { q: "Are a 4 cm by 6 cm rectangle and a 6 cm by 8 cm rectangle similar?", svg: row([[rect(6, 4, 16), { sides: ["6 cm", "4 cm"] }], [rect(8, 6, 16), { sides: ["8 cm", "6 cm"] }]], "A 6 by 4 rectangle and an 8 by 6 rectangle.", 300), w: ["6 ÷ 4 = 1.5 but 8 ÷ 6 = 1.33...", "The scale factors are different: **not similar**"] } },
-    { ex: { q: "Triangle P has angles 50° and 70°. Triangle Q has angles 70° and 60°. Are they similar?", w: ["The third angle of P is 180 − 50 − 70 = 60°", "Both triangles have angles 50°, 60° and 70°: **similar**"] } },
-    { tip: "Adding the same amount to every side does **not** make a similar shape. You must multiply. Match shortest side with shortest side and longest with longest." }
-  ],
-  sheet: {
-    title: "Understanding Similarity",
-    intro: "Show the scale factors you use.",
-    toolkit: ["Similar: same angles, sides in the same ratio", "Scale factor = new length ÷ matching old length"],
-    sections: [
-      { name: "Section A – Fluency", note: "Are the shapes similar? Write yes or no.", cols: true, qs: [
-        { q: "Rectangles 2 cm × 5 cm and 4 cm × 10 cm", a: "Yes", w: ["Scale factor 2"] },
-        { q: "Rectangles 3 cm × 4 cm and 5 cm × 6 cm", a: "No", w: ["5 ÷ 3 ≠ 6 ÷ 4"] },
-        { q: "Any two squares", a: "Yes" },
-        { q: "Any two circles", a: "Yes" },
-        { q: "Any two rectangles", a: "No", w: ["For example 1 × 1 and 1 × 5"] },
-        { q: "Triangles with angles 40°, 60°, 80° and 80°, 40°, 60°", a: "Yes", w: ["The same three angles"] }
-      ] },
-      { name: "Section B – Complete the table", note: "Shape B is similar to shape A. Find the scale factor from A to B.", table: { head: ["Length on A", "Matching length on B", "Scale factor"], rows: [
-        { cells: ["4 cm", "12 cm", null], ans: [null, null, "3"] },
-        { cells: ["6 cm", "9 cm", null], ans: [null, null, "1.5"] },
-        { cells: ["10 cm", "5 cm", null], ans: [null, null, "0.5"] },
-        { cells: ["2.5 cm", "10 cm", null], ans: [null, null, "4"] },
-        { cells: ["8 cm", "6 cm", null], ans: [null, null, "0.75"] }
-      ] } },
-      { name: "Section C – Is it similar?", qs: [
-        { q: "Show that triangles A and B are similar.", svg: row([[sss(5, 6, 4), { sides: ["5 cm", "6 cm", "4 cm"], title: "A" }], [sss(7.5, 9, 6), { sides: ["7.5 cm", "9 cm", "6 cm"], title: "B" }]], "Triangle A with sides 4, 5 and 6 cm and triangle B with sides 6, 7.5 and 9 cm."), a: "Every side × 1.5, so similar", w: ["6 ÷ 4 = 1.5, 7.5 ÷ 5 = 1.5, 9 ÷ 6 = 1.5"] },
-        { q: "Are these two rectangles similar? Explain your answer.", svg: row([[rect(5, 2, 18), { sides: ["5 cm", "2 cm"] }], [rect(8, 4, 18), { sides: ["8 cm", "4 cm"] }]], "A 5 by 2 rectangle and an 8 by 4 rectangle."), a: "No", w: ["8 ÷ 5 = 1.6 but 4 ÷ 2 = 2"] },
-        { q: "Triangle P has angles 35° and 75°. Triangle Q has angles 75° and 70°. Are they similar? Explain.", a: "Yes", w: ["P's third angle: 180 − 35 − 75 = 70°", "Both have angles 35°, 70°, 75°"] }
-      ] },
-      { name: "Section D – Problems", qs: [
-        { q: "Rectangle A is 4 cm by 10 cm. Rectangle B is similar to A with scale factor 2.5. Find the length and width of B.", a: "10 cm by 25 cm", w: ["4 × 2.5 and 10 × 2.5"] },
-        { q: "Which two of these rectangles are similar? P: 2 cm × 3 cm, Q: 4 cm × 5 cm, R: 6 cm × 9 cm.", a: "P and R", w: ["6 ÷ 2 = 3 and 9 ÷ 3 = 3"] },
-        { q: "Explain why two isosceles triangles are not always similar.", a: "Their angles can be different", w: ["For example, angles 80°, 50°, 50° and 20°, 80°, 80°"] }
-      ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Are a 2 cm × 3 cm rectangle and a 4 cm × 5 cm rectangle similar?", lines: ["Yes, because each side went up by 2."], a: "Not similar", w: ["Similar shapes multiply, not add: 4 ÷ 2 = 2 but 5 ÷ 3 = 1.67"] },
-        { q: "Are triangles with sides 3, 4, 5 cm and 6, 8, 12 cm similar?", lines: ["Yes, the scale factor is 2."], a: "Not similar", w: ["5 × 2 = 10, not 12"] }
-      ] }
-    ],
-    ext: { qs: [
-      { q: "Rectangle A is 6 cm by 9 cm. Rectangle B is similar to A and has an area of 216 cm². Find the length and width of B.", a: "12 cm by 18 cm", w: ["Area of A = 54 cm²", "216 ÷ 54 = 4 = 2 × 2, so the scale factor is 2"] },
-      { q: "A4 paper is 21 cm by 29.7 cm. A5 paper is 14.85 cm by 21 cm. Show that A4 and A5 are similar.", a: "Both scale factors are about 1.414", w: ["21 ÷ 14.85 = 1.414...", "29.7 ÷ 21 = 1.414..."] },
-      { q: "Are all right-angled triangles similar? Explain.", a: "No", w: ["A 45°, 45°, 90° triangle and a 30°, 60°, 90° triangle have different angles"] }
-    ] }
-  }
-};
-
-NOTES.U578 = {
-  notes: [
-    { h: "Finding a missing side" },
-    { steps: ["Match up the sides that correspond.", "Find the scale factor from a pair of matching sides you know both of.", "Multiply to go from the small shape to the big one. Divide to go from big to small."] },
-    { ex: { q: "The triangles are similar. Find x.", svg: row([[sas(4, 6, 55, 18), { sides: ["4 cm", "", "6 cm"] }], [sas(10, 15, 55, 18), { sides: ["10 cm", "", "x"] }]], "A small triangle with sides 4 and 6 cm and a similar big triangle with sides 10 cm and x.", 380), w: ["Scale factor = 10 ÷ 4 = 2.5", "x = 6 × 2.5 **= 15 cm**"] } },
-    { ex: { q: "Two similar shapes: a side of 12 cm on the big one matches 8 cm on the small one. Another side on the big one is 15 cm. Find the matching side on the small one.", w: ["Scale factor = 12 ÷ 8 = 1.5", "Going smaller, so divide: 15 ÷ 1.5 **= 10 cm**"] } },
-    { h: "A triangle inside a triangle" },
-    { p: "When a line is **parallel** to one side of a triangle, it cuts off a smaller triangle that is similar to the whole triangle." },
-    { ex: { q: "DE is parallel to BC. Find BC.", svg: nested(3, 5, { AD: "3 cm", DB: "2 cm", DE: "6 cm", BC: "x" }, "Triangle ABC with DE parallel to BC. AD is 3 cm, DB is 2 cm, DE is 6 cm."), w: ["Triangle ADE is similar to triangle ABC", "AB = 3 + 2 = 5 cm, so the scale factor is 5 ÷ 3", "x = 6 × 5 ÷ 3 **= 10 cm**"] } },
-    { tip: "Use the whole side AB = 5 cm, not just the piece DB = 2 cm." }
-  ],
-  sheet: {
-    title: "Missing Sides in Similar Shapes",
-    intro: "Each pair of shapes is similar. Diagrams are not drawn accurately.",
-    toolkit: ["Scale factor = big length ÷ matching small length", "Small → big: × scale factor      Big → small: ÷ scale factor"],
-    sections: [
-      { name: "Section A – Fluency", qs: [
-        { q: "Find x.", svg: row([[rect(5, 2, 16), { sides: ["5 cm", "2 cm"] }], [rect(15, 6, 16), { sides: ["x", "6 cm"] }]], "A 5 by 2 rectangle and a similar rectangle x by 6.", 400, 50), a: "x = 15 cm", w: ["Scale factor 3"] },
-        { q: "Find x.", svg: row([[rect(6, 4, 16), { sides: ["6 cm", "4 cm"] }], [rect(9, 6, 16), { sides: ["9 cm", "x"] }]], "A 6 by 4 rectangle and a similar rectangle 9 by x.", 400, 50), a: "x = 6 cm", w: ["Scale factor 1.5"] },
-        { q: "Find x.", svg: row([[sas(3, 5, 60, 16), { sides: ["3 cm", "", "5 cm"] }], [sas(6, 10, 60, 16), { sides: ["6 cm", "", "x"] }]], "A triangle with sides 3 and 5 cm and a similar triangle with sides 6 cm and x.", 400, 50), a: "x = 10 cm", w: ["Scale factor 2"] },
-        { q: "Find x.", svg: row([[sas(4, 6, 50, 16), { sides: ["4 cm", "", "x"] }], [sas(10, 15, 50, 16), { sides: ["10 cm", "", "15 cm"] }]], "A triangle with sides 4 cm and x and a similar triangle with sides 10 and 15 cm.", 400, 50), a: "x = 6 cm", w: ["Scale factor 2.5", "15 ÷ 2.5"] }
-      ] },
-      { name: "Section B – Complete the table", table: { head: ["Side on small shape", "Matching side on big shape", "Scale factor"], rows: [
-        { cells: ["3 cm", "12 cm", null], ans: [null, null, "4"] },
-        { cells: ["5 cm", null, "2.5"], ans: [null, "12.5 cm", null] },
-        { cells: [null, "21 cm", "3"], ans: ["7 cm", null, null] },
-        { cells: ["8 cm", "20 cm", null], ans: [null, null, "2.5"] },
-        { cells: [null, "9 cm", "1.5"], ans: ["6 cm", null, null] }
-      ] } },
-      { name: "Section C – Problems", qs: [
-        { q: "DE is parallel to BC. Find BC.", svg: nested(4, 6, { AD: "4 cm", DB: "2 cm", DE: "5 cm", BC: "x" }, "Triangle ABC with DE parallel to BC. AD is 4 cm, DB is 2 cm, DE is 5 cm."), a: "7.5 cm", w: ["AB = 6 cm, scale factor 6 ÷ 4 = 1.5", "5 × 1.5"] },
-        { q: "A 1.5 m post casts a shadow 2 m long. At the same time a tree casts a shadow 12 m long. How tall is the tree?", a: "9 m", w: ["The triangles are similar: scale factor 12 ÷ 2 = 6", "1.5 × 6"] },
-        { q: "A photo 10 cm by 15 cm is enlarged so the 10 cm side becomes 25 cm. Find the length of the other side.", a: "37.5 cm", w: ["Scale factor 2.5", "15 × 2.5"] }
-      ] },
-      { name: "Section D – Working backwards", qs: [
-        { q: "A small triangle has sides 5 cm, 6 cm and 8 cm. A similar triangle has a longest side of 20 cm. Find its other two sides.", a: "12.5 cm and 15 cm", w: ["Scale factor 20 ÷ 8 = 2.5", "5 × 2.5 and 6 × 2.5"] },
-        { q: "Shape B is similar to shape A. A 9 cm side on B matches a 6 cm side on A. Another side on B is 21 cm. Find the matching side on A.", a: "14 cm", w: ["Scale factor A to B = 1.5", "21 ÷ 1.5"] }
-      ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "A 4 cm × 6 cm rectangle is similar to a 10 cm × x rectangle. Find x.", lines: ["10 − 4 = 6, so x = 6 + 6 = 12 cm"], a: "15 cm", w: ["Use a scale factor, not a difference: 10 ÷ 4 = 2.5", "6 × 2.5"] },
-        { q: "DE is parallel to BC, with AD = 3 cm, DB = 2 cm and DE = 6 cm. Find BC.", lines: ["Scale factor = 3 ÷ 2 = 1.5", "BC = 6 × 1.5 = 9 cm"], a: "10 cm", w: ["Compare AB with AD: AB = 5 cm, so the scale factor is 5 ÷ 3", "6 × 5 ÷ 3 = 10"] }
-      ] }
-    ],
-    ext: { qs: [
-      { q: "In triangle ABC, DE is parallel to BC with D on AB. AD = 6 cm, DE = 4 cm and BC = 10 cm. Find DB.", a: "9 cm", w: ["Scale factor 10 ÷ 4 = 2.5", "AB = 6 × 2.5 = 15 cm", "DB = 15 − 6"] },
-      { q: "Two similar cylinders have heights 6 cm and 9 cm. The small one has radius 4 cm. Find the radius of the big one.", a: "6 cm", w: ["Scale factor 1.5", "4 × 1.5"] },
-      { q: "A model car is made to a scale of 1 : 40. The model is 11 cm long. How long is the real car, in metres?", a: "4.4 m", w: ["11 × 40 = 440 cm"] }
-    ] }
-  }
-};
-
-// ---------- congruence ----------
-const base = sas(4, 3, 70, 18);
-NOTES.U790 = {
-  notes: [
-    { h: "Congruent shapes" },
-    { p: "Congruent shapes are **identical**: the same shape and the same size. One might be turned round or flipped over, but it would fit exactly on top of the other." },
-    { svg: row([[base, { title: "A" }], [turn(base, 60), { title: "B" }], [turn(base, 0, true), { title: "C" }], [sas(6, 4.5, 70, 18), { title: "D" }]], "Four triangles: B is A turned, C is A flipped, D is a bigger copy of A.", 420, 40), cap: "A, B and C are congruent: B is turned and C is flipped. D is similar to A, but bigger, so it is not congruent." },
-    { key: ["Congruent: all sides equal and all angles equal", "Similar: same angles, sides in the same ratio"] },
-    { list: ["Translations, reflections and rotations always give congruent shapes.", "An enlargement gives a similar shape. It is only congruent if the scale factor is 1."] },
-    { ex: { q: "Is a 3 cm by 5 cm rectangle congruent to a 5 cm by 3 cm rectangle?", w: ["One is the other turned through 90°", "**Yes, congruent**"] } },
-    { ex: { q: "Two triangles both have angles of 40°, 60° and 80°. Are they congruent?", w: ["Equal angles make them similar", "They could be different sizes, so **not necessarily congruent**"] } },
-    { tip: "Equal angles on their own do not prove shapes are congruent. The sides must match too." }
-  ],
-  sheet: {
-    title: "Understanding Congruence",
-    intro: "Congruent means exactly the same shape and size.",
-    toolkit: ["Congruent: same shape and same size", "Similar: same shape, maybe a different size"],
-    sections: [
-      { name: "Section A – Fluency", note: "Congruent or not congruent?", cols: true, qs: [
-        { q: "A shape and its reflection", a: "Congruent" },
-        { q: "A shape and its enlargement by scale factor 3", a: "Not congruent", w: ["Similar"] },
-        { q: "A shape and its rotation", a: "Congruent" },
-        { q: "Two circles of radius 4 cm", a: "Congruent" },
-        { q: "Squares with sides 3 cm and 4 cm", a: "Not congruent", w: ["Similar"] },
-        { q: "A shape and its translation", a: "Congruent" }
-      ] },
-      { name: "Section B – Congruent, similar or neither?", note: "Compare each shape with shape A.", svg: row([[sas(3, 2, 90, 28), { title: "A", right: [0] }], [turn(sas(3, 2, 90, 28), 90), { title: "B", right: [0] }], [sas(6, 4, 90, 28), { title: "C", right: [0] }], [turn(sas(3, 2, 90, 28), 0, true), { title: "D", right: [0] }], [sas(3, 3, 90, 28), { title: "E", right: [0] }]], "Five right-angled triangles. A has legs 3 and 2. B is A turned. C has legs 6 and 4. D is A flipped. E has legs 3 and 3.", 520, 40), table: { head: ["Shapes", "Congruent, similar or neither"], rows: [
-        { cells: ["A and B", null], ans: [null, "congruent"] },
-        { cells: ["A and C", null], ans: [null, "similar"] },
-        { cells: ["A and D", null], ans: [null, "congruent"] },
-        { cells: ["A and E", null], ans: [null, "neither"] }
-      ] } },
-      { name: "Section C – Problems", qs: [
-        { q: "Triangle ABC has AB = 5 cm, BC = 7 cm and angle B = 40°. Triangle PQR is congruent to ABC, with P matching A, Q matching B and R matching C. Write down PQ, QR and angle Q.", a: "PQ = 5 cm, QR = 7 cm, angle Q = 40°" },
-        { q: "The two triangles are congruent. Find x and y.", svg: row([[sas(6, 4, 50, 18), { sides: ["6 cm", "", "4 cm"], angs: ["50°", "", ""] }], [turn(sas(6, 4, 50, 18), 180, true), { sides: ["x", "", "4 cm"], angs: ["y", "", ""] }]], "Two congruent triangles. One has sides 6 cm and 4 cm with 50 degrees between them. The other is flipped and turned, with x for the matching side and y for the matching angle.", 380), a: "x = 6 cm, y = 50°", w: ["x matches the 6 cm side, y matches the 50° angle"] },
-        { q: "Name a quadrilateral that a diagonal always splits into two congruent triangles.", a: "Parallelogram (or rectangle, rhombus, square)" }
-      ] },
-      { name: "Section D – Working backwards", qs: [
-        { q: "Shape P is a rectangle 4 cm by 7 cm. Shape Q is congruent to P. Find the perimeter and the area of Q.", a: "22 cm and 28 cm²", w: ["Q is also 4 cm by 7 cm"] },
-        { q: "Two triangles are congruent. One has angles 35° and 85°. Write down all three angles of the other.", a: "35°, 85° and 60°", w: ["180 − 35 − 85 = 60"] }
-      ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Two triangles both have angles 30°, 60° and 90°.", lines: ["They are congruent."], a: "Not necessarily congruent", w: ["Equal angles only show they are similar. They could be different sizes"] },
-        { q: "A square has sides of 3 cm. A rhombus has sides of 3 cm.", lines: ["They are congruent."], a: "Not necessarily congruent", w: ["The rhombus's angles do not have to be 90°"] }
-      ] }
-    ],
-    ext: { qs: [
-      { q: "Describe two different ways to cut a 4 cm by 4 cm square into four congruent pieces.", a: "For example: four 2 cm squares, or four 1 cm × 4 cm strips", w: ["Cutting along both diagonals into four triangles also works"] },
-      { q: "Explain why a diagonal always splits a rectangle into two congruent triangles.", a: "The triangles have the same three sides", w: ["Opposite sides of a rectangle are equal, and the diagonal is shared"] },
-      { q: "Two triangles have the same perimeter. Must they be congruent? Explain.", a: "No", w: ["Sides 3, 4, 5 and sides 4, 4, 4 both have perimeter 12"] }
-    ] }
-  }
-};
-
 // Pairs for the congruence tests (side labels follow pts[0]→pts[1]→pts[2]→pts[0]).
 const pSSS = sss(6, 7, 5, 20), pSAS = sas(6, 8, 50, 18), pASA = asa(9, 40, 70, 17), pRHS = [[0, 0], [6 * 17, 0], [0, -8 * 17]];
 const pair = (P, o1, o2, th, mir, label) => row([[P, o1], [turn(P, th, mir), o2]], label, 400, 60);
-
-NOTES.U866 = {
-  notes: [
-    { h: "Proving triangles are congruent" },
-    { p: "You do not need to check all six measurements. Any one of these four tests is enough." },
-    { table: { head: ["Test", "What must match"], rows: [["SSS", "all three sides"], ["SAS", "two sides and the angle **between** them"], ["ASA", "two angles and a matching side"], ["RHS", "a right angle, the hypotenuse and one other side"]] } },
-    { svg: row([[pSSS, { sides: ["6", "7", "5"], title: "SSS" }], [pSAS, { sides: ["6", "", "8"], angs: ["50°", "", ""], title: "SAS" }], [pASA, { sides: ["9", "", ""], angs: ["40°", "70°", ""], title: "ASA" }], [pRHS, { sides: ["6", "10", ""], right: [0], title: "RHS" }]], "One triangle for each test, showing which measurements are given.", 460, 40), cap: "The measurements each test needs." },
-    { key: ["AAA is not a test: equal angles only make triangles similar.", "Two sides and an angle that is not between them is not a test either."] },
-    { ex: { q: "Triangle 1 has sides 5 cm, 7 cm and 9 cm. Triangle 2 has sides 9 cm, 5 cm and 7 cm. Are they congruent?", w: ["All three sides match", "**Congruent (SSS)**"] } },
-    { ex: { q: "Are these triangles congruent? Give a reason.", svg: pair(pSAS, { sides: ["6 cm", "", "8 cm"], angs: ["50°", "", ""] }, { sides: ["6 cm", "", "8 cm"], angs: ["50°", "", ""] }, 150, true, "Two triangles, each with sides 6 and 8 cm and a 50 degree angle between them."), w: ["Two sides and the angle between them match", "**Congruent (SAS)**"] } },
-    { tip: "For SAS the angle must be **between** the two sides. Write the test you used as your reason." }
-  ],
-  sheet: {
-    title: "Congruent Triangles",
-    intro: "Diagrams are not drawn accurately. Give the test as your reason.",
-    toolkit: ["SSS      SAS (angle between)      ASA      RHS", "AAA is not a test"],
-    sections: [
-      { name: "Section A – Fluency", qs: [
-        { q: "Are the triangles congruent? If they are, name the test.", svg: pair(pSSS, { sides: ["6", "7", "5"] }, { sides: ["6", "7", "5"] }, 120, false, "Two triangles with sides 5, 6 and 7."), a: "Yes, SSS" },
-        { q: "Are the triangles congruent? If they are, name the test.", svg: pair(pRHS, { sides: ["6", "10", ""], right: [0] }, { sides: ["6", "10", ""], right: [0] }, 90, true, "Two right-angled triangles, each with hypotenuse 10 and a side of 6."), a: "Yes, RHS" },
-        { q: "Are the triangles congruent? If they are, name the test.", svg: pair(pASA, { sides: ["9", "", ""], angs: ["40°", "70°", ""] }, { sides: ["9", "", ""], angs: ["40°", "70°", ""] }, 200, false, "Two triangles, each with a side of 9 and angles of 40 and 70 degrees at its ends."), a: "Yes, ASA" },
-        { q: "Are the triangles congruent? If they are, name the test.", svg: row([[asa(6, 50, 60, 17), { angs: ["50°", "60°", "70°"] }], [asa(9, 50, 60, 17), { angs: ["50°", "60°", "70°"] }]], "Two triangles with angles 50, 60 and 70 degrees, different sizes.", 400, 60), a: "Not proven", w: ["Only the angles match (AAA)"] },
-        { q: "Are the triangles congruent? If they are, name the test.", svg: pair(pSAS, { sides: ["6", "", "8"], angs: ["50°", "", ""] }, { sides: ["6", "", "8"], angs: ["50°", "", ""] }, 60, false, "Two triangles, each with sides 6 and 8 and 50 degrees between them."), a: "Yes, SAS" },
-        { q: "Are the triangles congruent? If they are, name the test.", svg: row([[pSAS, { sides: ["6", "", "8"], angs: ["50°", "", ""] }], [sas(6, 8, 70, 18), { sides: ["6", "", "8"], angs: ["70°", "", ""] }]], "Two triangles with sides 6 and 8. One has 50 degrees between them, the other 70 degrees.", 400, 60), a: "No", w: ["The angles between the sides are different"] }
-      ] },
-      { name: "Section B – Is it enough?", table: { head: ["What matches", "Enough to prove congruent? Which test?"], rows: [
-        { cells: ["Three sides", null], ans: [null, "Yes, SSS"] },
-        { cells: ["Three angles", null], ans: [null, "No"] },
-        { cells: ["Two sides and the angle between them", null], ans: [null, "Yes, SAS"] },
-        { cells: ["Two angles and a matching side", null], ans: [null, "Yes, ASA"] },
-        { cells: ["Right angle, hypotenuse and one other side", null], ans: [null, "Yes, RHS"] },
-        { cells: ["Two sides and an angle not between them", null], ans: [null, "No"] }
-      ] } },
-      { name: "Section C – Proofs", qs: [
-        { q: "AB = AC and M is the midpoint of BC. Prove that triangles ABM and ACM are congruent.", svg: (() => { const A = [90, 0], B = [0, 150], C = [180, 150], M = [90, 150]; let s = poly([A, B, C], { fill: "rgba(29,78,216,0.08)" }) + ln(...A, ...M) + ticks(...A, ...B, 1) + ticks(...A, ...C, 1) + ticks(...B, ...M, 2) + ticks(...M, ...C, 2); [[A, "A", 0, -14], [B, "B", -12, 8], [C, "C", 12, 8], [M, "M", 0, 16]].forEach(([p, n, dx, dy]) => s += t(p[0] + dx, p[1] + dy, n, { size: 15, b: true })); return svg(240, 210, `<g transform="translate(30,26)">${s}</g>`, "Isosceles triangle ABC with AB equal to AC, and M the midpoint of BC joined to A.", 220); })(), a: "Congruent by SSS", w: ["AB = AC (given)", "BM = CM (M is the midpoint)", "AM is shared"] },
-        { q: "ABCD is a parallelogram. Prove that triangles ABC and CDA are congruent.", a: "Congruent by SSS", w: ["AB = CD and BC = DA (opposite sides of a parallelogram)", "AC is shared"] },
-        { q: "Two ladders of the same length lean against a vertical wall. Their feet are the same distance from the wall. Explain why the triangles they make with the wall and the ground are congruent.", a: "Congruent by RHS", w: ["Right angle between wall and ground", "The ladders are equal hypotenuses", "The distances from the wall are equal"] }
-      ] },
-      { name: "Section D – Working backwards", qs: [
-        { q: "Triangles PQR and XYZ are congruent with P ↔ X, Q ↔ Y, R ↔ Z. PQ = 7 cm, QR = 10 cm and angle Q = 55°. Find XY, YZ and angle Y.", a: "XY = 7 cm, YZ = 10 cm, angle Y = 55°" },
-        { q: "Kite ABCD has AB = AD and CB = CD. Show that triangles ABC and ADC are congruent, and explain why angle ABC = angle ADC.", a: "Congruent by SSS, so matching angles are equal", w: ["AB = AD, CB = CD and AC is shared", "Angle ABC and angle ADC match in the congruent triangles"] }
-      ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Two triangles both have angles 50°, 60° and 70°.", lines: ["Congruent by AAA."], a: "Not proven", w: ["AAA is not a test: the triangles could be different sizes"] },
-        { q: "Each triangle has sides 5 cm and 7 cm, and a 30° angle opposite the 5 cm side.", lines: ["Congruent by SAS."], a: "Not proven", w: ["The 30° angle is not between the two sides, so SAS does not apply"] }
-      ] }
-    ],
-    ext: { qs: [
-      { q: "Prove that the diagonals of a rectangle ABCD are equal in length.", a: "AC = BD", w: ["In triangles ABC and BAD: AB is shared, BC = AD, angle B = angle A = 90°", "Congruent by SAS, so AC = BD"] },
-      { q: "Explain why RHS works, using Pythagoras' theorem.", a: "The third side is fixed, so it becomes SSS", w: ["Third side = √(hypotenuse² − side²), the same in both triangles"] },
-      { q: "Use two equilateral triangles to explain why AAA does not prove congruence.", a: "Sides 2 cm and 5 cm both have three 60° angles", w: ["Same angles, different sizes"] }
-    ] }
-  }
-};
-
 // Construction drawings: base AB, arcs or angle marks, and the finished triangle.
 function conSSS(ab, bc, ca, labs) {
   const P = sss(ab, bc, ca), [A, B, C] = P, aA = Math.atan2(C[1] - A[1], C[0] - A[0]), aB = Math.atan2(C[1] - B[1], C[0] - B[0]), rA = ca * S, rB = bc * S, w = 0.22;
@@ -301,63 +84,351 @@ function conSSS(ab, bc, ca, labs) {
   return { s, P, o: { sides: labs, names: ["A", "B", "C"], fill: "none" } };
 }
 const drawCon = (c, label) => { const all = c.P, xs = all.map(p => p[0]), ys = all.map(p => p[1]), pad = 36, x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
-  return svg(Math.max(...xs) - x0 + pad, Math.max(...ys) - y0 + pad, `<g transform="translate(${f(-x0)},${f(-y0)})">${c.s}${shape(c.P, c.o)}</g>`, label, 320); };
+  return svg(Math.max(...xs) - x0 + pad, Math.max(...ys) - y0 + pad, `<g transform="translate(${f(-x0)},${f(-y0)})">${c.s}${shape(c.P, c.o)}</g>`, label, Math.min(320, Math.max(...xs) - x0 + pad)); };
 const sssFig = (ab, bc, ca) => drawCon(conSSS(ab, bc, ca, [`${ab} cm`, `${bc} cm`, `${ca} cm`]), `Triangle ABC constructed with AB ${ab} cm, BC ${bc} cm and CA ${ca} cm, with the arcs left showing.`);
 const sasFig = (ab, ac, A) => drawCon({ s: "", P: sas(ab, ac, A), o: { sides: [`${ab} cm`, "", `${ac} cm`], angs: [`${A}°`, "", ""], names: ["A", "B", "C"], fill: "none" } }, `Triangle ABC with AB ${ab} cm, AC ${ac} cm and angle A ${A} degrees.`);
 const asaFig = (ab, A, B) => drawCon({ s: "", P: asa(ab, A, B), o: { sides: [`${ab} cm`, "", ""], angs: [`${A}°`, `${B}°`, ""], names: ["A", "B", "C"], fill: "none" } }, `Triangle ABC with AB ${ab} cm and angles of ${A} and ${B} degrees at A and B.`);
+const big = s => s.replace('class="dg"', 'class="dg big"');
 
+// ---------- shapes on squared paper (grid units, y down) ----------
+const nrm = P => { const mx = Math.min(...P.map(p => p[0])), my = Math.min(...P.map(p => p[1])); return P.map(([x, y]) => [x - mx, y - my]); };
+const gr = (w, h) => [[0, 0], [w, 0], [w, h], [0, h]];
+const rt = (w, h) => [[0, 0], [0, h], [w, h]];                       // right angle bottom left
+const r90 = P => nrm(P.map(([x, y]) => [-y, x]));                    // quarter turn
+const r180 = P => r90(r90(P)), r270 = P => r90(r90(r90(P)));
+const fx = P => nrm(P.map(([x, y]) => [-x, y]));                     // flip left-right
+const kk = (P, sx, sy = sx) => nrm(P).map(([x, y]) => [x * sx, y * sy]);
+const at = (P, x, y) => nrm(P).map(([a, b]) => [a + x, b + y]);
+const TRAP = [[0, 0], [1, 0], [2, 3], [0, 3]];                       // right trapezium
+const PARA = [[1, 0], [3, 0], [2, 2], [0, 2]];                       // parallelogram
+const LL = [[0, 0], [1, 0], [1, 2], [3, 2], [3, 3], [0, 3]];         // L shape, arms 3 and 3
+function inside(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function labelAt(P) { // the point deepest inside the shape
+  let best = cen(P), bd = -1; const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+  for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.125) for (let y = Math.min(...ys); y <= Math.max(...ys); y += 0.125) {
+    if (!inside(P, x, y)) continue;
+    let d = 1e9; for (let i = 0; i < P.length; i++) { const [ax, ay] = P[i], [bx, by] = P[(i + 1) % P.length], L2 = (bx - ax) ** 2 + (by - ay) ** 2, u = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / L2)); d = Math.min(d, Math.hypot(x - ax - u * (bx - ax), y - ay - u * (by - ay))); }
+    if (d > bd + 1e-9) { bd = d; best = [x, y]; }
+  }
+  return best;
+}
+function sqgrid(ox, oy, c, r, u) { let s = ""; for (let i = 0; i <= c; i++) s += ln(ox + i * u, oy, ox + i * u, oy + r * u, { c: "#c9d6f0", w: 1 }); for (let j = 0; j <= r; j++) s += ln(ox, oy + j * u, ox + c * u, oy + j * u, { c: "#c9d6f0", w: 1 }); return s; }
+const gshape = (P, lab, ox, oy, u) => { const Q = P.map(([x, y]) => [ox + x * u, oy + y * u]), L = labelAt(P); return poly(Q, { fill: "rgba(29,78,216,0.10)" }) + (lab ? t(ox + L[0] * u, oy + L[1] * u + 5, lab, { size: 14, b: true }) : ""); };
+// ref: [shape, label] on its own small grid (or null). items: [[shape placed with at(), label], ...] on a cols × rows grid.
+function gpick(ref, items, cols, rows, label, o = {}) {
+  const u = o.u || 19; let s = "", x2 = 0;
+  if (ref) {
+    const R = nrm(ref[0]), rw = Math.max(...R.map(p => p[0])) + 2, rh = Math.max(...R.map(p => p[1])) + 2, oy = Math.max(0, Math.round((rows - rh) / 2)) * u;
+    s += sqgrid(0, oy, rw, rh, u) + gshape(at(R, 1, 1), ref[1], 0, oy, u); x2 = rw * u + 34;
+  }
+  s += sqgrid(x2, 0, cols, rows, u); items.forEach(([P, lab]) => s += gshape(P, lab, x2, 0, u));
+  const W = x2 + cols * u + 2, H = Math.max(rows * u, ref ? (Math.max(...nrm(ref[0]).map(p => p[1])) + 2) * u : 0) + 2;
+  return svg(W, H, `<g transform="translate(1,1)">${s}</g>`, label, o.max ? Math.max(o.max, W * 1.3) : W);
+}
+
+// Right-angled triangle construction (RHS): perpendicular at A, then an arc of the hypotenuse from B.
+function conRHS(base, hyp) {
+  const h = Math.sqrt(hyp * hyp - base * base), A = [0, 0], B = [base * S, 0], C = [0, -h * S], P = [A, B, C], d = 1.6 * S, w = 0.2;
+  const arc = (O, r, a, ww = w) => `<path d="M${f(O[0] + r * Math.cos(a - ww))},${f(O[1] + r * Math.sin(a - ww))} A${f(r)},${f(r)} 0 0 1 ${f(O[0] + r * Math.cos(a + ww))},${f(O[1] + r * Math.sin(a + ww))}" fill="none" stroke="${PEN}" stroke-width="1.4"/>`;
+  let s = ln(-2.4 * S, 0, 0, 0, { w: 1.2 }) + arc(A, d, 0, 0.35) + arc(A, d, Math.PI, 0.35);
+  const top = [0, -2.6 * S], r2 = Math.hypot(d, 2.6 * S);
+  s += arc([-d, 0], r2, Math.atan2(top[1], d)) + arc([d, 0], r2, Math.atan2(top[1], -d));
+  s += ln(0, 0, 0, Math.min(C[1], top[1]) - 0.8 * S, { w: 1.2 }) + arc(B, hyp * S, Math.atan2(C[1] - B[1], C[0] - B[0]));
+  return { s, P, o: { sides: [`${base} cm`, `${hyp} cm`, ""], names: ["A", "B", "C"], right: [0], fill: "none" } };
+}
+const rhsFig = (b, hy) => drawCon(conRHS(b, hy), `A right-angled triangle with base ${b} cm and hypotenuse ${hy} cm, constructed with compasses. The arcs are left showing.`);
+const eqFig = a => drawCon(conSSS(a, a, a, [`${a} cm`, `${a} cm`, `${a} cm`]), `An equilateral triangle with sides of ${a} cm, constructed with compasses.`);
+// A sketch (not to scale) for construction questions.
+const sketch = (P, o, label) => one(P, Object.assign({ fill: "rgba(29,78,216,0.06)" }, o), label, 230);
+// Two shapes with lengths labelled (not drawn to scale). P is a polygon in px with y up.
+const two = (A, oa, B, ob, label, max = 420) => row([[A, oa], [B, ob]], label, max, 80);
+const trapz = (s) => [[0, 0], [3 * s, 0], [3 * s, 2 * s], [1.2 * s, 2 * s]];
+const kite = s => [[0, 0], [2.2 * s, -0.6 * s], [3 * s, 1.4 * s], [0.6 * s, 1.6 * s]];
+
+// =====================================================================
+NOTES.U551 = {
+  notes: [
+    { h: "What similar means" },
+    { p: "Two shapes are **similar** if one is an enlargement of the other. Every length is multiplied by the same **scale factor**, and the angles stay the same." },
+    { svg: gpick(null, [[at(gr(3, 2), 1, 1), "P"], [at(gr(6, 4), 5, 1), "A"], [at(gr(5, 4), 12, 1), "B"]], 18, 6, "Rectangle P is 3 by 2. Rectangle A is 6 by 4. Rectangle B is 5 by 4.", { max: 420 }), cap: "A is similar to P: 3 × 2 = 6 and 2 × 2 = 4. B is not: 5 ÷ 3 and 4 ÷ 2 are different." },
+    { key: ["Similar shapes: every length × the same scale factor", "The angles do not change", "A similar shape can be turned or flipped"] },
+    { steps: ["Find a side on the shape and the matching side on the other shape.", "Divide to find the scale factor.", "Check that every other pair of matching sides gives the same scale factor."] },
+    { ex: { q: "Which shape is similar to shape T?", svg: gpick([TRAP, "T"], [[at(kk(TRAP, 2), 1, 1), "A"], [at(kk(TRAP, 2, 1), 6, 1), "B"]], 11, 8, "T is a trapezium 1 then 2 squares wide and 3 tall. A is 2 then 4 wide and 6 tall. B is 2 then 4 wide and 3 tall.", { max: 330 }), w: ["A: 1 → 2, 2 → 4, 3 → 6. Every length × 2", "B: the widths × 2 but the height × 1", "**A**"] } },
+    { ex: { q: "Which triangle is similar to K? (The shapes may be turned.)", svg: gpick([rt(3, 2), "K"], [[at(r90(rt(6, 4)), 1, 1), "A"], [at(rt(6, 3), 6, 2), "B"]], 13, 8, "K is a right-angled triangle 3 wide and 2 tall. A is turned: 4 wide and 6 tall. B is 6 wide and 3 tall.", { max: 360 }), w: ["Match the long side with the long side", "A: 3 → 6 and 2 → 4, both × 2", "B: 3 → 6 is × 2 but 2 → 3 is × 1.5", "**A**"] } },
+    { ex: { q: "Which shapes are similar to shape R?", svg: gpick([PARA, "R"], [[at(fx(PARA), 1, 1), "A"], [at(kk(PARA, 2), 6, 1), "B"], [at(kk(PARA, 1, 2), 14, 1), "C"]], 18, 6, "R is a parallelogram 3 wide and 2 tall. A is R flipped. B is R doubled. C is R stretched upwards only.", { max: 420 }), w: ["A is R flipped, the same size: scale factor 1. It is similar, and also **congruent**", "B: every length × 2", "C: only the height is doubled", "**A and B**"] } },
+    { tip: "Adding the same amount to every side does not make a similar shape: a 3 by 2 rectangle and a 5 by 4 rectangle are not similar. When a shape is turned, match the long side with the long side." }
+  ],
+  sheet: {
+    title: "Understanding Similarity",
+    intro: "Check that every length is multiplied by the same scale factor.",
+    toolkit: ["Similar: every length × the same scale factor, the angles are the same", "Similar shapes can be turned or flipped"],
+    sections: [
+      { name: "Section A – Fluency", note: "The shapes are the same way round.", qs: [
+        { q: "Which rectangle is similar to rectangle P?", svg: big(gpick([gr(2, 3), "P"], [[at(gr(4, 5), 1, 1), "A"], [at(gr(4, 6), 6, 1), "B"], [at(gr(3, 4), 11, 1), "C"], [at(gr(6, 7), 15, 1), "D"], [at(gr(1, 2), 11, 6), "E"]], 22, 9, "P is 2 wide and 3 tall. A is 4 by 5, B is 4 by 6, C is 3 by 4, D is 6 by 7 and E is 1 by 2 (width by height).")), a: "B", w: ["B: 2 × 2 = 4 and 3 × 2 = 6"] },
+        { q: "Which triangle is similar to triangle T?", svg: big(gpick([rt(2, 3), "T"], [[at(rt(3, 4), 1, 1), "A"], [at(rt(6, 4), 5, 1), "B"], [at(rt(4, 5), 12, 1), "C"], [at(rt(4, 6), 17, 1), "D"], [at(rt(2, 2), 5, 6), "E"]], 22, 9, "T is a right-angled triangle 2 wide and 3 tall. A is 3 by 4, B is 6 by 4, C is 4 by 5, D is 4 by 6 and E is 2 by 2 (width by height).")), a: "D", w: ["D: 2 × 2 = 4 and 3 × 2 = 6"] }
+      ] },
+      { name: "Section B – Complete the table", note: "Rectangle P is 3 cm wide and 2 cm tall. Is each rectangle similar to P?", table: { head: ["Width", "Height", "Width ÷ 3", "Height ÷ 2", "Similar to P?"], rows: [
+        { cells: ["6 cm", "4 cm", null, null, null], ans: [null, null, "2", "2", "Yes"] },
+        { cells: ["9 cm", "5 cm", null, null, null], ans: [null, null, "3", "2.5", "No"] },
+        { cells: ["12 cm", "8 cm", null, null, null], ans: [null, null, "4", "4", "Yes"] },
+        { cells: ["15 cm", "8 cm", null, null, null], ans: [null, null, "5", "4", "No"] },
+        { cells: ["7.5 cm", "5 cm", null, null, null], ans: [null, null, "2.5", "2.5", "Yes"] },
+        { cells: ["1.5 cm", "1 cm", null, null, null], ans: [null, null, "0.5", "0.5", "Yes"] }
+      ] } },
+      { name: "Section C – Flipped and turned shapes", qs: [
+        { q: "Which shape is similar to shape T? Some shapes are flipped.", svg: big(gpick([TRAP, "T"], [[at(kk(TRAP, 1, 2), 1, 1), "A"], [at(fx(kk(TRAP, 2, 1)), 4, 1), "B"], [at(fx(kk(TRAP, 2)), 10, 1), "C"], [at(fx(kk(TRAP, 3, 2)), 15, 1), "D"]], 22, 8, "T is a trapezium 1 then 2 wide and 3 tall. A is 1 then 2 wide and 6 tall. B is flipped, 2 then 4 wide and 3 tall. C is flipped, 2 then 4 wide and 6 tall. D is flipped, 3 then 6 wide and 6 tall.")), a: "C", w: ["C is T flipped, with 1 → 2, 2 → 4 and 3 → 6: all × 2"] },
+        { q: "Which triangle is similar to triangle K? Some shapes are turned.", svg: big(gpick([rt(3, 2), "K"], [[at(r90(rt(4, 3)), 1, 1), "A"], [at(r180(rt(5, 3)), 5, 1), "B"], [at(r90(rt(6, 4)), 11, 1), "C"], [at(r270(rt(6, 2)), 16, 1), "D"], [at(r180(rt(3, 3)), 6, 5), "E"]], 19, 9, "K is a right-angled triangle 3 wide and 2 tall. A, B, C, D and E are right-angled triangles in different turned positions.")), a: "C", w: ["C is turned: its sides are 6 and 4", "3 × 2 = 6 and 2 × 2 = 4"] }
+      ] },
+      { name: "Section D – More than one", qs: [
+        { q: "Which shapes are similar to shape R? Which one is also congruent to R?", svg: big(gpick([PARA, "R"], [[at(kk(PARA, 2), 1, 1), "A"], [at(fx(PARA), 8, 1), "B"], [at(kk(PARA, 2, 1), 12, 1), "C"], [at(r90(kk(PARA, 1, 2)), 9, 4), "D"]], 19, 8, "R is a parallelogram 3 wide and 2 tall. A is 6 by 4. B is R flipped. C is 6 wide and 2 tall. D is turned, 4 wide and 3 tall.")), a: "A and B are similar. B is also congruent", w: ["A: every length × 2", "B: R flipped, scale factor 1, so it is congruent too", "C and D are stretched in one direction only"] },
+        { q: "Write down all the triangles that are similar to triangle W.", svg: big(gpick([rt(4, 2), "W"], [[at(r180(rt(8, 4)), 1, 1), "A"], [at(r90(rt(6, 3)), 10, 1), "B"], [at(fx(rt(4, 2)), 14, 1), "C"], [at(rt(4, 4), 14, 4), "D"], [at(r90(rt(6, 4)), 19, 1), "E"]], 24, 9, "W is a right-angled triangle 4 wide and 2 tall. A, B, C, D and E are right-angled triangles, some turned or flipped.")), a: "A, B and C", w: ["A: 8 and 4, scale factor 2", "B: 6 and 3, scale factor 1.5", "C: W flipped, scale factor 1 (also congruent)", "D: 4 and 4, E: 6 and 4, not similar"] }
+      ] },
+      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Rectangle P is 4 cm by 2 cm. Is a 6 cm by 4 cm rectangle similar to P?", lines: ["Yes, because I added 2 cm to both sides."], a: "No", w: ["Similar means multiply, not add", "6 ÷ 4 = 1.5 but 4 ÷ 2 = 2"] },
+        { q: "Shape B is shape A turned upside down and made 3 times as big. Are A and B similar?", lines: ["No, B is upside down, so it is a different shape."], a: "Yes, with scale factor 3", w: ["Turning or flipping does not change the shape"] }
+      ] }
+    ],
+    ext: { qs: [
+      { q: "Are all squares similar? Are all rectangles similar? Explain.", a: "All squares are similar. Rectangles are not always similar", w: ["Any square is another square × a scale factor", "A 1 by 2 and a 1 by 3 rectangle are not similar"] },
+      { q: "Rectangle A is 4 cm by 6 cm. Which of these rectangles are similar to A: 2 by 3, 6 by 8, 10 by 15, 9 by 6?", a: "2 by 3, 10 by 15 and 9 by 6", w: ["2 by 3: × 0.5. 10 by 15: × 2.5", "9 by 6 is 6 by 9 turned: × 1.5", "6 by 8: 6 ÷ 4 = 1.5 but 8 ÷ 6 ≠ 1.5"] },
+      { q: "Show that a 5 cm by 12 cm rectangle and a 7.5 cm by 18 cm rectangle are similar.", a: "Both sides × 1.5", w: ["7.5 ÷ 5 = 1.5 and 18 ÷ 12 = 1.5"] }
+    ] }
+  }
+};
+
+// Shapes for U578, drawn in proportion only roughly ("not drawn accurately").
+const nda = "Not drawn accurately.";
+const RA = (w, h, s) => rect(w, h, s);
+NOTES.U578 = {
+  notes: [
+    { h: "Scale factor" },
+    { p: "If shape B is similar to shape A, every length on B = the matching length on A × the **scale factor**." },
+    { key: ["Length on B = length on A × scale factor", "Scale factor = length on B ÷ matching length on A"] },
+    { ex: { q: "The rectangles are similar. The sides of T are 3 times as long as the sides of S. Find the height h of T.", svg: two(RA(3.5, 1, 26), { sides: ["7 cm", "2 cm", "", ""], title: "S" }, RA(3.5, 1.6, 52), { sides: ["21 cm", "h", "", ""], title: "T" }, "Rectangle S is 7 cm by 2 cm. Rectangle T is 21 cm wide with height h. " + nda, 380), w: ["h = matching side on S × scale factor", "h = 2 × 3", "**h = 6 cm**"] } },
+    { ex: { q: "Shapes A and B are similar. Find the scale factor from A to B.", svg: two(trapz(22), { sides: ["6 m", "4 m", "", ""], title: "A" }, trapz(46), { sides: ["30 m", "", "", ""], title: "B" }, "Trapezium A has a 6 m base and a 4 m side. Trapezium B has a 30 m base. " + nda, 380), w: ["6 × scale factor = 30", "scale factor = 30 ÷ 6", "**5**"] } },
+    { ex: { q: "Shapes A and B are similar. Find x on the smaller shape A.", svg: two(trapz(18), { sides: ["x", "3 cm", "", ""], title: "A" }, trapz(54), { sides: ["20 cm", "12 cm", "", ""], title: "B" }, "Trapezium A has base x and side 3 cm. Trapezium B has base 20 cm and side 12 cm. " + nda, 380), w: ["12 × scale factor = 3, so scale factor = {1/4}", "x = 20 × {1/4}", "**x = 5 cm**"] } },
+    { h: "Similar triangles" },
+    { p: "In similar triangles the matching angles are equal. The side opposite an angle matches the side opposite the same angle in the other triangle." },
+    { ex: { q: "The triangles are similar. Find x.", svg: two(asa(6, 50, 60, 20), { sides: ["6 mm", "4.9 mm", ""], angs: ["50°", "60°", "70°"] }, turn(asa(6, 50, 60, 30), 200, true), { sides: ["12 mm", "x", ""], angs: ["50°", "60°", "70°"] }, "Two similar triangles with angles 50, 60 and 70 degrees. The small one has 6 mm opposite 70 degrees and 4.9 mm opposite 50 degrees. The big one has 12 mm opposite 70 degrees and x opposite 50 degrees.", 440), w: ["6 mm and 12 mm are both opposite 70°", "6 × scale factor = 12, so scale factor = 2", "x = 4.9 × 2 = **9.8 mm**"] } },
+    { h: "A triangle inside a triangle" },
+    { ex: { q: "DE is parallel to BC. AD = 4 cm, AB = 12 cm and DE = 3 cm. Find BC.", svg: nested(4, 12, { AD: "4 cm", DE: "3 cm", BC: "x" }, "Triangle ABC with D on AB and E on AC. DE is parallel to BC."), w: ["Triangles ADE and ABC are similar", "4 × scale factor = 12, so scale factor = 3", "BC = 3 × 3 = **9 cm**"] } },
+    { tip: "Always divide new ÷ old. For a triangle inside a triangle, use the whole side AB, not just DB." }
+  ],
+  sheet: {
+    title: "Missing Sides in Similar Shapes",
+    intro: "Find the scale factor first. Diagrams are not drawn accurately.",
+    toolkit: ["Length on B = length on A × scale factor", "Scale factor = length on B ÷ matching length on A"],
+    sections: [
+      { name: "Section A – Fluency", qs: [
+        { q: "The rectangles are similar. The sides of T are 4 times as long as the sides of S. Find h.", svg: two(RA(3, 1, 26), { sides: ["5 cm", "2 cm", "", ""], title: "S" }, RA(3, 1.4, 56), { sides: ["20 cm", "h", "", ""], title: "T" }, "Rectangle S is 5 cm by 2 cm. Rectangle T is 20 cm by h. " + nda, 380), a: "8 cm", w: ["2 × 4"] },
+        { q: "Shape B is an enlargement of shape A with scale factor 6. A side on A is 2.5 cm. How long is the matching side on B?", a: "15 cm", w: ["2.5 × 6"] },
+        { q: "Shapes A and B are similar. Find the scale factor from A to B.", svg: two(trapz(22), { sides: ["3 m", "4 m", "", ""], title: "A" }, trapz(50), { sides: ["21 m", "28 m", "", ""], title: "B" }, "Trapezium A has a 3 m base and a 4 m side. Trapezium B has a 21 m base and a 28 m side. " + nda, 380), a: "7", w: ["4 × scale factor = 28"] },
+        { q: "Shapes A and B are similar. Find the scale factor from A to B.", svg: two(kite(40), { sides: ["30 cm", "", "", ""], title: "A" }, kite(10), { sides: ["6 cm", "", "", ""], title: "B" }, "Shape A has a side of 30 cm. The smaller shape B has the matching side of 6 cm. " + nda, 330), a: "{1/5} (or 0.2)", w: ["30 × scale factor = 6"] }
+      ] },
+      { name: "Section B – Complete the table", note: "Shapes A and B are similar.", table: { head: ["Side on A", "Matching side on B", "Scale factor A → B", "Another side on A", "Matching side on B"], rows: [
+        { cells: ["3 cm", "12 cm", null, "5 cm", null], ans: [null, null, "4", null, "20 cm"] },
+        { cells: ["4 cm", "10 cm", null, "6 cm", null], ans: [null, null, "2.5", null, "15 cm"] },
+        { cells: ["10 cm", "5 cm", null, "7 cm", null], ans: [null, null, "{1/2}", null, "3.5 cm"] },
+        { cells: ["6 cm", null, "3", "4 cm", null], ans: [null, "18 cm", null, null, "12 cm"] },
+        { cells: [null, "24 cm", "3", null, "15 cm"], ans: ["8 cm", null, null, "5 cm", null] }
+      ] } },
+      { name: "Section C – Larger and smaller shapes", qs: [
+        { q: "Shapes A and B are similar. Find x.", svg: two(trapz(20), { sides: ["6 cm", "4 cm", "", ""], title: "A" }, trapz(52), { sides: ["21 cm", "x", "", ""], title: "B" }, "Trapezium A has base 6 cm and side 4 cm. Trapezium B has base 21 cm and side x. " + nda, 380), a: "14 cm", w: ["6 × scale factor = 21, so scale factor = 3.5", "x = 4 × 3.5"] },
+        { q: "Shapes A and B are similar. Find x.", svg: two(kite(18), { sides: ["", "", "x", "3 cm"], title: "A" }, kite(54), { sides: ["", "", "48 cm", "18 cm"], title: "B" }, "Shape A has sides x and 3 cm. The bigger shape B has the matching sides 48 cm and 18 cm. " + nda, 380), a: "8 cm", w: ["18 × scale factor = 3, so scale factor = {1/6}", "x = 48 × {1/6}"] }
+      ] },
+      { name: "Section D – Similar triangles", qs: [
+        { q: "The triangles are similar. Find x.", svg: two(asa(10, 55, 45, 12), { sides: ["10 mm", "8.3 mm", ""], angs: ["55°", "45°", "80°"] }, turn(asa(10, 55, 45, 18), 150, true), { sides: ["15 mm", "x", ""], angs: ["55°", "45°", "80°"] }, "Two similar triangles with angles 55, 45 and 80 degrees. The small one has 10 mm opposite 80 degrees and 8.3 mm opposite 55 degrees. The big one has 15 mm opposite 80 degrees and x opposite 55 degrees.", 440), a: "12.45 mm", w: ["10 mm and 15 mm are both opposite 80°: scale factor 1.5", "x = 8.3 × 1.5"] },
+        { q: "DE is parallel to BC. AD = 6 cm, AB = 15 cm and DE = 4 cm. Find BC.", svg: nested(6, 15, { AD: "6 cm", DE: "4 cm", BC: "x" }, "Triangle ABC with D on AB and E on AC. DE is parallel to BC."), a: "10 cm", w: ["15 ÷ 6 = 2.5", "4 × 2.5"] },
+        { q: "DE is parallel to BC. AE = 3 cm, EC = 6 cm and BC = 12 cm. Find DE.", svg: nested(3, 9, { AE: "3 cm", EC: "6 cm", BC: "12 cm", DE: "x" }, "Triangle ABC with D on AB and E on AC. DE is parallel to BC."), a: "4 cm", w: ["AC = 3 + 6 = 9", "Scale factor from ABC to ADE = 3 ÷ 9 = {1/3}", "12 × {1/3}"] }
+      ] },
+      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Rectangle A is 4 cm by 6 cm. In similar rectangle B the 4 cm side is now 10 cm. Find the other side of B.", lines: ["10 − 4 = 6, so the other side is 6 + 6 = 12 cm."], a: "15 cm", w: ["Multiply, do not add: scale factor = 10 ÷ 4 = 2.5", "6 × 2.5 = 15"] },
+        { q: "DE is parallel to BC. AD = 5 cm, DB = 10 cm and DE = 4 cm. Find BC.", lines: ["Scale factor = 10 ÷ 5 = 2, so BC = 4 × 2 = 8 cm."], a: "12 cm", w: ["Use the whole side: AB = 5 + 10 = 15", "Scale factor = 15 ÷ 5 = 3, so BC = 4 × 3"] }
+      ] }
+    ],
+    ext: { qs: [
+      { q: "AB is parallel to DE. The lines AE and BD cross at C. AC = 4 cm, CE = 10 cm and AB = 3 cm. Find DE.", a: "7.5 cm", w: ["Triangles ABC and EDC are similar", "Scale factor = 10 ÷ 4 = 2.5", "3 × 2.5"] },
+      { q: "A photo 10 cm by 15 cm is enlarged so that the short side is 25 cm. How long is the long side?", a: "37.5 cm", w: ["Scale factor = 2.5", "15 × 2.5"] },
+      { q: "Show that a triangle with sides 3, 4 and 5 cm is similar to a triangle with sides 7.5, 10 and 12.5 cm.", a: "Every side × 2.5", w: ["7.5 ÷ 3 = 10 ÷ 4 = 12.5 ÷ 5 = 2.5"] }
+    ] }
+  }
+};
+
+// =====================================================================
+const cABC = asa(7, 40, 75, 20);
+const xy1 = sss(7, 4, 6, 20);
+NOTES.U790 = {
+  notes: [
+    { h: "What congruent means" },
+    { p: "Two shapes are **congruent** if they are exactly the same shape and size. One may be turned or flipped." },
+    { svg: gpick([LL, "L"], [[at(r90(LL), 1, 1), "A"], [at(fx(LL), 6, 1), "B"], [at(kk(LL, 2), 11, 1), "C"]], 18, 8, "Shape L is an L shape 3 squares by 3 squares. A is L turned. B is L flipped. C is L doubled.", { max: 420 }), cap: "A and B are congruent to L: A is turned and B is flipped. C is the same shape but bigger, so it is similar, not congruent." },
+    { key: ["Congruent: same shape and same size", "Congruent shapes can be turned or flipped"] },
+    { steps: ["Count the length of each side on the grid.", "Turn or flip the shape in your head so the sides line up.", "Every side must match exactly."] },
+    { ex: { q: "Which rectangle is congruent to R?", svg: gpick([gr(3, 2), "R"], [[at(gr(3, 3), 1, 1), "A"], [at(gr(3, 2), 5, 1), "B"], [at(gr(6, 4), 9, 1), "C"]], 16, 6, "R is 3 by 2. A is 3 by 3. B is 3 by 2. C is 6 by 4.", { max: 380 }), w: ["A is too tall. C is too big", "**B**: 3 by 2, the same as R"] } },
+    { h: "Matching sides and angles" },
+    { p: "In congruent shapes, matching sides are equal and matching angles are equal. Use the parts you know to match them up." },
+    { ex: { q: "The triangles are congruent. Work out x and y.", svg: two(xy1, { sides: ["7 cm", "4 cm", "6 cm"], angs: ["35°", "59°", "86°"] }, turn(xy1, 200, true), { sides: ["x", "4 cm", ""], angs: ["35°", "y", ""] }, "Triangle with sides 7, 4 and 6 cm and angles 35, 59 and 86 degrees. A congruent triangle, flipped, shows 4 cm, 35 degrees, side x and angle y.", 420), w: ["x is the side between the 35° angle and y, like the 7 cm side", "**x = 7 cm**", "y is at the other end of the 7 cm side, opposite 6 cm", "**y = 59°**"] } },
+    { tip: "Congruent shapes must be the same size. A bigger copy is similar, not congruent. A flipped or turned copy is still congruent." }
+  ],
+  sheet: {
+    title: "Understanding Congruence",
+    intro: "Congruent shapes are the same shape and the same size.",
+    toolkit: ["Congruent: same shape, same size", "Congruent shapes can be turned or flipped"],
+    sections: [
+      { name: "Section A – Fluency", note: "The shapes are the same way round.", qs: [
+        { q: "Which rectangle is congruent to rectangle R?", svg: big(gpick([gr(4, 2), "R"], [[at(gr(5, 2), 1, 1), "A"], [at(gr(4, 3), 7, 1), "B"], [at(gr(4, 2), 12, 1), "C"], [at(gr(3, 2), 1, 5), "D"], [at(gr(8, 4), 12, 4), "E"]], 21, 9, "R is 4 by 2. A is 5 by 2, B is 4 by 3, C is 4 by 2, D is 3 by 2 and E is 8 by 4 (width by height).")), a: "C" },
+        { q: "Which triangle is congruent to triangle T?", svg: big(gpick([rt(2, 3), "T"], [[at(rt(1, 3), 1, 1), "A"], [at(rt(2, 4), 3, 1), "B"], [at(rt(4, 6), 6, 1), "C"], [at(rt(2, 3), 11, 1), "D"], [at(rt(3, 3), 14, 1), "E"]], 18, 8, "T is a right-angled triangle 2 wide and 3 tall. A is 1 by 3, B is 2 by 4, C is 4 by 6, D is 2 by 3 and E is 3 by 3.")), a: "D" }
+      ] },
+      { name: "Section B – Matching parts", note: "Triangle ABC is congruent to triangle PQR. A matches P, B matches Q and C matches R.", svg: two(cABC, { sides: ["7 cm", "5 cm", "7.5 cm"], angs: ["40°", "75°", ""], names: ["A", "B", "C"] }, turn(cABC, 150, true), { names: ["P", "Q", "R"] }, "Triangle ABC with AB 7 cm, BC 5 cm, CA 7.5 cm, angle A 40 degrees and angle B 75 degrees. Triangle PQR is the same triangle turned over.", 440), table: { head: ["In triangle ABC", "Matching part in PQR", "Size"], rows: [
+        { cells: ["Side AB", null, null], ans: [null, "Side PQ", "7 cm"] },
+        { cells: ["Side BC", null, null], ans: [null, "Side QR", "5 cm"] },
+        { cells: ["Side CA", null, null], ans: [null, "Side RP", "7.5 cm"] },
+        { cells: ["Angle A", null, null], ans: [null, "Angle P", "40°"] },
+        { cells: ["Angle C", null, null], ans: [null, "Angle R", "65°"] }
+      ] } },
+      { name: "Section C – Flipped and turned shapes", qs: [
+        { q: "Which shape is congruent to shape P? Some shapes are flipped.", svg: big(gpick([PARA, "P"], [[at(kk(PARA, 2, 1), 1, 1), "A"], [at(fx(PARA), 8, 1), "B"], [at([[2, 0], [4, 0], [2, 2], [0, 2]], 12, 1), "C"], [at(kk(PARA, 1, 1.5), 4, 4), "D"]], 17, 8, "P is a parallelogram 3 wide and 2 tall. A is 6 wide and 2 tall. B is P flipped. C is a parallelogram 4 wide and 2 tall. D is 3 wide and 3 tall.")), a: "B", w: ["B is P flipped: the same size"] },
+        { q: "Which shape is congruent to shape L? Some shapes are turned.", svg: big(gpick([LL, "L"], [[at(r90([[0, 0], [1, 0], [1, 2], [4, 2], [4, 3], [0, 3]]), 1, 1), "A"], [at(r180([[0, 0], [2, 0], [2, 2], [3, 2], [3, 3], [0, 3]]), 5, 1), "B"], [at(kk(LL, 2), 9, 1), "C"], [at(r270(LL), 16, 1), "D"], [at(r90([[0, 0], [1, 0], [1, 3], [3, 3], [3, 4], [0, 4]]), 16, 5), "E"]], 21, 9, "L is an L shape 3 by 3 with arms 1 square thick. A, B, C, D and E are L shapes in different positions and sizes.")), a: "D", w: ["D is L turned a quarter turn: every side matches"] }
+      ] },
+      { name: "Section D – More than one", qs: [
+        { q: "Which two shapes are congruent?", svg: big(gpick(null, [[at([[0, 0], [1, 0], [1, 2], [4, 2], [4, 3], [0, 3]], 1, 1), "A"], [at(r90([[0, 0], [2, 0], [2, 2], [3, 2], [3, 3], [0, 3]]), 6, 1), "B"], [at(fx(r90(LL)), 10, 1), "C"], [at([[0, 0], [1, 0], [1, 3], [2, 3], [2, 4], [0, 4]], 14, 1), "D"], [at([[0, 0], [3, 0], [3, 1], [2, 1], [2, 3], [1, 3], [1, 1], [0, 1]], 1, 5), "E"], [at(r180(LL), 6, 5), "F"]], 17, 9, "Six shapes A to F on a grid: L shapes of different sizes and a T shape.")), a: "C and F", w: ["C and F are both the 3 by 3 L shape with arms 1 square thick, flipped or turned"] },
+        { q: "The triangles are congruent. Work out x and y.", svg: two(sss(8, 6, 5, 18), { sides: ["8 cm", "6 cm", "5 cm"], angs: ["48°", "39°", "93°"] }, turn(sss(8, 6, 5, 18), 120), { sides: ["", "x", "5 cm"], angs: ["y", "39°", ""] }, "Triangle with sides 8, 6 and 5 cm and angles 48, 39 and 93 degrees. A congruent triangle, turned, shows 5 cm, 39 degrees, side x and angle y.", 420), a: "x = 6 cm, y = 48°", w: ["The 39° angle is between the 8 cm and 6 cm sides", "x is opposite the 48° angle, like the 6 cm side", "y is between the 8 cm and 5 cm sides: 48°"] }
+      ] },
+      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Are shapes A and B congruent?", svg: gpick(null, [[at(TRAP, 1, 1), "A"], [at(r180(TRAP), 5, 1), "B"]], 9, 5, "Shape A is a trapezium. Shape B is A turned upside down.", { max: 220 }), lines: ["No, because B is upside down."], a: "Yes", w: ["Turning a shape does not change its size or shape"] },
+        { q: "Are a 2 cm by 3 cm rectangle and a 4 cm by 6 cm rectangle congruent?", lines: ["Yes, they are the same shape."], a: "No: they are similar, not congruent", w: ["Congruent shapes must also be the same size"] }
+      ] }
+    ],
+    ext: { qs: [
+      { q: "How many rectangles with whole-number sides and an area of 12 cm² are there, if congruent rectangles count as the same?", a: "3", w: ["1 by 12, 2 by 6 and 3 by 4", "4 by 3 is 3 by 4 turned, so it is congruent"] },
+      { q: "Triangles ABC and DEF are congruent, with A matching D, B matching E and C matching F. Angle A = 50° and angle E = 70°. Find angle F.", a: "60°", w: ["Angle B = angle E = 70°", "Angle C = 180 − 50 − 70 = 60°, and F matches C"] },
+      { q: "Two triangles have the same perimeter. Must they be congruent? Explain.", a: "No", w: ["Sides 3, 4, 5 and sides 4, 4, 4 both have perimeter 12 cm"] }
+    ] }
+  }
+};
+
+// =====================================================================
+const ssa = (() => { const c = 50 / R2D, b = (30 * Math.cos(c) + Math.sqrt((30 * Math.cos(c)) ** 2 - 4 * 81)) / 2; return sas(15, b, 50, 11); })(); // 15, 12 with 50° not between
+const box4 = (parts, label) => { // four labelled triangles in a 2 × 2 layout
+  const cells = parts.map(([P, o]) => row([[P, o]], "", 200)), inner = cells.map(c => c.replace(/^<svg[^>]*>|<\/svg>$/g, ""));
+  const dims = cells.map(c => { const m = c.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); return m ? [+m[1], +m[2]] : [200, 160]; });
+  const W = 250, H = Math.max(...dims.map(d => d[1])) + 30;
+  let s = "";
+  parts.forEach((_, i) => { const x = (i % 2) * (W + 12), y = Math.floor(i / 2) * (H + 12), [w, h] = dims[i];
+    s += `<rect x="${x + 1}" y="${y + 1}" width="${W}" height="${H}" fill="none" stroke="#000" stroke-width="1"/>` + t(x + 14, y + 20, "ABCD"[i], { size: 15, b: true }) + `<g transform="translate(${f(x + (W - w) / 2)},${f(y + 24 + (H - 30 - h) / 2)})">${inner[i]}</g>`; });
+  return big(svg(2 * W + 14, 2 * H + 14, s, label, 520));
+};
+NOTES.U866 = {
+  notes: [
+    { h: "Proving triangles are congruent" },
+    { p: "You do not need all six measurements. Any one of these four conditions is enough." },
+    { table: { head: ["Condition", "What must match"], rows: [["SSS (Side Side Side)", "all three sides"], ["SAS (Side Angle Side)", "two sides and the angle **between** them"], ["ASA (Angle Side Angle)", "two angles and the side between them"], ["RHS (Right angle Hypotenuse Side)", "a right angle, the hypotenuse and one other side"]] } },
+    { svg: row([[pSSS, { sides: ["6", "7", "5"], title: "SSS" }], [pSAS, { sides: ["6", "", "8"], angs: ["50°", "", ""], title: "SAS" }], [pASA, { sides: ["9", "", ""], angs: ["40°", "70°", ""], title: "ASA" }], [pRHS, { sides: ["6", "10", ""], right: [0], title: "RHS" }]], "One triangle for each condition, showing which measurements are given.", 600, 40), cap: "The measurements each condition needs." },
+    { ex: { q: "Write down the condition that proves these triangles are congruent.", svg: pair(pSAS, { sides: ["6 cm", "", "8 cm"], angs: ["50°", "", ""] }, { sides: ["6 cm", "", "8 cm"], angs: ["50°", "", ""] }, 150, true, "Two triangles, each with sides 6 and 8 cm and a 50 degree angle between them."), w: ["Two sides match, and the angle between them", "**SAS**"] } },
+    { h: "Congruent, not congruent or impossible to tell?" },
+    { key: ["Matching angles only (AAA): impossible to tell. The triangles could be different sizes", "A matching condition: congruent", "A side or angle that is different: not congruent"] },
+    { ex: { q: "Triangle 1 has angles 45° and 70° with 8 cm between them. Triangle 2 has angles 45° and 70° with 6 cm between them. Congruent, not congruent or impossible to tell?", w: ["The side between the angles is different", "**Not congruent**"] } },
+    { ex: { q: "Both triangles have angles of 40°, 60° and 80°. Congruent, not congruent or impossible to tell?", w: ["We only know the angles, not the sides", "**Impossible to tell**"] } },
+    { h: "Work out the missing angle first" },
+    { ex: { q: "Triangle 1 has a 9 cm side with angles 58° and 47° at its ends. Triangle 2 has a 9 cm side with 47° at one end, and 75° at the opposite corner. Are they congruent?", w: ["Angles in a triangle sum to 180°", "Triangle 2: 180 − 47 − 75 = 58°, so the angles at the ends of 9 cm are 47° and 58°", "**Congruent (ASA)**"] } },
+    { tip: "SAS needs the angle **between** the two sides. Two sides and a different angle is not enough." }
+  ],
+  sheet: {
+    title: "Congruent Triangles",
+    intro: "Give the condition: SSS, SAS, ASA or RHS.",
+    toolkit: ["SSS: three sides", "SAS: two sides and the angle between", "ASA: two angles and the side between", "RHS: right angle, hypotenuse and a side"],
+    sections: [
+      { name: "Section A – Fluency", note: "Write down the condition that proves each pair of triangles is congruent.", qs: [
+        { q: "Pair 1", svg: pair(sss(8, 6, 5, 16), { sides: ["8 cm", "6 cm", "5 cm"] }, { sides: ["8 cm", "6 cm", "5 cm"] }, 140, true, "Two triangles, each with sides 8, 6 and 5 cm."), a: "SSS" },
+        { q: "Pair 2", svg: pair(sas(7, 5, 48, 18), { sides: ["7 cm", "", "5 cm"], angs: ["48°", "", ""] }, { sides: ["7 cm", "", "5 cm"], angs: ["48°", "", ""] }, 200, false, "Two triangles, each with sides 7 and 5 cm and a 48 degree angle between them."), a: "SAS" },
+        { q: "Pair 3", svg: pair(asa(7, 45, 65, 17), { sides: ["7 cm", "", ""], angs: ["45°", "65°", ""] }, { sides: ["7 cm", "", ""], angs: ["45°", "65°", ""] }, 160, true, "Two triangles, each with a 7 cm side and angles of 45 and 65 degrees at its ends."), a: "ASA" },
+        { q: "Pair 4", svg: pair([[0, 0], [5 * 13, 0], [0, -12 * 13]], { sides: ["5 cm", "13 cm", ""], right: [0] }, { sides: ["5 cm", "13 cm", ""], right: [0] }, 200, true, "Two right-angled triangles, each with a 13 cm hypotenuse and a 5 cm side."), a: "RHS" },
+        { q: "Pair 5", svg: pair(sas(9, 6, 110, 13), { sides: ["9 cm", "", "6 cm"], angs: ["110°", "", ""] }, { sides: ["9 cm", "", "6 cm"], angs: ["110°", "", ""] }, 170, true, "Two triangles, each with sides 9 and 6 cm and a 110 degree angle between them."), a: "SAS" },
+        { q: "Pair 6", svg: pair(asa(6, 30, 100, 18), { sides: ["6 cm", "", ""], angs: ["30°", "100°", ""] }, { sides: ["6 cm", "", ""], angs: ["30°", "100°", ""] }, 200, false, "Two triangles, each with a 6 cm side and angles of 30 and 100 degrees at its ends."), a: "ASA" }
+      ] },
+      { name: "Section B – Complete the table", note: "Write congruent (with the condition), not congruent or impossible to tell.", table: { head: ["Triangle 1", "Triangle 2", "Answer"], rows: [
+        { cells: ["40°, 60°, 80°", "40°, 60°, 80°", null], ans: [null, null, "Impossible to tell"] },
+        { cells: ["5 cm, 7 cm, 50° between", "5 cm, 7 cm, 50° between", null], ans: [null, null, "Congruent (SAS)"] },
+        { cells: ["5 cm, 7 cm, 50° between", "5 cm, 7 cm, 60° between", null], ans: [null, null, "Not congruent"] },
+        { cells: ["4, 6 and 9 cm", "9, 4 and 6 cm", null], ans: [null, null, "Congruent (SSS)"] },
+        { cells: ["30°, 70°, 8 cm between", "30°, 70°, 8 cm between", null], ans: [null, null, "Congruent (ASA)"] },
+        { cells: ["90°, hyp. 10 cm, 6 cm", "90°, hyp. 12 cm, 6 cm", null], ans: [null, null, "Not congruent"] }
+      ] } },
+      { name: "Section C – Congruent, not congruent or impossible to tell?", qs: [
+        { q: "Look at the angles.", svg: two(asa(6, 50, 60, 16), { angs: ["50°", "60°", "70°"] }, turn(asa(9, 50, 60, 16), 160), { angs: ["50°", "60°", "70°"] }, "Two triangles of different sizes. Both have angles 50, 60 and 70 degrees. No sides are given.", 420), a: "Impossible to tell", w: ["Only the angles are given"] },
+        { q: "Look at the side between the angles.", svg: two(asa(8, 45, 70, 16), { sides: ["8 cm", "", ""], angs: ["45°", "70°", ""] }, turn(asa(6, 45, 70, 16), 200, true), { sides: ["6 cm", "", ""], angs: ["45°", "70°", ""] }, "Triangle 1 has angles 45 and 70 degrees with 8 cm between them. Triangle 2 has angles 45 and 70 degrees with 6 cm between them.", 420), a: "Not congruent", w: ["The side between the angles is different"] },
+        { q: "Look at the sides and the angle between them.", svg: two(sas(10, 12, 68, 13), { sides: ["10 cm", "", "12 cm"], angs: ["68°", "", ""] }, turn(sas(10, 12, 68, 13), 120), { sides: ["10 cm", "", "12 cm"], angs: ["68°", "", ""] }, "Two triangles, each with sides 10 and 12 cm and a 68 degree angle between them.", 420), a: "Congruent (SAS)" }
+      ] },
+      { name: "Section D – Find the congruent pair", qs: [
+        { q: "Which two triangles can you be certain are congruent?", svg: box4([[sas(15, 12, 50, 11), { sides: ["15 cm", "", "12 cm"], angs: ["50°", "", ""] }], [turn(ssa, 30, true), { sides: ["15 cm", "12 cm", ""], angs: ["50°", "", ""] }], [sas(15, 12, 60, 11), { sides: ["15 cm", "", "12 cm"], angs: ["60°", "", ""] }], [turn(sas(12, 15, 50, 11), 140, true), { sides: ["12 cm", "", "15 cm"], angs: ["50°", "", ""] }]], "Four triangles A to D. Each has sides of 15 cm and 12 cm and one angle marked."), a: "A and D", w: ["A and D: 15 cm and 12 cm with 50° between them (SAS)", "B: the 50° angle is not between the sides", "C: the angle between is 60°"] },
+        { q: "Which two triangles are congruent? Work out the missing angles first.", svg: box4([[asa(9, 58, 47, 17), { sides: ["9 cm", "", ""], angs: ["58°", "47°", ""] }], [turn(asa(9, 47, 58, 17), 150, true), { sides: ["9 cm", "", ""], angs: ["47°", "", "75°"] }], [asa(9, 58, 75, 17), { sides: ["9 cm", "", ""], angs: ["58°", "75°", ""] }], [turn(asa(9, 47, 75, 17), 210), { sides: ["9 cm", "", ""], angs: ["47°", "", "58°"] }]], "Four triangles A to D, each with a 9 cm side and two angles marked."), a: "A and B", w: ["B: 180 − 47 − 75 = 58°, so 47° and 58° are at the ends of 9 cm, like A (ASA)", "C has 58° and 75° at the ends", "D: 180 − 47 − 58 = 75°, so it has 47° and 75° at the ends"] }
+      ] },
+      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Both triangles have angles of 35°, 65° and 80°. Are they congruent?", lines: ["Yes, they are congruent by AAA."], a: "Impossible to tell", w: ["Matching angles only show the triangles are similar", "AAA is not a condition for congruence"] },
+        { q: "Triangle 1 has sides 6 cm and 9 cm with a 40° angle between them. Triangle 2 has sides 6 cm and 9 cm with a 40° angle that is not between them. Are they congruent?", lines: ["Yes, by SAS."], a: "SAS does not apply", w: ["In triangle 2 the 40° angle is not between the two sides"] }
+      ] }
+    ],
+    ext: { qs: [
+      { q: "Prove that the diagonals of a rectangle ABCD are equal in length.", a: "AC = BD", w: ["In triangles ABC and BAD: AB is shared, BC = AD, angle B = angle A = 90°", "Congruent by SAS, so AC = BD"] },
+      { q: "Explain why RHS works, using Pythagoras' theorem.", a: "The third side is fixed, so it becomes SSS", w: ["Third side = √(hypotenuse² − side²), the same in both triangles"] },
+      { q: "Triangle 1 has angles 50° and 60° with 8 cm between them. Triangle 2 has angles 50° and 70° with 8 cm between them. Are they congruent? Explain.", a: "Not congruent", w: ["Both have angles 50°, 60° and 70°", "In triangle 1 the 8 cm side is opposite 70°. In triangle 2 it is opposite 60°"] }
+    ] }
+  }
+};
+
+// =====================================================================
+const bigBox = (h = 300) => big(box(640, h));
 NOTES.U187 = {
   notes: [
-    { h: "Three sides (SSS)" },
-    { svg: sssFig(11, 8, 6), cap: "Sides 11 cm, 8 cm and 6 cm. The arcs cross at C." },
-    { steps: ["Draw the longest side with a ruler and label its ends A and B.", "Set your compasses to the second length. Draw an arc from A.", "Set your compasses to the third length. Draw an arc from B.", "Join A and B to the point where the arcs cross."] },
-    { h: "Two sides and the angle between (SAS)" },
-    { svg: sasFig(7, 5, 50), cap: "AB = 7 cm, angle A = 50°, AC = 5 cm." },
-    { steps: ["Draw one side with a ruler.", "Put the protractor on one end and mark the angle.", "Draw a line through the mark and measure the second side along it.", "Join the two ends."] },
     { h: "Two angles and the side between (ASA)" },
     { svg: asaFig(8, 40, 65), cap: "AB = 8 cm with angles of 40° at A and 65° at B." },
-    { steps: ["Draw the side with a ruler.", "Measure one angle at each end with a protractor.", "Draw long lines through both marks. Where they cross is the third corner."] },
-    { key: ["Ruler for lengths, protractor for angles, compasses for a third side", "Never rub out construction arcs"] },
-    { tip: "Use a sharp pencil. Accurate drawings are checked to within 1 mm and 1°. If the arcs do not meet, check the three lengths can make a triangle." }
+    { steps: ["Draw the side with a ruler. Label its ends.", "Use a protractor to mark one angle at each end.", "Draw long lines through both marks. Where they cross is the third corner."] },
+    { h: "Two sides and the angle between (SAS)" },
+    { svg: sasFig(7, 5, 50), cap: "AB = 7 cm, AC = 5 cm and angle BAC = 50°." },
+    { steps: ["Draw AB with a ruler.", "Put the protractor at A and mark the angle.", "Draw a line through the mark and measure AC along it.", "Join C to B."] },
+    { h: "Three sides (SSS)" },
+    { svg: sssFig(11, 8, 6), cap: "Sides 11 cm, 8 cm and 6 cm. The arcs cross at C." },
+    { steps: ["Draw the longest side with a ruler.", "Open your compasses to the second length and draw an arc from A.", "Open your compasses to the third length and draw an arc from B.", "Join A and B to the point where the arcs cross."] },
+    { h: "Equilateral triangles" },
+    { svg: eqFig(5), cap: "All three sides 5 cm. Keep the compasses at 5 cm the whole time." },
+    { h: "Right angle, hypotenuse and side (RHS)" },
+    { svg: rhsFig(5, 8), cap: "Base AB = 5 cm and hypotenuse BC = 8 cm." },
+    { steps: ["Draw the base AB and extend the line past A.", "Construct a perpendicular at A: arcs the same distance either side of A, then two arcs above that cross. Draw the line up through A.", "Open your compasses to the hypotenuse and draw an arc from B. It crosses the perpendicular at C.", "Join B to C."] },
+    { tip: "Never rub out construction arcs. Accurate drawings are checked to within 1 mm and 1°. For SAS, the angle must be between the two sides you are given." }
   ],
   sheet: {
     title: "Constructing Triangles",
     intro: "You need a ruler, a protractor, compasses and a sharp pencil. Leave all construction lines.",
-    toolkit: ["SSS: ruler and compasses", "SAS and ASA: ruler and protractor"],
+    toolkit: ["ASA and SAS: ruler and protractor", "SSS, equilateral and RHS: ruler and compasses"],
     sections: [
-      { name: "Section A – Fluency", note: "Can these three lengths make a triangle? Write yes or no.", cols: true, qs: [
-        { q: "3 cm, 4 cm, 5 cm", a: "Yes" },
-        { q: "2 cm, 3 cm, 6 cm", a: "No", w: ["2 + 3 is less than 6"] },
-        { q: "5 cm, 5 cm, 5 cm", a: "Yes" },
-        { q: "4 cm, 4 cm, 9 cm", a: "No", w: ["4 + 4 is less than 9"] },
-        { q: "6 cm, 7 cm, 12 cm", a: "Yes", w: ["6 + 7 = 13, more than 12"] },
-        { q: "1 cm, 2 cm, 3 cm", a: "No", w: ["1 + 2 = 3: the triangle would be flat"] }
+      { name: "Section A – From a sketch (ASA)", note: "Use a ruler and a protractor to make an accurate drawing of each triangle. Sketches are not drawn accurately.", qs: [
+        { q: "Draw the triangle. Then measure the other two sides.", svg: sketch(asa(8, 45, 60, 16), { sides: ["8 cm", "", ""], angs: ["45°", "60°", ""] }, "A sketch of a triangle with an 8 cm base and angles of 45 and 60 degrees at its ends.") + bigBox(260), a: "About 7.2 cm and 5.9 cm", w: ["The side next to 45° is about 7.2 cm", "The side next to 60° is about 5.9 cm"], asvg: asaFig(8, 45, 60) },
+        { q: "Draw the triangle. Then measure the other two sides.", svg: sketch(asa(9, 35, 70, 16), { sides: ["9 cm", "", ""], angs: ["35°", "70°", ""] }, "A sketch of a triangle with a 9 cm base and angles of 35 and 70 degrees at its ends.") + bigBox(260), a: "About 8.8 cm and 5.3 cm", w: ["The side next to 35° is about 8.8 cm", "The side next to 70° is about 5.3 cm"], asvg: asaFig(9, 35, 70) }
       ] },
-      { name: "Section B – Which equipment?", table: { head: ["What you are given", "Equipment you need"], rows: [
-        { cells: ["Three sides", null], ans: [null, "Ruler and compasses"] },
-        { cells: ["Two sides and the angle between them", null], ans: [null, "Ruler and protractor"] },
-        { cells: ["Two angles and the side between them", null], ans: [null, "Ruler and protractor"] },
-        { cells: ["Sides of 5 cm, 5 cm and 5 cm", null], ans: [null, "Ruler and compasses"] }
+      { name: "Section B – Complete the table", table: { head: ["You are given", "Condition", "Equipment"], rows: [
+        { cells: ["two angles and the side between them", null, null], ans: [null, "ASA", "ruler and protractor"] },
+        { cells: ["two sides and the angle between them", null, null], ans: [null, "SAS", "ruler and protractor"] },
+        { cells: ["three sides", null, null], ans: [null, "SSS", "ruler and compasses"] },
+        { cells: ["an equilateral triangle with sides of 6 cm", null, null], ans: [null, "SSS", "ruler and compasses"] },
+        { cells: ["a right angle, the hypotenuse and the base", null, null], ans: [null, "RHS", "ruler and compasses"] }
       ] } },
-      { name: "Section C – Construct", qs: [
-        { q: "Construct triangle ABC with AB = 7 cm, BC = 6 cm and CA = 5 cm. Measure the largest angle.", svg: box(), a: "About 78°", w: ["The largest angle is at C, opposite the 7 cm side"], asvg: sssFig(7, 6, 5) },
-        { q: "Construct triangle ABC with AB = 8 cm, AC = 6 cm and angle A = 50°. Measure BC.", svg: box(), a: "About 6.2 cm", asvg: sasFig(8, 6, 50) },
-        { q: "Construct triangle ABC with AB = 7 cm, angle A = 45° and angle B = 60°. Measure AC and BC.", svg: box(), a: "AC ≈ 6.3 cm, BC ≈ 5.1 cm", w: ["Angle C = 75°"], asvg: asaFig(7, 45, 60) }
+      { name: "Section C – SAS and SSS", qs: [
+        { q: "Accurately draw triangle ABC with AB = 8 cm, AC = 5 cm and angle BAC = 70°. Measure BC.", svg: bigBox(260), a: "About 7.9 cm", asvg: sasFig(8, 5, 70) },
+        { q: "Using a ruler and compasses, construct the triangle in the sketch. Show all your construction lines. Then measure the largest angle.", svg: sketch(sss(10, 8, 6, 14), { sides: ["10 cm", "8 cm", "6 cm"] }, "A sketch of a triangle with sides 10, 8 and 6 cm.") + bigBox(280), a: "90°", w: ["The largest angle is opposite the 10 cm side", "6² + 8² = 10², so it is a right angle"], asvg: sssFig(10, 8, 6) }
       ] },
-      { name: "Section D – Problems", qs: [
-        { q: "Construct an equilateral triangle with sides of 6 cm. Measure one of its angles.", svg: box(320, 170), a: "60°" },
-        { q: "Construct a triangle with a base of 8 cm and an angle of 50° at each end of the base. Measure the other two sides.", svg: box(320, 170), a: "Both about 6.2 cm", w: ["It is isosceles"] },
-        { q: "Explain why nobody can construct a triangle with angles of 100° and 90°.", a: "100 + 90 = 190°, more than 180°" }
+      { name: "Section D – Equilateral and right-angled triangles", qs: [
+        { q: "Use a ruler and compasses to construct an equilateral triangle with sides of 6 cm. Show all your construction lines.", svg: bigBox(240), a: "All sides 6 cm, all angles 60°", asvg: eqFig(6) },
+        { q: "Use a ruler and compasses to construct a right-angled triangle with a base of 6 cm and a hypotenuse of 10 cm. Show all your construction lines. Measure the third side.", svg: bigBox(340), a: "8 cm", w: ["Check: 10² − 6² = 64 = 8²"], asvg: rhsFig(6, 10) }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Construct a triangle with sides 3 cm, 4 cm and 8 cm.", lines: ["The arcs didn't meet, so I made them bigger until they did."], a: "This triangle is impossible", w: ["3 + 4 = 7, which is less than 8, so the arcs can never meet"] },
-        { q: "Construct a triangle with sides 6 cm and 8 cm and a 50° angle between them.", lines: ["Drew the 8 cm side, put the 50° angle at one end, then drew the 6 cm side from the other end."], a: "The 50° angle must be between the two sides", w: ["Draw the 6 cm side from the same corner as the 50° angle"] }
+        { q: "Draw a triangle with sides 6 cm and 8 cm and a 50° angle between them.", lines: ["Drew the 8 cm side, put the 50° angle at one end, then drew the 6 cm side from the other end."], a: "The 50° angle must be between the two sides", w: ["Draw the 6 cm side from the same corner as the 50° angle"] },
+        { q: "Construct a right-angled triangle with a base of 5 cm and a hypotenuse of 7 cm.", lines: ["Drew the 5 cm base, then a 7 cm line straight up from one end at 90°."], a: "The 7 cm side must be the hypotenuse, opposite the right angle", w: ["Construct the perpendicular at one end, then draw a 7 cm arc from the other end of the base", "The third side is about 4.9 cm"] }
       ] }
     ],
     ext: { qs: [
-      { q: "Construct a rhombus with sides of 5 cm and one diagonal of 8 cm. Measure the other diagonal.", a: "6 cm", w: ["The diagonal splits it into two triangles with sides 5, 5 and 8", "Half the other diagonal is 3 cm (Pythagoras: 5² − 4² = 9)"] },
       { q: "Construct a triangle with sides 5 cm, 12 cm and 13 cm. What do you notice about its largest angle? Explain.", a: "It is 90°", w: ["5² + 12² = 25 + 144 = 169 = 13²"] },
-      { q: "A triangle has sides 4 cm and 6 cm, and an angle of 30° opposite the 4 cm side. Show that two different triangles fit this description.", a: "The 4 cm arc crosses the line twice", w: ["Draw the 6 cm side and the 30° angle at one end", "An arc of radius 4 cm from the other end crosses the line in two places"] }
+      { q: "Construct an isosceles triangle with a base of 6 cm and two sides of 8 cm. Measure the angle at the top.", a: "About 44°", w: ["Half the base is 3 cm, and the angle is 2 × the angle whose sine is 3 ÷ 8, about 44°"] },
+      { q: "A triangle has sides 4 cm and 6 cm, and an angle of 30° opposite the 4 cm side. Show that two different triangles fit this description.", a: "The 4 cm arc crosses the line twice", w: ["Draw the 6 cm side with the 30° angle at one end", "An arc of radius 4 cm from the other end crosses the line in two places"] }
     ] }
   }
 };
