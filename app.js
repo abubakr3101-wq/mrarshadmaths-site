@@ -209,7 +209,7 @@ function worksheet(t, S) {
     const head = `<h3>${fmt(sec.name)}${sec.note ? ` <span class="sec-note">${fmt(sec.note)}</span>` : ""}</h3>`;
     if (sec.table) return `<section class="sec">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}${sheetTable(sec.table, false)}</section>`;
     const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? fmt(Q.q) : ""}${Q.svg || ""}${studentWork(Q)}</div></li>`).join("");
-    return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" + (sec.cols === 2 ? " cols2" : "") : ""}">${head}<ol>${items}</ol></section>`;
+    return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" + (sec.cols === 2 ? " cols2" : "") : ""}">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}<ol>${items}</ol></section>`;
   }).join("");
   return `
     <article class="card sheet">
