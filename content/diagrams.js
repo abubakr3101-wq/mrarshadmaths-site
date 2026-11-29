@@ -73,7 +73,7 @@ window.D = (() => {
     s += ln(X(o.xmin), Y(ax), X(o.xmax) + 14, Y(ax), { arrow: true });
     s += ln(X(ay), Y(o.ymin), X(ay), Y(o.ymax) - 14, { arrow: true });
     if (o.labels !== false) {
-      for (let x = o.xmin; x <= o.xmax + 1e-9; x += xs) if (Math.abs(x) > 1e-9 || o.zero) s += t(X(x), Y(ax) + 14, r2(x), { size: 12 });
+      for (let x = o.xmin; x <= o.xmax + 1e-9; x += xs) if (Math.abs(x) > 1e-9 || o.zero) s += t(X(x), Y(ax) + 14, o.xfmt ? o.xfmt(x) : r2(x), { size: 12 });
       for (let y = o.ymin; y <= o.ymax + 1e-9; y += ys) if (Math.abs(y) > 1e-9) s += t(X(ay) - 8, Y(y), r2(y), { size: 12, a: "end" });
       if (!o.zero && o.xmin <= 0 && o.ymin <= 0) s += t(X(0) - 8, Y(0) + 13, "0", { size: 12, a: "end" });
     }
