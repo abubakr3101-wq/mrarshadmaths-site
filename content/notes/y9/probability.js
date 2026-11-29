@@ -14,162 +14,178 @@ function probScale(pts, label) {
   return svg(W, 104, s, label, W);
 }
 
+
+// Built to match the Sparx learning points for each code, in order.
+const big = x => x.replace('class="dg"', 'class="dg big"');
+// A frequency table drawn as a diagram: rows of [label, value, ...].
+function ftable(rows, label, cw = 96) {
+  const rh = 32; let s = "", y = 1;
+  rows.forEach((r, i) => { let x = 1; r.forEach((c, j) => { const w = j === 0 ? 110 : cw; s += `<rect x="${x}" y="${y}" width="${w}" height="${rh}" fill="${i === 0 || j === 0 ? "rgba(29,78,216,0.10)" : "#fff"}" stroke="#000" stroke-width="1.2"/>` + t(x + w / 2, y + rh / 2, String(c), { size: 14, b: i === 0 || j === 0 }); x += w; }); y += rh; });
+  const W = 110 + (rows[0].length - 1) * cw + 2;
+  return svg(W, y + 1, s, label, W);
+}
+const SH = "rgba(29,78,216,0.35)";
+const shaded = (n, k, label) => spinner(Array(n).fill(""), { fills: Array(n).fill(0).map((_, i) => i % Math.ceil(n / k) === 0 && i / Math.ceil(n / k) < k ? SH : "#fff"), label });
+// Two diagrams side by side, labelled A and B.
+function pair(a, b, label) {
+  const dim = x => x.match(/viewBox="0 0 (\S+) (\S+)"/).slice(1).map(Number);
+  const [w1, h1] = dim(a), [w2, h2] = dim(b), gap = 60, H = Math.max(h1, h2) + 30;
+  const nest = (x, xo, w, h) => x.replace(/<svg class="dg"[^>]*?viewBox="([^"]+)"[^>]*>/, `<svg x="${xo}" y="28" width="${w}" height="${h}" viewBox="$1">`);
+  const body = t(w1 / 2, 12, "Spinner A", { size: 15, b: true }) + nest(a, 0, w1, h1) + t(w1 + gap + w2 / 2, 12, "Spinner B", { size: 15, b: true }) + nest(b, w1 + gap, w2, h2);
+  return svg(w1 + gap + w2, H, body, label, w1 + gap + w2);
+}
+
 NOTES.U166 = {
   notes: [
-    { h: "Probability from 0 to 1" },
-    { p: "Probability measures how likely something is. It is written as a fraction, decimal or percentage between 0 (impossible) and 1 (certain)." },
-    { svg: probScale([{ v: 1 / 6, lab: "roll a 6" }, { v: 0.5, lab: "heads" }, { v: 0.9, lab: "not a 6 on a 10-sided dice" }], "Probability scale from 0 impossible to 1 certain, showing roll a 6 at one sixth and heads at one half."), cap: "The probability scale" },
-    { key: ["P(event) = {number of ways it can happen/total number of equally likely outcomes}", "The probabilities of all the possible outcomes add up to 1"] },
     { h: "Expected results" },
-    { p: "If you repeat an experiment many times, you can predict roughly how often an outcome will happen." },
+    { p: "If you repeat an experiment many times, you can **expect** an outcome to happen about probability × number of trials times." },
     { key: ["Expected number = probability × number of trials"] },
-    { ex: { q: "A fair dice is rolled 120 times. How many sixes would you expect?", w: ["P(6) = {1/6}", "{1/6} × 120 = **20 sixes**"] } },
-    { ex: { q: "This spinner is spun 200 times. How many times would you expect it to land on B?", svg: spinner(["A", "B", "A", "C", "B"], { r: 60 }),
-      w: ["2 of the 5 equal sections are B, so P(B) = {2/5}", "{2/5} × 200 = **80 times**"] } },
-    { ex: { q: "The probability a biased coin lands on heads is 0.35. It is flipped 60 times. How many tails would you expect?", w: ["P(tails) = 1 − 0.35 = 0.65", "0.65 × 60 = **39 tails**"] } },
-    { tip: "Expected does not mean guaranteed. If you roll a dice 120 times you might get 17 or 23 sixes, but about 20 is the best prediction." }
+    { ex: { q: "The probability that it rains on a day in April is {3/8}. On how many of 40 days would you expect rain?", w: ["{3/8} × 40 = 40 ÷ 8 × 3", "**15 days**"] } },
+    { ex: { q: "A fair spinner has 10 equal sections and 3 are shaded. (a) What is the probability of landing on a shaded section? (b) How many times would you expect a shaded section in 60 spins?", svg: shaded(10, 3, "A spinner with 10 equal sections, 3 of them shaded."), w: ["(a) **{3/10}**", "(b) {3/10} × 60 = **18**"] } },
+    { ex: { q: "The probability that a light bulb is faulty is 6%. A factory makes 450 bulbs. How many would you expect to be faulty?", w: ["6% = 0.06", "0.06 × 450 = **27**"] } },
+    { ex: { q: "The probability of winning on a game is 15%. How many games must be played to expect 24 wins?", w: ["15% of the games = 24", "1% = 1.6, so 100% = **160 games**"] } },
+    { tip: "The expected number is what happens on average. Real results will usually be close to it, but not exactly the same." }
   ],
   sheet: {
-    title: "Expected Outcomes",
-    intro: "Show your working.",
-    toolkit: ["P(event) = ways it can happen ÷ total outcomes", "Expected number = probability × number of trials", "P(not A) = 1 − P(A)"],
+    title: "Expected Results",
+    intro: "Expected number = probability × number of trials.",
+    toolkit: ["Expected number = probability × trials", "Trials = expected number ÷ probability"],
     sections: [
-      { name: "Section A – Fluency", note: "How many times would you expect…", cols: true, qs: [
-        { q: "heads, if a fair coin is flipped 50 times?", a: "25" },
-        { q: "a 3, if a fair dice is rolled 60 times?", a: "10" },
-        { q: "an even number, if a fair dice is rolled 300 times?", a: "150" },
-        { q: "red, if P(red) = 0.2 and there are 80 trials?", a: "16" },
-        { q: "a win, if P(win) = {3/8} and there are 400 games?", a: "150" },
-        { q: "rain, if P(rain) = 15% over 60 days?", a: "9 days" }
+      { name: "Section A – Fluency", note: "Work out the expected number.", cols: true, qs: [
+        { q: "P = {1/4}, 60 trials", a: "15" },
+        { q: "P = {2/5}, 35 trials", a: "14" },
+        { q: "P = {3/8}, 64 trials", a: "24" },
+        { q: "P = {5/6}, 54 trials", a: "45" },
+        { q: "P = 0.3, 120 trials", a: "36" },
+        { q: "P = 0.15, 200 trials", a: "30" }
       ] },
-      { name: "Section B – Complete the table", note: "A biased spinner is spun 250 times.", table: {
-        head: ["Colour", "Red", "Blue", "Green", "Yellow"],
-        rows: [
-          { cells: ["Probability", "0.3", "0.25", null, "0.1"], ans: [null, null, null, "0.35", null] },
-          { cells: ["Expected number", null, null, null, null], ans: [null, "75", "62.5", "87.5", "25"] }
-        ] } },
-      { name: "Section C – Spinners and bags", qs: [
-        { q: "This spinner is spun 120 times. How many times would you expect it to land on 2?", svg: spinner(["1", "2", "3", "2", "1", "2"], { r: 60 }), a: "60", w: ["P(2) = {3/6} = {1/2}", "{1/2} × 120"] },
-        { q: "A bag has 3 red, 5 blue and 2 green counters. A counter is taken and replaced 150 times. How many times would you expect red?", a: "45", w: ["P(red) = {3/10}", "{3/10} × 150"] },
-        { q: "This spinner is spun 90 times. How many times would you expect it NOT to land on C?", svg: spinner(["A", "B", "C", "A", "B", "C", "A", "B", "D"], { r: 62 }), a: "70", w: ["P(C) = {2/9}, so P(not C) = {7/9}", "{7/9} × 90"] }
+      { name: "Section B – Complete the table", table: { head: ["Probability", "Number of trials", "Expected number"], rows: [
+        { cells: ["{1/5}", "150", null], ans: [null, null, "30"] },
+        { cells: ["{7/10}", "90", null], ans: [null, null, "63"] },
+        { cells: ["0.45", "300", null], ans: [null, null, "135"] },
+        { cells: ["8%", "250", null], ans: [null, null, "20"] },
+        { cells: ["35%", "80", null], ans: [null, null, "28"] },
+        { cells: ["12%", null, "18"], ans: [null, "150", null] }
+      ] } },
+      { name: "Section C – Find the probability first", qs: [
+        { q: "Ivy spins this fair spinner. (a) What is the probability that it lands on a shaded section? (b) How many times would you expect it to land on a shaded section in 56 spins?", svg: shaded(8, 3, "A spinner with 8 equal sections, 3 of them shaded."), a: "(a) {3/8} (b) 21", w: ["{3/8} × 56"] },
+        { q: "A fair six-sided dice is rolled 90 times. How many times would you expect a number greater than 4?", a: "30", w: ["P = {2/6} = {1/3}", "{1/3} × 90"] },
+        { q: "A bag has 4 red, 6 blue and 2 green counters. A counter is taken and replaced 60 times. How many times would you expect green?", a: "10", w: ["P = {2/12} = {1/6}", "{1/6} × 60"] },
+        { q: "A factory makes 600 pens a day. The probability that a pen is faulty is 4%. How many faulty pens would you expect in a day?", a: "24", w: ["0.04 × 600"] },
+        { q: "The probability that a train is late is 15%. How many late trains would you expect in 220 days?", a: "33", w: ["0.15 × 220"] }
       ] },
       { name: "Section D – Working backwards", qs: [
-        { q: "A coin is flipped and 40 heads are expected. How many times was it flipped?", a: "80", w: ["40 ÷ {1/2}"] },
-        { q: "P(winning a game) = 0.15. Sam expects to win 12 times. How many games does he play?", a: "80", w: ["12 ÷ 0.15"] },
-        { q: "A bag has red and blue balls only. In 200 picks (with replacement) you expect 120 red. There are 10 balls. How many are blue?", a: "4", w: ["P(red) = 120 ÷ 200 = 0.6", "0.6 × 10 = 6 red, so 4 blue"] }
+        { q: "The probability of winning a prize from a claw machine is 12%. How many times must it be played for the expected number of wins to be 30?", a: "250", w: ["12% of the plays = 30", "1% = 2.5, so 100% = 250"] },
+        { q: "The probability that a raffle ticket wins is 0.08. How many tickets must be sold for the expected number of winners to be 14?", a: "175", w: ["14 ÷ 0.08"] }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "A fair dice is rolled 60 times. How many fives are expected?", lines: ["P(5) = {1/5}", "{1/5} × 60 = 12"], a: "10", w: ["A dice has 6 sides, so P(5) = {1/6}. {1/6} × 60 = 10"] },
-        { q: "P(red) = 0.3. In 50 spins, how many are expected NOT to be red?", lines: ["0.3 × 50 = 15"], a: "35", w: ["15 is the number of reds. P(not red) = 0.7, 0.7 × 50 = 35"] }
+        { q: "P = {2/5}. How many would you expect in 45 trials?", lines: ["45 ÷ 2 × 5 = 112.5"], a: "18", w: ["Divide by the bottom (5), multiply by the top (2)"] },
+        { q: "P(win) = 20%. How many games must be played to expect 15 wins?", lines: ["20% of 15 = 3 games"], a: "75 games", w: ["20% of the games is 15", "15 ÷ 0.2"] }
       ] }
     ],
     ext: { qs: [
-      { q: "A fair dice is rolled 240 times. How many times would you expect a number greater than 4?", a: "80", w: ["P(5 or 6) = {2/6} = {1/3}"] },
-      { q: "Two fair coins are flipped together 100 times. Show that you would expect two heads about 25 times.", a: "~{1/4} × 100 = 25~", w: ["Outcomes: HH, HT, TH, TT, so P(HH) = {1/4}"] },
-      { q: "In a raffle, 500 tickets are sold and 20 win a prize. Ella buys 15 tickets. How many prizes should she expect to win?", a: "0.6, so probably 0 or 1", w: ["P(win) = {20/500} = 0.04", "0.04 × 15 = 0.6"] }
+      { q: "The table shows the probabilities for a biased spinner. Green is twice as likely as yellow. The spinner is spun 160 times. How many times would you expect it to land on green?", svg: ftable([["Colour", "Red", "Blue", "Green", "Yellow"], ["Probability", "0.35", "0.2", "2x", "x"]], "Red 0.35, blue 0.2, green 2x, yellow x.", 80), a: "48", w: ["0.35 + 0.2 = 0.55, so 3x = 0.45", "x = 0.15, so P(green) = 0.3", "0.3 × 160"] },
+      { q: "Spinner A and spinner B are each spun 120 times. Which spinner would you expect to land on a shaded section more often? By how many?", svg: pair(shaded(8, 3, "A"), shaded(5, 2, "B"), "Spinner A has 8 equal sections with 3 shaded. Spinner B has 5 equal sections with 2 shaded."), a: "Spinner B, by 3", w: ["A: {3/8} × 120 = 45", "B: {2/5} × 120 = 48"] },
+      { q: "An outcome is expected to happen 42 times in 120 trials. Find its probability.", a: "0.35", w: ["42 ÷ 120"] }
     ] }
   }
 };
 
+const spinT = ftable([["Colour", "Red", "Blue", "Green", "Yellow"], ["Frequency", 14, 11, 8, 17]], "Spinner results: red 14, blue 11, green 8, yellow 17.", 80);
+const buttons = ftable([["Colour", "White", "Black", "Navy", "Green"], ["Frequency", 8, 3, 9, 5]], "Buttons chosen: white 8, black 3, navy 9, green 5.", 80);
 NOTES.U580 = {
   notes: [
-    { h: "Theory or experiment?" },
-    { p: "**Theoretical probability** uses equally likely outcomes, like a fair dice. When things are not equally likely (a biased coin, a drawing pin), you estimate the probability from an experiment instead." },
-    { key: ["Relative frequency = {number of times it happened/total number of trials}"] },
-    { p: "Relative frequency is also called **experimental probability**." },
-    { table: { head: ["Outcome", "Lands point up", "Lands point down"], rows: [["Frequency", "32", "48"]] } },
-    { ex: { q: "A drawing pin is dropped 80 times (results above). Estimate the probability it lands point up.", w: ["Total = 32 + 48 = 80", "{32/80} = **0.4**"] } },
-    { h: "More trials, better estimate" },
-    { p: "The more times you repeat an experiment, the closer the relative frequency usually gets to the true probability. So the estimate from 500 trials is more reliable than one from 20." },
-    { ex: { q: "A dice is rolled 300 times and lands on 6 a total of 90 times. Is it fair?", w: ["Relative frequency = {90/300} = 0.3", "A fair dice gives {1/6} ≈ 0.17, and you'd expect about 50 sixes", "90 is much more than 50, so **it is probably biased** towards 6"] } },
-    { tip: "Use the total number of trials as the denominator, not the number of other outcomes." }
+    { h: "Relative frequency" },
+    { p: "When you can't work out a probability exactly, you can do an experiment. The **relative frequency** (experimental probability) is how often something happened, out of the number of trials." },
+    { key: ["Relative frequency = number of times it happened ÷ total number of trials"] },
+    { ex: { q: "A spinner is spun several times. (a) How many spins were there? (b) What is the relative frequency of blue?", svg: ftable([["Colour", "Red", "Blue", "Green", "Yellow"], ["Frequency", 12, 9, 15, 14]], "Spinner results: red 12, blue 9, green 15, yellow 14.", 80), w: ["(a) 12 + 9 + 15 + 14 = **50**", "(b) **{9/50}** (= 0.18)"] } },
+    { h: "Which estimate is best?" },
+    { ex: { q: "Dylan picks a card 20 times and gets a heart 6 times. Chloe picks 50 times and gets a heart 11 times. Whose results give the better estimate?", w: ["**Chloe's**: she did more trials", "Best estimate: **{11/50}**"] } },
+    { key: ["More trials give a better estimate"] },
+    { h: "Is it biased?" },
+    { ex: { q: "A dice is rolled 30 times and lands on 6 a total of 14 times. Is the dice biased?", w: ["Theoretical probability of a 6: {1/6} ≈ 0.17", "Experimental probability: {14/30} ≈ 0.47", "This is much bigger, so **the dice may be biased**"] } },
+    { tip: "A few trials can give odd results by chance. Only say something is biased when the difference is large and there are plenty of trials." }
   ],
   sheet: {
     title: "Experimental Probability",
-    intro: "Give probabilities as fractions or decimals.",
-    toolkit: ["Relative frequency = times it happened ÷ total trials", "More trials → a more reliable estimate", "Expected number = probability × trials"],
+    intro: "Relative frequency = how many times ÷ total trials.",
+    toolkit: ["Relative frequency = frequency ÷ total trials", "More trials give a better estimate", "Fair: experimental ≈ theoretical"],
     sections: [
-      { name: "Section A – Fluency", note: "Find the relative frequency.", cols: true, qs: [
-        { q: "12 heads in 40 flips", a: "0.3" }, { q: "9 sixes in 50 rolls", a: "0.18" }, { q: "45 reds in 60 spins", a: "0.75" },
-        { q: "7 wins in 20 games", a: "0.35" }, { q: "33 late buses out of 150", a: "0.22" }, { q: "126 heads in 200 flips", a: "0.63" }
+      { name: "Section A – Fluency", qs: [
+        { q: "Amelia spun a spinner. The table shows her results. (a) How many spins were there in total? (b) What is the relative frequency of yellow? (c) What is the relative frequency of green, as a decimal?", svg: spinT, a: "(a) 50 (b) {17/50} (c) 0.16", w: ["8 ÷ 50"] },
+        { q: "A coin is flipped 40 times and lands on heads 23 times. What is the relative frequency of heads, as a decimal?", a: "0.575", w: ["23 ÷ 40"] }
       ] },
-      { name: "Section B – Complete the table", note: "A spinner is spun 200 times.", table: {
-        head: ["Colour", "Red", "Blue", "Green", "Total"],
-        rows: [
-          { cells: ["Frequency", "64", "86", null, "200"], ans: [null, null, null, "50", null] },
-          { cells: ["Relative frequency", null, null, null, "1"], ans: [null, "0.32", "0.43", "0.25", null] }
-        ] } },
-      { name: "Section C – Interpreting results", qs: [
-        { q: "Amy flips a coin 10 times and gets 7 heads. Ben flips it 500 times and gets 262 heads. Whose results give the better estimate of P(heads)? Why?", a: "Ben's, because he did more trials", w: ["Ben: 262 ÷ 500 = 0.524"] },
-        { q: "A dice is rolled 300 times. It lands on 6 a total of 90 times. Do you think the dice is fair? Explain.", a: "Probably biased", w: ["Fair: expect {1/6} × 300 = 50 sixes", "90 is far more than 50"] },
-        { q: "From an experiment, P(a drawing pin lands point up) = 0.4. It is dropped 250 more times. Estimate how many times it lands point up.", a: "100", w: ["0.4 × 250"] }
+      { name: "Section B – Complete the table", note: "A bead is chosen and replaced 40 times.", table: { head: ["Colour", "Frequency", "Relative frequency"], rows: [
+        { cells: ["Green", "6", null], ans: [null, null, "0.15"] },
+        { cells: ["Purple", "10", null], ans: [null, null, "0.25"] },
+        { cells: ["Black", "14", null], ans: [null, null, "0.35"] },
+        { cells: ["Yellow", "10", null], ans: [null, null, "0.25"] },
+        { cells: ["Total", "40", null], ans: [null, null, "1"] }
+      ] } },
+      { name: "Section C – The best estimate", qs: [
+        { q: "Dylan and Chloe use the same pack of cards. They each pick a card, record it and put it back. Dylan does this 20 times and gets a heart 6 times. Chloe does it 50 times and gets a heart 11 times. (a) Whose results give the best estimate of the probability of a heart? (b) Write down that estimate. (c) Explain why it is the best estimate.", a: "(a) Chloe's (b) {11/50} (c) it uses more trials" },
+        { q: "A button is chosen at random from a bin and replaced, 25 times. (a) Work out the experimental probability of navy as a decimal. (b) How could the estimate be improved?", svg: buttons, a: "(a) 0.36 (b) do more trials", w: ["9 ÷ 25"] }
       ] },
-      { name: "Section D – Harder problems", qs: [
-        { q: "A spinner has 4 colours. In 120 spins: red 31, blue 28, green 33, yellow ?. Find the relative frequency of yellow.", a: "0.2333… ({7/30})", w: ["Yellow = 120 − 92 = 28", "28 ÷ 120"] },
-        { q: "The relative frequency of a bus being late is 0.15. In a month, 6 buses were late. How many buses were there?", a: "40", w: ["6 ÷ 0.15"] },
-        { q: "Sian rolled a dice 60 times and got a 4 twelve times. She says P(4) = {12/48}. Explain her mistake.", a: "P(4) = {12/60} = 0.2", w: ["She used the number of 'not 4' rolls as the denominator. Use the total, 60"] }
+      { name: "Section D – Is it biased?", qs: [
+        { q: "A six-sided dice is rolled 30 times. It lands on 6 a total of 14 times. (a) What is the theoretical probability of a 6? (b) What is the experimental probability of a 6? (c) Is the dice biased? Explain.", a: "(a) {1/6} (b) {14/30} = {7/15} (c) probably biased: {7/15} ≈ 0.47 is much more than {1/6} ≈ 0.17" },
+        { q: "A six-sided dice is rolled 60 times. It lands on a number less than 3 a total of 21 times. (a) Theoretical probability of a number less than 3? (b) Experimental probability? (c) Is the dice biased? Explain.", a: "(a) {1/3} (b) {21/60} = 0.35 (c) probably fair: 0.35 is close to 0.33" }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "A coin landed on heads 3 times in 4 flips.", lines: ["P(heads) is definitely 0.75, so the coin is biased"], a: "The estimate is not reliable", w: ["4 trials is far too few. Flip it many more times before deciding"] },
-        { q: "In 50 trials, a red counter was picked 20 times.", lines: ["Relative frequency = {20/30}"], a: "{20/50} = 0.4", w: ["Divide by the total number of trials, 50"] }
+        { q: "A coin is flipped 10 times and lands on heads 7 times. Is it biased?", lines: ["7 out of 10 is not 0.5, so the coin is biased."], a: "You cannot tell from 10 flips", w: ["Small numbers of trials vary a lot by chance. Do many more flips"] },
+        { q: "A spinner lands on blue 9 times in 60 spins. What is the relative frequency of blue?", lines: ["{9/60} = 0.9"], a: "0.15", w: ["9 ÷ 60 = 0.15"] }
       ] }
     ],
     ext: { qs: [
-      { q: "Results of rolling a dice 120 times: 1 → 18, 2 → 21, 3 → 19, 4 → 20, 5 → 22, 6 → 20. Is the dice fair? Explain using relative frequencies.", a: "Probably fair", w: ["Each relative frequency is between 0.15 and 0.19", "All are close to {1/6} ≈ 0.167"] },
-      { q: "Show that if relative frequency of heads is 0.48 after 250 flips, there were 120 heads.", a: "~0.48 × 250 = 120~" },
-      { q: "A bag has 20 counters, some blue. In 80 picks with replacement, blue came up 28 times. Estimate how many counters are blue.", a: "7", w: ["28 ÷ 80 = 0.35", "0.35 × 20"] }
+      { q: "Combine Dylan's and Chloe's results from question 8 to make an even better estimate.", a: "{17/70} ≈ 0.243", w: ["6 + 11 = 17 hearts in 20 + 50 = 70 picks"] },
+      { q: "A spinner has 4 equal sections. It is spun 200 times, with the results below. Is it biased? Explain. Then use the results to estimate how many reds there would be in 500 spins.", svg: ftable([["Colour", "Red", "Blue", "Green", "Yellow"], ["Frequency", 74, 41, 38, 47]], "Red 74, blue 41, green 38, yellow 47.", 80), a: "Probably biased, and about 185 reds", w: ["A fair spinner would give about 50 of each colour", "74 reds is a lot more, over many spins", "{74/200} × 500 = 185"] },
+      { q: "The relative frequency of rain in a 30-day month was 0.4. On how many days did it rain?", a: "12", w: ["0.4 × 30"] }
     ] }
   }
 };
 
+const gamesTree = freqTree({ total: 40, a: [23, 17], aLab: ["Card", "Dice"], b: [[9, 14], [11, 6]], bLab: ["2-player", "4-player"] }, "Frequency tree: 40 games. 23 card games: 9 two-player, 14 four-player. 17 dice games: 11 two-player, 6 four-player.");
+const photoTree = freqTree({ total: 80, a: [50, 30], aLab: ["Colour", "B & W"], b: [[32, 18], [11, 19]], bLab: ["Nature", "People"] }, "Frequency tree: 80 photos. 50 colour: 32 nature, 18 people. 30 black and white: 11 nature, 19 people.");
+const testTree = freqTree({ total: 60, a: [38, 22], aLab: ["Pass maths", "Fail maths"], b: [[25, 13], [9, 13]], bLab: ["Pass sci.", "Fail sci."] }, "Frequency tree: 60 students. 38 passed maths: 25 passed science, 13 failed. 22 failed maths: 9 passed science, 13 failed.");
 NOTES.U280 = {
   notes: [
-    { h: "What is a frequency tree?" },
-    { p: "A frequency tree sorts a group of things in two stages. Each box splits into two, and the two branches must **add up** to the box they came from." },
-    { svg: freqTree({ total: 60, a: [36, 24], aLab: ["Boys", "Girls"], b: [[20, 16], [9, 15]], bLab: ["Cat", "No cat"] }, "Frequency tree: 60 students split into 36 boys and 24 girls. Boys: 20 have a cat, 16 do not. Girls: 9 have a cat, 15 do not."), cap: "60 students: 36 boys (20 have a cat) and 24 girls (9 have a cat)." },
-    { key: ["The two numbers on the branches from a box add up to the number in that box"] },
-    { ex: { q: "Using the tree above, how many students have a cat?", w: ["Boys with a cat + girls with a cat", "20 + 9 = **29**"] } },
-    { ex: { q: "A student is picked at random. Find the probability they are a girl with no cat.", w: ["15 girls have no cat out of 60 students", "{15/60} = **{1/4}**"] } },
-    { h: "Filling in a tree from the facts" },
-    { ex: { q: "80 people took a driving test. 45 passed. 30 of those who passed had lessons with Mr Shah. 20 of those who failed had lessons with Mr Shah. Draw a frequency tree.",
-      svg: freqTree({ total: 80, a: [45, 35], aLab: ["Pass", "Fail"], b: [[30, 15], [20, 15]], bLab: ["Shah", "Other"] }, "Frequency tree: 80 people, 45 pass and 35 fail. Of those who passed, 30 had Mr Shah and 15 another teacher. Of those who failed, 20 had Mr Shah and 15 another."),
-      w: ["Failed = 80 − 45 = 35", "Passed, other teacher = 45 − 30 = 15", "Failed, other teacher = 35 − 20 = 15"] } },
-    { tip: "The total for a probability is the number at the start of the tree, unless the question says 'of the girls…', when it is the girls' box." }
+    { h: "Frequency trees" },
+    { p: "A **frequency tree** sorts a group into categories, then sorts each category again. The numbers on each pair of branches add up to the number they came from." },
+    { svg: big(gamesTree), cap: "40 games: 23 card games (9 two-player, 14 four-player) and 17 dice games." },
+    { ex: { q: "Use the tree above. How many games are 2-player? What is the probability that a game chosen at random is a 4-player card game?", w: ["2-player: 9 + 11 = **20**", "4-player card games: 14 out of 40: **{14/40} = {7/20}**"] } },
+    { h: "Completing a tree" },
+    { ex: { q: "60 people visited a park. 35 saw ducks. Of those who did not see ducks, 10 saw squirrels. 22 people saw both ducks and squirrels. Complete the tree.", svg: big(freqTree({ total: 60, a: [35, 25], aLab: ["Ducks", "No ducks"], b: [[22, 13], [10, 15]], bLab: ["Squirrels", "None"] }, "Completed tree: 60 people. 35 saw ducks: 22 squirrels, 13 not. 25 did not see ducks: 10 squirrels, 15 not.")), w: ["No ducks: 60 − 35 = 25", "Ducks, no squirrels: 35 − 22 = 13", "No ducks, no squirrels: 25 − 10 = 15"] } },
+    { h: "Exactly once and at least once" },
+    { ex: { q: "Use this tree. A student is picked at random. Find P(passed exactly one test) and P(passed at least one test).", svg: big(testTree), w: ["Exactly one: pass maths fail science (13) + fail maths pass science (9) = 22", "P(exactly one) = **{22/60} = {11/30}**", "At least one: everyone except fail both: 60 − 13 = 47", "P(at least one) = **{47/60}**"] } },
+    { tip: "Use the right total. 'A poem picked at random' means divide by the number of poems, not by all the entries." }
   ],
   sheet: {
     title: "Frequency Trees",
-    intro: "Show your working.",
-    toolkit: ["The branches from a box add up to that box", "Probability = number in the group ÷ total", "Read carefully: 'of the girls' means divide by the girls' total"],
+    intro: "Each pair of branches adds up to the number it came from.",
+    toolkit: ["Probability = number in that group ÷ total of the group you pick from"],
     sections: [
-      { name: "Section A – Fluency", note: "Fill in the missing numbers.", qs: [
-        { svg: freqTree({ total: 50, a: [30, "?"], aLab: ["Yes", "No"], b: [[12, "?"], ["?", 5]], bLab: ["Y", "N"] }), a: "No = 20; Yes, N = 18; No, Y = 15", w: ["50 − 30 = 20", "30 − 12 = 18", "20 − 5 = 15"] },
-        { svg: freqTree({ total: "?", a: [42, 38], aLab: ["Boy", "Girl"], b: [["?", 17], [24, "?"]], bLab: ["Bus", "Walk"] }), a: "Total = 80; Boy, Bus = 25; Girl, Walk = 14", w: ["42 + 38 = 80", "42 − 17 = 25", "38 − 24 = 14"] }
+      { name: "Section A – Fluency", qs: [
+        { q: "The tree shows the games in a toy shop. (a) How many are 4-player card games? (b) How many are dice games? (c) How many are 2-player games?", svg: big(gamesTree), a: "(a) 14 (b) 17 (c) 20", w: ["9 + 11 = 20"] }
       ] },
-      { name: "Section B – Complete the tree", note: "Use the information to fill in the tree.", qs: [
-        { q: "100 students chose French or Spanish. 58 chose French. 26 of those who chose French were boys. 30 of those who chose Spanish were boys.", svg: freqTree({ total: 100, a: ["", ""], aLab: ["French", "Spanish"], b: [["", ""], ["", ""]], bLab: ["Boy", "Girl"] }),
-          a: "French 58 (Boy 26, Girl 32); Spanish 42 (Boy 30, Girl 12)", w: ["Spanish = 100 − 58 = 42", "French girls = 58 − 26 = 32", "Spanish girls = 42 − 30 = 12"] },
-        { q: "A café served 120 drinks. 75 were hot. 45 of the hot drinks had sugar. 12 of the cold drinks had sugar.", svg: freqTree({ total: 120, a: ["", ""], aLab: ["Hot", "Cold"], b: [["", ""], ["", ""]], bLab: ["Sugar", "No sugar"] }),
-          a: "Hot 75 (Sugar 45, No 30); Cold 45 (Sugar 12, No 33)", w: ["Cold = 120 − 75 = 45", "75 − 45 = 30", "45 − 12 = 33"] }
+      { name: "Section B – Complete the tree", qs: [
+        { q: "50 people visited a zoo. 18 did not see the tigers. Of those who saw the tigers, 9 did not see the otters. 7 people saw neither. Fill in the tree.", svg: big(freqTree({ total: 50, a: ["", 18], aLab: ["Tigers", "No tigers"], b: [["", 9], ["", 7]], bLab: ["Otters", "No otters"] }, "Tree to complete: 50 people, 18 no tigers, 9 tigers but no otters, 7 neither.")), a: "Tigers 32: otters 23, no otters 9. No tigers 18: otters 11, no otters 7", asvg: big(freqTree({ total: 50, a: [32, 18], aLab: ["Tigers", "No tigers"], b: [[23, 9], [11, 7]], bLab: ["Otters", "No otters"] }, "Completed tree.")) },
+        { q: "120 students chose a club. 70 are girls. 45 of the girls chose art. 28 boys chose sport and the rest of the boys chose art. Fill in the tree.", svg: big(freqTree({ total: 120, a: ["", ""], aLab: ["Girls", "Boys"], b: [["", ""], ["", ""]], bLab: ["Art", "Sport"] }, "Blank tree: students split into girls and boys, then art and sport.")), a: "Girls 70: art 45, sport 25. Boys 50: art 22, sport 28", asvg: big(freqTree({ total: 120, a: [70, 50], aLab: ["Girls", "Boys"], b: [[45, 25], [22, 28]], bLab: ["Art", "Sport"] }, "Completed tree.")) }
       ] },
-      { name: "Section C – Probability from a tree", note: "Use the café tree from question 4.", cols: true, qs: [
-        { q: "P(hot drink)", a: "{75/120} = {5/8}" },
-        { q: "P(cold, no sugar)", a: "{33/120} = {11/40}" },
-        { q: "P(sugar)", a: "{57/120} = {19/40}", w: ["45 + 12 = 57"] },
-        { q: "A cold drink is chosen. P(it has sugar)", a: "{12/45} = {4/15}" }
+      { name: "Section C – Probabilities from a tree", qs: [
+        { q: "The tree shows photos in a gallery. One is picked at random. (a) Find P(colour and nature). (b) Find P(people).", svg: big(photoTree), a: "(a) {32/80} = {2/5} (b) {37/80}", w: ["People: 18 + 19 = 37"] },
+        { q: "The tree shows results in a maths test and a science test. A student is chosen at random. (a) Find P(passed exactly one test). (b) Find P(passed at least one test).", svg: big(testTree), a: "(a) {22/60} = {11/30} (b) {47/60}", w: ["Exactly one: 13 + 9", "At least one: 60 − 13"] }
       ] },
-      { name: "Section D – Harder problems", qs: [
-        { q: "200 people were asked if they own a car. 3 out of every 5 own a car. Of the car owners, 45 also own a bike. 50 people own neither. How many own a bike but no car?", a: "30", w: ["Car owners = {3/5} × 200 = 120", "No car = 80", "No car, no bike = 50, so no car, bike = 30"] },
-        { q: "In a frequency tree for 90 people, the number who passed is twice the number who failed. How many passed?", a: "60", w: ["Pass : fail = 2 : 1", "90 ÷ 3 × 2"] }
+      { name: "Section D – Draw your own", qs: [
+        { q: "A writing competition got 240 entries: 150 stories and the rest poems. {1/5} of the stories and {1/3} of the poems won a prize. (a) Draw a frequency tree. (b) A winning entry is picked at random. Find P(it is a poem).", svg: big(freqTree({ total: "", a: ["", ""], aLab: ["", ""], b: [["", ""], ["", ""]], bLab: ["", ""] }, "A blank frequency tree.")), a: "(b) {30/60} = {1/2}", w: ["Stories 150: 30 win, 120 do not", "Poems 90: 30 win, 60 do not", "60 winners, 30 of them poems"], asvg: big(freqTree({ total: 240, a: [150, 90], aLab: ["Story", "Poem"], b: [[30, 120], [30, 60]], bLab: ["Prize", "No prize"] }, "Completed tree.")) },
+        { q: "A charity shop got 400 donations: 160 books and the rest clothes. {3/4} of the books and {2/5} of the clothes were sold. (a) Draw a frequency tree. (b) A sold item is picked at random. Find P(it is a book).", svg: big(freqTree({ total: "", a: ["", ""], aLab: ["", ""], b: [["", ""], ["", ""]], bLab: ["", ""] }, "A blank frequency tree.")), a: "(b) {120/216} = {5/9}", w: ["Books 160: 120 sold, 40 not", "Clothes 240: 96 sold, 144 not", "216 sold, 120 of them books"], asvg: big(freqTree({ total: 400, a: [160, 240], aLab: ["Books", "Clothes"], b: [[120, 40], [96, 144]], bLab: ["Sold", "Not sold"] }, "Completed tree.")) }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "60 students: 36 boys, 24 girls. 9 girls have a cat. Find the probability that a girl chosen at random has a cat.", lines: ["P = {9/60} = {3/20}"], a: "{9/24} = {3/8}", w: ["'A girl chosen' means only the 24 girls count"] },
-        { q: "40 people: 25 adults. 10 adults wear glasses. How many adults do NOT wear glasses?", lines: ["40 − 10 = 30"], a: "15", w: ["Subtract from the adults' box, not the total: 25 − 10"] }
+        { q: "Use the photo tree from question 4. Find P(black and white).", lines: ["{30/50}"], a: "{30/80} = {3/8}", w: ["Divide by all 80 photos"] },
+        { q: "Use the test tree from question 5. Find P(passed at least one test).", lines: ["(25 + 13) ÷ 60 = {38/60}"], a: "{47/60}", w: ["The 9 who passed only science also count", "60 − 13 = 47"] }
       ] }
     ],
     ext: { qs: [
-      { q: "150 students sat a test. {2/5} were in Year 9. 70% of Year 9 students passed. 54 students from other years passed. Draw a frequency tree and find the probability that a student chosen at random failed.", a: "{54/150} = {9/25}", w: ["Y9 = 60, other = 90", "Y9 pass = 42, Y9 fail = 18", "Other fail = 90 − 54 = 36", "Fail = 18 + 36 = 54"] },
-      { q: "Show that in question 9 the probability a car owner owns a bike is {3/8}.", a: "~{45/120} = {3/8}~" },
-      { q: "In a tree, the four end boxes are x, 2x, 3x and 4x. The total is 150. Find x.", a: "x = 15", w: ["10x = 150"] }
+      { q: "Use the frequency tree. A student who passed science is picked at random. Find the probability that they also passed maths.", svg: big(testTree), a: "{25/34}", w: ["25 + 9 = 34 passed science", "25 of them passed maths"] },
+      { q: "200 people are surveyed. {3/8} wear glasses. 40% of the glasses wearers are under 30. 56 of the others are under 30. Draw a frequency tree and find P(a person is under 30).", svg: big(freqTree({ total: "", a: ["", ""], aLab: ["", ""], b: [["", ""], ["", ""]], bLab: ["", ""] }, "A blank frequency tree.")), a: "{86/200} = {43/100}", w: ["Glasses 75: 30 under 30, 45 not", "No glasses 125: 56 under 30, 69 not"] }
     ] }
   }
 };

@@ -20,6 +20,8 @@ function fmt(s) {
   s = s.replace(/\{\{([^{},]+),([^{}]+)\}\}/g, '<span class="vec"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  // [[AB]] -> AB with an arrow above it (the vector from A to B).
+  s = s.replace(/\[\[([A-Z]{2})\]\]/g, '<span class="ab">$1</span>');
   s = s.replace(/~([^~]+)~/g, '<span class="nw">$1</span>');
   // Unicode superscripts (10⁻³, x², 10ⁿ) → <sup> so they render the same size in every font.
   const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "−", "⁺": "+", "ⁿ": "n", "ᵐ": "m", "ᵇ": "b", "ˣ": "x" };
@@ -174,7 +176,7 @@ function block(b) {
   if (b.steps) return `<ol class="method">${b.steps.map(x => `<li>${fmt(x)}</li>`).join("")}</ol>`;
   if (b.svg) return `<figure>${b.svg}${b.cap ? `<figcaption>${fmt(b.cap)}</figcaption>` : ""}</figure>`;
   if (b.table) return `<div class="tbl"><table>${b.table.head ? `<thead><tr>${b.table.head.map(c => `<th>${fmt(c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${b.table.rows.map(r => `<tr>${r.map(c => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  if (b.ex) return `<div class="working"><span class="lbl">${b.ex.title || "Worked example"}</span><p class="exq">${fmt(b.ex.q)}</p>${b.ex.svg || ""}${b.ex.w.map(fmt).join("<br>")}</div>`;
+  if (b.ex) return `<div class="working"><span class="lbl">${b.ex.title || "Worked example"}</span><p class="exq">${fmt(b.ex.q)}</p>${b.ex.table ? block({ table: b.ex.table }) : ""}${b.ex.svg || ""}${(b.ex.w || []).map(fmt).join("<br>")}</div>`;
   return "";
 }
 
@@ -209,7 +211,7 @@ function worksheet(t, S) {
     const head = `<h3>${fmt(sec.name)}${sec.note ? ` <span class="sec-note">${fmt(sec.note)}</span>` : ""}</h3>`;
     if (sec.table) return `<section class="sec">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}${sheetTable(sec.table, false)}</section>`;
     const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? fmt(Q.q) : ""}${Q.svg || ""}${studentWork(Q)}</div></li>`).join("");
-    return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" : ""}">${head}<ol>${items}</ol></section>`;
+    return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" + (sec.cols === 2 ? " cols2" : "") : ""}">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}<ol>${items}</ol></section>`;
   }).join("");
   return `
     <article class="card sheet">
@@ -223,7 +225,7 @@ function worksheet(t, S) {
 function answerSheet(t, S) {
   const secs = numbered(S).map(sec => sec.table ? `
     <section class="sec"><h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>${sheetTable(sec.table, true)}</section>` : `
-    <section class="${sec.ext ? "ext" : "sec"}${sec.cols ? " cols" : ""}">
+    <section class="${sec.ext ? "ext" : "sec"}${sec.cols ? " cols" + (sec.cols === 2 ? " cols2" : "") : ""}">
       <h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>
       <ol>${sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${(Q.w || []).map(l => `<span class="wk">${fmt(l)}</span>`).join("")}<strong>${fmt(Q.a)}</strong>${Q.asvg || ""}</div></li>`).join("")}</ol>
     </section>`).join("");

@@ -1,233 +1,334 @@
-// Year 9 Summer: Column vectors. Style guide: docs/worksheet-style.md
+// Year 9 Summer: Column vectors (Sparx U632, U903, U564, U660). Style guide: docs/worksheet-style.md
+// Each topic follows the Sparx learning points in order. [[AB]] shows AB with an arrow above it.
 window.NOTES = window.NOTES || {};
 (() => {
 const NOTES = window.NOTES;
-const { svg, t, ln, dot, plot, defs } = window.D;
+const { svg, t, ln, dot, defs } = window.D;
 const big = s => s.replace('class="dg"', 'class="dg big"');
-const PEN = "#1d4ed8", INK = "#17223b";
+const INK = "#17223b";
 
-// Square grid with vector arrows. arrows: [x, y, a, b, label, {dash, c}] in grid units (y up).
+// Square grid with vector arrows, in grid units (y up).
+// arrows: [x, y, a, b, label, {dash, side}]   o = {u, dots: [[x, y, label, dx, dy]], segs: [[x1, y1, x2, y2]]}
 function vg(cols, rows, arrows, label, o = {}) {
-  const u = o.u || 24, p = 14, W = cols * u + 2 * p, H = rows * u + 2 * p, X = x => p + x * u, Y = y => p + (rows - y) * u;
+  const u = o.u || 30, p = 16, W = cols * u + 2 * p, H = rows * u + 2 * p, X = x => p + x * u, Y = y => p + (rows - y) * u;
   let s = defs;
   for (let i = 0; i <= cols; i++) s += ln(X(i), Y(0), X(i), Y(rows), { c: "#c9d6f0", w: 1 });
   for (let j = 0; j <= rows; j++) s += ln(X(0), Y(j), X(cols), Y(j), { c: "#c9d6f0", w: 1 });
+  (o.segs || []).forEach(([a, b, c, d]) => s += ln(X(a), Y(b), X(c), Y(d), { w: 2 }));
   arrows.forEach(([x, y, a, b, lab, st = {}]) => {
-    s += ln(X(x), Y(y), X(x + a), Y(y + b), { w: 2.4, arrow: true, dash: st.dash, c: st.c || INK });
-    if (lab) { const L = Math.hypot(a, b), nx = -b / L, ny = a / L, side = st.side || 1, mx = X(x + a / 2) + nx * 15 * side, my = Y(y + b / 2) - ny * 15 * side + 5; s += t(mx, my, lab, { size: 15, b: true }); }
+    s += ln(X(x), Y(y), X(x + a), Y(y + b), { w: 2.4, arrow: true, dash: st.dash, c: INK });
+    if (lab) { const L = Math.hypot(a, b), nx = -b / L, ny = a / L, side = st.side || 1, mx = X(x + a / 2) + nx * 16 * side, my = Y(y + b / 2) - ny * 16 * side + 5; s += t(mx, my, lab, { size: 16, b: true }); }
   });
-  (o.dots || []).forEach(([x, y, lab]) => s += dot(X(x), Y(y)) + (lab ? t(X(x) - 10, Y(y) + 12, lab, { size: 14, b: true }) : ""));
-  return svg(W, H, s, label, o.max || W);
+  (o.dots || []).forEach(([x, y, lab, dx = -12, dy = 14]) => s += dot(X(x), Y(y), { c: INK }) + (lab ? t(X(x) + dx, Y(y) + dy, lab, { size: 15, b: true }) : ""));
+  return big(svg(W, H, s, label, o.max || W));
 }
 
-NOTES.U632 = {
-  notes: [
-    { h: "What is a vector?" },
-    { p: "A **vector** has a size and a direction. A column vector {{a,b}} tells you the movement: **a** across and **b** up." },
-    { key: ["Top number: right (+) or left (−)", "Bottom number: up (+) or down (−)"] },
-    { svg: vg(13, 6, [[1, 1, 4, 2, "a"], [12, 1, -3, 4, "b"], [5, 5, 3, -3, "c"]], "Three vectors on a grid: a goes 4 right and 2 up, b goes 3 left and 4 up, c goes 3 right and 3 down."), cap: "a = {{4,2}}, b = {{−3,4}}, c = {{3,−3}}." },
-    { ex: { q: "Describe the vector {{−2,5}} in words.", w: ["Top −2: 2 left. Bottom 5: 5 up", "**2 left and 5 up**"] } },
-    { h: "The vector between two points" },
-    { p: "The vector from A to B is written **AB** with an arrow over it. Subtract the coordinates: B − A." },
-    { ex: { q: "A is (1, 2) and B is (5, 1). Write the vector from A to B, and the vector from B to A.", w: ["x: 5 − 1 = 4, y: 1 − 2 = −1", "A to B: **{{4,−1}}**", "B to A is the reverse: **{{−4,1}}**"] } },
-    { tip: "The direction matters. {{3,1}} and {{−3,−1}} are the same length but point opposite ways." }
-  ],
-  sheet: {
-    title: "Column Vectors",
-    intro: "Top number: across. Bottom number: up or down.",
-    toolkit: ["{{a,b}}: a right (+) or left (−),  b up (+) or down (−)", "Vector from A to B = B − A"],
-    sections: [
-      { name: "Section A – Fluency", cols: true, qs: [
-        { q: "Describe {{4,−3}} in words.", a: "4 right, 3 down" },
-        { q: "Describe {{−2,5}} in words.", a: "2 left, 5 up" },
-        { q: "Describe {{0,−6}} in words.", a: "6 down" },
-        { q: "Describe {{−7,0}} in words.", a: "7 left" },
-        { q: "Write 3 right, 1 up as a vector.", a: "{{3,1}}" },
-        { q: "Write 5 left, 2 down as a vector.", a: "{{−5,−2}}" }
-      ] },
-      { name: "Section B – Read the grid", note: "Write each vector as a column vector.", svg: big(vg(16, 6, [[1, 1, 3, 2, "p"], [7, 2, -2, 3, "q"], [8, 4, 4, -1, "r"], [14, 5, 0, -3, "s", { side: -1 }], [13, 2, -3, -2, "t"]], "Five vectors on a grid labelled p, q, r, s and t.", { u: 34 })), table: { head: ["Vector", "Column vector"], rows: [
-        { cells: ["p", null], ans: [null, "{{3,2}}"] },
-        { cells: ["q", null], ans: [null, "{{−2,3}}"] },
-        { cells: ["r", null], ans: [null, "{{4,−1}}"] },
-        { cells: ["s", null], ans: [null, "{{0,−3}}"] },
-        { cells: ["t", null], ans: [null, "{{−3,−2}}"] }
-      ] } },
-      { name: "Section C – Points and vectors", qs: [
-        { q: "A is (2, 3) and B is (6, 1). Write the vector from A to B.", a: "{{4,−2}}" },
-        { q: "Write the vector from B to A.", a: "{{−4,2}}" },
-        { q: "P is (−1, 4). The vector from P to Q is {{3,−5}}. Find Q.", a: "(2, −1)" },
-        { q: "Draw the vector {{−3,4}} starting at the dot.", svg: big(vg(8, 6, [], "An empty grid with a dot.", { dots: [[5, 1, ""]] })), a: "See the diagram", asvg: big(vg(8, 6, [[5, 1, -3, 4, ""]], "The vector 3 left and 4 up drawn from the dot.", { dots: [[5, 1, ""]] })) }
-      ] },
-      { name: "Section D – Working backwards", qs: [
-        { q: "The vector from A to B is {{5,−2}}. B is (3, 3). Find A.", a: "(−2, 5)", w: ["Go backwards from B: 3 − 5, 3 + 2"] },
-        { q: "Which two vectors in Section B are the same length but point in opposite directions?", a: "p and t", w: ["{{3,2}} and {{−3,−2}}"] }
-      ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Describe {{−3,2}} in words.", lines: ["3 left, 2 down"], a: "3 left, 2 up", w: ["The bottom number is positive, so it goes up"] },
-        { q: "A is (1, 1) and B is (4, 5). Find the vector from A to B.", lines: ["(1 − 4, 1 − 5) = {{−3,−4}}"], a: "{{3,4}}", w: ["Do B − A, not A − B"] }
-      ] }
-    ],
-    ext: { qs: [
-      { q: "The vector from (a, b) to (5, 2) is {{3,−4}}. Find a and b.", a: "a = 2, b = 6", w: ["5 − a = 3 and 2 − b = −4"] },
-      { q: "Find the length of the vector {{3,4}}.", a: "5", w: ["Pythagoras: √(3² + 4²) = √25"] },
-      { q: "The vector from A to B is {{2,1}}. ABCD is a square, labelled anticlockwise. Find the vector from B to C.", a: "{{−1,2}}", w: ["Turn {{2,1}} through 90° anticlockwise"] }
-    ] }
-  }
-};
+// ======================= U632 Understanding column vectors =======================
+NOTES.U632 = (() => {
+  const sA = vg(14, 6, [[1, 1, 2, 4, "a"], [5, 2, 5, 2, "b"], [11, 1, 1, 5, "c", { side: -1 }]], "Vector a goes 2 right and 4 up. Vector b goes 5 right and 2 up. Vector c goes 1 right and 5 up.");
+  const sC = vg(19, 6, [[4, 1, -3, 2, "f", { side: -1 }], [5, 5, 4, -3, "g"], [12, 5, -2, -4, "h", { side: -1 }], [18, 2, -5, 1, "k", { side: -1 }]], "Vector f goes 3 left and 2 up. Vector g goes 4 right and 3 down. Vector h goes 2 left and 4 down. Vector k goes 5 left and 1 up.");
+  const sE = vg(14, 7, [[1, 6, 4, 0, "p"], [7, 6, 0, -3, "q"], [13, 1, -5, 0, "r"], [11, 2, 0, 5, "s", { side: -1 }]], "Vector p goes 4 right. Vector q goes 3 down. Vector r goes 5 left. Vector s goes 5 up.");
+  const sF = vg(13, 7, [], "Points A at (1, 1), B at (5, 4), C at (8, 6) and D at (11, 2) on a grid.", { dots: [[1, 1, "A"], [5, 4, "B", 0, -14], [8, 6, "C", 0, -14], [11, 2, "D", 14, 14]] });
+  const blank = (c, r, x, y) => vg(c, r, [], "An empty grid with a starting dot.", { dots: [[x, y]] });
 
-NOTES.U903 = {
-  notes: [
-    { h: "Adding vectors" },
-    { p: "To add column vectors, add the top numbers, then add the bottom numbers." },
-    { ex: { q: "a = {{3,1}} and b = {{−2,4}}. Find a + b and a − b.", w: ["a + b: 3 + −2 = 1, 1 + 4 = 5, so **{{1,5}}**", "a − b: 3 − −2 = 5, 1 − 4 = −3, so **{{5,−3}}**"] } },
-    { svg: vg(6, 6, [[1, 0.5, 3, 1, "a"], [4, 1.5, -2, 4, "b"], [1, 0.5, 1, 5, "a + b", { dash: "6 4", c: PEN, side: -1 }]], "Vector a, then vector b from the end of a. The dashed vector a + b goes straight from the start to the end."), cap: "a + b means 'follow a, then b'. The result goes straight from the start to the finish." },
-    { p: "Subtracting b is the same as adding −b: reverse b, then add." },
-    { ex: { q: "A ship sails {{3,2}}, then {{4,−5}}, then {{−2,1}}. What single vector takes it from start to finish?", w: ["3 + 4 − 2 = 5", "2 − 5 + 1 = −2", "**{{5,−2}}**"] } },
-    { tip: "Take care with negatives: 3 − (−2) = 5, not 1." }
-  ],
-  sheet: {
-    title: "Adding and Subtracting Vectors",
-    intro: "Work out the top and bottom numbers separately.",
-    toolkit: ["{{a,b}} + {{c,d}} = {{a+c,b+d}}", "{{a,b}} − {{c,d}} = {{a−c,b−d}}"],
-    sections: [
-      { name: "Section A – Fluency", note: "a = {{3,1}}, b = {{−2,4}}, c = {{5,−3}}. Work out:", cols: true, qs: [
-        { q: "a + b", a: "{{1,5}}" },
-        { q: "a + c", a: "{{8,−2}}" },
-        { q: "b + c", a: "{{3,1}}" },
-        { q: "a − b", a: "{{5,−3}}" },
-        { q: "c − a", a: "{{2,−4}}" },
-        { q: "b − c", a: "{{−7,7}}" }
-      ] },
-      { name: "Section B – Complete the table", table: { head: ["p", "q", "p + q", "p − q"], rows: [
-        { cells: ["{{2,3}}", "{{1,4}}", null, null], ans: [null, null, "{{3,7}}", "{{1,−1}}"] },
-        { cells: ["{{−1,5}}", "{{4,−2}}", null, null], ans: [null, null, "{{3,3}}", "{{−5,7}}"] },
-        { cells: ["{{6,0}}", "{{−6,2}}", null, null], ans: [null, null, "{{0,2}}", "{{12,−2}}"] },
-        { cells: ["{{−3,−4}}", "{{−1,−1}}", null, null], ans: [null, null, "{{−4,−5}}", "{{−2,−3}}"] }
-      ] } },
-      { name: "Section C – Problems", qs: [
-        { q: "Vectors a and b are drawn on the grid. Draw a + b, starting at the dot.", svg: big(vg(10, 6, [[1, 1, 2, 3, "a"], [5, 4, 3, -2, "b"]], "Vector a goes 2 right and 3 up. Vector b goes 3 right and 2 down.", { dots: [[1, 1, ""]] })), a: "{{5,1}}: see the diagram", asvg: big(vg(10, 6, [[1, 1, 2, 3, "a"], [3, 4, 3, -2, "b"], [1, 1, 5, 1, "a + b", { dash: "6 4", c: PEN, side: -1 }]], "a then b from the dot, with a + b dashed.")) },
-        { q: "A ship sails {{3,2}}, then {{4,−5}}, then {{−2,1}}. Write one vector for the whole journey.", a: "{{5,−2}}" },
-        { q: "What vector takes the ship straight back to the start?", a: "{{−5,2}}" }
-      ] },
-      { name: "Section D – Working backwards", qs: [
-        { q: "a = {{3,−1}} and a + x = {{7,2}}. Find x.", a: "{{4,3}}", w: ["7 − 3 = 4, 2 − −1 = 3"] },
-        { q: "p = {{4,2}} and p − q = {{1,6}}. Find q.", a: "{{3,−4}}", w: ["q = p − (p − q)"] }
-      ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Work out {{3,2}} − {{−1,4}}.", lines: ["{{2,−2}}"], a: "{{4,−2}}", w: ["3 − (−1) = 4, not 2"] },
-        { q: "Work out {{2,5}} + {{3,−1}}.", lines: ["{{6,−5}}"], a: "{{5,4}}", w: ["They multiplied. Add: 2 + 3 = 5, 5 + −1 = 4"] }
-      ] }
+  return {
+    notes: [
+      { h: "1. Writing a column vector from a diagram" },
+      { p: "A **vector** is a movement. A column vector {{x,y}} has two numbers: the **top** number is how far **across** (right) and the **bottom** number is how far **up**." },
+      { ex: { q: "Write the vector **a** as a column vector.", svg: vg(7, 6, [[1, 1, 3, 4, "a", { side: -1 }]], "Vector a from (1, 1) to (4, 5)."), w: ["Start at the tail (the end without the arrowhead)", "Count across to the arrowhead: 3 right", "Count up: 4 up", "**a** = **{{3,4}}**"] } },
+      { h: "2. Drawing a vector on a grid" },
+      { ex: { q: "Draw the vector **c** = {{4,2}} on the grid.", svg: vg(7, 5, [[1, 1, 4, 2, "c", { side: -1 }]], "Vector c drawn from (1, 1), 4 right and 2 up.", { dots: [[1, 1]] }), w: ["Start at any point on the grid", "Go 4 squares right, then 2 squares up", "Draw a straight line with an arrowhead at the end"] } },
+      { h: "3. Negative components" },
+      { list: ["Top number **positive**: move **right**. Top number **negative**: move **left**.", "Bottom number **positive**: move **up**. Bottom number **negative**: move **down**."] },
+      { ex: { q: "Write the vector **a** as a column vector.", svg: vg(7, 5, [[5, 1, -4, 3, "a"]], "Vector a from (5, 1) to (1, 4)."), w: ["From the tail: 4 left, so the top number is −4", "3 up, so the bottom number is 3", "**a** = **{{−4,3}}**"] } },
+      { h: "4. Drawing a vector with negative components" },
+      { ex: { q: "Draw the vector **d** = {{3,−4}} on the grid.", svg: vg(6, 6, [[1, 5, 3, -4, "d"]], "Vector d drawn from (1, 5), 3 right and 4 down.", { dots: [[1, 5]] }), w: ["Top 3: go 3 right", "Bottom −4: go 4 down", "Arrowhead at the end"] } },
+      { h: "5. Horizontal and vertical vectors" },
+      { p: "If the vector does not move across, the top number is **0**. If it does not move up or down, the bottom number is **0**." },
+      { ex: { q: "Write **p** and **q** as column vectors.", svg: vg(9, 5, [[1, 4, 5, 0, "p"], [7, 4, 0, -3, "q"]], "Vector p goes 5 right. Vector q goes 3 down."), w: ["**p** goes 5 right and 0 up: **{{5,0}}**", "**q** goes 0 across and 3 down: **{{0,−3}}**"] } },
+      { h: "6. The vectors [[AB]] and [[BA]]" },
+      { p: "[[AB]] means the vector **from A to B**. [[BA]] goes the other way, from B to A. The numbers are the same, but the signs change." },
+      { ex: { q: "Write [[PQ]] and [[QP]] as column vectors.", svg: vg(8, 6, [], "Point P at (1, 5) and point Q at (6, 2).", { dots: [[1, 5, "P", 0, -14], [6, 2, "Q", 14, 14]] }), w: ["P to Q: 5 right and 3 down, so [[PQ]] = **{{5,−3}}**", "Q to P: 5 left and 3 up, so [[QP]] = **{{−5,3}}**"] } },
+      { tip: "Always count from the **tail** to the **arrowhead**, or from the **first** letter to the **second** letter." }
     ],
-    ext: { qs: [
-      { q: "a = {{1,2}}, b = {{3,−4}}, c = {{−4,2}}. Work out a + b + c. What does your answer tell you?", a: "{{0,0}}: following a, b and c brings you back to the start", w: ["The three vectors make a triangle"] },
-      { q: "{{p,3}} + {{4,q}} = {{−1,8}}. Find p and q.", a: "p = −5, q = 5" },
-      { q: "Show that a + b = b + a for a = {{2,7}} and b = {{−5,1}}.", a: "Both are {{−3,8}}" }
-    ] }
-  }
-};
+    sheet: {
+      title: "Column Vectors",
+      intro: "Top number: across. Bottom number: up or down.",
+      toolkit: ["{{x,y}}: x right (+) or left (−), y up (+) or down (−)", "[[AB]]: from A to B      [[BA]]: from B to A"],
+      sections: [
+        { name: "Section A – Write the vector", note: "Write each vector as a column vector.", svg: sA, cols: true, qs: [
+          { q: "**a**", a: "{{2,4}}" },
+          { q: "**b**", a: "{{5,2}}" },
+          { q: "**c**", a: "{{1,5}}" }
+        ] },
+        { name: "Section B – Draw the vector", cols: true, qs: [
+          { q: "Draw **d** = {{3,2}} from the dot.", svg: blank(6, 5, 1, 1), a: "See the diagram", asvg: vg(6, 5, [[1, 1, 3, 2, "d", { side: -1 }]], "d drawn 3 right and 2 up.", { dots: [[1, 1]] }) },
+          { q: "Draw **e** = {{1,4}} from the dot.", svg: blank(6, 5, 2, 0), a: "See the diagram", asvg: vg(6, 5, [[2, 0, 1, 4, "e", { side: -1 }]], "e drawn 1 right and 4 up.", { dots: [[2, 0]] }) }
+        ] },
+        { name: "Section C – Negative components", note: "Write each vector as a column vector.", svg: sC, cols: true, qs: [
+          { q: "**f**", a: "{{−3,2}}" },
+          { q: "**g**", a: "{{4,−3}}" },
+          { q: "**h**", a: "{{−2,−4}}" },
+          { q: "**k**", a: "{{−5,1}}" }
+        ] },
+        { name: "Section D – Draw with negatives", cols: true, qs: [
+          { q: "Draw **m** = {{−3,4}} from the dot.", svg: blank(6, 6, 4, 1), a: "See the diagram", asvg: vg(6, 6, [[4, 1, -3, 4, "m", { side: -1 }]], "m drawn 3 left and 4 up.", { dots: [[4, 1]] }) },
+          { q: "Draw **n** = {{2,−5}} from the dot.", svg: blank(6, 6, 2, 5), a: "See the diagram", asvg: vg(6, 6, [[2, 5, 2, -5, "n"]], "n drawn 2 right and 5 down.", { dots: [[2, 5]] }) }
+        ] },
+        { name: "Section E – Horizontal and vertical", note: "Write each vector as a column vector.", svg: sE, cols: true, qs: [
+          { q: "**p**", a: "{{4,0}}" },
+          { q: "**q**", a: "{{0,−3}}" },
+          { q: "**r**", a: "{{−5,0}}" },
+          { q: "**s**", a: "{{0,5}}" }
+        ] },
+        { name: "Section F – Vectors between points", note: "Write each vector as a column vector.", svg: sF, cols: true, qs: [
+          { q: "[[AB]]", a: "{{4,3}}" },
+          { q: "[[BA]]", a: "{{−4,−3}}" },
+          { q: "[[CD]]", a: "{{3,−4}}" },
+          { q: "[[DC]]", a: "{{−3,4}}" }
+        ] },
+        { name: "Section G – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+          { q: "Write **v** as a column vector.", svg: vg(6, 4, [[4, 1, -3, 2, "v", { side: -1 }]], "Vector v goes 3 left and 2 up."), lines: ["**v** = {{2,−3}}"], a: "{{−3,2}}", w: ["The numbers are the wrong way round: across goes on top", "3 left is −3, 2 up is 2"] },
+          { q: "Use the grid in Section F. Write [[BA]] as a column vector.", lines: ["[[BA]] = {{4,3}}"], a: "{{−4,−3}}", w: ["{{4,3}} is [[AB]]. From B to A goes 4 left and 3 down"] },
+          { q: "Write the vector '4 squares down' as a column vector.", lines: ["{{−4,0}}"], a: "{{0,−4}}", w: ["Down is the bottom number. There is no movement across, so the top number is 0"] }
+        ] }
+      ],
+      ext: { qs: [
+        { q: "Write [[PQ]], [[QR]] and [[RP]] as column vectors.", svg: vg(8, 7, [], "Triangle PQR with P at (1, 1), Q at (6, 2) and R at (3, 6).", { dots: [[1, 1, "P"], [6, 2, "Q", 14, 14], [3, 6, "R", 0, -14]], segs: [[1, 1, 6, 2], [6, 2, 3, 6], [3, 6, 1, 1]] }), a: "[[PQ]] = {{5,1}}, [[QR]] = {{−3,4}}, [[RP]] = {{−2,−5}}", w: ["P to Q: 5 right, 1 up", "Q to R: 3 left, 4 up", "R to P: 2 left, 5 down"] },
+        { q: "[[AB]] = {{4,−3}} and [[BC]] = {{−6,1}}. Mark B and C on the grid. Then write [[AC]] as a column vector.", svg: vg(9, 6, [], "A grid with point A at (3, 5).", { dots: [[3, 5, "A", 0, -14]] }), a: "[[AC]] = {{−2,−2}}", w: ["B is 4 right and 3 down from A: (7, 2)", "C is 6 left and 1 up from B: (1, 3)", "A to C: 2 left and 2 down"], asvg: vg(9, 6, [[3, 5, 4, -3, ""], [7, 2, -6, 1, ""], [3, 5, -2, -2, "", { dash: "6 4" }]], "A to B, B to C, and the dashed vector A to C.", { dots: [[3, 5, "A", 0, -14], [7, 2, "B", 14, 14], [1, 3, "C", -14, 0]] }) },
+        { q: "A robot starts at the dot. It moves {{2,3}}, then {{4,0}}, then {{0,−5}}, then {{−3,1}}. Draw its path. Write one column vector from the start to the finish.", svg: vg(9, 7, [], "A grid with a starting dot at (1, 2).", { dots: [[1, 2]] }), a: "{{3,−1}}", w: ["Across: 2 + 4 + 0 − 3 = 3", "Up: 3 + 0 − 5 + 1 = −1"], asvg: vg(9, 7, [[1, 2, 2, 3, ""], [3, 5, 4, 0, ""], [7, 5, 0, -5, ""], [7, 0, -3, 1, ""], [1, 2, 3, -1, "", { dash: "6 4" }]], "The robot's path and the dashed vector from start to finish.", { dots: [[1, 2]] }) }
+      ] }
+    }
+  };
+})();
 
-NOTES.U564 = {
+// ======================= U903 Adding and subtracting column vectors =======================
+NOTES.U903 = (() => {
+  const sA = vg(13, 5, [[1, 1, 2, 3, "a", { side: -1 }], [5, 1, 4, 1, "b", { side: -1 }], [11, 1, 1, 2, "c", { side: -1 }]], "Vector a goes 2 right and 3 up. Vector b goes 4 right and 1 up. Vector c goes 1 right and 2 up.");
+  return {
+    notes: [
+      { h: "1. Adding two vectors from a diagram" },
+      { p: "Write each vector as a column vector first. Then add." },
+      { ex: { q: "Calculate **a** + **b**. Give your answer as a column vector.", svg: vg(10, 6, [[1, 1, 3, 1, "a", { side: -1 }], [6, 1, 1, 4, "b", { side: -1 }]], "Vector a goes 3 right and 1 up. Vector b goes 1 right and 4 up."), w: ["**a** = {{3,1}} and **b** = {{1,4}}", "Add the tops: 3 + 1 = 4. Add the bottoms: 1 + 4 = 5", "**a** + **b** = **{{4,5}}**"] } },
+      { svg: vg(6, 6, [[1, 1, 3, 1, "a", { side: -1 }], [4, 2, 1, 4, "b", { side: -1 }], [1, 1, 4, 5, "a + b", { dash: "6 4" }]], "Vector a, then b starting where a ends. The dashed vector a + b goes from the start of a to the end of b."), cap: "a + b means 'do a, then do b'. It goes straight from the start to the finish." },
+      { h: "2. Adding column vectors" },
+      { ex: { q: "Calculate {{2,5}} + {{6,1}}.", w: ["Top: 2 + 6 = 8", "Bottom: 5 + 1 = 6", "**{{8,6}}**"] } },
+      { h: "3. Subtracting column vectors" },
+      { ex: { q: "Calculate {{8,5}} − {{3,2}}.", w: ["Top: 8 − 3 = 5", "Bottom: 5 − 2 = 3", "**{{5,3}}**"] } },
+      { h: "4. Adding with vector letters" },
+      { p: "Vectors are often named with bold letters such as **a** and **b**. Replace each letter with its column vector, then add." },
+      { ex: { q: "**a** = {{5,2}} and **b** = {{3,6}}. Calculate **a** + **b**.", w: ["{{5,2}} + {{3,6}}", "**{{8,8}}**"] } },
+      { h: "5. Subtracting with vector letters" },
+      { ex: { q: "**a** = {{7,4}} and **b** = {{2,4}}. Calculate **a** − **b**.", w: ["{{7,4}} − {{2,4}}", "**{{5,0}}**"] } },
+      { h: "6. Negative numbers" },
+      { ex: { q: "**a** = {{4,−2}}, **b** = {{−6,3}} and **c** = {{−1,−5}}. Calculate (a) **a** − **b** (b) **b** + **c**.", w: ["(a) Top: 4 − (−6) = 10. Bottom: −2 − 3 = −5. So **{{10,−5}}**", "(b) Top: −6 + (−1) = −7. Bottom: 3 + (−5) = −2. So **{{−7,−2}}**"] } },
+      { tip: "Subtracting a negative is the same as adding: 4 − (−6) = 4 + 6 = 10." }
+    ],
+    sheet: {
+      title: "Adding and Subtracting Vectors",
+      intro: "Work out the top and the bottom separately.",
+      toolkit: ["{{a,b}} + {{c,d}} = {{a+c,b+d}}      {{a,b}} − {{c,d}} = {{a−c,b−d}}"],
+      sections: [
+        { name: "Section A – From a diagram", note: "Give each answer as a column vector.", svg: sA, cols: true, qs: [
+          { q: "**a** + **b**", a: "{{6,4}}", w: ["{{2,3}} + {{4,1}}"] },
+          { q: "**b** + **c**", a: "{{5,3}}", w: ["{{4,1}} + {{1,2}}"] },
+          { q: "**a** + **c**", a: "{{3,5}}", w: ["{{2,3}} + {{1,2}}"] }
+        ] },
+        { name: "Section B – Adding", cols: true, qs: [
+          { q: "{{3,1}} + {{2,4}}", a: "{{5,5}}" },
+          { q: "{{6,2}} + {{1,7}}", a: "{{7,9}}" },
+          { q: "{{5,0}} + {{4,3}}", a: "{{9,3}}" },
+          { q: "{{12,5}} + {{3,8}}", a: "{{15,13}}" }
+        ] },
+        { name: "Section C – Subtracting", cols: true, qs: [
+          { q: "{{9,6}} − {{4,2}}", a: "{{5,4}}" },
+          { q: "{{7,8}} − {{7,3}}", a: "{{0,5}}" },
+          { q: "{{10,4}} − {{3,1}}", a: "{{7,3}}" },
+          { q: "{{6,9}} − {{2,9}}", a: "{{4,0}}" }
+        ] },
+        { name: "Section D – Using vector letters", note: "**p** = {{4,3}}, **q** = {{2,1}} and **r** = {{7,5}}. Calculate each answer as a column vector.", cols: true, qs: [
+          { q: "**p** + **q**", a: "{{6,4}}" },
+          { q: "**q** + **r**", a: "{{9,6}}" },
+          { q: "**r** − **p**", a: "{{3,2}}" },
+          { q: "**r** − **q**", a: "{{5,4}}" }
+        ] },
+        { name: "Section E – Negative numbers", note: "**a** = {{5,−2}}, **b** = {{−3,4}} and **c** = {{−1,−6}}. Calculate each answer as a column vector.", cols: true, qs: [
+          { q: "**a** + **b**", a: "{{2,2}}" },
+          { q: "**b** + **c**", a: "{{−4,−2}}" },
+          { q: "**a** − **b**", a: "{{8,−6}}", w: ["5 − (−3) = 8, −2 − 4 = −6"] },
+          { q: "**c** − **a**", a: "{{−6,−4}}", w: ["−1 − 5 = −6, −6 − (−2) = −4"] },
+          { q: "**b** − **c**", a: "{{−2,10}}", w: ["−3 − (−1) = −2, 4 − (−6) = 10"] },
+          { q: "**a** + **b** + **c**", a: "{{1,−4}}" }
+        ] },
+        { name: "Section F – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+          { q: "Calculate {{5,3}} − {{−2,1}}.", lines: ["{{3,2}}"], a: "{{7,2}}", w: ["5 − (−2) = 5 + 2 = 7, not 3"] },
+          { q: "Calculate {{4,−3}} + {{−1,−2}}.", lines: ["{{3,−1}}"], a: "{{3,−5}}", w: ["−3 + (−2) = −5, not −1"] },
+          { q: "**a** = {{6,2}} and **b** = {{1,5}}.", lines: ["**a** − **b** and **b** − **a** are both {{5,3}}."], a: "**a** − **b** = {{5,−3}} and **b** − **a** = {{−5,3}}", w: ["2 − 5 = −3, not 3", "**b** − **a** points the opposite way, so every sign changes"] }
+        ] }
+      ],
+      ext: { qs: [
+        { q: "Draw **a** + **b** and **a** − **b**, each starting at a dot. Write each as a column vector.", svg: vg(14, 7, [[1, 3, 3, 2, "a", { side: -1 }], [6, 5, 1, -3, "b"]], "Vector a goes 3 right and 2 up. Vector b goes 1 right and 3 down. Two dots at (9, 4) and (11, 1).", { dots: [[9, 4], [11, 1]] }), a: "**a** + **b** = {{4,−1}}, **a** − **b** = {{2,5}}", w: ["**a** = {{3,2}} and **b** = {{1,−3}}", "{{3,2}} + {{1,−3}} = {{4,−1}}", "{{3,2}} − {{1,−3}} = {{2,5}}"], asvg: vg(14, 7, [[1, 3, 3, 2, "a", { side: -1 }], [6, 5, 1, -3, "b"], [9, 4, 4, -1, "a + b"], [11, 1, 2, 5, "a − b", { side: -1 }]], "a + b drawn from (9, 4) and a − b drawn from (11, 1).", { dots: [[9, 4], [11, 1]] }) },
+        { q: "The vectors **a**, **b** and **c** make a triangle. Calculate **a** + **b** + **c**. Explain your answer.", svg: vg(7, 6, [[2, 1, 4, 1, "a", { side: -1 }], [6, 2, -1, 3, "b", { side: -1 }], [5, 5, -3, -4, "c", { side: -1 }]], "Vector a goes 4 right and 1 up, b goes 1 left and 3 up, c goes 3 left and 4 down, making a triangle."), a: "{{0,0}}", w: ["{{4,1}} + {{−1,3}} + {{−3,−4}} = {{0,0}}", "Following **a**, then **b**, then **c** brings you back to where you started"] },
+        { q: "The diagram shows **p** and **p** + **q**, starting at the same point. Find **q** as a column vector, and draw it on the grid.", svg: vg(9, 7, [[1, 3, 2, 3, "p", { side: -1 }], [1, 3, 5, -1, "p + q", { dash: "6 4", side: -1 }]], "Vector p goes 2 right and 3 up. The dashed vector p + q goes 5 right and 1 down from the same start."), a: "**q** = {{3,−4}}", w: ["**p** = {{2,3}} and **p** + **q** = {{5,−1}}", "**q** = {{5,−1}} − {{2,3}} = {{3,−4}}", "**q** goes from the end of **p** to the end of **p** + **q**"], asvg: vg(9, 7, [[1, 3, 2, 3, "p", { side: -1 }], [1, 3, 5, -1, "p + q", { dash: "6 4", side: -1 }], [3, 6, 3, -4, "q"]], "q drawn from the end of p to the end of p + q.") }
+      ] }
+    }
+  };
+})();
+
+// ======================= U564 Multiplying column vectors by a scalar =======================
+NOTES.U564 = (() => ({
   notes: [
-    { h: "Multiplying by a number" },
-    { p: "A **scalar** is just a number. To multiply a vector by a scalar, multiply both parts." },
-    { ex: { q: "a = {{3,1}}. Find 3a, −2a and {1/2}a.", w: ["3a = **{{9,3}}**", "−2a = **{{−6,−2}}**", "{1/2}a = **{{1.5,0.5}}**"] } },
-    { svg: vg(14, 5, [[1, 1, 3, 1, "a"], [5, 1, 6, 2, "2a"], [13, 4, -3, -1, "−a", { side: -1 }]], "Vector a, then 2a which is twice as long in the same direction, then −a which points the opposite way."), cap: "2a is twice as long as a, in the same direction. −a is the same length, but points the opposite way." },
-    { ex: { q: "a = {{3,1}} and b = {{−2,4}}. Find 2a + 3b.", w: ["2a = {{6,2}}, 3b = {{−6,12}}", "**{{0,14}}**"] } },
-    { tip: "Multiply both numbers, and watch the signs: −3 × −2 = 6." }
+    { h: "1. Multiplying by a scalar" },
+    { p: "A **scalar** is a number. To multiply a vector by a scalar, multiply **both** numbers in the vector." },
+    { ex: { q: "**a** = {{4,1}}. Write 3**a** as a column vector.", svg: vg(15, 4, [[1, 1, 4, 1, "a", { side: -1 }], [1, 2, 12, 3, "3a"]], "Vector a goes 4 right and 1 up. Vector 3a goes 12 right and 3 up, three times as long in the same direction."), w: ["3 × 4 = 12 and 3 × 1 = 3", "3**a** = **{{12,3}}**", "3**a** is 3 times as long as **a**, in the same direction"] } },
+    { h: "2. Vectors with negative numbers" },
+    { ex: { q: "**t** = {{−2,5}}. Write 3**t** as a column vector.", w: ["3 × −2 = −6 and 3 × 5 = 15", "**{{−6,15}}**"] } },
+    { h: "3. A negative scalar" },
+    { p: "Multiplying by a negative number changes every sign. The new vector points the **opposite** way." },
+    { ex: { q: "**h** = {{3,−4}}. Write −2**h** as a column vector.", w: ["−2 × 3 = −6 and −2 × −4 = 8", "**{{−6,8}}**"] } },
+    { h: "4. A fraction as the scalar" },
+    { ex: { q: "**a** = {{12,8}}. Write {1/4}**a** as a column vector.", w: ["{1/4} of 12 is 3, and {1/4} of 8 is 2", "**{{3,2}}**"] } },
+    { h: "5. Multiply, then add" },
+    { ex: { q: "**a** = {{−3,2}} and **b** = {{5,1}}. Write 2**a** + **b** as a column vector.", w: ["2**a** = {{−6,4}}", "{{−6,4}} + {{5,1}}", "**{{−1,5}}**"] } },
+    { h: "6. Multiply, then subtract" },
+    { ex: { q: "**a** = {{0,4}} and **b** = {{3,−2}}. Write 3**a** − 2**b** as a column vector.", w: ["3**a** = {{0,12}} and 2**b** = {{6,−4}}", "{{0,12}} − {{6,−4}}", "Top: 0 − 6 = −6. Bottom: 12 − (−4) = 16", "**{{−6,16}}**"] } },
+    { tip: "Do the multiplying first, then add or subtract. Watch the signs: 12 − (−4) = 16." }
   ],
   sheet: {
     title: "Multiplying Vectors by a Scalar",
     intro: "Multiply the top and the bottom.",
-    toolkit: ["k{{a,b}} = {{ka,kb}}"],
+    toolkit: ["k{{x,y}} = {{kx,ky}}      Multiply first, then add or subtract"],
     sections: [
-      { name: "Section A – Fluency", note: "a = {{2,−3}}. Work out:", cols: true, qs: [
-        { q: "3a", a: "{{6,−9}}" },
-        { q: "−a", a: "{{−2,3}}" },
-        { q: "5a", a: "{{10,−15}}" },
-        { q: "−2a", a: "{{−4,6}}" },
-        { q: "{1/2}a", a: "{{1,−1.5}}" },
-        { q: "0a", a: "{{0,0}}" }
+      { name: "Section A – Multiplying", note: "**a** = {{3,2}} and **b** = {{5,1}}. Write each as a column vector.", cols: true, qs: [
+        { q: "2**a**", a: "{{6,4}}" },
+        { q: "4**a**", a: "{{12,8}}" },
+        { q: "3**b**", a: "{{15,3}}" },
+        { q: "6**b**", a: "{{30,6}}" }
       ] },
-      { name: "Section B – Complete the table", table: { head: ["Vector v", "2v", "−3v"], rows: [
-        { cells: ["{{1,4}}", null, null], ans: [null, "{{2,8}}", "{{−3,−12}}"] },
-        { cells: ["{{−2,5}}", null, null], ans: [null, "{{−4,10}}", "{{6,−15}}"] },
-        { cells: ["{{0,−3}}", null, null], ans: [null, "{{0,−6}}", "{{0,9}}"] },
-        { cells: ["{{4,−1}}", null, null], ans: [null, "{{8,−2}}", "{{−12,3}}"] }
-      ] } },
-      { name: "Section C – Combining", note: "a = {{3,1}} and b = {{−2,4}}.", qs: [
-        { q: "Work out 2a + b.", a: "{{4,6}}" },
-        { q: "Work out a − 2b.", a: "{{7,−7}}" },
-        { q: "Work out 3a + 2b.", a: "{{5,11}}" },
-        { q: "Draw 2a and −b on the grid, each starting at a dot.", svg: big(vg(12, 6, [], "An empty grid with two dots.", { dots: [[1, 1, ""], [10, 5, ""]] })), a: "See the diagram", asvg: big(vg(12, 6, [[1, 1, 6, 2, "2a"], [10, 5, 2, -4, "−b"]], "2a drawn from the first dot, −b from the second.", { dots: [[1, 1, ""], [10, 5, ""]] })) }
+      { name: "Section B – Negative numbers", note: "**c** = {{−2,4}} and **d** = {{5,−3}}. Write each as a column vector.", cols: true, qs: [
+        { q: "3**c**", a: "{{−6,12}}" },
+        { q: "5**c**", a: "{{−10,20}}" },
+        { q: "2**d**", a: "{{10,−6}}" },
+        { q: "4**d**", a: "{{20,−12}}" }
       ] },
-      { name: "Section D – Working backwards", qs: [
-        { q: "k{{3,−2}} = {{−12,8}}. Find k.", a: "k = −4" },
-        { q: "2x + {{1,3}} = {{7,−1}}. Find x.", a: "{{3,−2}}", w: ["2x = {{6,−4}}"] }
+      { name: "Section C – Negative scalars", note: "**e** = {{4,−1}} and **f** = {{−3,6}}. Write each as a column vector.", cols: true, qs: [
+        { q: "−2**e**", a: "{{−8,2}}" },
+        { q: "−5**e**", a: "{{−20,5}}" },
+        { q: "−**f**", a: "{{3,−6}}" },
+        { q: "−3**f**", a: "{{9,−18}}" }
       ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Work out 3{{2,−4}}.", lines: ["{{6,−4}}"], a: "{{6,−12}}", w: ["Multiply the bottom number too"] },
-        { q: "Work out −2{{−3,1}}.", lines: ["{{−6,−2}}"], a: "{{6,−2}}", w: ["−2 × −3 = +6"] }
+      { name: "Section D – Fractions", note: "**g** = {{10,6}} and **h** = {{−12,9}}. Write each as a column vector.", cols: true, qs: [
+        { q: "{1/2}**g**", a: "{{5,3}}" },
+        { q: "{1/3}**h**", a: "{{−4,3}}" },
+        { q: "{2/3}**h**", a: "{{−8,6}}", w: ["{1/3}**h** = {{−4,3}}, then double it"] },
+        { q: "{3/2}**g**", a: "{{15,9}}", w: ["{1/2}**g** = {{5,3}}, then multiply by 3"] }
+      ] },
+      { name: "Section E – Multiply, then add", note: "**p** = {{2,−1}} and **q** = {{−3,4}}. Write each as a column vector.", cols: true, qs: [
+        { q: "3**p** + **q**", a: "{{3,1}}", w: ["{{6,−3}} + {{−3,4}}"] },
+        { q: "**p** + 2**q**", a: "{{−4,7}}", w: ["{{2,−1}} + {{−6,8}}"] },
+        { q: "4**p** + 3**q**", a: "{{−1,8}}", w: ["{{8,−4}} + {{−9,12}}"] }
+      ] },
+      { name: "Section F – Multiply, then subtract", note: "Use **p** and **q** from Section E.", cols: true, qs: [
+        { q: "2**p** − **q**", a: "{{7,−6}}", w: ["{{4,−2}} − {{−3,4}}"] },
+        { q: "3**q** − 2**p**", a: "{{−13,14}}", w: ["{{−9,12}} − {{4,−2}}"] },
+        { q: "5**p** − 4**q**", a: "{{22,−21}}", w: ["{{10,−5}} − {{−12,16}}"] }
+      ] },
+      { name: "Section G – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Work out 3{{2,−4}}.", lines: ["{{6,−4}}"], a: "{{6,−12}}", w: ["Multiply the bottom number too: 3 × −4 = −12"] },
+        { q: "Work out −2{{−3,1}}.", lines: ["{{−6,−2}}"], a: "{{6,−2}}", w: ["−2 × −3 = +6"] },
+        { q: "Work out {1/2}{{8,−6}}.", lines: ["{{16,−12}}"], a: "{{4,−3}}", w: ["Multiplying by {1/2} halves each number. It does not double it"] },
+        { q: "**a** = {{1,3}} and **b** = {{4,−2}}. Work out 2**a** − **b**.", lines: ["2**a** = {{2,6}}", "2**a** − **b** = {{−2,4}}"], a: "{{−2,8}}", w: ["6 − (−2) = 8, not 4"] }
       ] }
     ],
     ext: { qs: [
-      { q: "m{{1,2}} + n{{3,1}} = {{7,9}}. Find m and n.", a: "m = 4, n = 1", w: ["m + 3n = 7 and 2m + n = 9"] },
-      { q: "a = {{4,3}}. Find the length of a and the length of 3a.", a: "5 and 15", w: ["√(16 + 9) = 5", "3a is 3 times as long"] },
-      { q: "Describe how {1/2}a compares with a.", a: "Half as long, in the same direction" }
+      { q: "Draw 2**a** + **b** and **a** − 2**b**, each starting at a dot. Write each as a column vector.", svg: vg(16, 7, [[1, 1, 2, 1, "a", { side: -1 }], [5, 1, -1, 2, "b"]], "Vector a goes 2 right and 1 up. Vector b goes 1 left and 2 up. Two dots at (7, 1) and (11, 5).", { dots: [[7, 1], [11, 5]] }), a: "2**a** + **b** = {{3,4}}, **a** − 2**b** = {{4,−3}}", w: ["**a** = {{2,1}} and **b** = {{−1,2}}", "2**a** + **b** = {{4,2}} + {{−1,2}} = {{3,4}}", "**a** − 2**b** = {{2,1}} − {{−2,4}} = {{4,−3}}"], asvg: vg(16, 7, [[1, 1, 2, 1, "a", { side: -1 }], [5, 1, -1, 2, "b"], [7, 1, 3, 4, "2a + b", { side: -1 }], [11, 5, 4, -3, "a − 2b"]], "2a + b drawn from (7, 1), and a − 2b drawn from (11, 5).", { dots: [[7, 1], [11, 5]] }) },
+      { q: "The diagram shows **a** and **v**. **v** = k**a**. Find k.", svg: vg(10, 6, [[1, 4, 2, -1, "a"], [9, 1, -6, 3, "v"]], "Vector a goes 2 right and 1 down. Vector v goes 6 left and 3 up."), a: "k = −3", w: ["**a** = {{2,−1}} and **v** = {{−6,3}}", "−6 ÷ 2 = −3 and 3 ÷ −1 = −3", "**v** is 3 times as long as **a**, in the opposite direction"] },
+      { q: "The diagram shows **a**, **b** and **r**. **r** = m**a** + n**b**. Find m and n.", svg: vg(9, 10, [[1, 1, 1, 2, "a", { side: -1 }], [4, 1, 3, 1, "b", { side: -1 }], [1, 1, 7, 9, "r", { dash: "6 4" }]], "Vector a goes 1 right and 2 up. Vector b goes 3 right and 1 up. The dashed vector r goes 7 right and 9 up."), a: "m = 4, n = 1", w: ["**a** = {{1,2}}, **b** = {{3,1}}, **r** = {{7,9}}", "m + 3n = 7 and 2m + n = 9", "Try n = 1: m = 4, and 2 × 4 + 1 = 9 ✓"] }
     ] }
   }
-};
+}))();
 
-NOTES.U660 = {
-  notes: [
-    { h: "Parallel vectors" },
-    { key: ["Two vectors are parallel if one is a multiple of the other."] },
-    { svg: vg(12, 5, [[1, 1, 2, 1, "a"], [4, 1, 4, 2, "2a"], [11, 4, -2, -1, "−a", { side: -1 }]], "Three parallel vectors: a, 2a and −a."), cap: "a, 2a and −a are all parallel. −a points the opposite way." },
-    { p: "To check, divide top by top and bottom by bottom. If you get the same number, the vectors are parallel." },
-    { ex: { q: "Are {{4,6}} and {{6,9}} parallel?", w: ["6 ÷ 4 = 1.5 and 9 ÷ 6 = 1.5", "**Yes**: {{6,9}} = 1.5 × {{4,6}}"] } },
-    { ex: { q: "Are {{2,−3}} and {{−6,9}} parallel?", w: ["−6 ÷ 2 = −3 and 9 ÷ −3 = −3", "**Yes**, pointing in opposite directions"] } },
-    { ex: { q: "Are {{2,5}} and {{4,9}} parallel?", w: ["4 ÷ 2 = 2 but 9 ÷ 5 = 1.8", "**No**"] } },
-    { ex: { q: "Find k so that {{3,k}} is parallel to {{6,8}}.", w: ["{{6,8}} = 2 × {{3,4}}", "**k = 4**"] } },
-    { tip: "Parallel vectors can point in opposite directions: a negative multiple is still parallel." }
-  ],
-  sheet: {
-    title: "Parallel Vectors",
-    intro: "Show the multiplier each time.",
-    toolkit: ["Parallel: one vector is a multiple of the other"],
-    sections: [
-      { name: "Section A – Fluency", note: "Is each vector parallel to {{2,3}}? Write yes or no.", cols: true, qs: [
-        { q: "{{4,6}}", a: "Yes", w: ["× 2"] },
-        { q: "{{6,9}}", a: "Yes", w: ["× 3"] },
-        { q: "{{3,2}}", a: "No" },
-        { q: "{{−2,−3}}", a: "Yes", w: ["× −1"] },
-        { q: "{{10,15}}", a: "Yes", w: ["× 5"] },
-        { q: "{{4,5}}", a: "No" }
-      ] },
-      { name: "Section B – Complete the table", table: { head: ["Vectors", "Parallel?", "Second = first × ?"], rows: [
-        { cells: ["{{1,2}} and {{3,6}}", null, null], ans: [null, "Yes", "3"] },
-        { cells: ["{{4,−2}} and {{−2,1}}", null, null], ans: [null, "Yes", "−{1/2}"] },
-        { cells: ["{{3,5}} and {{6,9}}", null, null], ans: [null, "No", "—"] },
-        { cells: ["{{−6,9}} and {{2,−3}}", null, null], ans: [null, "Yes", "−{1/3}"] },
-        { cells: ["{{5,0}} and {{−15,0}}", null, null], ans: [null, "Yes", "−3"] }
-      ] } },
-      { name: "Section C – Problems", qs: [
-        { q: "{{4,k}} is parallel to {{2,5}}. Find k.", a: "k = 10" },
-        { q: "{{k,−6}} is parallel to {{3,2}}. Find k.", a: "k = −9", w: ["−6 = 2 × −3, so k = 3 × −3"] },
-        { q: "Which of the vectors b, c, d and e are parallel to a?", svg: big(vg(21, 5, [[1, 1, 2, 1, "a"], [4, 4, 6, -3, "e"], [11, 1, 4, 2, "b"], [16, 1, 1, 2, "d"], [20, 3, -2, -1, "c"]], "Vectors a = 2 right 1 up, b = 4 right 2 up, c = 2 left 1 down, d = 1 right 2 up, e = 6 right 3 down.", { u: 30 })), a: "b and c", w: ["a = {{2,1}}, b = {{4,2}} = 2a, c = {{−2,−1}} = −a", "d = {{1,2}} and e = {{6,−3}} are not multiples of a"] }
-      ] },
-      { name: "Section D – Using parallel vectors", qs: [
-        { q: "A is (0, 0), B is (4, 2), C is (5, 5) and D is (1, 3). Use vectors to show that ABCD is a parallelogram.", a: "AB = DC and AD = BC", w: ["A to B: {{4,2}}. D to C: {{4,2}}", "A to D: {{1,3}}. B to C: {{1,3}}", "Both pairs of opposite sides are parallel and equal"] },
-        { q: "P is (1, 1), Q is (3, 2) and R is (7, 4). Show that P, Q and R lie on a straight line.", a: "PR = 3 × PQ", w: ["P to Q: {{2,1}}. P to R: {{6,3}} = 3 × {{2,1}}", "Parallel, and both start at P, so they are on one line"] }
-      ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Are {{2,3}} and {{4,5}} parallel?", lines: ["Yes, because 4 − 2 = 2 and 5 − 3 = 2."], a: "No", w: ["Parallel means multiplied, not added: 2 × {{2,3}} = {{4,6}}"] },
-        { q: "Are {{3,−1}} and {{−6,2}} parallel?", lines: ["No, they point different ways."], a: "Yes", w: ["{{−6,2}} = −2 × {{3,−1}}: parallel, in opposite directions"] }
-      ] }
+// ======================= U660 Identifying parallel vectors =======================
+NOTES.U660 = (() => {
+  const sA = vg(16, 6, [[1, 1, 1, 2, "p", { side: -1 }], [3, 1, 2, 4, "a", { side: -1 }], [7, 2, 2, 1, "b", { side: -1 }], [10, 0, 3, 6, "c", { side: -1 }], [13, 1, 2, 3, "d", { side: -1 }]], "Vector p goes 1 right and 2 up. a goes 2 right and 4 up. b goes 2 right and 1 up. c goes 3 right and 6 up. d goes 2 right and 3 up.");
+  const sC = vg(19, 5, [[1, 3, 2, -1, "m"], [8, 1, -4, 2, "e"], [9, 4, 4, -2, "f"], [14, 1, 1, 2, "g", { side: -1 }], [19, 4, -2, -1, "k"]], "Vector m goes 2 right and 1 down. e goes 4 left and 2 up. f goes 4 right and 2 down. g goes 1 right and 2 up. k goes 2 left and 1 down.");
+  return {
+    notes: [
+      { h: "1. Parallel vectors in a diagram" },
+      { p: "**Parallel** vectors go in the same direction. One is a **multiple** of the other, so it may be longer or shorter." },
+      { ex: { q: "Which vector is parallel to **h**?", svg: vg(15, 5, [[1, 1, 2, 1, "h", { side: -1 }], [4, 1, 1, 3, "a", { side: -1 }], [7, 1, 3, 2, "b", { side: -1 }], [11, 1, 4, 2, "c", { side: -1 }]], "h goes 2 right and 1 up. a goes 1 right and 3 up. b goes 3 right and 2 up. c goes 4 right and 2 up."), w: ["**h** = {{2,1}}", "**c** = {{4,2}} = 2 × {{2,1}}", "**c** is parallel to **h**"] } },
+      { h: "2. Parallel column vectors" },
+      { p: "Look for the number that multiplies the top **and** the bottom of the first vector to give the second." },
+      { ex: { q: "Which of these are parallel to {{2,5}}? {{4,10}}, {{5,2}}, {{6,15}}, {{3,6}}", w: ["{{4,10}} = 2 × {{2,5}}: parallel", "{{5,2}}: the numbers are swapped, not parallel", "{{6,15}} = 3 × {{2,5}}: parallel", "{{3,6}}: 3 ÷ 2 = 1.5 but 6 ÷ 5 = 1.2, not parallel", "**{{4,10}} and {{6,15}}**"] } },
+      { h: "3. Opposite directions in a diagram" },
+      { p: "A vector in the **opposite** direction is also parallel. It is a **negative** multiple." },
+      { ex: { q: "Which vectors are parallel to **k**?", svg: vg(14, 5, [[1, 1, 1, 2, "k", { side: -1 }], [5, 4, -2, -4, "c", { side: -1 }], [7, 1, 2, 1, "d", { side: -1 }], [12, 1, 1, 2, "e", { side: -1 }]], "k goes 1 right and 2 up. c goes 2 left and 4 down. d goes 2 right and 1 up. e goes 1 right and 2 up."), w: ["**k** = {{1,2}}", "**c** = {{−2,−4}} = −2 × {{1,2}}: parallel, opposite direction", "**e** = {{1,2}}: parallel, same direction", "**c and e**"] } },
+      { h: "4. Opposite directions with column vectors" },
+      { ex: { q: "Which of these are parallel to {{2,6}}? {{1,3}}, {{−4,−12}}, {{−1,3}}, {{3,9}}", w: ["{{1,3}} = {1/2} × {{2,6}}", "{{−4,−12}} = −2 × {{2,6}}", "{{−1,3}}: the top changed sign but the bottom did not, not parallel", "{{3,9}} = 1.5 × {{2,6}}", "**{{1,3}}, {{−4,−12}} and {{3,9}}**"] } },
+      { h: "5. Drawing a longer parallel vector" },
+      { ex: { q: "**b** = 2**a**. Draw **b** and write it as a column vector.", svg: vg(11, 4, [[1, 1, 3, 1, "a", { side: -1 }], [5, 1, 6, 2, "b", { side: -1 }]], "a goes 3 right and 1 up. b goes 6 right and 2 up."), w: ["**a** = {{3,1}}", "**b** = 2 × {{3,1}} = **{{6,2}}**", "Draw 6 right and 2 up: twice as long, same direction"] } },
+      { h: "6. Writing one vector in terms of another" },
+      { ex: { q: "**a** = {{2,−3}}. Vector **b** is parallel to **a**, in the same direction and three times as long. (a) Write **b** in terms of **a**. (b) Write **b** as a column vector.", w: ["(a) **b** = 3**a**", "(b) 3 × {{2,−3}} = **{{6,−9}}**"] } },
+      { h: "7. The same length, opposite direction" },
+      { ex: { q: "**h** = {{−4,1}}. Vector **t** is parallel to **h**, in the opposite direction, and the same length. (a) Write **t** in terms of **h**. (b) Write **t** as a column vector.", w: ["(a) Opposite direction, same length: **t** = −**h**", "(b) −1 × {{−4,1}} = **{{4,−1}}**"] } },
+      { h: "8. Parallel algebraic vectors" },
+      { p: "**a** and **b** are not parallel. A vector is parallel to **a** only if it is a number times **a**. A vector is parallel to **a** + **b** if it is a number times (**a** + **b**)." },
+      { ex: { q: "**a** and **b** are not parallel. From the list 2**a**, **a** + 2**b**, 4**a** + 4**b**, −3**a**, 5**b**, write down all the vectors parallel to (a) **a** (b) **a** + **b**.", w: ["(a) 2**a** and −3**a** are multiples of **a**: **2a and −3a**", "(b) 4**a** + 4**b** = 4(**a** + **b**): **4a + 4b**", "**a** + 2**b** is not a multiple of **a** + **b**: the numbers in front are different"] } },
+      { tip: "Factorise to check: 4**a** + 4**b** = 4(**a** + **b**), so it is parallel to **a** + **b**." }
     ],
-    ext: { qs: [
-      { q: "Find two vectors parallel to {{3,−4}} with length 10.", a: "{{6,−8}} and {{−6,8}}", w: ["{{3,−4}} has length 5, so multiply by 2 or −2"] },
-      { q: "p = {{1,2}} and q = {{3,1}}. Find k so that p + kq is parallel to {{1,1}}.", a: "k = {1/2}", w: ["p + kq = {{1+3k,2+k}}", "The two parts must be equal: 1 + 3k = 2 + k"] },
-      { q: "Explain why {{0,5}} and {{0,−2}} are parallel.", a: "Both are vertical", w: ["{{0,−2}} = −0.4 × {{0,5}}"] }
-    ] }
-  }
-};
+    sheet: {
+      title: "Parallel Vectors",
+      intro: "Parallel means one vector is a multiple of the other.",
+      toolkit: ["Parallel: multiply the top and the bottom by the same number", "Opposite direction: a negative number"],
+      sections: [
+        { name: "Section A – Parallel vectors in a diagram", qs: [
+          { q: "Which vectors are parallel to **p**?", svg: sA, a: "**a** and **c**", w: ["**p** = {{1,2}}, **a** = {{2,4}} = 2**p**, **c** = {{3,6}} = 3**p**"] }
+        ] },
+        { name: "Section B – Parallel column vectors", qs: [
+          { q: "Which of these are parallel to {{3,1}}? {{6,2}}, {{1,3}}, {{9,3}}, {{6,4}}", a: "{{6,2}} and {{9,3}}", w: ["× 2 and × 3"] },
+          { q: "Which of these are parallel to {{4,6}}? {{2,3}}, {{6,4}}, {{8,12}}, {{6,8}}", a: "{{2,3}} and {{8,12}}", w: ["× {1/2} and × 2"] }
+        ] },
+        { name: "Section C – Opposite directions in a diagram", qs: [
+          { q: "Which vectors are parallel to **m**?", svg: sC, a: "**e** and **f**", w: ["**m** = {{2,−1}}", "**e** = {{−4,2}} = −2**m** (opposite direction)", "**f** = {{4,−2}} = 2**m**"] }
+        ] },
+        { name: "Section D – Opposite directions with column vectors", qs: [
+          { q: "Which of these are parallel to {{2,−5}}? {{−2,5}}, {{4,−10}}, {{5,−2}}, {{−6,−15}}", a: "{{−2,5}} and {{4,−10}}", w: ["× −1 and × 2"] },
+          { q: "Which of these are parallel to {{−3,4}}? {{6,−8}}, {{−9,12}}, {{3,4}}, {{−3,−4}}", a: "{{6,−8}} and {{−9,12}}", w: ["× −2 and × 3"] }
+        ] },
+        { name: "Section E – Drawing parallel vectors", qs: [
+          { q: "**b** = 3**a**. Draw **b** from the dot and write it as a column vector.", svg: vg(9, 5, [[1, 3, 2, 1, "a", { side: -1 }]], "a goes 2 right and 1 up. A starting dot at (2, 0).", { dots: [[2, 0]] }), a: "**b** = {{6,3}}", asvg: vg(9, 5, [[1, 3, 2, 1, "a", { side: -1 }], [2, 0, 6, 3, "b"]], "b drawn 6 right and 3 up.", { dots: [[2, 0]] }) },
+          { q: "**d** = 2**c**. Draw **d** from the dot and write it as a column vector.", svg: vg(7, 6, [[2, 1, -1, 2, "c"]], "c goes 1 left and 2 up. A starting dot at (5, 1).", { dots: [[5, 1]] }), a: "**d** = {{−2,4}}", asvg: vg(7, 6, [[2, 1, -1, 2, "c"], [5, 1, -2, 4, "d"]], "d drawn 2 left and 4 up.", { dots: [[5, 1]] }) }
+        ] },
+        { name: "Section F – One vector in terms of another", qs: [
+          { q: "**p** = {{1,−3}}. **q** is parallel to **p**, in the same direction and four times as long. (a) Write **q** in terms of **p**. (b) Write **q** as a column vector.", a: "(a) **q** = 4**p** (b) {{4,−12}}" },
+          { q: "**a** = {{4,2}}. **b** is parallel to **a**, in the same direction and half as long. (a) Write **b** in terms of **a**. (b) Write **b** as a column vector.", a: "(a) **b** = {1/2}**a** (b) {{2,1}}" }
+        ] },
+        { name: "Section G – Opposite directions", qs: [
+          { q: "**f** = {{3,2}}. **g** is parallel to **f**, in the opposite direction and the same length. (a) Write **g** in terms of **f**. (b) Write **g** as a column vector.", a: "(a) **g** = −**f** (b) {{−3,−2}}" },
+          { q: "**u** = {{−1,4}}. **v** is parallel to **u**, in the opposite direction and twice as long. (a) Write **v** in terms of **u**. (b) Write **v** as a column vector.", a: "(a) **v** = −2**u** (b) {{2,−8}}" }
+        ] },
+        { name: "Section H – Algebraic vectors", note: "**a** and **b** are not parallel. Use this list: 4**a**, 2**a** + **b**, 3**a** + 3**b**, −**a**, 2**b**, −2**a** − 2**b**", qs: [
+          { q: "Write down all the vectors in the list that are parallel to 2**a**.", a: "4**a** and −**a**" },
+          { q: "Write down all the vectors in the list that are parallel to **a** + **b**.", a: "3**a** + 3**b** and −2**a** − 2**b**", w: ["3(**a** + **b**) and −2(**a** + **b**)"] }
+        ] },
+        { name: "Section I – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+          { q: "Are {{2,3}} and {{4,5}} parallel?", lines: ["Yes, because 4 − 2 = 2 and 5 − 3 = 2."], a: "No", w: ["Parallel means multiplied, not added: 2 × {{2,3}} = {{4,6}}"] },
+          { q: "Are {{3,−1}} and {{−6,2}} parallel?", lines: ["No, because they point in different directions."], a: "Yes", w: ["{{−6,2}} = −2 × {{3,−1}}: parallel, in opposite directions"] },
+          { q: "**h** = {{2,−5}}. **t** is in the opposite direction to **h** and the same length.", lines: ["**t** = {{−2,−5}}"], a: "{{−2,5}}", w: ["**t** = −**h**, so both signs change"] }
+        ] }
+      ],
+      ext: { qs: [
+        { q: "Use vectors to show that ABCD is a parallelogram.", svg: vg(9, 7, [], "Quadrilateral ABCD with A at (1, 1), B at (6, 2), C at (8, 6) and D at (3, 5).", { dots: [[1, 1, "A"], [6, 2, "B", 14, 14], [8, 6, "C", 14, -6], [3, 5, "D", -12, -8]], segs: [[1, 1, 6, 2], [6, 2, 8, 6], [8, 6, 3, 5], [3, 5, 1, 1]] }), a: "[[AB]] = [[DC]] and [[AD]] = [[BC]]", w: ["[[AB]] = {{5,1}} and [[DC]] = {{5,1}}", "[[AD]] = {{2,4}} and [[BC]] = {{2,4}}", "Both pairs of opposite sides are parallel (and equal), so ABCD is a parallelogram"] },
+        { q: "Use vectors to show that P, Q and R lie on a straight line.", svg: vg(10, 6, [], "Points P at (1, 1), Q at (3, 2) and R at (9, 5).", { dots: [[1, 1, "P"], [3, 2, "Q", 0, -14], [9, 5, "R", 0, -14]] }), a: "[[PR]] = 4[[PQ]]", w: ["[[PQ]] = {{2,1}} and [[PR]] = {{8,4}} = 4 × {{2,1}}", "So [[PQ]] and [[PR]] are parallel", "They both start at P, so P, Q and R are on one straight line"] },
+        { q: "The diagram shows **a**, **b** and the vector **c** = {{1,1}}. Find the number k so that **a** + k**b** is parallel to **c**.", svg: vg(9, 5, [[1, 1, 2, 1, "a", { side: -1 }], [4, 1, 1, 3, "b", { side: -1 }], [7, 1, 1, 1, "c", { side: -1 }]], "a goes 2 right and 1 up. b goes 1 right and 3 up. c goes 1 right and 1 up."), a: "k = {1/2}", w: ["**a** + k**b** = {{2+k,1+3k}}", "Parallel to {{1,1}} means the top and bottom are equal", "2 + k = 1 + 3k, so 1 = 2k", "k = {1/2}, giving {{2.5,2.5}}"] }
+      ] }
+    }
+  };
+})();
+// In the answers, bold marks the final answer, so vector letters are plain there.
+const plain = v => String(v).replace(/\*\*/g, "");
+["U632", "U903", "U564", "U660"].forEach(c => {
+  const S = NOTES[c].sheet;
+  [...S.sections, S.ext].forEach(sec => (sec.qs || []).forEach(Q => { if (Q.a) Q.a = plain(Q.a); if (Q.w) Q.w = Q.w.map(plain); }));
+});
 })();

@@ -198,10 +198,10 @@ window.Y9.push(
   intro: "When there is a lot of data, it's grouped into classes. You lose the exact values, so any average you work out is an estimate.",
   topics: [
     { code: "U312", name: "Grouped frequency tables",
-      text: "Each row is a class like 10 < t ≤ 20, meaning more than 10 and up to and including 20. The modal class is the one with the highest frequency.",
-      ex: ["Times: 0 < t ≤ 10 has 4, 10 < t ≤ 20 has 9, 20 < t ≤ 30 has 7", "Modal class: 10 < t ≤ 20"] },
+      text: "Each row is a class like 10 < t ≤ 20, meaning more than 10 and up to and including 20. Add the frequencies of the classes you need, and compare with the total for a fraction or percentage.",
+      ex: ["Times: 0 < t ≤ 10 has 4, 10 < t ≤ 20 has 9, 20 < t ≤ 30 has 7", "20 minutes or less: 4 + 9 = 13 out of 20, which is 65%"] },
     { code: "U877", name: "Averages from grouped data",
-      text: "For an estimated mean, multiply each midpoint by its frequency, add these up, and divide by the total frequency.",
+      text: "The modal class has the highest frequency. For an estimated mean, multiply each midpoint by its frequency, add these up, and divide by the total frequency.",
       ex: ["Using the table above: midpoints 5, 15, 25", "5×4 + 15×9 + 25×7 = 20 + 135 + 175 = 330", "330 ÷ 20 = 16.5"] },
     { code: "U840", name: "Frequency polygons",
       text: "Plot each frequency above the midpoint of its class, then join the points with straight lines.",

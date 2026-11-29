@@ -18,8 +18,11 @@ const north = (P, len = 62) => ln(P[0], P[1], P[0], P[1] - len, { w: 1.6 }) +
 function arcB(P, b1, b2, lab, o = {}) {
   const d = ((b2 - b1) % 360 + 360) % 360, r = o.r || (d < 45 ? 32 : d > 180 ? 30 : 24), s = go(P, b1, r), e = go(P, b2, r);
   let out = `<path d="M${f(s[0])},${f(s[1])} A${r},${r} 0 ${d > 180 ? 1 : 0} 1 ${f(e[0])},${f(e[1])}" fill="none" stroke="${PEN}" stroke-width="1.6"/>`;
-  if (lab) { const m = go(P, b1 + d / 2, r + (o.lr || (lab.length > 3 ? 20 : 15)));
-    const w = lab.length * 7.5 / 2 + 3; if (b1 % 360 === 0 && m[0] - P[0] < w) m[0] = P[0] + w; if (b2 % 360 === 0 && P[0] - m[0] < w) m[0] = P[0] - w; out += t(m[0], m[1], lab, { size: 14, b: lab === "x" || lab === "?" }); }
+  if (lab) { const ref = x => ((x % 360) + 360) % 90 === 0; let m;
+    if (d < 30 && !o.lr && (ref(b1) || ref(b2))) m = go(P, ref(b1) ? b2 + 16 : b1 - 16, r + 12);
+    else { m = go(P, b1 + d / 2, r + (o.lr || (lab.length > 3 ? 20 : 15)));
+      const w = lab.length * 7.5 / 2 + 3; if (b1 % 360 === 0 && m[0] - P[0] < w) m[0] = P[0] + w; if (b2 % 360 === 0 && P[0] - m[0] < w) m[0] = P[0] - w; if (b1 === 180 && P[0] - m[0] < w) m[0] = P[0] - w; if (b2 === 180 && m[0] - P[0] < w) m[0] = P[0] + w; }
+    out += t(m[0], m[1], lab, { size: 14, b: lab === "x" || lab === "?" }).replace("<text ", '<text stroke="#fff" stroke-width="4" paint-order="stroke" '); }
   return out;
 }
 // Fit content to its points.
@@ -79,127 +82,210 @@ function drawSpace(name) {
 // Answer for a drawing question.
 const drawAns = (b, name, end = "") => bfig(b, [[0, b, three(b)]], { A: name, B: end, len: 90, label: `A line from ${name} on a bearing of ${three(b)}.` });
 
+// A map: a centre place with a north line, and places at exact bearings from it.
+function placeMap(centre, places, label) {
+  const C = [0, 0]; let s = north(C, 52) + dot(...C, { r: 5 }) + t(C[0] + 4, C[1] + 18, centre, { size: 14, b: true, a: "start" });
+  const pts = [C, [0, -70]];
+  places.forEach(([b, d, name]) => { const P = go(C, b, d), L = [P[0], P[1] + (b > 90 && b < 270 ? 17 : -14)]; s += dot(...P) + t(L[0], L[1], name, { size: 14 }); pts.push(P, [L[0] - name.length * 4.2, L[1]], [L[0] + name.length * 4.2, L[1]]); });
+  return fit(s, pts, label || `A map. ${places.map(([b, , n]) => `${n} is on a bearing of ${three(b)} from the ${centre.toLowerCase()}`).join(". ")}.`, 330, 22);
+}
+// A square-grid map with a north arrow. pts: [[name, col, row]].
+function gridMap(c, r, pts, label, o = {}) {
+  const S = 34; let s = "";
+  for (let i = 0; i <= c; i++) s += ln(i * S, 0, i * S, r * S, { w: 0.8, c: "#9a9a9a" });
+  for (let j = 0; j <= r; j++) s += ln(0, j * S, c * S, j * S, { w: 0.8, c: "#9a9a9a" });
+  const N = [c * S + 26, 60]; s += north(N, 44);
+  pts.forEach(([n, x, y, dx = 11, dy = -11]) => { s += dot(x * S, y * S, { r: 4.5 }) + t(x * S + dx, y * S + dy, n, { size: 15, b: true }); });
+  (o.lines || []).forEach(([p, q]) => { const P = pts.find(z => z[0] === p), Q = pts.find(z => z[0] === q); s += ln(P[1] * S, P[2] * S, Q[1] * S, Q[2] * S, { w: 1.6, dash: "6 4" }); });
+  return svg(c * S + 46, r * S + 30, `<g transform="translate(1,26)">${s}</g>`, label, o.max || 330);
+}
+// A bearing and its back bearing. At A: clockwise angle from north. At B: the angle from BA anticlockwise to north.
+function backAnti(b, labA, labB, names = ["A", "B"], o = {}) {
+  const A = [0, 0], B = go(A, b, o.len || 130), pts = [A, B, [0, -75], [B[0], B[1] - 75]];
+  let s = north(A) + north(B) + ln(...A, ...B) + dot(...A) + dot(...B);
+  if (labA) s += arcB(A, 0, b, labA, { r: 22 });
+  if (labB) s += arcB(B, b + 180, 360, labB, { r: 26 });
+  const la = go(A, b + 180, 16), lb = go(B, b, 16);
+  s += t(la[0], la[1], names[0], { size: 15, b: true }) + t(lb[0], lb[1], names[1], { size: 15, b: true });
+  pts.push(la, lb);
+  return fit(s, pts, o.label || `${names[1]} is on a bearing of ${three(b)} from ${names[0]}. Both points have a north line.`, o.max || 250);
+}
+// A route through several points, with a north line at each. bs: bearing of each leg, ds: lengths.
+// arcs: [[point index, from bearing, to bearing (clockwise), label]].
+function route(bs, ds, arcs, o = {}) {
+  const P = [[0, 0]]; bs.forEach((b, i) => P.push(go(P[i], b, ds[i])));
+  const names = o.names || ["A", "B", "C", "D", "E"].slice(0, P.length);
+  let s = ""; const pts = [];
+  P.forEach((Q, i) => { if ((i < P.length - 1 || o.lastNorth) && !(o.noNorth || []).includes(i)) { s += north(Q, 56); pts.push([Q[0], Q[1] - 70]); } });
+  bs.forEach((b, i) => s += ln(...P[i], ...P[i + 1]));
+  P.forEach(Q => { s += dot(...Q); pts.push(Q); });
+  (o.back || []).forEach(([i, j]) => s += ln(...P[i], ...P[j], { w: 1.4, dash: "6 4" }));
+  arcs.forEach(([i, b1, b2, lab, r]) => s += arcB(P[i], b1, b2, lab, { r: r || 24 }));
+  (o.side || []).forEach(([i, lab, dx, dy]) => { const m = [(P[i][0] + P[i + 1][0]) / 2 + dx, (P[i][1] + P[i + 1][1]) / 2 + dy]; s += t(m[0], m[1], lab, { size: 14 }); pts.push(m); });
+  P.forEach((Q, i) => { const off = (o.nameAt || [])[i] || [-14, 14]; s += t(Q[0] + off[0], Q[1] + off[1], names[i], { size: 15, b: true }); pts.push([Q[0] + off[0], Q[1] + off[1]]); });
+  return fit(s, pts, o.label || "A route with a north line at each point.", o.max || 320, 24).replace('class="dg"', 'class="dg big"');
+}
+// A bearing for measuring: accurate, no angle marked.
+const meas = (b, A = "A", B = "B") => bfig(b, [], { A, B, len: 105, max: 230, label: `Point ${B} from point ${A}, drawn accurately, with a north line at ${A}. Measure the bearing.` }).replace('class="dg"', 'class="dg big"');
+
+const townMap = placeMap("Town", [[0, 105, "Farm"], [45, 110, "Church"], [90, 115, "Lake"], [135, 100, "Mill"], [180, 95, "Harbour"], [225, 110, "Castle"], [270, 115, "Wood"], [315, 100, "School"]]);
+const notesMap = placeMap("Village", [[0, 95, "Tower"], [90, 110, "Cafe"], [180, 90, "Bridge"], [270, 110, "Campsite"], [45, 100, "Pond"]]);
+const gridNotes = gridMap(6, 4, [["A", 1, 3], ["B", 5, 3], ["C", 1, 1]], "A grid map. B is 4 squares due east of A. C is 2 squares due north of A.");
+const gridSheet = gridMap(7, 5, [["P", 1, 4], ["Q", 5, 4], ["R", 5, 0], ["S", 1, 0], ["T", 3, 4]], "A grid map. Q is due east of P. T is between P and Q. R is due north of Q. S is due north of P and due west of R.");
+
 NOTES.U525 = {
   notes: [
-    { h: "What is a bearing?" },
-    { p: "A **bearing** is a direction given as an angle. Ships, planes and walkers use bearings to say exactly which way to go." },
+    { h: "1. Bearings on a map" },
+    { p: "A **bearing** is a direction given as an angle." },
     { key: ["1. Measure from north.", "2. Measure clockwise.", "3. Write three figures: 045°, not 45°."] },
     { svg: compass(), cap: "North is 000°. Turning clockwise: east 090°, south 180°, west 270°." },
-    { h: "The bearing of B from A" },
-    { p: "The word **from** tells you where to stand. For the bearing of B **from A**, stand at A, face north, then turn clockwise until you face B." },
-    { svg: bfig(60, [[0, 60, "060°"]]), cap: "The bearing of B from A is 060°." },
-    { ex: { q: "Find the bearing of B from A.", svg: bfig(320, [[320, 360, "40°"]], { label: "B is 40 degrees anticlockwise from north at A." }), w: ["The 40° is measured anticlockwise, so take it away from 360°", "360 − 40 **= 320°**"] } },
-    { ex: { q: "Find the bearing of B from A.", svg: bfig(215, [[180, 215, "35°"]], { refs: [180], label: "B is 35 degrees past south, clockwise, from A." }), w: ["South is 180°. B is a further 35° clockwise", "180 + 35 **= 215°**"] } },
-    { h: "Drawing a bearing" },
-    { steps: ["Mark the point and draw a north line through it.", "Put the centre of the protractor on the point, with 0° on the north line.", "Count clockwise round to the bearing and make a mark. For a bearing over 180°, measure 360° − bearing anticlockwise instead.", "Join the point to your mark. Use the scale to make it the right length."] },
-    { ex: { q: "Draw a bearing of 250° from P.", svg: drawAns(250, "P"), w: ["250° is more than 180°, so measure 360 − 250 = 110° anticlockwise from north", "**The line points west-south-west**"] } },
-    { tip: "Two common mistakes: measuring anticlockwise, and forgetting the zero. A bearing of 50° is written 050°." }
+    { ex: { q: "Which place is on a bearing of 090° from the village? Which place is on a bearing of 045°?", svg: notesMap, w: ["090° is due east: **the Cafe**", "045° is halfway between north and east: **the Pond**"] } },
+    { h: "2. Measuring a bearing from 000° to 090°" },
+    { p: "The word **from** tells you where to stand. For the bearing of B **from A**, put the centre of the protractor on A, with 0° on the north line, and count clockwise to B." },
+    { ex: { q: "Work out the bearing of B from A.", svg: bfig(80, [[0, 80, "80°"]], { label: "B is 80 degrees clockwise from north at A." }), w: ["Measure clockwise from north: the protractor reads 80°", "Write it with three figures: **080°**"] } },
+    { h: "3. Measuring a bearing from 180° to 270°" },
+    { p: "A protractor only goes up to 180°. Measure the angle past **south**, then add 180°." },
+    { ex: { q: "Work out the bearing of Q from P.", svg: bfig(198, [[180, 198, "18°"]], { A: "P", B: "Q", refs: [180], label: "Q is 18 degrees clockwise past south from P." }), w: ["South is 180°. The angle past south measures 18°", "180 + 18 **= 198°**"] } },
+    { h: "4. Drawing a bearing from 090° to 180°" },
+    { steps: ["Draw a north line through the point.", "Put the centre of the protractor on the point, with 0° on the north line.", "Count clockwise round to the bearing and make a mark.", "Join the point to your mark with a ruler."] },
+    { ex: { q: "Draw a bearing of 150° from A.", svg: drawAns(150, "A"), w: ["Measure 150° clockwise from north", "The line points south-east, a little closer to south"] } },
+    { h: "5. Drawing a bearing greater than 270°" },
+    { p: "For a bearing over 270°, take it away from 360° and measure that many degrees **anticlockwise** from north." },
+    { ex: { q: "A boat sails from A on a bearing of 305°. Draw the bearing.", svg: bfig(305, [[305, 360, "55°"]], { A: "A", B: "", label: "A line from A at 55 degrees anticlockwise from north, a bearing of 305 degrees." }), w: ["360 − 305 = 55", "Measure 55° anticlockwise from north"] } },
+    { h: "6. Bearings between points on a grid" },
+    { p: "On a map with north going up the page: due east is 090°, due south is 180°, due west is 270° and due north is 000°." },
+    { ex: { q: "Work out the bearing of (a) B from A (b) A from B (c) A from C.", svg: gridNotes, w: ["(a) Stand at A: B is due east, **090°**", "(b) Stand at B: A is due west, **270°**", "(c) Stand at C: A is due south, **180°**"] } },
+    { tip: "Read the question carefully: the bearing of A from B and the bearing of B from A are different. Stand at the point after the word from." }
   ],
   sheet: {
     title: "Measuring and Drawing Bearings",
-    intro: "Diagrams in Section B are not drawn accurately. Use a protractor in Section C.",
+    intro: "Diagrams in Sections B and C are drawn accurately. You need a protractor and a ruler.",
     toolkit: ["From north      Clockwise      Three figures", "N 000°      E 090°      S 180°      W 270°"],
     sections: [
-      { name: "Section A – Fluency", note: "Write each direction as a three-figure bearing.", cols: true, qs: [
-        { q: "East", a: "090°" },
-        { q: "South", a: "180°" },
-        { q: "West", a: "270°" },
-        { q: "North-east", a: "045°" },
-        { q: "South-east", a: "135°" },
-        { q: "North-west", a: "315°" }
+      { name: "Section A – Bearings on a map", note: "Use the map.", svg: townMap, cols: 2, qs: [
+        { q: "Which place is on a bearing of 045° from the town?", a: "Church" },
+        { q: "Which place is on a bearing of 270° from the town?", a: "Wood" },
+        { q: "Which place is on a bearing of 135° from the town?", a: "Mill" },
+        { q: "Which place is on a bearing of 180° from the town?", a: "Harbour" },
+        { q: "Write the bearing of the Castle from the town.", a: "225°" },
+        { q: "Write the bearing of the School from the town.", a: "315°" }
       ] },
-      { name: "Section B – Read the bearing", note: "Find the bearing of B from A.", cols: true, qs: [
-        { q: "", svg: bfig(72, [[0, 72, "72°"]]), a: "072°" },
-        { q: "", svg: bfig(325, [[325, 360, "35°"]]), a: "325°", w: ["360 − 35"] },
-        { q: "", svg: bfig(220, [[180, 220, "40°"]], { refs: [180] }), a: "220°", w: ["180 + 40"] },
-        { q: "", svg: bfig(145, [[145, 180, "35°"]], { refs: [180] }), a: "145°", w: ["180 − 35"] },
-        { q: "", svg: bfig(125, [[90, 125, "35°"]], { refs: [90] }), a: "125°", w: ["90 + 35"] },
-        { q: "", svg: bfig(300, [[270, 300, "30°"]], { refs: [270] }), a: "300°", w: ["270 + 30"] }
+      { name: "Section B – Measure bearings from 000° to 090°", note: "Measure the bearing of B from A.", cols: 2, qs: [
+        { q: "", svg: meas(35), a: "035°", w: ["Measure clockwise from north"] },
+        { q: "", svg: meas(72), a: "072°", w: ["Measure clockwise from north"] }
       ] },
-      { name: "Section C – Drawing bearings", note: "Use a protractor and a ruler.", qs: [
-        { q: "Draw a line 6 cm long from A on a bearing of 065°. Label the end B.", svg: drawSpace("A"), a: "See the diagram", w: ["Measure 65° clockwise from north"], asvg: drawAns(65, "A", "B") },
-        { q: "Draw a line 5 cm long from P on a bearing of 300°. Label the end Q.", svg: drawSpace("P"), a: "See the diagram", w: ["Measure 360 − 300 = 60° anticlockwise from north"], asvg: drawAns(300, "P", "Q") }
+      { name: "Section C – Measure bearings from 180° to 270°", note: "Measure the bearing of B from A.", cols: 2, qs: [
+        { q: "", svg: meas(206), a: "206°", w: ["26° past south", "180 + 26"] },
+        { q: "", svg: meas(247), a: "247°", w: ["67° past south", "180 + 67"] }
       ] },
-      { name: "Section D – Problems", qs: [
-        { q: "A walker faces south-west. She turns 90° clockwise. What bearing is she facing now?", a: "315°", w: ["South-west is 225°", "225 + 90"] },
-        { q: "Find the bearing of B from A and the bearing of C from A.", svg: (() => {
-            const A = [0, 0], B = go(A, 50, 95), C = go(A, 125, 95);
-            let s = north(A) + ln(...A, ...B) + ln(...A, ...C) + dot(...A) + dot(...B) + dot(...C) + arcB(A, 0, 50, "50°", { r: 22 }) + arcB(A, 50, 125, "75°", { r: 34 });
-            const lb = go(B, 50, 14), lc = go(C, 125, 14);
-            s += t(-12, 10, "A", { size: 15, b: true }) + t(lb[0], lb[1], "B", { size: 15, b: true }) + t(lc[0], lc[1], "C", { size: 15, b: true });
-            return fit(s, [A, B, C, [0, -75], lb, lc, [-14, 12]], "From A, B is 50 degrees clockwise from north, and C is a further 75 degrees clockwise from B.", 220);
-          })(), a: "B: 050°, C: 125°", w: ["C from A: 50 + 75 = 125"] },
-        { q: "Which compass direction (N, NE, E, SE, S, SW, W or NW) is closest to a bearing of 300°?", a: "North-west", w: ["NW is 315° and W is 270°. 300° is closer to 315°"] }
+      { name: "Section D – Drawing bearings", note: "Use a protractor and a ruler.", cols: 2, qs: [
+        { q: "Draw a bearing of 120° from A.", svg: drawSpace("A"), a: "See the diagram", w: ["Measure 120° clockwise from north"], asvg: drawAns(120, "A") },
+        { q: "Draw a bearing of 165° from B.", svg: drawSpace("B"), a: "See the diagram", w: ["Measure 165° clockwise from north"], asvg: drawAns(165, "B") },
+        { q: "A boat sails from C on a bearing of 320°. Draw the bearing.", svg: drawSpace("C"), a: "See the diagram", w: ["360 − 320 = 40", "Measure 40° anticlockwise from north"], asvg: drawAns(320, "C") },
+        { q: "A plane flies from D on a bearing of 285°. Draw the bearing.", svg: drawSpace("D"), a: "See the diagram", w: ["360 − 285 = 75", "Measure 75° anticlockwise from north"], asvg: drawAns(285, "D") }
       ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Find the bearing of B from A.", svg: bfig(320, [[320, 360, "40°"]]), lines: ["The bearing is 040°."], a: "320°", w: ["The 40° is measured anticlockwise. Bearings go clockwise: 360 − 40"] },
-        { q: "Write due east as a bearing.", lines: ["90°"], a: "090°", w: ["Bearings always have three figures"] }
+      { name: "Section E – Bearings on a grid", note: "North is straight up the page. Complete the table.", svg: gridSheet, table: { head: ["Bearing of", "Answer"], rows: [
+        { cells: ["Q from P", null], ans: [null, "090°"] },
+        { cells: ["P from Q", null], ans: [null, "270°"] },
+        { cells: ["R from Q", null], ans: [null, "000°"] },
+        { cells: ["Q from R", null], ans: [null, "180°"] },
+        { cells: ["S from R", null], ans: [null, "270°"] },
+        { cells: ["P from S", null], ans: [null, "180°"] }
+      ] } },
+      { name: "Section F – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Find the bearing of B from A.", svg: meas(230), lines: ["I measured 130° from north, so the bearing is 130°."], a: "230°", w: ["The 130° was measured anticlockwise. Bearings go clockwise", "360 − 130 = 230"] },
+        { q: "Write due west as a bearing.", lines: ["090°"], a: "270°", w: ["090° is due east. Due west is three right angles clockwise from north"] },
+        { q: "A is due south of B. Write the bearing of A from B.", lines: ["000°, because A and B are in a straight line north to south."], a: "180°", w: ["Stand at B and face A: you face south"] }
       ] }
     ],
     ext: { qs: [
-      { q: "A is 4 km due north of B. C is 4 km due east of B. Find the bearing of C from A.", a: "135°", w: ["Triangle ABC has a right angle at B and AB = BC, so angle BAC = 45°", "From north at A, turn clockwise 180° − 45°"] },
-      { q: "Find the smaller angle between a bearing of 035° and a bearing of 310°.", a: "85°", w: ["310 − 35 = 275°, the larger angle", "360 − 275"] },
-      { q: "The hour hand of a clock points at the 4. With 12 as north, what bearing is the hand on?", a: "120°", w: ["Each hour is 360 ÷ 12 = 30°", "4 × 30"] }
+      { q: "On the grid, find the bearing of R from P, and the bearing of P from R.", svg: gridMap(7, 5, [["P", 1, 4, -13, 13], ["R", 5, 0]], "A grid map. R is 4 squares east and 4 squares north of P, joined by a dashed line.", { lines: [["P", "R"]] }), a: "R from P: 045°, P from R: 225°", w: ["R is 4 right and 4 up from P, so the line cuts each square corner to corner: halfway between north and east", "From R, P is halfway between south and west: 180 + 45"] },
+      { q: "A is 4 km due north of B. C is 4 km due east of B. Find the bearing of C from A.", svg: (() => {
+          const S = 36, A = [0, 0], B = [0, 4 * S], C = [4 * S, 4 * S];
+          let s = north(A, 50) + ln(...A, ...B) + ln(...B, ...C) + ln(...A, ...C, { dash: "6 4", w: 1.6 }) + dot(...A) + dot(...B) + dot(...C) + window.D.rightAngle(B[0], B[1], [0, -1], [1, 0], 11);
+          s += t(-14, 0, "A", { size: 15, b: true }) + t(-14, B[1] + 6, "B", { size: 15, b: true }) + t(C[0] + 14, C[1] + 6, "C", { size: 15, b: true }) + t(-30, 2 * S, "4 km", { size: 14 }) + t(2 * S, B[1] + 18, "4 km", { size: 14 });
+          return fit(s, [A, B, C, [0, -64], [-44, 0], [C[0] + 24, C[1] + 22]], "A right-angled triangle. A is 4 km north of B, C is 4 km east of B. A has a north line.", 280, 14).replace('class="dg"', 'class="dg big"');
+        })(), a: "135°", w: ["AB = BC and angle B = 90°, so angle BAC = (180 − 90) ÷ 2 = 45°", "From north at A, turn clockwise 180° − 45°"] },
+      { q: "Two boats leave a port, one on a bearing of 035° and the other on a bearing of 310°. Find the smaller angle between their paths.", svg: (() => {
+          const O = [0, 0], P = go(O, 35, 120), Q = go(O, 310, 120), lp = go(O, 35, 140), lq = go(O, 310, 140), lx = go(O, 336, 58);
+          let s = north(O, 80) + ln(...O, ...P) + ln(...O, ...Q) + dot(...O) + arcB(O, 310, 35, "", { r: 40 });
+          s += t(lp[0], lp[1], "035°", { size: 14 }) + t(lq[0], lq[1], "310°", { size: 14 }) + t(lx[0], lx[1], "?", { size: 15, b: true }) + t(0, 18, "Port", { size: 14, b: true });
+          return fit(s, [O, P, Q, lp, lq, [0, -94], [0, 26]], "Two paths from a port on bearings of 035 and 310 degrees, with the angle between them marked with a question mark.", 280, 20).replace('class="dg"', 'class="dg big"');
+        })(), a: "85°", w: ["The 310° path is 360 − 310 = 50° anticlockwise from north", "50 + 35"] }
     ] }
   }
 };
 
 NOTES.U107 = {
   notes: [
-    { h: "Back bearings" },
-    { p: "If you know the bearing of B from A, then the bearing of A from B points the opposite way. Opposite directions are 180° apart." },
-    { svg: back(70, "070°", "250°"), cap: "B from A is 070°. A from B is 070 + 180 = 250°." },
-    { key: ["Bearing of A from B = bearing of B from A ± 180°", "Add 180° if the bearing is less than 180°.", "Subtract 180° if it is 180° or more."] },
+    { h: "1. Angles that add up to 360°" },
+    { p: "If the angle is marked **anticlockwise** from north, take it away from 360°. The angles round a point add up to 360°." },
+    { ex: { q: "Work out the bearing of B from A.", svg: bfig(222, [[222, 360, "138°"]], { label: "B is 138 degrees anticlockwise from north at A." }), w: ["Angles around a point add up to 360°", "360 − 138 **= 222°**"] } },
+    { h: "2. Adding or subtracting from 90°" },
+    { p: "East is 090°. If the angle is marked from the east line, add it (past east) or subtract it (before east)." },
+    { ex: { q: "Work out the bearing of B from A.", svg: bfig(124, [[90, 124, "34°"]], { refs: [90], label: "B is 34 degrees clockwise past east from A." }), w: ["East is 090°. B is 34° further clockwise", "90 + 34 **= 124°**"] } },
+    { ex: { q: "Work out the bearing of B from A.", svg: bfig(61, [[61, 90, "29°"]], { refs: [90], label: "B is 29 degrees before east, measured from the east line at A." }), w: ["B is 29° before east", "90 − 29 **= 061°**"] } },
+    { h: "3. Adding or subtracting from 180°" },
+    { ex: { q: "Work out the bearing of B from A.", svg: bfig(158, [[158, 180, "22°"]], { refs: [180], label: "B is 22 degrees before south, measured from the south line at A." }), w: ["South is 180°. B is 22° before south", "180 − 22 **= 158°**"] } },
+    { h: "4. A bearing and its back bearing" },
+    { p: "All north lines are **parallel**. The angles marked at A and B in the diagram are co-interior, so they add up to 180°." },
+    { ex: { q: "Write down the bearing of B from A and the bearing of A from B.", svg: backAnti(112, "112°", "68°"), w: ["B from A: measured clockwise from north at A, **112°**", "A from B: the 68° is anticlockwise from north at B, so 360 − 68 **= 292°**"] } },
+    { h: "5. Calculating a back bearing" },
+    { key: ["The bearing of A from B is 180° different from the bearing of B from A.", "Less than 180°: add 180°.", "180° or more: subtract 180°."] },
     { ex: { q: "The bearing of B from A is 125°. Find the bearing of A from B.", w: ["125 is less than 180, so add", "125 + 180 **= 305°**"] } },
     { ex: { q: "The bearing of B from A is 290°. Find the bearing of A from B.", w: ["290 is more than 180, so subtract", "290 − 180 **= 110°**"] } },
-    { h: "Using angle facts" },
-    { p: "All north lines are **parallel**, so alternate, corresponding and co-interior angles all work with bearings." },
-    { ex: { q: "A ship sails from P to Q on a bearing of 050°, then from Q to R on a bearing of 140°. Find angle PQR.", svg: journey(50, 110, 140, 90, { at: [[140, 230, "?"]] }), w: ["Bearing of P from Q = 050 + 180 = 230°", "Angle PQR = 230 − 140 **= 90°**"] } },
-    { h: "Turning" },
-    { ex: { q: "A plane flies on a bearing of 300°. It turns 90° clockwise. Find its new bearing.", w: ["300 + 90 = 390", "Go past 360, so take 360 off: **030°**"] } },
+    { h: "6. Using co-interior angles more than once" },
+    { ex: { q: "The bearing of B from A is 130°. Angle ABC = 80° and angle BCD = 110°. Work out the bearing of D from C.", svg: route([130, 30, 100], [110, 105, 105], [[0, 0, 130, "130°"], [1, 310, 30, "80°", 26], [2, 100, 210, "110°", 22]], { nameAt: [[-14, 14], [-4, 20], [-16, -6], [8, 18]], label: "A route A to B to C to D. B from A is 130 degrees. Angle ABC is 80 degrees. Angle BCD is 110 degrees. Each point has a north line." }), w: ["At B: angle between north and BA = 180 − 130 = 50° (co-interior)", "Bearing of C from B = 80 − 50 = 030°", "At C: angle between north and CB = 180 − 30 = 150° (co-interior)", "Bearing of D from C = 360 − 150 − 110 **= 100°**"] } },
     { tip: "A bearing is always from 000° up to 360°. If you get more than 360°, subtract 360°. If you get a negative, add 360°." }
   ],
   sheet: {
     title: "Calculating Bearings",
     intro: "Diagrams are not drawn accurately. Give every bearing with three figures.",
-    toolkit: ["Back bearing = bearing ± 180°", "North lines are parallel: use alternate and co-interior angles"],
+    toolkit: ["Angles around a point: 360°      East 090°      South 180°", "Back bearing = bearing ± 180°      North lines are parallel: co-interior angles add up to 180°"],
     sections: [
-      { name: "Section A – Fluency", note: "The bearing of B from A is given. Find the bearing of A from B.", cols: true, qs: [
-        { q: "040°", a: "220°" },
-        { q: "125°", a: "305°" },
-        { q: "200°", a: "020°" },
-        { q: "290°", a: "110°" },
-        { q: "180°", a: "000°" },
-        { q: "315°", a: "135°" }
+      { name: "Section A – Angles that add up to 360°", note: "Work out the bearing of B from A.", cols: 2, qs: [
+        { q: "", svg: bfig(213, [[213, 360, "147°"]]), a: "213°", w: ["360 − 147"] },
+        { q: "", svg: bfig(281, [[281, 360, "79°"]]), a: "281°", w: ["360 − 79"] },
+        { q: "", svg: bfig(334, [[334, 360, "26°"]]), a: "334°", w: ["360 − 26"] },
+        { q: "", svg: bfig(196, [[196, 360, "164°"]]), a: "196°", w: ["360 − 164"] }
       ] },
-      { name: "Section B – Complete the table", table: { head: ["Bearing of B from A", "Bearing of A from B"], rows: [
+      { name: "Section B – Adding or subtracting from 90°", note: "Work out the bearing of B from A.", cols: 2, qs: [
+        { q: "", svg: bfig(118, [[90, 118, "28°"]], { refs: [90] }), a: "118°", w: ["90 + 28"] },
+        { q: "", svg: bfig(64, [[64, 90, "26°"]], { refs: [90] }), a: "064°", w: ["90 − 26"] },
+        { q: "", svg: bfig(153, [[90, 153, "63°"]], { refs: [90] }), a: "153°", w: ["90 + 63"] },
+        { q: "", svg: bfig(17, [[17, 90, "73°"]], { refs: [90] }), a: "017°", w: ["90 − 73"] }
+      ] },
+      { name: "Section C – Adding or subtracting from 180°", note: "Work out the bearing of B from A.", cols: 2, qs: [
+        { q: "", svg: bfig(167, [[167, 180, "13°"]], { refs: [180] }), a: "167°", w: ["180 − 13"] },
+        { q: "", svg: bfig(232, [[180, 232, "52°"]], { refs: [180] }), a: "232°", w: ["180 + 52"] },
+        { q: "", svg: bfig(141, [[141, 180, "39°"]], { refs: [180] }), a: "141°", w: ["180 − 39"] },
+        { q: "", svg: bfig(205, [[180, 205, "25°"]], { refs: [180] }), a: "205°", w: ["180 + 25"] }
+      ] },
+      { name: "Section D – A bearing and its back bearing", note: "Write down the bearing of B from A and the bearing of A from B.", cols: 2, qs: [
+        { q: "", svg: backAnti(115, "115°", "65°"), a: "115° and 295°", w: ["A from B: 360 − 65"] },
+        { q: "", svg: backAnti(59, "59°", "121°"), a: "059° and 239°", w: ["A from B: 360 − 121"] }
+      ] },
+      { name: "Section E – Calculating back bearings", table: { head: ["Bearing of B from A", "Bearing of A from B"], rows: [
         { cells: ["065°", null], ans: [null, "245°"] },
-        { cells: [null, "330°"], ans: ["150°", null] },
-        { cells: ["172°", null], ans: [null, "352°"] },
-        { cells: [null, "008°"], ans: ["188°", null] },
+        { cells: ["122°", null], ans: [null, "302°"] },
         { cells: ["243°", null], ans: [null, "063°"] },
-        { cells: [null, "270°"], ans: ["090°", null] }
+        { cells: ["317°", null], ans: [null, "137°"] },
+        { cells: [null, "330°"], ans: ["150°", null] },
+        { cells: [null, "008°"], ans: ["188°", null] }
       ] } },
-      { name: "Section C – Problems", qs: [
-        { q: "Find the bearing of A from B.", svg: back(58, "58°", "?"), a: "238°", w: ["58 + 180"] },
-        { q: "A ship sails from P to Q on a bearing of 060°, then from Q to R on a bearing of 170°. Find angle PQR.", svg: journey(60, 110, 170, 90, { at: [[170, 240, "?"]] }), a: "70°", w: ["Bearing of P from Q = 060 + 180 = 240°", "240 − 170"] },
-        { q: "A ship sails on a bearing of 075°. It turns 120° clockwise. Find its new bearing.", a: "195°", w: ["075 + 120"] },
-        { q: "A plane flies on a bearing of 330°. It turns 50° clockwise. Find its new bearing.", a: "020°", w: ["330 + 50 = 380", "380 − 360"] }
+      { name: "Section F – Co-interior angles more than once", note: "Work out the bearing of D from C.", qs: [
+        { q: "The bearing of B from A is 120°. Angle ABC = 75° and angle BCD = 115°.", svg: route([120, 15, 80], [110, 105, 105], [[0, 0, 120, "120°"], [1, 300, 15, "75°", 26], [2, 80, 195, "115°", 22]], { nameAt: [[-14, 14], [-2, 20], [-16, -6], [8, 18]], label: "A route A to B to C to D. B from A is 120 degrees. Angle ABC is 75 degrees. Angle BCD is 115 degrees." }), a: "080°", w: ["At B: 180 − 120 = 60° (co-interior)", "C from B: 75 − 60 = 15°", "At C: 180 − 15 = 165° (co-interior)", "360 − 165 − 115"] },
+        { q: "The bearing of B from A is 100°. Angle ABC = 110° and angle BCD = 95°.", svg: route([100, 30, 115], [110, 105, 105], [[0, 0, 100, "100°"], [1, 280, 30, "110°", 26], [2, 115, 210, "95°", 22]], { nameAt: [[-14, 14], [-2, 20], [-16, -6], [8, 18]], label: "A route A to B to C to D. B from A is 100 degrees. Angle ABC is 110 degrees. Angle BCD is 95 degrees." }), a: "115°", w: ["At B: 180 − 100 = 80° (co-interior)", "C from B: 110 − 80 = 30°", "At C: 180 − 30 = 150° (co-interior)", "360 − 150 − 95"] }
       ] },
-      { name: "Section D – Working backwards", qs: [
-        { q: "The bearing of B from A is 040°. Angle ABC = 100°. Find the bearing of C from B.", svg: journey(40, 110, 120, 90, { names: ["A", "B", "C"], l2: "", at: [[120, 220, "100°"]], label: "A to B on a bearing of 040 degrees, then B to C, with angle ABC 100 degrees." }), a: "120°", w: ["Bearing of A from B = 040 + 180 = 220°", "220 − 100"] },
-        { q: "The bearing of a lighthouse from a boat is 215°. Find the bearing of the boat from the lighthouse.", a: "035°", w: ["215 − 180"] },
-        { q: "B is due east of A. C is due south of B, and BC = AB. Find the bearing of C from A.", a: "135°", w: ["Sketch it: triangle ABC has a right angle at B and two equal sides", "Angle BAC = 45°", "090 + 45"] }
-      ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+      { name: "Section G – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
         { q: "The bearing of B from A is 230°. Find the bearing of A from B.", lines: ["230 + 180 = 410°"], a: "050°", w: ["230 is more than 180, so subtract: 230 − 180"] },
-        { q: "A ship on a bearing of 040° turns 90° anticlockwise. Find its new bearing.", lines: ["040 − 90 = −50°"], a: "310°", w: ["A bearing can't be negative: −50 + 360"] }
+        { q: "Find the bearing of B from A.", svg: bfig(64, [[64, 90, "26°"]], { refs: [90] }), lines: ["90 + 26 = 116°"], a: "064°", w: ["B is before east, so subtract: 90 − 26"] }
       ] }
     ],
     ext: { qs: [
-      { q: "The bearing of Y from X is three times the bearing of X from Y. Find both bearings.", a: "X from Y: 090°, Y from X: 270°", w: ["Let X from Y = b. Then Y from X = b + 180", "3b = b + 180, so b = 90"] },
-      { q: "A ship sails 5 km due east, then 5 km due north. On what bearing must it sail to go straight back to the start?", a: "225°", w: ["The ship is now north-east of the start (045°)", "045 + 180"] },
-      { q: "Show that if the bearing of B from A is less than 180°, the bearing of A from B is 180° more.", a: "Shown", w: ["Call the bearing of B from A b. North lines at A and B are parallel", "The angle between the south line at B and BA is also b (alternate angles)", "So from north at B, clockwise: 180 + b"] }
+      { q: "The bearing of B from A is x. The bearing of A from B is 4x. Work out x, then write down both bearings.", svg: back(60, "x", "4x", { label: "B from A is x, A from B is 4x. Both points have a north line.", len: 150, max: 300 }).replace('class="dg"', 'class="dg big"'), a: "x = 60; 060° and 240°", w: ["x is less than 180, so 4x = x + 180", "3x = 180, so x = 60"] },
+      { q: "A ship sails 5 km due east from P to Q, then 5 km due north from Q to R. On what bearing must it sail to go straight back to P?", svg: route([90, 0], [120, 120], [], { names: ["P", "Q", "R"], lastNorth: true, noNorth: [1], back: [[2, 0]], side: [[0, "5 km", 0, 16], [1, "5 km", 28, 0]], nameAt: [[-14, 14], [10, 16], [-14, -6]], label: "P to Q is 5 km east. Q to R is 5 km north. A dashed line goes from R back to P." }), a: "225°", w: ["Triangle PQR has a right angle at Q and PQ = QR, so angle QRP = 45°", "From north at R, P is 180 + 45 clockwise"] },
+      { q: "The bearing of B from A is 135°. Angle ABC = 2x, angle BCD = 3x, and the bearing of D from C is 095°. Find x.", svg: route([135, 35, 95], [110, 100, 100], [[0, 0, 135, "135°"], [1, 315, 35, "2x", 26], [2, 95, 215, "3x", 22], [2, 0, 95, "095°", 40]], { nameAt: [[-14, 14], [-2, 20], [-16, -6], [8, 18]], label: "A route A to B to C to D. B from A is 135 degrees. Angle ABC is 2x. Angle BCD is 3x. D from C is 95 degrees." }), a: "x = 40", w: ["At B: 180 − 135 = 45° (co-interior), so C from B = 2x − 45", "At C: angle between north and CB = 180 − (2x − 45) = 225 − 2x (co-interior)", "Bearing of D from C = 360 − (225 − 2x) − 3x = 135 − x", "135 − x = 95, so x = 40"] }
     ] }
   }
 };
