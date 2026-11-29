@@ -86,256 +86,366 @@ function parallel(th, marks, label, names) {
   return fit(s, [[L0, yT], [L1, yB], top, bot], label || "Two parallel lines crossed by a third line.", 300, 20);
 }
 // Polygon from interior angles (degrees, anticlockwise walk). The last two sides are solved so it closes.
-function polyA(angles, lens, labs, o = {}) {
-  const n = angles.length, dirs = []; let d = o.start || 0;
+// Polygon corner points from interior angles (anticlockwise walk). The last two sides are solved so it closes.
+function polyPts(angles, lens, start = 0) {
+  const n = angles.length, dirs = []; let d = start;
   for (let i = 0; i < n; i++) { dirs.push(d); d += 180 - angles[(i + 1) % n]; }
   const pts = [[0, 0]]; let p = [0, 0];
   for (let i = 0; i < n - 2; i++) { p = [p[0] + lens[i] * Math.cos(dirs[i] / R2D), p[1] - lens[i] * Math.sin(dirs[i] / R2D)]; pts.push(p); }
-  // p + a*u + b*v = 0
   const u = [Math.cos(dirs[n - 2] / R2D), -Math.sin(dirs[n - 2] / R2D)], v = [Math.cos(dirs[n - 1] / R2D), -Math.sin(dirs[n - 1] / R2D)];
   const det = u[0] * v[1] - u[1] * v[0], a = (-p[0] * v[1] + p[1] * v[0]) / det;
   pts.push([p[0] + a * u[0], p[1] + a * u[1]]);
+  return pts;
+}
+// Draw a polygon from its points. labs: interior angle labels per corner (null = none).
+// o: par [[i, k, rev]], ticks [[i, k]], diag [[i, k]], marks [[v, p1, p2, lab, r]], exts [[i, lab]] (extend the side arriving at corner i),
+//    reflex [[i, lab]] (outside angle), names [..], noRight, label, max
+function drawPoly(pts, labs, o = {}) {
+  const n = pts.length, all = pts.slice();
   let s = poly(pts);
-  pts.forEach((V, i) => { if (labs[i] != null) s += mk(V, pts[(i + 1) % n], pts[(i + n - 1) % n], labs[i], { noRight: !!o.noRight, r: 18, lr: labs[i] && labs[i].length > 2 ? 18 : 12 }); });
+  (o.diag || []).forEach(([i, k]) => s += ln(...pts[i], ...pts[k], { w: 1.8 }));
+  pts.forEach((V, i) => { if (labs[i] != null && labs[i] !== "") s += mk(V, pts[(i + 1) % n], pts[(i + n - 1) % n], labs[i], { noRight: !!o.noRight, r: o.r || 20, lr: labs[i].length > 4 ? 32 : labs[i].length > 2 ? 18 : 13 }); });
+  (o.marks || []).forEach(([v, p1, p2, lab, r]) => s += mk(pts[v], pts[p1], pts[p2], lab, { r: r || 30, lr: 16 }));
+  (o.exts || []).forEach(([i, lab]) => { const P = pts[(i + n - 1) % n], V = pts[i], L = Math.hypot(V[0] - P[0], V[1] - P[1]), E = [V[0] + (V[0] - P[0]) / L * 55, V[1] + (V[1] - P[1]) / L * 55];
+    s += ln(...V, ...E, { dash: "5 4", w: 1.5 }) + mk(V, E, pts[(i + 1) % n], lab, { r: 20, lr: 15 }); all.push(E); });
+  (o.reflex || []).forEach(([i, lab]) => s += mkBig(pts[i], pts[(i + n - 1) % n], pts[(i + 1) % n], lab));
   (o.par || []).forEach(([i, k, rev]) => s += rev ? par(pts[(i + 1) % n], pts[i], k) : par(pts[i], pts[(i + 1) % n], k));
   (o.ticks || []).forEach(([i, k]) => s += tick(pts[i], pts[(i + 1) % n], k));
-  return fit(s, pts, o.label || `A shape with angles ${labs.filter(Boolean).join(", ")}.`, o.max || 240);
+  if (o.names) { const c = [pts.reduce((a, p) => a + p[0], 0) / n, pts.reduce((a, p) => a + p[1], 0) / n];
+    pts.forEach((V, i) => { const d = Math.hypot(V[0] - c[0], V[1] - c[1]); s += t(V[0] + (V[0] - c[0]) / d * 17, V[1] + (V[1] - c[1]) / d * 17 + 5, o.names[i], { size: 15, b: true }); }); }
+  return fit(s, all, o.label || `A shape with angles ${labs.filter(Boolean).join(", ")}.`, o.max || 260);
 }
+const polyA = (angles, lens, labs, o = {}) => drawPoly(polyPts(angles, lens, o.start || 0), labs, o);
 function regular(n, o = {}) {
-  const V = [0, 0], R = 70, pts = [...Array(n)].map((_, i) => at(V, 90 + i * 360 / n, R));
-  let s = poly(pts);
+  const V = [0, 0], R = o.R || 70, pts = [...Array(n)].map((_, i) => at(V, 90 + i * 360 / n, R));
+  let s = poly(pts); const all = pts.slice();
   if (o.tris) for (let i = 2; i < n - 1; i++) s += ln(...pts[0], ...pts[i], { dash: "5 4", w: 1.4 });
-  if (o.ext) { const P = pts[1], Q = pts[2], E = [Q[0] + (Q[0] - P[0]) * 0.6, Q[1] + (Q[1] - P[1]) * 0.6]; s += ln(...Q, ...E, { dash: "5 4", w: 1.5 }) + mk(Q, E, pts[3], o.ext) + mk(Q, pts[3], P, o.int); pts.push(E); }
-  return fit(s, pts, o.label || `A regular polygon with ${n} sides.`, o.max || 200);
+  const P = pts[1], Q = pts[2];
+  if (o.ext) { const E = [Q[0] + (Q[0] - P[0]) * 0.7, Q[1] + (Q[1] - P[1]) * 0.7]; s += ln(...Q, ...E, { dash: "5 4", w: 1.5 }) + mk(Q, E, pts[3], o.ext, { r: 20, lr: 15 }); all.push(E); }
+  if (o.int) s += mk(Q, pts[3], P, o.int, { r: 20, lr: 16 });
+  if (o.ticks) for (let i = 0; i < n; i++) s += tick(pts[i], pts[(i + 1) % n]);
+  return fit(s, all, o.label || `A regular polygon with ${n} sides.`, o.max || 200);
+}
+// An irregular-looking polygon with n corners (for "sum of interior angles" questions).
+function blob(n, jit, label) {
+  const V = [0, 0], pts = [...Array(n)].map((_, i) => at(V, 90 + i * 360 / n + (jit[i] || 0), 80 * (1 + ((i * 37) % 7 - 3) * 0.04)));
+  return fit(poly(pts), pts, label, 200);
+}
+
+// Triangle OPQ with a point at O: aO inside, the outside split into r1 (next to OP) and the rest. labs {O, r1, r2, P, Q}
+function triPoint(aO, r1, aP, labs, label) {
+  const aQ = 180 - aO - aP, O = [0, 0], dP = -90 - aO / 2, dQ = -90 + aO / 2, b = 190;
+  const P = at(O, dP, b * Math.sin(aQ / R2D) / Math.sin(aO / R2D)), Q = at(O, dQ, b * Math.sin(aP / R2D) / Math.sin(aO / R2D)), Rr = at(O, dP - r1, 85);
+  let s = poly([O, P, Q]) + ln(...O, ...Rr) + mk(O, P, Q, labs.O) + mk(O, Rr, P, labs.r1) + mk(O, Rr, Q, labs.r2) + mk(P, O, Q, labs.P) + mk(Q, O, P, labs.Q);
+  return fit(s, [O, P, Q, Rr], label, 260);
+}
+// Two straight lines crossing at X form a triangle XYZ with a third line. The angle vertically opposite X is shown.
+function triVO(aX, aY, labs, label) {
+  const aZ = 180 - aX - aY, X = [0, 0], dY = -15, dZ = -15 - aX, b = 180;
+  const Y = at(X, dY, b * Math.sin(aZ / R2D) / Math.sin(aX / R2D)), Z = at(X, dZ, b * Math.sin(aY / R2D) / Math.sin(aX / R2D));
+  const E1 = at(X, dY + 180, 70), E2 = at(X, dZ + 180, 70);
+  let s = ln(...E1, ...Y) + ln(...E2, ...Z) + ln(...Y, ...Z) + mk(X, E1, E2, labs.vo) + (labs.X ? mk(X, Y, Z, labs.X) : "") + mk(Y, X, Z, labs.Y) + mk(Z, X, Y, labs.Z);
+  return fit(s, [X, Y, Z, E1, E2], label, 260);
+}
+// Triangle between two parallel lines: A on the top line, B and C on the bottom line.
+function parTri(aB, aC, labs, label) {
+  const A = [150, 0], h = 130, B = [150 - h / Math.tan(aB / R2D), h], C = [150 + h / Math.tan(aC / R2D), h], x0 = Math.min(B[0], 0) - 40, x1 = Math.max(C[0], 260) + 60;
+  let s = ln(x0, 0, x1, 0) + ln(x0, h, x1, h) + par([x1 - 60, 0], [x1 - 20, 0]) + par([x1 - 60, h], [x1 - 20, h]) + poly([A, B, C]);
+  s += (labs.alt ? mk(A, [x0, 0], B, labs.alt, { r: 26 }) : "") + (labs.altR ? mk(A, [x1, 0], C, labs.altR, { r: 26 }) : "") + (labs.ext ? mk(C, [x1, h], A, labs.ext, { r: 22 }) : "") + (labs.x ? mk(A, B, C, labs.x, { r: 24 }) : "") + (labs.B ? mk(B, C, A, labs.B) : "") + (labs.C ? mk(C, A, B, labs.C) : "");
+  s += t(A[0], -12, "A", { size: 14, b: true }) + t(B[0] - 4, h + 20, "B", { size: 14, b: true }) + t(C[0] + 4, h + 20, "C", { size: 14, b: true });
+  return fit(s, [[x0, 0], [x1, h], A, B, C], label, 320, 26);
+}
+// A point E between two parallel lines, joined to B (top) and D (bottom). a1, a2 are the angles each line makes on the right.
+function zigF(a1, a2, labs, label) {
+  const B = [60, 40], D = [60, 160], c1 = Math.cos(a1 / R2D), s1 = Math.sin(a1 / R2D), c2 = Math.cos(a2 / R2D), s2 = Math.sin(a2 / R2D);
+  const k = 120 / (s1 + c1 * s2 / c2), E = [B[0] + k * c1, B[1] + k * s1];
+  let s = ln(0, 40, 260, 40) + ln(0, 160, 260, 160) + par([200, 40], [240, 40]) + par([200, 160], [240, 160]) + ln(...B, ...E) + ln(...D, ...E);
+  s += mk(B, [260, 40], E, labs.a1) + mk(D, [260, 160], E, labs.a2) + (labs.reflex ? mkBig(E, D, B, labs.reflex) : mk(E, B, D, labs.x));
+  s += t(B[0], 26, "B", { size: 14, b: true }) + t(D[0], 180, "D", { size: 14, b: true }) + t(E[0] + 16, E[1] + 4, "E", { size: 14, b: true, a: "start" });
+  return { svg: svg(280, 200, s, label, 280), E };
 }
 
 // ---------- shared diagrams ----------
+const letters = parallel(65, [["T", "ur", "a"], ["T", "ul", "b"], ["T", "dl", "c"], ["T", "dr", "d"], ["B", "ur", "e"], ["B", "ul", "f"], ["B", "dl", "g"], ["B", "dr", "h"]], "Parallel lines crossed by a third line, with eight angles labelled. Top crossing: a upper right, b upper left, c lower left, d lower right. Bottom crossing: e upper right, f upper left, g lower left, h lower right.");
+const letters2 = parallel(115, [["T", "ur", "p"], ["T", "ul", "q"], ["T", "dl", "r"], ["T", "dr", "s"], ["B", "ur", "t"], ["B", "ul", "u"], ["B", "dl", "v"], ["B", "dr", "w"]], "Parallel lines crossed by a third line sloping the other way, with eight angles labelled. Top crossing: p upper right, q upper left, r lower left, s lower right. Bottom crossing: t upper right, u upper left, v lower left, w lower right.");
 const zPair = parallel(60, [["T", "dl", "a"], ["B", "ur", "a"]], "Alternate angles: a Z shape. The two angles marked a are equal.");
 const fPair = parallel(60, [["T", "ur", "b"], ["B", "ur", "b"]], "Corresponding angles: an F shape. The two angles marked b are equal.");
 const cPair = parallel(60, [["T", "dl", "c"], ["B", "ul", "d"]], "Co-interior angles: a C shape. c + d = 180°.");
-const letters = parallel(65, [["T", "ur", "a"], ["T", "ul", "b"], ["T", "dl", "c"], ["T", "dr", "d"], ["B", "ur", "e"], ["B", "ul", "f"], ["B", "dl", "g"], ["B", "dr", "h"]], "Parallel lines crossed by a third line, with eight angles labelled. Top crossing: a upper right, b upper left, c lower left, d lower right. Bottom crossing: e upper right, f upper left, g lower left, h lower right.");
-const zig = (() => { const B = [60, 40], D = [60, 160], E = [131.0, 119.1];
-  let s = ln(0, 40, 220, 40) + ln(0, 160, 220, 160) + par([170, 40], [210, 40]) + par([170, 160], [210, 160]) + ln(...B, ...E) + ln(...D, ...E);
-  s += mk(B, [220, 40], E, "48°") + mk(D, [220, 160], E, "30°") + mk(E, B, D, "x");
-  s += t(B[0], 26, "B", { size: 14, b: true }) + t(D[0], 178, "D", { size: 14, b: true }) + t(E[0] + 14, E[1], "E", { size: 14, b: true });
-  return svg(240, 200, s, "Two parallel lines. B is on the top line and D on the bottom line. E is between them. The angle between BE and the top line, on the right, is 48 degrees. The angle between DE and the bottom line, on the right, is 30 degrees. x is angle BED.", 240); })();
-const zigAns = zig.replace("</svg>", ln(131, 119.1, 220, 119.1, { dash: "5 4", w: 1.4 }) + "</svg>");
+
+// ---------- U655 ----------
+const quadT = (A, B, C, D, labsQ, o) => polyA([A, B, C, D], [170, 120], labsQ, o);
 
 NOTES.U655 = {
   notes: [
-    { h: "The basic angle facts" },
-    { table: { head: ["Fact", "Rule"], rows: [["Angles on a straight line", "add up to 180°"], ["Angles around a point", "add up to 360°"], ["Angles in a triangle", "add up to 180°"], ["Vertically opposite angles", "are equal"], ["Base angles of an isosceles triangle", "are equal"]] } },
-    { svg: straight([130, 50], ["130°", "50°"]), cap: "On a straight line: 130 + 50 = 180" },
-    { svg: cross(40, ["40°", "140°", "40°", "140°"], "Two lines crossing: opposite angles are equal, 40 and 40, 140 and 140."), cap: "Vertically opposite angles are equal." },
-    { svg: tri(70, 70, ["70°", "70°", "40°"], { ticks: true, label: "Isosceles triangle with its two equal sides marked. Base angles 70 and 70, top angle 40." }), cap: "Isosceles: the two equal sides (marked) give two equal base angles." },
-    { h: "Combining facts" },
-    { p: "Most problems need two or more facts. Write the reason next to each step." },
-    { ex: { q: "Find angle x.", svg: tri(55, 55, ["55°", "", "70°"], { ext: "x", label: "Triangle with angles 55 and 70 degrees. Its base is extended to the right, and x is the angle outside the triangle." }),
-      w: ["Angle at the right corner: 180 − 55 − 70 = 55° (angles in a triangle)", "x = 180 − 55 **= 125°** (angles on a straight line)"] } },
-    { tip: "Shortcut: the exterior angle of a triangle equals the two opposite interior angles added together. 55 + 70 = 125 ✓" }
+    { h: "The angle facts" },
+    { table: { head: ["Fact", "Rule"], rows: [["Angles on a straight line", "add up to 180°"], ["Angles around a point", "add up to 360°"], ["Vertically opposite angles", "are equal"], ["Angles in a triangle", "add up to 180°"], ["Angles in a quadrilateral", "add up to 360°"]] } },
+    { p: "Most problems need **two facts**. Find the angle you can, then use it to find the next one. Write the reason next to each step." },
+    { h: "1. Straight line and triangle" },
+    { ex: { q: "Work out angles q and r.", svg: tri(52, 52, ["52°", "q", "r"], { ext: "128°", label: "Triangle with a left angle of 52 degrees. The base is extended to the right, making an angle of 128 degrees outside. q is the right angle inside, r is the top angle." }), w: ["q = 180 − 128 **= 52°** (angles on a straight line)", "r = 180 − 52 − 52 **= 76°** (angles in a triangle)"] } },
+    { h: "2. Around a point and triangle" },
+    { ex: { q: "Work out angles a and b.", svg: triPoint(95, 145, 41, { O: "a", r1: "145°", r2: "120°", P: "41°", Q: "b" }, "A triangle with its top corner at a point. Outside the triangle at that point are angles of 145 and 120 degrees. a is the triangle's top angle. The bottom left angle is 41 degrees and the bottom right angle is b."), w: ["a = 360 − 145 − 120 **= 95°** (angles around a point)", "b = 180 − 95 − 41 **= 44°** (angles in a triangle)"] } },
+    { h: "3. Vertically opposite angles and triangle" },
+    { ex: { q: "Work out angle c.", svg: triVO(64, 50, { vo: "64°", Y: "50°", Z: "c" }, "Two straight lines cross. The angle between them on one side is 64 degrees. On the other side, a third line joins them to make a triangle with angles 50 degrees and c."), w: ["The angle inside the triangle at the crossing is 64° (vertically opposite angles are equal)", "c = 180 − 64 − 50 **= 66°** (angles in a triangle)"] } },
+    { h: "4. Straight line and quadrilateral" },
+    { ex: { q: "Work out angle t.", svg: quadT(80, 95, 110, 75, ["t", "95°", "110°", null], { exts: [[3, "105°"]], label: "A quadrilateral with angles t, 95 and 110 degrees. One side is extended at the fourth corner, making 105 degrees outside." }), w: ["The fourth angle inside is 180 − 105 = 75° (angles on a straight line)", "t = 360 − 95 − 110 − 75 **= 80°** (angles in a quadrilateral)"] } },
+    { h: "5. Triangle and quadrilateral" },
+    { ex: { q: "ABCD is a quadrilateral with diagonal AC. Angle DAB = 70°. Work out angle t.", svg: quadT(70, 85, 105, 100, [null, "85°", null, "100°"], { diag: [[0, 2]], marks: [[0, 1, 2, "40°", 46], [2, 0, 3, "t", 30]], names: ["A", "B", "C", "D"], label: "Quadrilateral ABCD with diagonal AC. Angle A is 70 degrees, angle B is 85, angle D is 100. Angle BAC is 40 degrees. t is angle ACD." }), w: ["Angle BCD = 360 − 70 − 85 − 100 = 105° (angles in a quadrilateral)", "Angle ACB = 180 − 40 − 85 = 55° (angles in a triangle)", "t = 105 − 55 **= 50°**"] } },
+    { tip: "Diagrams are not drawn accurately, so never measure. Mark each angle you find on the diagram as you go." }
   ],
   sheet: {
     title: "Combining Angle Facts",
-    intro: "Give a reason for each answer. Diagrams are not drawn accurately.",
-    toolkit: ["Straight line 180°      Around a point 360°      Triangle 180°", "Vertically opposite: equal      Isosceles: base angles equal"],
+    intro: "Give a reason for each step. Diagrams are not drawn accurately.",
+    toolkit: ["Straight line 180°      Around a point 360°      Vertically opposite: equal", "Triangle 180°      Quadrilateral 360°"],
     sections: [
-      { name: "Section A – Fluency", note: "Find x.", cols: true, qs: [
-        { q: "", svg: straight([125, 55], ["125°", "x"]), a: "55°", w: ["Straight line"] },
-        { q: "", svg: around([110, 140, 110], ["110°", "140°", "x"]), a: "110°", w: ["Around a point"] },
-        { q: "", svg: tri(48, 67, ["48°", "67°", "x"]), a: "65°", w: ["Triangle"] },
-        { q: "", svg: cross(72, ["72°", "", "x", ""]), a: "72°", w: ["Vertically opposite"] },
-        { q: "", svg: tri(70, 70, ["x", "", "40°"], { ticks: true }), a: "70°", w: ["Isosceles: (180 − 40) ÷ 2"] },
-        { q: "", svg: straight([47, 65, 68], ["47°", "x", "68°"]), a: "65°", w: ["180 − 47 − 68"] }
+      { name: "Section A – Straight line and triangle", note: "Work out the lettered angles.", cols: 2, qs: [
+        { q: "", svg: tri(47, 47, ["47°", "p", "q"], { ext: "133°" }), a: "p = 47°, q = 86°", w: ["p = 180 − 133", "q = 180 − 47 − 47"] },
+        { q: "", svg: tri(38, 64, ["38°", "u", "v"], { ext: "116°" }), a: "u = 64°, v = 78°", w: ["u = 180 − 116", "v = 180 − 38 − 64"] }
       ] },
-      { name: "Section B – Using algebra", note: "Find x.", cols: true, qs: [
-        { q: "", svg: straight([45, 135], ["x", "3x"]), a: "x = 45°", w: ["4x = 180"] },
-        { q: "", svg: tri(30, 60, ["x", "2x", "3x"]), a: "x = 30°", w: ["6x = 180"] },
-        { q: "", svg: around([72, 108, 144, 36], ["2x", "3x", "4x", "x"]), a: "x = 36°", w: ["10x = 360"] }
+      { name: "Section B – Around a point, or vertically opposite", note: "Work out the lettered angles.", cols: 2, qs: [
+        { q: "", svg: triPoint(80, 130, 55, { O: "a", r1: "130°", r2: "150°", P: "55°", Q: "b" }, "A triangle with its top corner at a point. Outside it at that point are angles of 130 and 150 degrees. a is the top angle; the other angles are 55 degrees and b."), a: "a = 80°, b = 45°", w: ["a = 360 − 130 − 150", "b = 180 − 80 − 55"] },
+        { q: "", svg: triVO(72, 58, { vo: "72°", Y: "58°", Z: "c" }, "Two lines cross with an angle of 72 degrees on one side. On the other side a triangle has angles 58 degrees and c."), a: "c = 50°", w: ["Vertically opposite: 72°", "180 − 72 − 58"] }
       ] },
-      { name: "Section C – More than one step", qs: [
-        { q: "Find angle BCD.", svg: tri(55, 55, ["55°", "", "70°"], { ext: "x", names: ["A", "C", "B", "D"], label: "Triangle ABC with angle A = 55 and angle B = 70. AC is extended to D. x is angle BCD." }), a: "125°", w: ["Angle BCA = 180 − 55 − 70 = 55° (angles in a triangle)", "x = 180 − 55 (angles on a straight line)"] },
-        { q: "An isosceles triangle has base angles of x and a top angle of 2x. Find x.", a: "x = 45°", w: ["x + x + 2x = 180"] },
-        { q: "Two angles on a straight line are ~(2x + 10)°~ and ~(3x − 20)°~. Find x.", a: "x = 38", w: ["5x − 10 = 180"] },
-        { q: "In triangle ABC, AB = AC and angle B = 72°. Find angle A.", a: "36°", w: ["Angle C = 72° (isosceles)", "180 − 144"] }
+      { name: "Section C – Quadrilaterals", note: "Work out angle t.", cols: 2, qs: [
+        { q: "", svg: quadT(85, 100, 95, 80, ["t", "100°", "95°", null], { exts: [[3, "100°"]] }), a: "t = 85°", w: ["Inside angle: 180 − 100 = 80°", "360 − 100 − 95 − 80"] },
+        { q: "ABCD has diagonal AC. Angle DAB = 75°.", svg: quadT(75, 80, 110, 95, [null, "80°", null, "95°"], { diag: [[0, 2]], marks: [[0, 1, 2, "35°", 46], [2, 0, 3, "t", 30]], names: ["A", "B", "C", "D"] }), a: "t = 45°", w: ["Angle BCD = 360 − 75 − 80 − 95 = 110°", "Angle ACB = 180 − 35 − 80 = 65°", "110 − 65"] }
       ] },
-      { name: "Section D – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Two angles on a straight line are 130° and x. Find x.", lines: ["x = 360 − 130 = 230°"], a: "50°", w: ["Angles on a straight line add up to 180°, not 360°"] },
-        { q: "An isosceles triangle has a top angle of 50°. Find each base angle.", lines: ["The base angles are also 50°."], a: "65°", w: ["The two base angles are equal to each other: (180 − 50) ÷ 2"] }
+      { name: "Section D – Complete the table", note: "Each row is about the same triangle ABC. Angle A and the angle outside the triangle at C (on a straight line with BC extended) are given.", table: { head: ["Angle A", "Angle outside at C", "Angle ACB", "Angle B"], rows: [
+        { cells: ["50°", "120°", null, null], ans: [null, null, "60°", "70°"] },
+        { cells: ["35°", "110°", null, null], ans: [null, null, "70°", "75°"] },
+        { cells: ["62°", "141°", null, null], ans: [null, null, "39°", "79°"] },
+        { cells: [null, "100°", null, "45°"], ans: ["55°", null, "80°", null] }
+      ] } },
+      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Section A, question 1: find q.", lines: ["q = 180 − 133 = 47°"], a: "q = 86°", w: ["47° is angle p, the bottom right angle. q = 180 − 47 − 47"] },
+        { q: "Section B, question 1: find a.", lines: ["a = 180 − 130 − 150 = −100°"], a: "a = 80°", w: ["Angles around a point add up to 360°, not 180°"] },
+        { q: "A quadrilateral has angles 95°, 110° and 80°. Find the fourth angle.", lines: ["180 − 95 − 110 − 80 = −105, so it can't exist."], a: "75°", w: ["Angles in a quadrilateral add up to 360°"] }
       ] }
     ],
     ext: { qs: [
-      { q: "In triangle ABC, angle A = x, angle B = x + 20 and angle C = 2x. Find all three angles.", a: "40°, 60° and 80°", w: ["4x + 20 = 180, so x = 40"] },
-      { q: "Prove that the exterior angle of a triangle equals the sum of the two opposite interior angles.", a: "Exterior = 180 − c = a + b", w: ["Call the interior angles a, b and c, with the exterior angle next to c", "a + b + c = 180 (triangle) and exterior + c = 180 (straight line)", "So exterior = a + b"] }
+      { q: "Two straight lines cross, and a third line makes a triangle. Work out x, then the three angles in the triangle.", svg: triVO(80, 40, { vo: "2x", Y: "x", Z: "x + 20" }, "Two lines cross with an angle of 2x on one side. On the other side a triangle has angles x and x + 20."), a: "x = 40°; the angles are 80°, 40° and 60°", w: ["The angle inside the triangle at the crossing is 2x (vertically opposite)", "2x + x + x + 20 = 180 (angles in a triangle)", "4x = 160, so x = 40"] },
+      { q: "ABCD has diagonal AC. AB = BC. Work out angle t.", svg: quadT(65, 100, 115, 80, [null, "100°", "115°", "80°"], { diag: [[0, 2]], marks: [[0, 2, 3, "t", 40]], ticks: [[0, 1], [1, 1]], names: ["A", "B", "C", "D"], label: "Quadrilateral ABCD with diagonal AC. AB and BC are marked equal. Angle B is 100 degrees, angle BCD is 115 degrees and angle D is 80 degrees. t is angle CAD." }), a: "t = 25°", w: ["Triangle ABC is isosceles, so angle BCA = (180 − 100) ÷ 2 = 40°", "Angle ACD = 115 − 40 = 75°", "t = 180 − 80 − 75 = 25° (angles in a triangle)"] }
     ] }
   }
 };
 
+// ---------- U826 ----------
+const zigTask = zigF(40, 35, { a1: "40°", a2: "35°", x: "x" }, "Two parallel lines. B is on the top line and D on the bottom line. E is between them. BE makes 40 degrees with the top line on the right. DE makes 35 degrees with the bottom line on the right. x is angle BED.");
+const zigRef = zigF(38, 57, { a1: "38°", a2: "57°", reflex: "y" }, "Two parallel lines with a point E between them, joined to B on the top line and D on the bottom line. BE makes 38 degrees with the top line and DE makes 57 degrees with the bottom line, both on the right. y is the reflex angle BED.");
+const withPar = z => z.svg.replace("</svg>", ln(z.E[0] - 30, z.E[1], 260, z.E[1], { dash: "5 4", w: 1.4 }) + "</svg>");
+
 NOTES.U826 = {
   notes: [
-    { h: "Parallel lines" },
-    { p: "Parallel lines never meet. They are marked with matching arrows. A line crossing them makes angles that are linked." },
-    { svg: zPair, cap: "Alternate angles are equal. Look for a Z shape." },
-    { svg: fPair, cap: "Corresponding angles are equal. Look for an F shape." },
-    { svg: cPair, cap: "Co-interior angles add up to 180°. Look for a C (or U) shape." },
-    { ex: { q: "One angle between two parallel lines is 72°. Find its alternate angle and its co-interior angle.", w: ["Alternate angle = **72°** (alternate angles are equal)", "Co-interior angle = 180 − 72 **= 108°** (co-interior angles add up to 180°)"] } },
-    { tip: "Always name the rule. 'Z angles' is not enough in an exam: write 'alternate angles are equal'." }
+    { h: "Angles on parallel lines" },
+    { p: "Parallel lines never meet. They are marked with matching arrows. A line crossing them makes the same four angles at each crossing." },
+    { svg: fPair, cap: "Corresponding angles are equal. They are in the same position at each crossing: an F shape." },
+    { svg: zPair, cap: "Alternate angles are equal. They are between the parallel lines, on opposite sides of the crossing line: a Z shape." },
+    { svg: cPair, cap: "Co-interior angles add up to 180°. They are between the lines, on the same side: a C shape." },
+    { h: "1. Corresponding angles" },
+    { ex: { q: "Which angle is corresponding to angle b?", svg: letters, w: ["b is upper left at the top crossing", "The angle in the same position at the bottom crossing is **f**"] } },
+    { h: "2. Alternate angles" },
+    { ex: { q: "Which angle is alternate to angle d?", w: ["d is between the lines, on the right of the crossing line", "The alternate angle is between the lines on the left: **f**"] } },
+    { h: "3. Naming a pair of angles" },
+    { ex: { q: "Are these pairs corresponding, alternate or vertically opposite? (a) a and c (b) c and g (c) c and e", w: ["(a) Opposite each other at one crossing: **vertically opposite**", "(b) Same position at each crossing: **corresponding**", "(c) Between the lines, opposite sides: **alternate**"] } },
+    { h: "4. Vertically opposite, then corresponding" },
+    { ex: { q: "Work out angle t. Give a reason for each step.", svg: parallel(70, [["T", "ur", "70°"], ["B", "dl", "t"]], "Parallel lines crossed by a third line. At the top crossing the upper right angle is 70 degrees. t is the lower left angle at the bottom crossing."), w: ["The lower left angle at the top crossing is 70° (vertically opposite angles are equal)", "t **= 70°** (corresponding angles are equal)"] } },
+    { h: "5. Straight line, then alternate" },
+    { ex: { q: "Work out angle p. Give a reason for each step.", svg: parallel(65, [["T", "ul", "115°"], ["B", "ur", "p"]], "Parallel lines crossed by a third line. At the top crossing the upper left angle is 115 degrees. p is the upper right angle at the bottom crossing."), w: ["The lower left angle at the top crossing is 180 − 115 = 65° (angles on a straight line add up to 180°)", "p **= 65°** (alternate angles are equal)"] } },
+    { h: "6. Co-interior angles" },
+    { ex: { q: "(a) Use corresponding angles to work out x. (b) What single angle fact could you have used instead?", svg: parallel(66, [["T", "dl", "66°"], ["B", "ul", "x"]], "Parallel lines crossed by a third line. At the top crossing the lower left angle is 66 degrees. x is the upper left angle at the bottom crossing."), w: ["(a) The lower left angle at the bottom crossing is 66° (corresponding angles are equal)", "x = 180 − 66 **= 114°** (angles on a straight line)", "(b) **Co-interior angles add up to 180°**"] } },
+    { h: "7. Parallel lines and triangles" },
+    { ex: { q: "Work out angle x. Give a reason for each step.", svg: parTri(58, 60, { alt: "58°", ext: "120°", x: "x" }, "Two parallel lines. A is on the top line, B and C on the bottom line, making triangle ABC. At A, the angle between the top line (to the left) and AB is 58 degrees. At C, the angle outside the triangle on the bottom line is 120 degrees. x is angle BAC."), w: ["Angle ABC = 58° (alternate angles are equal)", "Angle ACB = 180 − 120 = 60° (angles on a straight line)", "x = 180 − 58 − 60 **= 62°** (angles in a triangle)"] } },
+    { tip: "Name the rule in full: 'alternate angles are equal', not 'Z angles'. Co-interior angles are the only pair that are not equal." }
   ],
   sheet: {
     title: "Angles on Parallel Lines",
-    intro: "Give a reason for each answer.",
-    toolkit: ["Alternate (Z): equal      Corresponding (F): equal", "Co-interior (C): add up to 180°"],
+    intro: "Give a reason for each step. Diagrams are not drawn accurately.",
+    toolkit: ["Corresponding (F): equal      Alternate (Z): equal", "Co-interior (C): add up to 180°      Vertically opposite: equal"],
     sections: [
-      { name: "Section A – Fluency", note: "Find x and name the rule.", cols: true, qs: [
-        { q: "", svg: parallel(72, [["T", "dl", "72°"], ["B", "ur", "x"]]), a: "72°", w: ["Alternate"] },
-        { q: "", svg: parallel(65, [["T", "ul", "115°"], ["B", "ul", "x"]]), a: "115°", w: ["Corresponding"] },
-        { q: "", svg: parallel(64, [["T", "dl", "64°"], ["B", "ul", "x"]]), a: "116°", w: ["Co-interior"] },
-        { q: "", svg: parallel(98, [["T", "dl", "98°"], ["B", "ul", "x"]]), a: "82°", w: ["Co-interior"] },
-        { q: "", svg: parallel(41, [["T", "ur", "41°"], ["B", "dl", "x"]]), a: "41°", w: ["Corresponding, then vertically opposite"] },
-        { q: "", svg: parallel(50, [["T", "ul", "130°"], ["B", "dr", "x"]]), a: "130°", w: ["Vertically opposite, then corresponding"] }
+      { name: "Section A – Finding the pair", note: "Use the diagram.", qs: [
+        { q: "Which angle is corresponding to angle p?", svg: letters2, a: "t" },
+        { q: "Which angle is corresponding to angle w?", a: "s" },
+        { q: "Which angle is alternate to angle s?", a: "u" },
+        { q: "Which angle is alternate to angle r?", a: "t" }
       ] },
-      { name: "Section B – Name the pair", note: "Use the diagram. Write alternate, corresponding, co-interior or vertically opposite.", svg: letters, table: { head: ["Angles", "Type of pair"], rows: [
-        { cells: ["a and e", null], ans: [null, "corresponding"] },
-        { cells: ["c and e", null], ans: [null, "alternate"] },
-        { cells: ["c and f", null], ans: [null, "co-interior"] },
-        { cells: ["d and f", null], ans: [null, "alternate"] },
-        { cells: ["b and d", null], ans: [null, "vertically opposite"] },
-        { cells: ["d and e", null], ans: [null, "co-interior"] }
+      { name: "Section B – Name the pair", note: "Use the diagram in Section A. Write corresponding, alternate or vertically opposite.", table: { head: ["Angles", "Type of pair"], rows: [
+        { cells: ["p and r", null], ans: [null, "vertically opposite"] },
+        { cells: ["q and u", null], ans: [null, "corresponding"] },
+        { cells: ["s and u", null], ans: [null, "alternate"] },
+        { cells: ["r and v", null], ans: [null, "corresponding"] },
+        { cells: ["t and v", null], ans: [null, "vertically opposite"] },
+        { cells: ["r and t", null], ans: [null, "alternate"] }
       ] } },
-      { name: "Section C – Using algebra", qs: [
-        { q: "In the Section B diagram, angle c = 4x − 20 and angle e = 2x + 30. Find x.", a: "x = 25", w: ["Alternate angles are equal: 4x − 20 = 2x + 30"] },
-        { q: "Two co-interior angles are ~(2x + 10)°~ and ~(3x − 10)°~. Find x and both angles.", a: "x = 36; 82° and 98°", w: ["5x = 180"] }
+      { name: "Section C – Two steps", note: "Work out each lettered angle. Give a reason for each step.", cols: 2, qs: [
+        { q: "", svg: parallel(75, [["T", "ur", "75°"], ["B", "dl", "t"]]), a: "t = 75°", w: ["Vertically opposite, then corresponding"] },
+        { q: "", svg: parallel(58, [["T", "ul", "122°"], ["B", "ur", "p"]]), a: "p = 58°", w: ["Straight line: 180 − 122 = 58°", "Then alternate angles"] },
+        { q: "", svg: parallel(48, [["T", "dr", "132°"], ["B", "ur", "q"]]), a: "q = 48°", w: ["Straight line: 180 − 132 = 48°", "Then alternate angles"] },
+        { q: "", svg: parallel(110, [["T", "dl", "110°"], ["B", "dr", "r"]]), a: "r = 70°", w: ["Corresponding: 110°", "Straight line: 180 − 110"] }
       ] },
-      { name: "Section D – Hidden parallels", qs: [
-        { q: "Find angle x.", svg: zig, a: "78°", w: ["Draw a line through E parallel to the others", "Alternate angles: 48° + 30°"], asvg: zigAns }
+      { name: "Section D – Co-interior angles", note: "(a) Use corresponding angles to work out x. (b) Name the single fact you could have used instead.", cols: 2, qs: [
+        { q: "", svg: parallel(71, [["T", "dl", "71°"], ["B", "ul", "x"]]), a: "x = 109°; co-interior angles add up to 180°", w: ["Corresponding: 71°", "180 − 71"] },
+        { q: "", svg: parallel(124, [["T", "dl", "124°"], ["B", "ul", "x"]]), a: "x = 56°; co-interior angles add up to 180°", w: ["Corresponding: 124°", "180 − 124"] }
       ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Two co-interior angles: one is 64°. Find the other.", lines: ["Co-interior angles are equal, so 64°."], a: "116°", w: ["Co-interior angles add up to 180°"] },
+      { name: "Section E – Parallel lines and triangles", cols: 2, qs: [
+        { q: "Work out angle x.", svg: parTri(47, 65, { alt: "47°", ext: "115°", x: "x" }, "Two parallel lines with triangle ABC between them. At A the angle between the top line (to the left) and AB is 47 degrees. Outside the triangle at C on the bottom line the angle is 115 degrees. x is angle BAC."), a: "x = 68°", w: ["Angle ABC = 47° (alternate)", "Angle ACB = 180 − 115 = 65° (straight line)", "180 − 47 − 65 (triangle)"] },
+        { q: "Work out angle x. Hint: draw a line through E parallel to the others.", svg: zigTask.svg, a: "x = 75°", w: ["Alternate angles: 40° above the new line and 35° below it", "40 + 35"], asvg: withPar(zigTask) }
+      ] },
+      { name: "Section F – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "Section D, question 1: find x.", lines: ["Co-interior angles are equal, so x = 71°."], a: "x = 109°", w: ["Co-interior angles add up to 180°"] },
         { q: "Name the pair of angles in an F shape.", lines: ["Alternate angles"], a: "Corresponding angles", w: ["Alternate angles make a Z shape"] }
       ] }
     ],
     ext: { qs: [
-      { q: "Use parallel lines to prove that the angles in a triangle add up to 180°.", a: "The three angles fit on a straight line", w: ["Draw a line through the top corner parallel to the base", "The two base angles reappear at the top as alternate angles", "Together with the top angle they make a straight line: 180°"] },
-      { q: "Explain why co-interior angles add up to 180°.", a: "Corresponding angle + the angle next to it on a straight line = 180°", w: ["Replace one co-interior angle by its corresponding angle", "That angle and the other co-interior angle lie on a straight line"] }
+      { q: "Work out the reflex angle y. Give a reason for each step.", svg: zigRef.svg, a: "y = 265°", w: ["Draw a line through E parallel to the others", "Alternate angles: angle BED = 38 + 57 = 95°", "Angles around a point: y = 360 − 95"], asvg: withPar(zigRef) },
+      { q: "Use the diagram to prove that the angles in a triangle add up to 180°.", svg: parTri(55, 65, { alt: "a", altR: "b", x: "c", B: "a", C: "b" }, "Triangle ABC between two parallel lines. The base angles are a at B and b at C, and c at A. At A, the angles between the top line and the sides are a on the left and b on the right."), a: "a + b + c = 180°", w: ["The angle a at A equals angle ABC (alternate angles are equal)", "The angle b at A equals angle ACB (alternate angles are equal)", "At A, a, c and b lie on a straight line, so a + c + b = 180°"] }
     ] }
   }
 };
 
-const quadG = polyA([90, 85, 110, 75], [150, 120], ["90°", "85°", "110°", "x"], { label: "A quadrilateral with angles 90, 85, 110 and x." });
-const para = polyA([65, 115, 65, 115], [160, 90], ["65°", "x", "y", "115°"], { par: [[0, 1], [2, 1, 1], [1, 2], [3, 2, 1]], label: "A parallelogram with one angle 115 degrees and angles x and y." });
-const kite = polyA([120, 85, 70, 85], [95, 143.5], ["120°", "x", "70°", "x"], { start: -30, ticks: [[0, 1], [1, 2], [2, 2], [3, 1]], label: "A kite with angles 120, 70 and two equal angles x." });
-const trap = polyA([70, 80, 100, 110], [200, 80], ["70°", "80°", "100°", "x"], { par: [[0, 1], [2, 1, 1]], label: "A trapezium with parallel top and bottom. Bottom angles 70 and 80, top right 100, top left x." });
-const rhom = polyA([48, 132, 48, 132], [110, 110], ["48°", "x", "", ""], { par: [[0, 1], [2, 1, 1], [1, 2], [3, 2, 1]], label: "A rhombus with an angle of 48 degrees and angle x next to it." });
+// ---------- U329 ----------
+// Kite with a vertical line of symmetry: top angle, bottom angle, half-width w. Corners: top, right, bottom, left.
+const kitePts = (top, bot, w = 80) => [[0, -w / Math.tan(top / 2 / R2D)], [w, 0], [0, w / Math.tan(bot / 2 / R2D)], [-w, 0]];
+const kiteT = [[0, 1], [1, 2], [2, 2], [3, 1]];
+// Trapezium ABCD (AB above DC) with AB = BC and diagonal AC. angB = angle ABC, angD = angle ADC.
+function isoTrapPts(angB, angD, L = 130) {
+  const C = [0, 0], BCD = 180 - angB, B = at(C, 180 - BCD, L), A = [B[0] - L, B[1]], h = -B[1], D = [A[0] - h / Math.tan(angD / R2D), 0];
+  return [D, C, B, A];
+}
+const isoTrap = (angB, angD, labs, marks, label) => drawPoly(isoTrapPts(angB, angD), labs, { par: [[0, 1], [2, 1, 1]], ticks: [[1, 1], [2, 1]], diag: [[3, 1]], marks, names: ["D", "C", "B", "A"], label, max: 300 });
 
 NOTES.U329 = {
   notes: [
-    { h: "Angles in a quadrilateral" },
+    { h: "Angles in quadrilaterals" },
     { key: ["The angles in any quadrilateral add up to 360°."] },
-    { p: "A diagonal splits a quadrilateral into two triangles, and 2 × 180° = 360°." },
-    { ex: { q: "A quadrilateral has angles 90°, 85° and 110°. Find the fourth angle.", w: ["360 − 90 − 85 − 110 **= 75°**"] } },
-    { h: "Special quadrilaterals" },
-    { table: { head: ["Shape", "Sides", "Angles", "Diagonals"], rows: [
-      ["Square", "4 equal, 2 pairs parallel", "all 90°", "equal, cross at 90°"],
-      ["Rectangle", "opposite sides equal and parallel", "all 90°", "equal"],
-      ["Parallelogram", "opposite sides equal and parallel", "opposite angles equal", "bisect each other"],
-      ["Rhombus", "4 equal, 2 pairs parallel", "opposite angles equal", "cross at 90°"],
-      ["Kite", "2 pairs of equal adjacent sides", "one pair of equal angles", "cross at 90°"],
-      ["Trapezium", "1 pair of parallel sides", "co-interior pairs add to 180°", "—"]] } },
-    { svg: para, cap: "Parallelogram: opposite angles are equal, and angles next to each other add up to 180°." },
-    { ex: { q: "A parallelogram has one angle of 115°. Find the other three.", w: ["The opposite angle is also **115°**", "The other two are 180 − 115 **= 65°** each"] } },
-    { tip: "In a kite, the equal angles are the ones between the unequal sides, not the top and bottom." }
+    { table: { head: ["Shape", "Angle facts"], rows: [
+      ["Parallelogram", "Opposite angles are equal. Angles next to each other add up to 180°."],
+      ["Trapezium", "The two angles between the parallel sides, on the same side, add up to 180° (co-interior)."],
+      ["Kite", "One pair of opposite angles is equal: the angles between the unequal sides."]] } },
+    { h: "1. Parallelograms" },
+    { ex: { q: "Work out angle t.", svg: polyA([71, 109, 71, 109], [160, 90], ["71°", "t", null, null], { par: [[0, 1], [2, 1, 1], [1, 2], [3, 2, 1]], label: "A parallelogram with one angle of 71 degrees and the angle next to it marked t." }), w: ["Angles next to each other in a parallelogram add up to 180° (co-interior angles)", "t = 180 − 71 **= 109°**"] } },
+    { h: "2. Trapeziums" },
+    { ex: { q: "Work out angles g and h.", svg: polyA([72, 63, 117, 108], [200, 80], ["72°", "63°", "h", "g"], { par: [[0, 1], [2, 1, 1]], label: "A trapezium with parallel top and bottom sides. The bottom angles are 72 and 63 degrees. h is top right and g is top left." }), w: ["g = 180 − 72 **= 108°** (co-interior angles add up to 180°)", "h = 180 − 63 **= 117°** (co-interior angles add up to 180°)"] } },
+    { h: "3. Kites, using letters" },
+    { p: "Angle WXY means the angle at **X**, between the lines XW and XY. The middle letter is the corner." },
+    { ex: { q: "WXYZ is a kite. Calculate angle WXY.", svg: drawPoly(kitePts(120, 70), ["120°", null, "70°", null], { ticks: kiteT, names: ["W", "X", "Y", "Z"], label: "Kite WXYZ with WX = WZ and XY = ZY. Angle W is 120 degrees and angle Y is 70 degrees." }), w: ["The angles at X and Z are equal (kite)", "Angle WXY = (360 − 120 − 70) ÷ 2 **= 85°**"] } },
+    { h: "4. Isosceles triangles in a trapezium" },
+    { ex: { q: "ABCD is a trapezium with AB parallel to DC, and AB = BC. Calculate angle ACD.", svg: isoTrap(112, 75, [null, null, "112°", null], [[1, 3, 0, "x", 40]], "Trapezium ABCD with AB parallel to DC and diagonal AC. AB and BC are marked equal. Angle ABC is 112 degrees. x is angle ACD."), w: ["Triangle ABC is isosceles, so angle BAC = (180 − 112) ÷ 2 = 34° (base angles are equal)", "x = angle BAC **= 34°** (alternate angles are equal)"] } },
+    { tip: "The middle letter tells you the corner. Mark the equal sides and parallel sides on the diagram before you start." }
   ],
   sheet: {
-    title: "Properties of Quadrilaterals",
-    intro: "Give a reason for each answer. Diagrams are not drawn accurately.",
-    toolkit: ["Angles in a quadrilateral add up to 360°", "Parallel sides: co-interior angles add up to 180°"],
+    title: "Using Quadrilateral Properties",
+    intro: "Give a reason for each step. Diagrams are not drawn accurately.",
+    toolkit: ["Quadrilateral: angles add up to 360°", "Parallel sides: co-interior angles add up to 180°      Kite: one pair of equal angles"],
     sections: [
-      { name: "Section A – Fluency", note: "Find the missing angles.", cols: true, qs: [
-        { q: "", svg: quadG, a: "x = 75°", w: ["360 − 285"] },
-        { q: "", svg: para, a: "x = 115°, y = 65°", w: ["Opposite angles equal; neighbours add to 180°"] },
-        { q: "", svg: kite, a: "x = 85°", w: ["(360 − 190) ÷ 2"] },
-        { q: "", svg: trap, a: "x = 110°", w: ["Co-interior with 70°"] },
-        { q: "", svg: rhom, a: "x = 132°", w: ["180 − 48"] }
+      { name: "Section A – Parallelograms", note: "Work out the lettered angles.", cols: 2, qs: [
+        { q: "", svg: polyA([64, 116, 64, 116], [150, 90], ["64°", "a", "b", null], { par: [[0, 1], [2, 1, 1], [1, 2], [3, 2, 1]] }), a: "a = 116°, b = 64°", w: ["Neighbours add up to 180°", "Opposite angles are equal"] },
+        { q: "", svg: polyA([58, 122, 58, 122], [150, 80], [null, null, "58°", "c"], { par: [[0, 1], [2, 1, 1], [1, 2], [3, 2, 1]] }), a: "c = 122°", w: ["180 − 58"] }
       ] },
-      { name: "Section B – Properties", note: "Answer yes or no.", table: { head: ["Shape", "All sides equal?", "Opposite angles equal?", "Diagonals cross at 90°?"], rows: [
-        { cells: ["Square", null, null, null], ans: [null, "yes", "yes", "yes"] },
-        { cells: ["Rectangle", null, null, null], ans: [null, "no", "yes", "no"] },
-        { cells: ["Parallelogram", null, null, null], ans: [null, "no", "yes", "no"] },
-        { cells: ["Rhombus", null, null, null], ans: [null, "yes", "yes", "yes"] },
-        { cells: ["Kite", null, null, null], ans: [null, "no", "no (one pair)", "yes"] }
-      ] } },
-      { name: "Section C – Using algebra", qs: [
-        { q: "A quadrilateral has angles x, 2x, 3x and 4x. Find each angle.", a: "36°, 72°, 108° and 144°", w: ["10x = 360"] },
-        { q: "Two angles next to each other in a parallelogram are ~(3x + 10)°~ and ~(2x + 20)°~. Find both angles.", a: "100° and 80°", w: ["5x + 30 = 180, so x = 30"] }
+      { name: "Section B – Trapeziums", note: "Work out the lettered angles.", cols: 2, qs: [
+        { q: "", svg: polyA([76, 58, 122, 104], [200, 90], ["76°", "58°", "m", "n"], { par: [[0, 1], [2, 1, 1]] }), a: "m = 122°, n = 104°", w: ["180 − 58", "180 − 76"] },
+        { q: "", svg: polyA([90, 67, 113, 90], [180, 100], [" ", "67°", "p", " "], { par: [[0, 1], [2, 1, 1]] }), a: "p = 113°", w: ["180 − 67"] }
       ] },
-      { name: "Section D – Which shape?", cols: true, qs: [
-        { q: "4 equal sides, but no right angles", a: "Rhombus" },
-        { q: "Exactly one pair of parallel sides", a: "Trapezium" },
-        { q: "4 right angles, diagonals not at 90°", a: "Rectangle" }
+      { name: "Section C – Kites", cols: 2, qs: [
+        { q: "PQRS is a kite. Calculate angle PQR.", svg: drawPoly(kitePts(100, 60), ["100°", null, "60°", null], { ticks: kiteT, names: ["P", "Q", "R", "S"], label: "Kite PQRS with PQ = PS and QR = SR. Angle P is 100 degrees and angle R is 60 degrees." }), a: "100°", w: ["(360 − 100 − 60) ÷ 2"] },
+        { q: "KLMN is a kite. Calculate angle LMN.", svg: drawPoly(kitePts(48, 88), ["48°", "112°", null, null], { ticks: kiteT, names: ["K", "L", "M", "N"], label: "Kite KLMN with KL = KN and LM = NM. Angle K is 48 degrees and angle L is 112 degrees." }), a: "88°", w: ["Angle N = angle L = 112° (kite)", "360 − 48 − 112 − 112"] }
+      ] },
+      { name: "Section D – Isosceles triangles in trapeziums", note: "AB is parallel to DC and AB = BC.", cols: 2, qs: [
+        { q: "Calculate angle ACD.", svg: isoTrap(124, 70, [null, null, "124°", null], [[1, 3, 0, "x", 40]], "Trapezium ABCD with AB parallel to DC and diagonal AC. AB = BC. Angle ABC is 124 degrees. x is angle ACD."), a: "28°", w: ["Angle BAC = (180 − 124) ÷ 2 = 28° (isosceles)", "Angle ACD = 28° (alternate)"] },
+        { q: "Calculate angle BCD.", svg: isoTrap(106, 70, [null, null, "106°", null], [[1, 3, 0, "37°", 40]], "Trapezium ABCD with AB parallel to DC and diagonal AC. AB = BC. Angle ABC is 106 degrees. Angle ACD is 37 degrees."), a: "74°", w: ["Angle BCA = (180 − 106) ÷ 2 = 37° (isosceles)", "37 + 37 = 74°", "Check: 106 + 74 = 180 (co-interior)"] }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+        { q: "A parallelogram has an angle of 64°. Find the angle next to it.", lines: ["Opposite angles are equal, so it is 64°."], a: "116°", w: ["Angles next to each other add up to 180°"] },
         { q: "A kite has angles of 100° and 60°, and two equal angles x. Find x.", lines: ["x = (180 − 160) ÷ 2 = 10°"], a: "100°", w: ["Angles in a quadrilateral add up to 360°: (360 − 160) ÷ 2"] },
-        { q: "Is a square a rhombus?", lines: ["No, because a rhombus can't have right angles."], a: "Yes", w: ["A square has 4 equal sides, so it is a special rhombus"] }
+        { q: "In kite WXYZ, angle W = 130° and angle Y = 50°. Find angle WXY.", lines: ["Angle WXY is the angle at W, so it is 130°."], a: "90°", w: ["WXY is the angle at X (the middle letter)", "(360 − 130 − 50) ÷ 2 = 90°"] }
       ] }
     ],
     ext: { qs: [
-      { q: "ABCD is a parallelogram. Angle A is twice angle B. Find all four angles.", a: "120°, 60°, 120°, 60°", w: ["A + B = 180 and A = 2B, so 3B = 180"] },
-      { q: "Explain why a trapezium can't have exactly three right angles.", a: "The fourth angle would also be 90°", w: ["360 − 270 = 90"] }
+      { q: "This kite has angles 2x, x + 50, x − 10 and x + 50. Work out x, then the size of each angle.", svg: drawPoly(kitePts(108, 60, 100), ["2x", "x + 50", "x − 10", "x + 50"], { ticks: kiteT, label: "A kite with top angle 2x, bottom angle x − 10, and side angles x + 50 each." }).replace('class="dg"', 'class="dg big"'), a: "x = 54; 108°, 104°, 44° and 104°", w: ["2x + x − 10 + 2(x + 50) = 360", "5x + 90 = 360, so x = 54"] },
+      { q: "ABCD is a trapezium with AB parallel to DC, and AB = BC. Angle DAC = 50°. Calculate angle ADC.", svg: isoTrap(128, 104, [null, null, "128°", null], [[3, 1, 0, "50°", 40]], "Trapezium ABCD with AB parallel to DC and diagonal AC. AB = BC. Angle ABC is 128 degrees. Angle DAC is 50 degrees."), a: "104°", w: ["Angle BAC = (180 − 128) ÷ 2 = 26° (isosceles)", "Angle ACD = 26° (alternate)", "Angle ADC = 180 − 50 − 26 = 104° (triangle ACD)"] }
     ] }
   }
 };
 
+// ---------- U427 ----------
+const idPent = polyA([100, 120, 95, 110, 115], [120, 95, 105], [null, "a", null, null, null], { exts: [[3, "b"]], reflex: [[4, "c"]], diag: [[0, 2]], marks: [[0, 1, 2, "d", 40]], label: "A pentagon. a is an angle inside at a corner. b is between an extended side and the next side. c is the angle outside the shape at a corner. d is between a side and a diagonal." });
+const idHex = polyA([130, 110, 140, 120, 100, 120], [95, 85, 95, 85], [null, "p", null, null, null, null], { exts: [[3, "q"]], reflex: [[5, "r"]], diag: [[0, 3]], marks: [[0, 1, 3, "s", 40]], label: "A hexagon. p is an angle inside at a corner. q is between an extended side and the next side. r is the angle outside the shape at a corner. s is between a side and a diagonal." });
 const pent = polyA([100, 120, 95, 110, 115], [110, 90, 100], ["100°", "120°", "95°", "110°", "x"], { label: "A pentagon with angles 100, 120, 95, 110 and x." });
 const hex = polyA([130, 110, 140, 120, 100, 120], [90, 80, 90, 80], ["130°", "110°", "140°", "120°", "100°", "x"], { label: "A hexagon with angles 130, 110, 140, 120, 100 and x." });
+const extPent = polyA([110, 95, 120, 100, 115], [130, 100, 110], [null, null, null, null, null], { exts: [[0, "70°"], [1, "85°"], [2, "60°"], [3, "80°"], [4, "x"]], label: "A pentagon with every side extended. The exterior angles are 70, 85, 60, 80 degrees and x.", max: 280 });
+const extHex = polyA([130, 115, 110, 125, 120, 120], [90, 80, 90, 80], [null, null, null, null, null, null], { exts: [[0, "50°"], [1, "65°"], [2, "70°"], [3, "55°"], [4, "60°"], [5, "x"]], label: "A hexagon with every side extended. The exterior angles are 50, 65, 70, 55, 60 degrees and x.", max: 280 });
+const hexSq = (() => { const V = [0, 0], h = [...Array(6)].map((_, i) => at(V, i * 60, 70)), a = h[4], b = h[5], sq = [b, a, [a[0], a[1] + 70], [b[0], b[1] + 70]];
+  const s = poly(h) + poly(sq) + mk(b, h[0], sq[3], "x", { r: 22, lr: 16 });
+  return fit(s, h.concat(sq), "A regular hexagon with a square joined to its bottom side. x is the angle outside both shapes at the bottom right corner of the hexagon.", 220); })();
 
 NOTES.U427 = {
   notes: [
-    { h: "Sum of the interior angles" },
-    { p: "From one corner, draw diagonals to split a polygon into triangles. A polygon with n sides makes **n − 2** triangles." },
-    { svg: regular(5, { tris: true, label: "A pentagon split into 3 triangles by diagonals from one corner." }), cap: "A pentagon makes 3 triangles: 3 × 180 = 540°." },
+    { h: "1. Interior and exterior angles" },
+    { list: ["An **interior** angle is inside the polygon, between two sides.", "An **exterior** angle is between one side and the next side **extended**.", "At each corner: interior + exterior = 180°."] },
+    { ex: { q: "Is each angle interior, exterior or neither?", svg: idPent, w: ["a: **interior**", "b: **exterior** (between an extended side and the next side)", "c: **neither** (it is outside, but no side is extended)", "d: **neither** (it is between a side and a diagonal)"] } },
+    { h: "2. Sum of the interior angles" },
+    { p: "From one corner, diagonals split a polygon with n sides into **n − 2** triangles." },
+    { svg: regular(5, { tris: true, label: "A pentagon split into 3 triangles by diagonals from one corner." }), cap: "5 sides make 3 triangles: 3 × 180 = 540°." },
     { key: ["Sum of interior angles = (n − 2) × 180°"] },
-    { table: { head: ["Sides", "3", "4", "5", "6", "8", "10"], rows: [["Sum", "180°", "360°", "540°", "720°", "1080°", "1440°"]] } },
-    { h: "Regular polygons" },
-    { p: "In a **regular** polygon every side and every angle is the same. The exterior angles always add up to **360°**." },
-    { svg: regular(6, { ext: "60°", int: "120°", label: "A regular hexagon with one side extended: exterior angle 60, interior angle 120." }), cap: "Exterior angle = 360 ÷ 6 = 60°. Interior = 180 − 60 = 120°." },
-    { key: ["Exterior angle = 360° ÷ n", "Interior angle = 180° − exterior angle"] },
-    { ex: { q: "A regular polygon has exterior angles of 24°. How many sides does it have?", w: ["360 ÷ 24 **= 15 sides**"] } },
-    { tip: "Find the exterior angle first. It is much easier than working with the interior angle sum." }
+    { ex: { q: "Work out the sum of the interior angles of this polygon.", svg: blob(7, [0, 8, -6, 10, -4, 6, -8], "An irregular polygon with 7 sides."), w: ["It has 7 sides", "(7 − 2) × 180 = 5 × 180 **= 900°**"] } },
+    { h: "3. An interior angle in an irregular polygon" },
+    { ex: { q: "Work out angle x.", svg: pent, w: ["Sum = (5 − 2) × 180 = 540°", "x = 540 − 100 − 120 − 95 − 110 **= 115°**"] } },
+    { h: "4. Interior angles of regular polygons" },
+    { ex: { q: "Here is a regular decagon (10 sides). Calculate the interior angle w.", svg: regular(10, { int: "w", ticks: true, label: "A regular decagon with one interior angle marked w." }), w: ["Sum = 8 × 180 = 1440°", "All 10 angles are equal: w = 1440 ÷ 10 **= 144°**"] } },
+    { h: "5. Exterior angles of irregular polygons" },
+    { key: ["The exterior angles of any polygon add up to 360°."] },
+    { ex: { q: "Work out angle x.", svg: extPent, w: ["x = 360 − 70 − 85 − 60 − 80 **= 65°**"] } },
+    { h: "6. Exterior angles of regular polygons" },
+    { ex: { q: "Work out each exterior angle of a regular 15-sided polygon.", w: ["The 15 exterior angles are equal and add up to 360°", "360 ÷ 15 **= 24°**"] } },
+    { h: "7. Number of sides from the exterior angle" },
+    { ex: { q: "Each exterior angle of a regular polygon is 40°. How many sides does it have?", w: ["360 ÷ 40 **= 9 sides**"] } },
+    { h: "8. Number of sides from the interior angle" },
+    { ex: { q: "Each interior angle of a regular polygon is 135°. How many sides does it have?", w: ["Exterior angle = 180 − 135 = 45°", "360 ÷ 45 **= 8 sides**"] } },
+    { tip: "For regular polygons, work with the exterior angle: it is always 360 ÷ n. Then interior = 180 − exterior." }
   ],
   sheet: {
     title: "Angles in Polygons",
-    intro: "Show your working.",
-    toolkit: ["Interior sum = (n − 2) × 180°", "Regular: exterior = 360 ÷ n      interior = 180 − exterior"],
+    intro: "Show your working. Diagrams are not drawn accurately.",
+    toolkit: ["Interior sum = (n − 2) × 180°      Exterior angles add up to 360°", "Regular: exterior = 360 ÷ n      interior = 180 − exterior"],
     sections: [
-      { name: "Section A – Complete the table", table: { head: ["Polygon", "Sides", "Sum of interior angles", "Each interior angle (regular)", "Each exterior angle (regular)"], rows: [
-        { cells: ["Triangle", "3", null, null, null], ans: [null, null, "180°", "60°", "120°"] },
-        { cells: ["Square", "4", null, null, null], ans: [null, null, "360°", "90°", "90°"] },
-        { cells: ["Pentagon", "5", null, null, null], ans: [null, null, "540°", "108°", "72°"] },
-        { cells: ["Hexagon", "6", null, null, null], ans: [null, null, "720°", "120°", "60°"] },
-        { cells: ["Octagon", "8", null, null, null], ans: [null, null, "1080°", "135°", "45°"] },
-        { cells: ["Decagon", "10", null, null, null], ans: [null, null, "1440°", "144°", "36°"] }
+      { name: "Section A – Interior, exterior or neither?", note: "Use the diagram.", svg: idHex, table: { head: ["Angle", "Interior, exterior or neither?"], rows: [
+        { cells: ["p", null], ans: [null, "interior"] },
+        { cells: ["q", null], ans: [null, "exterior"] },
+        { cells: ["r", null], ans: [null, "neither"] },
+        { cells: ["s", null], ans: [null, "neither"] }
       ] } },
-      { name: "Section B – Irregular polygons", note: "Diagrams are not drawn accurately.", qs: [
-        { q: "Find angle x in this pentagon.", svg: pent, a: "115°", w: ["540 − 425"] },
-        { q: "Find angle x in this hexagon.", svg: hex, a: "120°", w: ["720 − 600"] }
+      { name: "Section B – Sum of the interior angles", cols: 2, qs: [
+        { q: "Work out the sum of the interior angles.", svg: blob(6, [0, 10, -8, 6, -6, 8], "An irregular polygon with 6 sides."), a: "720°", w: ["4 × 180"] },
+        { q: "Work out the sum of the interior angles.", svg: blob(9, [0, 6, -5, 8, -6, 4, -4, 7, -3], "An irregular polygon with 9 sides."), a: "1260°", w: ["7 × 180"] },
+        { q: "A polygon with 12 sides", a: "1800°", w: ["10 × 180"] },
+        { q: "A polygon with 20 sides", a: "3240°", w: ["18 × 180"] }
       ] },
-      { name: "Section C – How many sides?", cols: true, qs: [
-        { q: "A regular polygon has exterior angles of 24°.", a: "15 sides", w: ["360 ÷ 24"] },
-        { q: "A regular polygon has interior angles of 140°.", a: "9 sides", w: ["Exterior 40°, 360 ÷ 40"] },
-        { q: "A regular polygon has interior angles of 150°.", a: "12 sides", w: ["Exterior 30°"] },
-        { q: "Can a regular polygon have interior angles of 100°? Explain.", a: "No", w: ["Exterior 80°, and 360 ÷ 80 = 4.5 is not a whole number"] }
+      { name: "Section C – Irregular polygons", note: "Work out angle x.", cols: 2, qs: [
+        { q: "", svg: pent, a: "115°", w: ["540 − 425"] },
+        { q: "", svg: hex, a: "120°", w: ["720 − 600"] }
       ] },
-      { name: "Section D – Problems", qs: [
-        { q: "A regular hexagon and a square share a side and meet at a point. Find the angle left over at that point.", a: "150°", w: ["360 − 120 − 90"] },
-        { q: "Explain why regular pentagons do not tessellate (fit together with no gaps).", a: "108° does not divide exactly into 360°", w: ["360 ÷ 108 = 3.33…"] }
+      { name: "Section D – Regular polygons: interior angles", cols: 2, qs: [
+        { q: "A regular octagon. Calculate angle a.", svg: regular(8, { int: "a", ticks: true, label: "A regular octagon with one interior angle marked a." }), a: "135°", w: ["1080 ÷ 8"] },
+        { q: "A regular dodecagon (12 sides). Calculate angle b.", svg: regular(12, { int: "b", ticks: true, label: "A regular dodecagon with one interior angle marked b." }), a: "150°", w: ["1800 ÷ 12"] }
       ] },
-      { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
+      { name: "Section E – Exterior angles", cols: 2, qs: [
+        { q: "Work out angle x.", svg: extHex, a: "60°", w: ["360 − 300"] },
+        { q: "Work out each exterior angle of a regular 18-sided polygon.", a: "20°", w: ["360 ÷ 18"] },
+        { q: "Work out each exterior angle of a regular 24-sided polygon.", a: "15°", w: ["360 ÷ 24"] }
+      ] },
+      { name: "Section F – How many sides?", note: "Each polygon is regular.", cols: 2, qs: [
+        { q: "Each exterior angle is 30°.", a: "12", w: ["360 ÷ 30"] },
+        { q: "Each exterior angle is 72°.", a: "5", w: ["360 ÷ 72"] },
+        { q: "Each interior angle is 156°.", a: "15", w: ["Exterior 24°, 360 ÷ 24"] },
+        { q: "Each interior angle is 162°.", a: "20", w: ["Exterior 18°, 360 ÷ 18"] }
+      ] },
+      { name: "Section G – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
         { q: "Find the sum of the interior angles of a decagon.", lines: ["10 × 180 = 1800°"], a: "1440°", w: ["Use (n − 2) × 180 = 8 × 180"] },
-        { q: "Find each interior angle of a regular octagon.", lines: ["360 ÷ 8 = 45°"], a: "135°", w: ["45° is the exterior angle. Interior = 180 − 45"] }
+        { q: "Find each interior angle of a regular octagon.", lines: ["360 ÷ 8 = 45°"], a: "135°", w: ["45° is the exterior angle. Interior = 180 − 45"] },
+        { q: "Each interior angle of a regular polygon is 120°. How many sides?", lines: ["360 ÷ 120 = 3 sides"], a: "6 sides", w: ["Divide 360 by the exterior angle: 180 − 120 = 60°, 360 ÷ 60"] }
       ] }
     ],
     ext: { qs: [
-      { q: "The interior angles of a polygon add up to 2340°. How many sides does it have?", a: "15", w: ["(n − 2) × 180 = 2340", "n − 2 = 13"] },
-      { q: "Each interior angle of a regular polygon is 4 times its exterior angle. How many sides does it have?", a: "10", w: ["5 × exterior = 180, so exterior = 36°", "360 ÷ 36"] }
+      { q: "In this regular polygon, each interior angle is 4 times each exterior angle. How many sides does it have?", svg: regular(10, { int: "4x", ext: "x", max: 320, label: "A regular polygon with an interior angle 4x and the exterior angle x next to it." }).replace('class="dg"', 'class="dg big"'), a: "10 sides", w: ["x + 4x = 180 (angles on a straight line)", "x = 36°", "360 ÷ 36 = 10"] },
+      { q: "A square is joined to one side of a regular hexagon. Work out angle x.", svg: hexSq.replace('class="dg"', 'class="dg big"'), a: "150°", w: ["Hexagon interior angle = 720 ÷ 6 = 120°", "Square: 90°", "x = 360 − 120 − 90 (angles around a point)"] }
     ] }
   }
 };
