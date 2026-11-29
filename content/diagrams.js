@@ -75,7 +75,8 @@ window.D = (() => {
     if (o.labels !== false) {
       for (let x = o.xmin; x <= o.xmax + 1e-9; x += xs) if (Math.abs(x) > 1e-9 || o.zero) s += t(X(x), Y(ax) + 14, o.xfmt ? o.xfmt(x) : r2(x), { size: 12 });
       for (let y = o.ymin; y <= o.ymax + 1e-9; y += ys) if (Math.abs(y) > 1e-9) s += t(X(ay) - 8, Y(y), r2(y), { size: 12, a: "end" });
-      if (!o.zero && o.xmin <= 0 && o.ymin <= 0) s += t(X(0) - 8, Y(0) + 13, "0", { size: 12, a: "end" });
+      // Origin "0": only when no negative numbers sit beside it, otherwise "-1" and "0" read as "-10".
+      if (!o.zero && o.xmin <= 0 && o.ymin <= 0 && !(o.xmin < 0 && ax === 0) && !(o.ymin < 0 && ay === 0)) s += t(X(0) - 8, Y(0) + 13, "0", { size: 12, a: "end" });
     }
     s += t(X(o.xmax) + 22, Y(ax), o.xlab || "x", { a: "start", size: 14 });
     s += t(X(ay), Y(o.ymax) - 24, o.ylab || "y", { size: 14 });
