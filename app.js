@@ -1,9 +1,10 @@
 // Mr. Arshad Maths: page rendering and navigation.
-// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #igcse, #igcse-<lesson>, #ial, #ial-p1/#ial-p2.
+// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #igcse, #igcse-<lesson>, #igcse-past(-<series>), #igcse-topics, #igcse-problem, #ial, #ial-p1/#ial-p2.
 // A lesson shows one topic at a time (Learn), then one question at a time (Practice).
 
 const YEARS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
 const IGCSE = window.IGCSE || [];
+const IGP = window.IGCSE_PAPERS || { past: [], topics: [], problem: [] };
 const IAL = window.IAL || [];
 const NOTES = window.NOTES || {};
 const TERMS = ["Autumn", "Spring", "Summer"];
@@ -58,8 +59,28 @@ function igcse() {
   return `
     <a class="back" href="#home">&larr; All levels</a>
     <h1>IGCSE</h1>
-    <p class="lede">More topics are on the way. Here's one to try.</p>
-    <div class="choices">${IGCSE.map(L => choice("#igcse-" + L.id, L.title)).join("")}</div>`;
+    <p class="lede">Past papers, topic papers and problem-solving papers, each with its mark scheme.</p>
+    <div class="choices">
+      ${choice("#igcse-past", "Past papers", `${IGP.past.length} exam series`)}
+      ${IGP.topics.length ? choice("#igcse-topics", "Topic papers", `${IGP.topics.length} papers`) : soon("Topic papers")}
+      ${choice("#igcse-problem", "Problem solving", `${IGP.problem.length} papers`)}
+      ${IGCSE.map(L => choice("#igcse-" + L.id, L.title, "Lesson")).join("")}
+    </div>`;
+}
+
+/* ---------- IGCSE paper folders ---------- */
+function igcsePapers(h) {
+  const back = (href, text) => `<a class="back" href="${href}">&larr; ${text}</a>`;
+  const page = (title, rows, b) => `${b}<h1>${title}</h1>
+    <p class="lede">Edexcel 4MA1 Higher. Tap a paper to open it.</p>
+    <div class="papers">${rows.map(P => paperRow(P.label, P)).join("")}</div>`;
+  if (h === "igcse-past") return `${back("#igcse", "IGCSE")}<h1>Past papers</h1>
+    <p class="lede">Edexcel 4MA1 Higher. Pick a series.</p>
+    <div class="choices">${IGP.past.map(s => choice("#igcse-past-" + s.id, s.name, `${s.papers.length} papers`)).join("")}</div>`;
+  if (h === "igcse-topics" && IGP.topics.length) return page("Topic papers", IGP.topics, back("#igcse", "IGCSE"));
+  if (h === "igcse-problem") return page("Problem solving", IGP.problem, back("#igcse", "IGCSE"));
+  const s = IGP.past.find(x => "igcse-past-" + x.id === h);
+  return s ? page(s.name, s.papers, back("#igcse-past", "Past papers")) : "";
 }
 
 function ial() {
@@ -354,6 +375,7 @@ function render(keepScroll) {
     if (h === "ks3") { html = ks3(); level = "ks3"; }
     else if (/^y[789]$/.test(h)) { html = yearPage(h[1]); level = "ks3"; }
     else if (h === "igcse") { html = igcse(); level = "igcse"; }
+    else if (h.startsWith("igcse-")) { html = igcsePapers(h) || igcse(); level = "igcse"; }
     else if (h === "ial") { html = ial(); level = "ial"; }
     else if (h.startsWith("ial-") && IAL.find(U => "ial-" + U.id === h)) { html = ialUnit(IAL.find(U => "ial-" + U.id === h)); level = "ial"; }
     else html = home();
