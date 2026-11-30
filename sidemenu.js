@@ -23,7 +23,12 @@
         const open = ls.some(L => here === `#y${y}-${L.id}`);
         return drop(term, open, ls.map(L => link(`#y${y}-${L.id}`, L.title, here)).join(""), "term");
       }).join(""), "lvl")).join("");
-    html += drop("IGCSE", h.startsWith("igcse"), (window.IGCSE || []).map(L => link("#igcse-" + L.id, L.title, here)).join(""), "lvl");
+    const IGP = window.IGCSE_PAPERS || { past: [], topics: [], problem: [] };
+    html += drop("IGCSE", h.startsWith("igcse"),
+      drop("Past papers", h.startsWith("igcse-past"), IGP.past.map(s => link("#igcse-past-" + s.id, s.name, here)).join(""), "term") +
+      (IGP.topics.length ? link("#igcse-topics", "Topic papers", here) : "") +
+      link("#igcse-problem", "Problem solving", here) +
+      (window.IGCSE || []).map(L => link("#igcse-" + L.id, L.title, here)).join(""), "lvl");
     html += drop("IAL", h.startsWith("ial"), (window.IAL || []).map(U => link("#ial-" + U.id, U.name, here)).join(""), "lvl");
     side.innerHTML = html;
     const cur = side.querySelector('[aria-current="page"]');
