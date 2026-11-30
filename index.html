@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Mr. Arshad Maths: notes, practice questions and past papers for KS3, IGCSE and IAL students.">
 <title>Mr. Arshad Maths</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap">
 <style>
@@ -45,7 +46,10 @@ a { color: var(--pen); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
 body > header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 2px solid var(--line); }
 body > header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
-.brand { font-weight: 700; font-size: 1.4rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.4rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand .logo { width: 1.6em; height: 1.6em; flex: none; }
+/* Comic Sans puts a lot of empty space after the full stop, so "Mr. Arshad" needs a smaller gap than a normal space. */
+.brand .mr { margin-right: 0.16em; }
 header nav { display: flex; gap: 4px; }
 header nav a { font-weight: 700; text-decoration: none; color: var(--ink-2); padding: 4px 12px; border-radius: 999px; }
 header nav a:hover { background: var(--pen-soft); color: var(--ink); }
@@ -236,10 +240,17 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
   body { font-size: 17px; }
   .card { padding: 18px; }
   header nav a { padding: 4px 8px; }
-  .brand { font-size: 1.1rem; }
+  .brand { font-size: 1.1rem; gap: 7px; }
+  body > header .wrap { gap: 6px; }
   .paper { padding: 10px 10px 10px 14px; gap: 8px; }
   .paper-btns .btn { padding: 6px 10px; font-size: 0.85rem; }
   .paper.topic { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: 1rem; }
+  .brand .logo { width: 1.5em; height: 1.5em; }
+  header nav { gap: 0; }
+  header nav a { padding: 4px 6px; font-size: 0.92rem; }
 }
 </style>
 
@@ -249,7 +260,7 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#home">Mr.&thinsp;Arshad Maths</a>
+    <a class="brand" href="#home"><img class="logo" src="img/logo.svg" alt="" width="34" height="34"><span><span class="mr">Mr.</span>Arshad Maths</span></a>
     <nav aria-label="Levels">
       <a href="#ks3" data-l="ks3">KS3</a>
       <a href="#igcse" data-l="igcse">IGCSE</a>
