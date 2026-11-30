@@ -1,5 +1,5 @@
 // IGCSE (Edexcel 4MA1 Higher): past papers by series (newest first), topic papers and problem-solving papers,
-// each with its mark scheme. PDFs live in igcse/. June 2026 is left out, and so are papers that reuse its questions.
+// each with its mark scheme. PDFs live in igcse/. The June 2026 papers themselves are left out.
 window.IGCSE_PAPERS = {
   "past": [
     {
@@ -344,7 +344,21 @@ window.IGCSE_PAPERS = {
     }
   ],
   "topics": [
-
+    {
+      "label": "Algebraic Fractions",
+      "qp": "igcse/topics/algebraic-fractions-qp.pdf",
+      "ms": "igcse/topics/algebraic-fractions-ms.pdf"
+    },
+    {
+      "label": "Coordinate Geometry",
+      "qp": "igcse/topics/coordinate-geometry-qp.pdf",
+      "ms": "igcse/topics/coordinate-geometry-ms.pdf"
+    },
+    {
+      "label": "Vectors",
+      "qp": "igcse/topics/vectors-qp.pdf",
+      "ms": "igcse/topics/vectors-ms.pdf"
+    }
   ],
   "problem": [
     {
@@ -363,6 +377,16 @@ window.IGCSE_PAPERS = {
       "ms": "igcse/problem/paper-03-ms.pdf"
     },
     {
+      "label": "Paper 4",
+      "qp": "igcse/problem/paper-04-qp.pdf",
+      "ms": "igcse/problem/paper-04-ms.pdf"
+    },
+    {
+      "label": "Paper 5",
+      "qp": "igcse/problem/paper-05-qp.pdf",
+      "ms": "igcse/problem/paper-05-ms.pdf"
+    },
+    {
       "label": "Paper 6",
       "qp": "igcse/problem/paper-06-qp.pdf",
       "ms": "igcse/problem/paper-06-ms.pdf"
@@ -378,9 +402,44 @@ window.IGCSE_PAPERS = {
       "ms": "igcse/problem/paper-08-ms.pdf"
     },
     {
+      "label": "Paper 9",
+      "qp": "igcse/problem/paper-09-qp.pdf",
+      "ms": "igcse/problem/paper-09-ms.pdf"
+    },
+    {
+      "label": "Paper 10",
+      "qp": "igcse/problem/paper-10-qp.pdf",
+      "ms": "igcse/problem/paper-10-ms.pdf"
+    },
+    {
       "label": "Paper 11",
       "qp": "igcse/problem/paper-11-qp.pdf",
       "ms": "igcse/problem/paper-11-ms.pdf"
+    },
+    {
+      "label": "Paper 12",
+      "qp": "igcse/problem/paper-12-qp.pdf",
+      "ms": "igcse/problem/paper-12-ms.pdf"
+    },
+    {
+      "label": "Paper 13",
+      "qp": "igcse/problem/paper-13-qp.pdf",
+      "ms": "igcse/problem/paper-13-ms.pdf"
+    },
+    {
+      "label": "Paper 14",
+      "qp": "igcse/problem/paper-14-qp.pdf",
+      "ms": "igcse/problem/paper-14-ms.pdf"
+    },
+    {
+      "label": "Paper 15",
+      "qp": "igcse/problem/paper-15-qp.pdf",
+      "ms": "igcse/problem/paper-15-ms.pdf"
+    },
+    {
+      "label": "Paper 16",
+      "qp": "igcse/problem/paper-16-qp.pdf",
+      "ms": "igcse/problem/paper-16-ms.pdf"
     },
     {
       "label": "Paper 17",
@@ -391,6 +450,16 @@ window.IGCSE_PAPERS = {
       "label": "Paper 18",
       "qp": "igcse/problem/paper-18-qp.pdf",
       "ms": "igcse/problem/paper-18-ms.pdf"
+    },
+    {
+      "label": "Paper 19",
+      "qp": "igcse/problem/paper-19-qp.pdf",
+      "ms": "igcse/problem/paper-19-ms.pdf"
+    },
+    {
+      "label": "Paper 20",
+      "qp": "igcse/problem/paper-20-qp.pdf",
+      "ms": "igcse/problem/paper-20-ms.pdf"
     }
   ]
 };
