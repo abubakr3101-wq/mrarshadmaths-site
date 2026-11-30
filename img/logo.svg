@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mr. Arshad Maths logo">
-  <rect x="2.5" y="2.5" width="59" height="59" rx="11" fill="#ffffff" stroke="#17223b" stroke-width="3"/>
-  <path d="M16 4v56M32 4v56M48 4v56M4 16h56M4 32h56M4 48h56" stroke="#a5c8fb" stroke-width="1.4"/>
-  <path d="M10 48h44M16 54V10" stroke="#17223b" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M22 11Q36 69 50 11" stroke="#1d4ed8" stroke-width="4.6" stroke-linecap="round" fill="none"/>
-  <circle cx="36" cy="40" r="4" fill="#17223b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2.5" y="2.5" width="59" height="59" rx="13" fill="#fff" stroke="#17223b" stroke-width="3"/>
+  <path d="M32 6v52M6 32h52" stroke="#17223b" stroke-width="2.5" stroke-linecap="round"/>
+  <g stroke="#1d4ed8" stroke-width="4.6" stroke-linecap="round" fill="none">
+    <path d="M18 11v14M11 18h14"/>
+    <path d="M39 18h14"/>
+    <path d="M13 41l10 10M23 41l-10 10"/>
+    <path d="M39 46h14"/>
+  </g>
+  <g fill="#1d4ed8"><circle cx="46" cy="39.5" r="2.7"/><circle cx="46" cy="52.5" r="2.7"/></g>
 </svg>
