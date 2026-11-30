@@ -3,7 +3,6 @@
 // A lesson shows one topic at a time (Learn), then one question at a time (Practice).
 
 const YEARS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
-const IGCSE = window.IGCSE || [];
 const IGP = window.IGCSE_PAPERS || { past: [], topics: [], problem: [] };
 const IAL = window.IAL || [];
 const NOTES = window.NOTES || {};
@@ -61,22 +60,30 @@ function igcse() {
     <h1>IGCSE</h1>
     <p class="lede">Past papers, topic papers and problem-solving papers, each with its mark scheme.</p>
     <div class="choices">
-      ${choice("#igcse-past", "Past papers", `${IGP.past.length} exam series`)}
+      ${choice("#igcse-past", "Past papers", `${igcseYears().length} years`)}
       ${IGP.topics.length ? choice("#igcse-topics", "Topic papers", `${IGP.topics.length} papers`) : soon("Topic papers")}
       ${choice("#igcse-problem", "Problem solving", `${IGP.problem.length} papers`)}
-      ${IGCSE.map(L => choice("#igcse-" + L.id, L.title, "Lesson")).join("")}
     </div>`;
 }
 
 /* ---------- IGCSE paper folders ---------- */
+// Past paper series grouped by year (newest first); each series is one sitting, e.g. "June 2025".
+const sitting = s => s.name.replace(/\s*\d{4}$/, "");
+function igcseYears() {
+  const years = [];
+  IGP.past.forEach(s => { const y = s.id.slice(0, 4); let g = years.find(x => x[0] === y); if (!g) years.push(g = [y, []]); g[1].push(s); });
+  return years.sort((a, b) => b[0] - a[0]);
+}
 function igcsePapers(h) {
   const back = (href, text) => `<a class="back" href="${href}">&larr; ${text}</a>`;
   const page = (title, rows, b) => `${b}<h1>${title}</h1>
     <p class="lede">Edexcel 4MA1 Higher. Tap a paper to open it.</p>
     <div class="papers">${rows.map(P => paperRow(P.label, P)).join("")}</div>`;
   if (h === "igcse-past") return `${back("#igcse", "IGCSE")}<h1>Past papers</h1>
-    <p class="lede">Edexcel 4MA1 Higher. Pick a series.</p>
-    <div class="choices">${IGP.past.map(s => choice("#igcse-past-" + s.id, s.name, `${s.papers.length} papers`)).join("")}</div>`;
+    <p class="lede">Edexcel 4MA1 Higher. Pick a year, then a sitting.</p>
+    <div class="folders">${igcseYears().map(([y, ss]) => `<details class="folder"><summary>${y}<small>${ss.map(s => sitting(s)).join(", ")}</small></summary>
+      ${ss.map(s => `<details class="folder sit"><summary>${sitting(s)}<small>${s.papers.length} papers</small></summary>
+        <div class="papers">${s.papers.map(P => paperRow(P.label, P)).join("")}</div></details>`).join("")}</details>`).join("")}</div>`;
   if (h === "igcse-topics" && IGP.topics.length) return page("Topic papers", IGP.topics, back("#igcse", "IGCSE"));
   if (h === "igcse-problem") return page("Problem solving", IGP.problem, back("#igcse", "IGCSE"));
   const s = IGP.past.find(x => "igcse-past-" + x.id === h);
@@ -162,7 +169,6 @@ function findLesson(h) {
   let ctx = null;
   const m = base.match(/^y([789])-(.+)$/);
   if (m) { const L = YEARS[m[1]].find(x => x.id === m[2]); if (L) ctx = { L, back: "#y" + m[1], backText: "Year " + m[1], key: "wo:" + base }; }
-  if (base.startsWith("igcse-")) { const L = IGCSE.find(x => "igcse-" + x.id === base); if (L) ctx = { L, back: "#igcse", backText: "IGCSE", key: "wo:" + base }; }
   if (!ctx) return null;
   ctx.hash = "#" + base;
   ctx.hasNotes = ctx.L.topics.some(t => NOTES[t.code]);

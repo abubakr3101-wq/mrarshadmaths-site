@@ -136,6 +136,19 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .paper-btns { display: flex; gap: 8px; flex-shrink: 0; }
 .paper-btns .btn { padding: 6px 14px; font-size: 0.95rem; }
 
+/* IGCSE past papers: year and sitting drop-downs */
+.folders { display: grid; gap: 12px; margin-top: 26px; }
+.folder { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; }
+.folder > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 20px; font-size: 1.15rem; font-weight: 700; }
+.folder > summary::-webkit-details-marker { display: none; }
+.folder > summary small { flex: 1; font-size: 0.9rem; font-weight: 400; color: var(--ink-2); }
+.folder > summary::after { content: "\25B8"; color: var(--ink-2); transition: transform .15s ease; }
+.folder[open] > summary::after { transform: rotate(90deg); }
+.folder[open] > summary { border-bottom: 2px dashed var(--line); }
+.folder > .folder { margin: 12px 14px; border-width: 1.5px; }
+.folder > .folder:last-child { margin-bottom: 14px; }
+.folder.sit > summary { font-size: 1.05rem; padding: 10px 16px; }
+.folder.sit > .papers { margin: 12px; }
 
 /* Notes and worksheets */
 .steps a { font-weight: 700; flex: 1; padding: 10px; border-radius: 10px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); text-align: center; text-decoration: none; }
@@ -311,7 +324,6 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/y9-autumn.js"></script>
 <script src="content/y9-spring.js"></script>
 <script src="content/y9-summer.js"></script>
-<script src="content/igcse.js"></script>
 <script src="content/igcse-papers.js"></script>
 <script src="content/ial.js"></script>
 <script src="content/pdfs.js"></script>
