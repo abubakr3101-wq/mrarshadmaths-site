@@ -7,6 +7,14 @@ const fs = require("fs"), path = require("path");
 const root = path.resolve(__dirname, ".."), out = path.join(root, "pdf"), all = process.argv.includes("--all");
 fs.mkdirSync(out, { recursive: true });
 
+// The PDFs must use real Comic Sans, the same as the site. Stop if this machine doesn't have it.
+try {
+  const f = require("child_process").execSync('fc-match "Comic Sans MS"', { encoding: "utf8" });
+  if (!/Comic Sans/i.test(f)) throw new Error(f);
+} catch (e) {
+  if (process.platform === "linux") { console.error("Comic Sans MS is not installed. Run: python3 tools/get-comic-sans.py"); process.exit(1); }
+}
+
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
