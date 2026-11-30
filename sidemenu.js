@@ -1,4 +1,4 @@
-// Side menu for wide screens, as drop-downs: Year → term → lessons, IGCSE, IAL.
+// Side menu for wide screens, as drop-downs: Year → term → lessons, IGCSE (papers), IAL.
 // Everything starts closed except the path to the page you are on. Hidden on phones by layout.css.
 (function () {
   const YRS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
@@ -13,6 +13,13 @@
   const link = (href, text, here) => `<a href="${href}"${here === href ? ' aria-current="page"' : ""}>${esc(text)}</a>`;
   const drop = (label, open, inner, cls) => `<details class="${cls}"${open ? " open" : ""}><summary>${esc(label)}</summary><div class="side-sub">${inner}</div></details>`;
 
+  // IGCSE past paper series grouped by year, newest first.
+  const igcseByYear = past => {
+    const years = [];
+    past.forEach(s => { const y = s.id.slice(0, 4); let g = years.find(x => x[0] === y); if (!g) years.push(g = [y, []]); g[1].push(s); });
+    return years.sort((a, b) => b[0] - a[0]);
+  };
+
   function draw() {
     const h = location.hash.replace("#", "") || "home";
     const here = "#" + h.split("/")[0];
@@ -25,10 +32,10 @@
       }).join(""), "lvl")).join("");
     const IGP = window.IGCSE_PAPERS || { past: [], topics: [], problem: [] };
     html += drop("IGCSE", h.startsWith("igcse"),
-      drop("Past papers", h.startsWith("igcse-past"), IGP.past.map(s => link("#igcse-past-" + s.id, s.name, here)).join(""), "term") +
+      drop("Past papers", h.startsWith("igcse-past"), igcseByYear(IGP.past).map(([y, ss]) =>
+        drop(y, ss.some(s => h === "igcse-past-" + s.id), ss.map(s => link("#igcse-past-" + s.id, s.name.replace(/\s*\d{4}$/, ""), here)).join(""), "term")).join(""), "term") +
       (IGP.topics.length ? link("#igcse-topics", "Topic papers", here) : "") +
-      link("#igcse-problem", "Problem solving", here) +
-      (window.IGCSE || []).map(L => link("#igcse-" + L.id, L.title, here)).join(""), "lvl");
+      link("#igcse-problem", "Problem solving", here), "lvl");
     html += drop("IAL", h.startsWith("ial"), (window.IAL || []).map(U => link("#ial-" + U.id, U.name, here)).join(""), "lvl");
     side.innerHTML = html;
     const cur = side.querySelector('[aria-current="page"]');
