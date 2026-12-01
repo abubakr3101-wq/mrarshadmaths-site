@@ -23,6 +23,8 @@ function fmt(s) {
   // [[AB]] -> AB with an arrow above it (the vector from A to B).
   s = s.replace(/\[\[([A-Z]{2})\]\]/g, '<span class="ab">$1</span>');
   s = s.replace(/~([^~]+)~/g, '<span class="nw">$1</span>');
+  // Recurring decimals: a digit followed by a combining dot (U+0307) gets a drawn dot above it.
+  s = s.replace(/([0-9])\u0307/g, '<span class="rd">$1</span>');
   // Unicode superscripts (10⁻³, x², 10ⁿ) → <sup> so they render the same size in every font.
   const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "−", "⁺": "+", "ⁿ": "n", "ᵐ": "m", "ᵇ": "b", "ˣ": "x" };
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵐᵇˣ]+/g, m => `<sup>${[...m].map(c => SUP[c]).join("")}</sup>`);

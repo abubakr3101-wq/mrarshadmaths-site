@@ -76,13 +76,13 @@ NOTES.M994 = {
         { q: "A whole number rounds to 3400 to 2 significant figures. What is the smallest it could be?", a: "3350", w: ["3350 rounds up to 3400. 3349 rounds down to 3300"] }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-        { q: "Round 6482 to 2 significant figures.", lines: ["6482 → 65"], a: "6500", w: ["The zeros are missing, so the number is far too small", "65 must become 6500 to keep the size"] },
-        { q: "Round 39 520 to 2 significant figures.", lines: ["The 2 s.f. are 3 and 9", "39 520 → 39 000"], a: "40 000", w: ["The next digit is 5, so 39 rounds up to 40"] }
+        { q: "Round 6482 to 2 significant figures.", lines: ["6482 rounds to 65"], a: "6500", w: ["The zeros are missing, so the number is far too small", "65 must become 6500 to keep the size"] },
+        { q: "Round 39 520 to 2 significant figures.", lines: ["The 2 s.f. are 3 and 9", "39 520 rounds to 39 000"], a: "40 000", w: ["The next digit is 5, so 39 rounds up to 40"] }
       ] }
     ],
     ext: { qs: [
       { q: "Ella says that 4999 rounded to 1, 2 and 3 significant figures always gives 5000. Is she right? Show your working.", a: "Yes, she is right", w: ["1 s.f.: 4 rounds up to 5, giving 5000", "2 s.f.: 49 rounds up to 50, giving 5000", "3 s.f.: 499 rounds up to 500, giving 5000"] },
-      { q: "The table shows the crowds at four matches. Find the total crowd and round it to 2 significant figures.", svg: tbl([["Match", "1", "2", "3", "4"], ["Crowd", "23 418", "19 765", "31 052", "27 690"]], "Crowds at four matches: 23 418, 19 765, 31 052 and 27 690.", 96), a: "100 000", w: ["Total: 23 418 + 19 765 + 31 052 + 27 690 = 101 925", "The 2 s.f. are 1, 0. Next digit is 1, so it stays", "101 925 → 100 000"] },
+      { q: "The table shows the crowds at four matches. Find the total crowd and round it to 2 significant figures.", svg: tbl([["Match", "1", "2", "3", "4"], ["Crowd", "23 418", "19 765", "31 052", "27 690"]], "Crowds at four matches: 23 418, 19 765, 31 052 and 27 690.", 96), a: "100 000", w: ["Total: 23 418 + 19 765 + 31 052 + 27 690 = 101 925", "The 2 s.f. are 1, 0. Next digit is 1, so it stays", "101 925 rounds to 100 000"] },
       { q: "A whole number rounds to 7000 to 1 significant figure and to 6500 to 2 significant figures. What is the smallest and the largest it could be?", a: "Smallest 6500, largest 6549", w: ["To 1 s.f.: from 6500 to 7499", "To 2 s.f.: from 6450 to 6549", "Both are true from 6500 to 6549"] },
       { q: "Write down a whole number that rounds to 30 000 to 1 significant figure but rounds to 26 000 to 2 significant figures.", a: "Any whole number from 25 500 to 26 499, e.g. 26 000", w: ["To 2 s.f. it must be from 25 500 to 26 499", "All of these round to 30 000 to 1 s.f."] }
     ] }
@@ -140,16 +140,16 @@ NOTES.M131 = {
       { name: "Section D – Harder", qs: [
         { q: "Round 0.04996 to 3 significant figures.", a: "0.0500", w: ["The 3 s.f. are 4, 9, 9. Next digit is 6, so 499 rounds up to 500", "Keep both zeros to show 3 s.f."] },
         { q: "Round 9.97 to 2 significant figures.", a: "10", w: ["99 rounds up to 100, so 9.9 becomes 10"] },
-        { q: "Which of these round to 0.8 to 1 significant figure? ~0.749~, ~0.75~, ~0.849~, ~0.85~, ~0.08~", a: "0.75 and 0.849", w: ["0.749 → 0.7", "0.85 → 0.9", "0.08 → 0.08"] },
+        { q: "Which of these round to 0.8 to 1 significant figure? ~0.749~, ~0.75~, ~0.849~, ~0.85~, ~0.08~", a: "0.75 and 0.849", w: ["0.749 rounds to 0.7", "0.85 rounds to 0.9", "0.08 rounds to 0.08"] },
         { q: "A number rounds to 0.36 to 2 significant figures. Write down the smallest number it could be.", a: "0.355", w: ["0.355 rounds up to 0.36. Anything smaller rounds to 0.35"] }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
         { q: "Round 0.006374 to 2 significant figures.", lines: ["The first two digits are 0 and 0", "So the answer is 0.0"], a: "0.0064", w: ["Zeros at the start are not significant", "The 2 s.f. are 6, 3. Next digit is 7, so round up to 64"] },
-        { q: "Round 0.2996 to 2 significant figures.", lines: ["29 rounds up to 30", "0.2996 → 0.3"], a: "0.30", w: ["The rounding is right, but the zero is missing", "0.30 shows the answer is correct to 2 s.f."] }
+        { q: "Round 0.2996 to 2 significant figures.", lines: ["29 rounds up to 30", "0.2996 rounds to 0.3"], a: "0.30", w: ["The rounding is right, but the zero is missing", "0.30 shows the answer is correct to 2 s.f."] }
       ] }
     ],
     ext: { qs: [
-      { q: "Work out 3.7² ÷ 0.62. Give your answer to 3 significant figures.", a: "22.1", w: ["3.7² = 13.69", "13.69 ÷ 0.62 = 22.0806...", "22.0806... → 22.1"] },
+      { q: "Work out 3.7² ÷ 0.62. Give your answer to 3 significant figures.", a: "22.1", w: ["3.7² = 13.69", "13.69 ÷ 0.62 = 22.0806...", "22.0806... rounds to 22.1"] },
       { q: "Find the area of this rectangle. Give your answer to 2 significant figures.", svg: rectDim({ w: 230, h: 70, top: "0.348 m", side: "0.0652 m" }, "A rectangle 0.348 m long and 0.0652 m wide."), a: "0.023 m²", w: ["0.348 × 0.0652 = 0.0226896", "The 2 s.f. are 2, 2. Next digit is 6, so round up to 23"] },
       { q: "Round 0.0995 to 1 significant figure and to 2 significant figures. Explain why the answers are written differently.", a: "0.1 and 0.10", w: ["1 s.f.: 9 rounds up to 10, giving 0.1", "2 s.f.: 99 rounds up to 100, giving 0.100, written 0.10", "The zero in 0.10 shows it is correct to 2 s.f."] },
       { q: "A number x rounds to 2.5 to 2 significant figures. Write the range of possible values of x as an inequality.", a: "2.45 ≤ x < 2.55", w: ["2.45 is the smallest number that rounds up to 2.5", "2.55 would round up to 2.6, so x is less than 2.55"] }
