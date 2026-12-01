@@ -165,7 +165,7 @@ NOTES.M690 = {
       { name: "Section D – Harder", qs: [
         { q: "Work out the perimeter of the shape.", svg: f([[0, 0], [3, 0], [3, 2], [6, 2], [6, 5], [0, 5]], ["3 cm", null, null, "3 cm", "6 cm", "5 cm"], "Step shape with two sides missing."), a: "22 cm", w: ["Missing sides: 5 − 3 = 2 cm and 6 − 3 = 3 cm", "3 + 2 + 3 + 3 + 6 + 5"] },
         { q: "The perimeter of this shape is 30 cm. Find the value of y.", svg: f([[0, 0], [8, 0], [8, 3], [3, 3], [3, 7], [0, 7]], ["8 cm", "3 cm", null, null, "3 cm", "y"], "L shape with side y."), a: "y = 7 cm", w: ["The perimeter is the same as an 8 by y rectangle", "8 + 8 = 16", "30 − 16 = 14", "14 ÷ 2"] },
-        { q: "Work out the perimeter of the shape.", svg: f([[0, 0], [3, 0], [3, 2], [6, 2], [6, 0], [9, 0], [9, 5], [0, 5]], ["3 cm", "2 cm", "3 cm", "2 cm", "3 cm", "5 cm", "9 cm", "5 cm"], "Rectangle with a notch cut into the top."), a: "32 cm", w: ["3 + 2 + 3 + 2 + 3 + 5 + 9 + 5"] }
+        { q: "Work out the perimeter of the shape.", svg: f([[0, 0], [3, 0], [3, 2], [7, 2], [7, 0], [10, 0], [10, 5], [0, 5]], ["3 cm", "2 cm", "4 cm", "2 cm", "3 cm", "5 cm", "10 cm", "5 cm"], "Rectangle with a notch cut into the top."), a: "34 cm", w: ["3 + 2 + 4 + 2 + 3 + 5 + 10 + 5"] }
       ] },
       { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
         { q: "Work out the perimeter of the shape.", svg: f([[0, 0], [7, 0], [7, 3], [4, 3], [4, 6], [0, 6]], ["7 cm", "3 cm", null, null, "4 cm", "6 cm"], "L shape with two sides not labelled."), lines: ["7 + 3 + 4 + 6 = 20 cm"], a: "26 cm", w: ["Two sides were missed: 7 − 4 = 3 cm and 6 − 3 = 3 cm", "7 + 3 + 3 + 3 + 4 + 6"] },

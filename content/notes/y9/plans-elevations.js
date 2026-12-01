@@ -52,10 +52,12 @@ const colCells = hs => hs.flatMap((h, i) => [...Array(h)].map((_, z) => [i, z]))
 function viewSvg(H, label) {
   const v = views(H), u = 22, rows = Math.max(...v.front, ...v.side, v.ny) + 1;
   const cols = [v.nx + 1, v.nx + 1, v.ny + 1];
+  // Each view gets a slot at least as wide as its title, so the titles never run into each other.
   let x = 10, s = "";
-  s += cellsSvg(v.plan.map(([c, r]) => [c, r]), cols[0], rows, x, 8, u, "Plan"); x += cols[0] * u + 22;
-  s += cellsSvg(colCells(v.front), cols[1], rows, x, 8, u, "Front elevation"); x += cols[1] * u + 22;
-  s += cellsSvg(colCells(v.side), cols[2], rows, x, 8, u, "Side elevation"); x += cols[2] * u + 10;
+  [[v.plan, "Plan"], [colCells(v.front), "Front elevation"], [colCells(v.side), "Side elevation"]].forEach(([cells, title], k) => {
+    const w = cols[k] * u, slot = Math.max(w, title.length * 7.6);
+    s += cellsSvg(cells, cols[k], rows, x + (slot - w) / 2, 8, u, title); x += slot + (k < 2 ? 22 : 10);
+  });
   return svg(x, rows * u + 30, s, label || "Plan, front elevation and side elevation drawn on squared paper.", x);
 }
 const blankGrid = (cols = 18, rows = 5) => { let s = ""; const u = 22;

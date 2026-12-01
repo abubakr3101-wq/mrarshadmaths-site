@@ -15,6 +15,30 @@ try {
   if (process.platform === "linux") { console.error("Comic Sans MS is not installed. Run: python3 tools/get-comic-sans.py"); process.exit(1); }
 }
 
+// Spacing nudges tried, in order, when a printed PDF is missing text.
+const NUDGES = [".sheet section.sec { padding-top: 6px; }", ".sheet ol { gap: 24px !important; }", ".sheet section.sec { padding-top: 12px; }"];
+// Headings / question numbers that are not in the PDF's text (needs pdftotext; skipped if it is not installed).
+function missingText(file, want) {
+  let txt;
+  try { txt = require("child_process").execSync(`pdftotext "${file}" -`, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).replace(/\s+/g, " "); } catch (e) { return []; }
+  return want.filter(w => !txt.includes(w));
+}
+
+// Print one page to a PDF (extra: CSS for print, or ""). Returns the headings and question numbers on the page.
+let nudged = false;
+async function printPage(page, url, hash, file, extra) {
+  if (extra || nudged) await page.goto("about:blank"); // a fresh page, so a nudge never carries over
+  nudged = !!extra;
+  await page.evaluate(() => { document.documentElement.dataset.tidy = ""; }).catch(() => {});
+  await page.goto(url + hash);
+  if (extra) await page.addStyleTag({ content: `@media print { ${extra} }` });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => document.documentElement.dataset.tidy === "done");
+  await page.waitForTimeout(300);
+  await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
+  return page.evaluate(() => [...document.querySelectorAll("#app section h3, #app .sheet li > .no")].map(e => (e.tagName === "H3" ? e.innerText.split("\n")[0] : e.innerText).replace(/\s+/g, " ").trim()));
+}
+
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
@@ -36,7 +60,7 @@ try {
     for (const m of fs.readFileSync(p, "utf8").matchAll(/NOTES\[?\.?["']?([A-Z]\d+)/g)) srcFor[m[1]] = p;
   });
   if (fs.existsSync(notesDir)) walk(notesDir);
-  const shared = ["index.html", "app.js", "content/diagrams.js"].map(f => fs.statSync(path.join(root, f)).mtimeMs);
+  const shared = ["index.html", "app.js", "content/diagrams.js", "content/tidy-labels.js"].map(f => fs.statSync(path.join(root, f)).mtimeMs);
   await page.emulateMedia({ media: "print" });
   let made = 0;
   for (const j of jobs) {
@@ -47,10 +71,18 @@ try {
         const src = srcFor[j.code] ? fs.statSync(srcFor[j.code]).mtimeMs : Infinity;
         if (src < pdfTime && shared.every(t => t < pdfTime)) continue;
       }
-      await page.goto(url + j.hash + "/" + (kind === "worksheet" ? "sheet" : "answers"));
-      await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(300);
-      await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
+      const hash = j.hash + "/" + (kind === "worksheet" ? "sheet" : "answers");
+      const want = await printPage(page, url, hash, file, "");
+      // Chrome sometimes leaves a whole section blank at a page break. Check every heading and
+      // question number made it into the PDF; if not, nudge the spacing slightly and print again.
+      for (const nudge of NUDGES) {
+        const missing = missingText(file, want);
+        if (!missing.length) break;
+        console.log(`${j.code} ${kind}: "${missing[0]}" did not print, trying again with a small spacing change`);
+        await printPage(page, url, hash, file, nudge);
+      }
+      const still = missingText(file, want);
+      if (still.length) console.log(`WARNING ${j.code} ${kind}: still missing ${still.join(", ")}`);
       made++;
     }
   }

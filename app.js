@@ -404,6 +404,8 @@ function render(keepScroll) {
     else html = home();
   }
   app.innerHTML = html;
+  document.documentElement.dataset.tidy = "";
+  document.fonts.ready.then(() => requestAnimationFrame(() => window.tidyLabels && window.tidyLabels(app)));
   document.querySelectorAll("header nav a").forEach(a => {
     if (a.dataset.l === level) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });

@@ -18,16 +18,71 @@ function mark(V, A, B, lab, o = {}) {
   if (o.reflex) { bx = -bx; by = -by; }
   const large = o.reflex ? 1 : 0, sweep = o.reflex ? (ang > 0 ? 0 : 1) : (ang > 0 ? 1 : 0);
   let s = path(`M${r2(V[0] + r * u[0])},${r2(V[1] + r * u[1])} A${r},${r} 0 ${large} ${sweep} ${r2(V[0] + r * w[0])},${r2(V[1] + r * w[1])}`, { w: 1.5 });
-  if (lab) { const d = o.d || r + (deg < 50 ? 16 : 13) + (String(lab).length > 3 ? 6 : 0); s += t(V[0] + d * bx, V[1] + d * by, lab, { size: 15, b: true }); }
+  if (lab) {
+    // Far enough out to clear the arc, and deep enough into the corner that the label fits between the two arms.
+    const L = String(lab), hw = Math.hypot(L.length * 4.6 + 2, 7.5), half = (o.reflex ? 360 - deg : deg) / 2 * Math.PI / 180;
+    const d = o.d || Math.max(r + hw + 3, (hw + 2) / Math.sin(Math.min(half, Math.PI / 2)));
+    s += t(V[0] + d * bx, V[1] + d * by, lab, { size: 15, b: true });
+  }
   return s;
 }
+// The angle (in degrees) a label stands for: "78°" -> 78, "R" -> 90, anything else -> null (unknown).
+const angOf = l => l === "R" ? 90 : (m => m ? +m[1] : null)(/^(\d+(?:\.\d+)?)°$/.exec(String(l == null ? "" : l)));
+// Redraw a polygon so its corners really have the given interior angles (listed anticlockwise on the page).
+// The first side keeps its direction; side lengths stay close to the template's. Returns null if no good shape is found.
+function shapeFor(pts, angs) {
+  const n = pts.length, D2R = Math.PI / 180;
+  const sideLen = pts.map((p, i) => Math.hypot(pts[(i + 1) % n][0] - p[0], pts[(i + 1) % n][1] - p[1]));
+  const h0 = Math.atan2(-(pts[1][1] - pts[0][1]), pts[1][0] - pts[0][0]) / D2R; // maths direction of side 0
+  const H = [h0]; for (let i = 1; i < n; i++) H.push(H[i - 1] + 180 - angs[i]);
+  const U = H.map(h => [Math.cos(h * D2R), Math.sin(h * D2R)]);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const L0 = sideLen.map(l => l / Math.max(...sideLen));
+  let best = null, bestScore = -1;
+  for (let it = 0; it < 1500; it++) {
+    const L = L0.slice(0, n - 2).map(l => it === 0 ? l : Math.max(0.2, l * (0.5 + rnd())));
+    let sx = 0, sy = 0; L.forEach((l, i) => { sx += l * U[i][0]; sy += l * U[i][1]; });
+    const a = U[n - 2], b = U[n - 1], det = a[0] * b[1] - a[1] * b[0]; if (Math.abs(det) < 1e-9) continue;
+    const c = (-sx * b[1] + sy * b[0]) / det, d = (-a[0] * sy + a[1] * sx) / det; // c*a + d*b = -(sx, sy)
+    const all = [...L, c, d]; if (Math.min(...all) <= 0.05) continue;
+    // corners in maths coordinates
+    const P = [[0, 0]]; for (let i = 0; i < n - 1; i++) P.push([P[i][0] + all[i] * U[i][0], P[i][1] + all[i] * U[i][1]]);
+    const xs = P.map(p => p[0]), ys = P.map(p => p[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+    // Prefer even sides, close to the template, and a shape that is not too thin.
+    const sc = Math.min(...all) / Math.max(...all) - 0.25 * all.reduce((t, l, i) => t + Math.abs(l / Math.max(...all) - L0[i]), 0) / n + 0.3 * Math.min(w, h) / Math.max(w, h);
+    if (sc > bestScore) { bestScore = sc; best = P; }
+  }
+  if (!best) return null;
+  // A tall thin shape is turned on its side so it fits the page better.
+  const ext = (P, a) => { const c = Math.cos(a), sn = Math.sin(a), X = P.map(p => p[0] * c - p[1] * sn), Y = P.map(p => p[0] * sn + p[1] * c); return [Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)]; };
+  const [w0, h0b] = ext(best, 0);
+  if (h0b > 1.25 * w0) { let ba = 0, bh = Infinity; for (let a = 0; a < Math.PI; a += Math.PI / 36) { const [w, h] = ext(best, a); if (h / w < bh) { bh = h / w; ba = a; } } const c = Math.cos(ba), sn = Math.sin(ba); best = best.map(p => [p[0] * c - p[1] * sn, p[0] * sn + p[1] * c]); }
+  // Fit into the template's box, top-left corner kept.
+  const tx = pts.map(p => p[0]), ty = pts.map(p => p[1]);
+  const tw = Math.max(...tx) - Math.min(...tx), th = Math.max(...ty) - Math.min(...ty);
+  const bx = best.map(p => p[0]), by = best.map(p => -p[1]);
+  const w = Math.max(...bx) - Math.min(...bx), h = Math.max(...by) - Math.min(...by);
+  const k = Math.min(tw / w, th / h) * (Math.max(tw / w, th / h) / Math.min(tw / w, th / h) > 1.6 ? 1.15 : 1);
+  const ox = Math.min(...tx) + (tw - w * k) / 2, oy = Math.min(...ty);
+  return best.map(p => [ox + (p[0] - Math.min(...bx)) * k, oy + (-p[1] - Math.min(...by)) * k]);
+}
 // Polygon with angle labels at each vertex. labs[i] for vertex i; reflex: list of vertex indexes that are reflex.
+// The shape is redrawn to match the labelled angles (o.angs gives them all; o.fixed keeps the template).
 function angPoly(pts, labs, label, o = {}) {
+  const n = pts.length, S = (n - 2) * 180;
+  let angs = o.angs;
+  if (!angs && !o.fixed) {
+    const k = pts.map((_, i) => angOf(labs[i])), known = k.filter(v => v != null);
+    if (known.length && known.length < n) { const each = (S - known.reduce((a, b) => a + b, 0)) / (n - known.length); angs = k.map(v => v == null ? each : v); }
+  }
+  const tW = o.W || Math.max(...pts.map(p => p[0])) + 30, tH = o.H || Math.max(...pts.map(p => p[1])) + 24;
+  const mR = tW - Math.max(...pts.map(p => p[0])), mB = tH - Math.max(...pts.map(p => p[1]));
+  if (angs && angs.every(a => a > 3 && a < 357)) { const np = shapeFor(pts, angs); if (np) pts = np; }
   let s = poly(pts, { fill: "#fff" });
-  pts.forEach((V, i) => { if (labs[i] == null || labs[i] === "") return; const A = pts[(i + pts.length - 1) % pts.length], B = pts[(i + 1) % pts.length]; s += mark(V, A, B, labs[i], { reflex: (o.reflex || []).includes(i) }); });
-  if (o.names) pts.forEach((V, i) => { const c = [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length]; const u = unit(c, V); s += t(V[0] + u[0] * 16, V[1] + u[1] * 16, o.names[i], { size: 15, b: true }); });
-  if (o.extra) s += o.extra;
-  const W = o.W || Math.max(...pts.map(p => p[0])) + 30, H = o.H || Math.max(...pts.map(p => p[1])) + 24;
+  pts.forEach((V, i) => { if (labs[i] == null || labs[i] === "") return; const A = pts[(i + n - 1) % n], B = pts[(i + 1) % n]; s += mark(V, A, B, labs[i], { reflex: (o.reflex || []).includes(i) }); });
+  if (o.names) pts.forEach((V, i) => { const A = pts[(i + n - 1) % n], B = pts[(i + 1) % n], u = unit(V, A), w = unit(V, B); let bx = -(u[0] + w[0]), by = -(u[1] + w[1]); const bl = Math.hypot(bx, by) || 1; s += t(V[0] + bx / bl * 17, V[1] + by / bl * 17, o.names[i], { size: 15, b: true }); });
+  if (o.extra) s += typeof o.extra === "function" ? o.extra(pts) : o.extra;
+  const W = Math.max(...pts.map(p => p[0])) + Math.max(mR, 34), H = Math.max(...pts.map(p => p[1])) + Math.max(mB, 26);
   return big(svg(W, H, s, label, W));
 }
 // Small arrow marks showing parallel lines.
@@ -105,15 +160,80 @@ NOTES.M679 = {
 
 // ---------- Combining angle facts ----------
 // Triangle on a straight line, with the exterior angle at B.
-const triLine = (lA, lB, lC, label) => { const A = [80, 170], B = [270, 170], C = [170, 40]; let s = ln(20, 170, 380, 170) + poly([A, B, C], { fill: "none" }) + mark(A, B, C, lA) + mark(B, [380, 170], C, lB) + mark(C, A, B, lC); return big(svg(400, 195, s, label, 400)); };
-// Angles around the top vertex C of a triangle.
-const triPoint = (lA, lB, lC1, lC2, label) => { const A = [60, 190], B = [300, 190], C = [190, 90], P = [190, 10]; let s = poly([A, B, C], { fill: "none" }) + ln(C[0], C[1], P[0], P[1]) + mark(A, B, C, lA) + mark(B, A, C, lB) + mark(C, A, P, lC1, { reflex: false }) + mark(C, P, B, lC2); return big(svg(360, 215, s, label, 360)); };
-// Two lines crossing above a triangle: vertically opposite angles.
-const triVert = (lTop, lA, lB, label) => { const A = [70, 200], B = [310, 200], V = [190, 90]; const ex = [V[0] + (V[0] - A[0]) * 0.6, V[1] + (V[1] - A[1]) * 0.6], ey = [V[0] + (V[0] - B[0]) * 0.6, V[1] + (V[1] - B[1]) * 0.6]; let s = ln(A[0], A[1], ex[0], ex[1]) + ln(B[0], B[1], ey[0], ey[1]) + ln(A[0], A[1], B[0], B[1]) + mark(V, ex, ey, lTop) + mark(A, B, V, lA) + mark(B, A, V, lB); return big(svg(380, 225, s, label, 380)); };
+// Fill in the one missing angle of a set that adds up to `sum` (labels like "64°"; letters are unknown).
+function solve(vals, sum, dflt) {
+  const miss = vals.filter(v => v == null).length;
+  if (miss === 0) return vals;
+  const rest = (sum - vals.filter(v => v != null).reduce((a, b) => a + b, 0)) / miss;
+  return rest > 5 ? vals.map(v => v == null ? rest : v) : dflt;
+}
+const D2R = Math.PI / 180;
+// Triangle with base A-B on the line y = Y, angle a at A and b at B, apex above. Fits the base inside [x0, x1] and the apex below yTop.
+function triFit(a, b, Y, x0, x1, yTop) {
+  const ta = Math.tan(a * D2R), tb = Math.tan(b * D2R);
+  const hPerBase = 1 / (1 / ta + 1 / tb), base = Math.min(x1 - x0, (Y - yTop) / hPerBase);
+  const h = base * hPerBase, cx = h / ta; // apex x measured from A
+  const span = Math.max(base, cx) - Math.min(0, cx), Ax = x0 + (x1 - x0 - span) / 2 - Math.min(0, cx);
+  return { A: [Ax, Y], B: [Ax + base, Y], C: [Ax + cx, Y - h] };
+}
+// Triangle on a straight line, with the exterior angle at B.
+const triLine = (lA, lB, lC, label) => {
+  const e = angOf(lB); let [a, bi, c] = solve([angOf(lA), e == null ? null : 180 - e, angOf(lC)], 180, [64, 59, 57]);
+  const { A, B, C } = triFit(a, bi, 170, 80, 290, 30);
+  let s = ln(20, 170, 380, 170) + poly([A, B, C], { fill: "none" }) + mark(A, B, C, lA) + mark(B, [380, 170], C, lB) + mark(C, A, B, lC);
+  return big(svg(400, 195, s, label, 400));
+};
+// Angles around the top vertex C of a triangle: lC1 between CA and the line going up, lC2 between that line and CB.
+const triPoint = (lA, lB, lC1, lC2, label) => {
+  let c1 = angOf(lC1), c2 = angOf(lC2), ci = c1 != null && c2 != null ? 360 - c1 - c2 : null;
+  let [a, b, c] = solve([angOf(lA), angOf(lB), ci], 180, [55, 55, 70]);
+  if (c1 == null || c2 == null) { c1 = (360 - c) / 2; c2 = c1; }
+  const { A, B, C } = triFit(a, b, 200, 50, 310, 80);
+  const dCA = Math.atan2(A[1] - C[1], A[0] - C[0]), dir = dCA + c1 * D2R; // screen angles: turn from CA away from the triangle
+  const P = [C[0] + 75 * Math.cos(dir), C[1] + 75 * Math.sin(dir)];
+  let s = poly([A, B, C], { fill: "none" }) + ln(C[0], C[1], P[0], P[1]) + mark(A, B, C, lA) + mark(B, A, C, lB) + mark(C, A, P, lC1) + mark(C, P, B, lC2);
+  const top = Math.min(P[1], C[1]) - 12, sh = top < 0 ? -top : 0;
+  return big(svg(360, 225 + sh, sh ? `<g transform="translate(0 ${sh})">${s}</g>` : s, label, 360));
+};
+// Two lines cross above a triangle: the angle above the crossing is vertically opposite the top angle of the triangle.
+const triVert = (lTop, lA, lB, label) => {
+  const [c, a, b] = solve([angOf(lTop), angOf(lA), angOf(lB)], 180, [50, 65, 65]);
+  const { A, B, C: V } = triFit(a, b, 210, 60, 320, 80);
+  const ex = [V[0] + (V[0] - A[0]) * 0.45, V[1] + (V[1] - A[1]) * 0.45], ey = [V[0] + (V[0] - B[0]) * 0.45, V[1] + (V[1] - B[1]) * 0.45];
+  const s = ln(A[0], A[1], ex[0], ex[1]) + ln(B[0], B[1], ey[0], ey[1]) + ln(A[0], A[1], B[0], B[1]) + mark(V, ex, ey, lTop) + mark(A, B, V, lA) + mark(B, A, V, lB);
+  const top = Math.min(ex[1], ey[1]) - 10, sh = top < 0 ? -top : 0;
+  return big(svg(380, 235 + sh, sh ? `<g transform="translate(0 ${sh})">${s}</g>` : s, label, 380));
+};
 // Quadrilateral on a straight line, exterior angle at B.
-const quadLine = (lA, lBext, lC, lD, label) => { const A = [60, 180], B = [250, 180], C = [220, 50], D = [90, 70]; let s = ln(20, 180, 360, 180) + poly([A, B, C, D], { fill: "none" }) + mark(A, B, D, lA) + mark(B, [360, 180], C, lBext) + mark(C, B, D, lC) + mark(D, C, A, lD); return big(svg(380, 205, s, label, 380)); };
-// Triangle ABE and quadrilateral BCDE, with A, B, C on a straight line.
-const triQuad = (lA, lE1, lC, lD, lE2, label) => { const A = [30, 190], B = [170, 190], C = [340, 190], D = [310, 50], E = [140, 60]; let s = ln(A[0], A[1], C[0], C[1]) + poly([A, B, E], { fill: "none" }) + poly([B, C, D, E], { fill: "none" }) + mark(A, B, E, lA) + mark(E, A, B, lE1) + mark(C, D, B, lC) + mark(D, E, C, lD) + mark(E, B, D, lE2) + [["A", A, 0, 18], ["B", B, 0, 18], ["C", C, 0, 18], ["D", D, 12, -8], ["E", E, -6, -14]].map(n => t(n[1][0] + n[2], n[1][1] + n[3], n[0], { size: 15, b: true })).join(""); return big(svg(380, 220, s, label, 380)); };
+const quadLine = (lA, lBext, lC, lD, label) => {
+  const e = angOf(lBext), angs = solve([angOf(lA), e == null ? null : 180 - e, angOf(lC), angOf(lD)], 360, [90, 72, 100, 98]);
+  const [A, B, C, D] = shapeFor([[60, 180], [250, 180], [220, 50], [90, 70]], angs);
+  const s = ln(20, B[1], 360, B[1]) + poly([A, B, C, D], { fill: "none" }) + mark(A, B, D, lA) + mark(B, [360, B[1]], C, lBext) + mark(C, B, D, lC) + mark(D, C, A, lD);
+  return big(svg(380, B[1] + 25, s, label, 380));
+};
+// Triangle ABE and quadrilateral BCDE, with A, B and C on a straight line.
+const triQuad = (lA, lE1, lC, lD, lE2, label) => {
+  let a = angOf(lA) || 50, e1 = angOf(lE1) || 60, b1 = 180 - a - e1, b2 = 180 - b1;
+  let [c, d] = [angOf(lC) || 85, angOf(lD) || 95];
+  const { A, B, C: E } = triFit(a, b1, 190, 30, 175, 50);
+  // Sides B->C (along the line), C->D, D->E with the right turns; pick |BC| so the sides come out even.
+  const H = [0, 180 - c, 360 - c - d].map(h => [Math.cos(h * D2R), -Math.sin(h * D2R)]), R = [E[0] - B[0], E[1] - B[1]];
+  let best = null;
+  for (let p = 60; p <= 220; p += 2) {
+    const rx = R[0] - p * H[0][0], ry = R[1] - p * H[0][1], det = H[1][0] * H[2][1] - H[1][1] * H[2][0]; if (Math.abs(det) < 1e-9) continue;
+    const q = (rx * H[2][1] - ry * H[2][0]) / det, r = (H[1][0] * ry - H[1][1] * rx) / det;
+    if (q < 30 || r < 30) continue;
+    const sc = Math.min(p, q, r) / Math.max(p, q, r); if (!best || sc > best.sc) best = { sc, p, q };
+  }
+  const p = best ? best.p : 150, q = best ? best.q : 120;
+  const C = [B[0] + p, B[1]], D = [C[0] + q * H[1][0], C[1] + q * H[1][1]];
+  const k = Math.min(1, 340 / C[0]), Z = P => [P[0] * k + (1 - k) * 20, 190 - (190 - P[1]) * k];
+  const [A2, B2, C2, D2, E2] = [A, B, C, D, E].map(Z);
+  let s = ln(A2[0], A2[1], C2[0], C2[1]) + poly([A2, B2, E2], { fill: "none" }) + poly([B2, C2, D2, E2], { fill: "none" }) + mark(A2, B2, E2, lA) + mark(E2, A2, B2, lE1) + mark(C2, D2, B2, lC) + mark(D2, E2, C2, lD) + mark(E2, B2, D2, lE2);
+  s += [["A", A2, 0, 18], ["B", B2, 0, 18], ["C", C2, 0, 18], ["D", D2, 12, -8], ["E", E2, -6, -14]].map(n => t(n[1][0] + n[2], n[1][1] + n[3], n[0], { size: 15, b: true })).join("");
+  const top = Math.min(D2[1], E2[1]) - 26, sh = top < 0 ? -top : 0;
+  return big(svg(380, 220 + sh, sh ? `<g transform="translate(0 ${sh})">${s}</g>` : s, label, 380));
+};
 
 NOTES.M319 = {
   notes: [
@@ -184,8 +304,11 @@ NOTES.M319 = {
 // ---------- Parallel lines ----------
 // Two horizontal parallel lines crossed by a transversal. labs: [upper tl, tr, bl, br, lower tl, tr, bl, br].
 function par(labs, label, o = {}) {
-  const y1 = 60, y2 = 160, X1 = 210, X2 = 150, W = 380;
-  const k = (X1 - X2) / (y2 - y1), top = [X1 + k * 50, 10], bot = [X2 - k * 50, 210];
+  // The crossing line is drawn at the real angle: th is the angle between "up the crossing line" and "right along a parallel line".
+  let th = 59;
+  for (let i = 0; i < 8; i++) { const v = angOf(labs[i]); if (v != null) { th = [1, 2].includes(i % 4) ? v : 180 - v; break; } }
+  const y1 = 60, y2 = 160, W = 380, k = 1 / Math.tan(th * D2R), X1 = 180 + k * 50, X2 = 180 - k * 50;
+  const top = [X1 + k * 50, 10], bot = [X2 - k * 50, 210];
   let s = ln(20, y1, W - 20, y1) + ln(20, y2, W - 20, y2) + ln(bot[0], bot[1], top[0], top[1]) + arrowMark(320, y1) + arrowMark(320, y2);
   const U = [X1, y1], L = [X2, y2];
   [[U, 0], [L, 4]].forEach(([P, i]) => {
@@ -274,12 +397,20 @@ NOTES.M606 = {
 };
 
 // ---------- Quadrilateral properties ----------
+// Arrow marks (n of them) at the middle of side i -> j, pointing from i to j.
+const sideArrow = (P, i, j, n = 1) => { const m = [(P[i][0] + P[j][0]) / 2, (P[i][1] + P[j][1]) / 2]; return arrowMark(m[0], m[1], n, [P[j][0] - P[i][0], P[j][1] - P[i][1]]); };
+const firstAng = labs => { for (let i = 0; i < labs.length; i++) { const v = angOf(labs[i]); if (v != null) return [i, v]; } return null; };
 const PARA = [[40, 160], [250, 160], [320, 40], [110, 40]];
-const para = (labs, label, names) => angPoly(PARA, labs, label, { W: 350, H: 190, names, extra: arrowMark(150, 160) + arrowMark(220, 40) + arrowMark(72, 106, 2, [70, -120]) + arrowMark(282, 106, 2, [70, -120]) });
+const para = (labs, label, names) => { const f = firstAng(labs), a0 = f ? (f[0] % 2 ? 180 - f[1] : f[1]) : 60; return angPoly(PARA, labs, label, { W: 350, H: 190, names, fixed: !f, angs: f ? [a0, 180 - a0, a0, 180 - a0] : null, extra: P => sideArrow(P, 0, 1) + sideArrow(P, 3, 2) + sideArrow(P, 0, 3, 2) + sideArrow(P, 1, 2, 2) }); };
 const TRAP = [[40, 160], [330, 160], [250, 40], [110, 40]];
-const trap = (labs, label) => angPoly(TRAP, labs, label, { W: 360, H: 190, extra: arrowMark(190, 160) + arrowMark(185, 40) });
-const KITE = [[180, 20], [90, 90], [180, 230], [270, 90]];
-const kite = (labs, label) => angPoly(KITE, labs, label, { W: 320, H: 255, names: ["A", "B", "C", "D"], extra: window.D.ticks(180, 20, 90, 90) + window.D.ticks(180, 20, 270, 90) + window.D.ticks(90, 90, 180, 230, 2) + window.D.ticks(270, 90, 180, 230, 2) });
+const trap = (labs, label) => { const a = angOf(labs[0]) || 65, b = angOf(labs[1]) || 65; return angPoly(TRAP, labs, label, { W: 360, H: 190, angs: [a, b, 180 - b, 180 - a], extra: P => sideArrow(P, 0, 1) + sideArrow(P, 3, 2) }); };
+// Kite ABCD (A top, C bottom) drawn with its real angles at A and C.
+const kite = (labs, label) => {
+  const a = (angOf(labs[0]) || 100) * Math.PI / 360, c = (angOf(labs[2]) || 50) * Math.PI / 360;
+  const bx = Math.sin(a), by = Math.cos(a), cy = by + bx / Math.tan(c), k = Math.min(210 / cy, 95 / bx);
+  const P = [[180, 20], [180 - bx * k, 20 + by * k], [180, 20 + cy * k], [180 + bx * k, 20 + by * k]], tk = window.D.ticks;
+  return angPoly(P, labs, label, { fixed: true, W: 320, H: 20 + cy * k + 25, names: ["A", "B", "C", "D"], extra: tk(...P[0], ...P[1]) + tk(...P[0], ...P[3]) + tk(...P[1], ...P[2], 2) + tk(...P[3], ...P[2], 2) });
+};
 
 NOTES.M393 = {
   notes: [
@@ -345,7 +476,7 @@ NOTES.M393 = {
 const regPts = (n, cx, cy, R, rot = 90) => Array.from({ length: n }, (_, i) => [cx + R * Math.cos((rot + 360 * i / n) * Math.PI / 180), cy - R * Math.sin((rot + 360 * i / n) * Math.PI / 180)]);
 const PENT = regPts(5, 150, 120, 90, 90 - 36);
 const pentExt = (() => { const A = PENT[0], B = PENT[1], C = PENT[2]; const ext = [B[0] + (B[0] - A[0]) * 0.7, B[1] + (B[1] - A[1]) * 0.7]; return angPoly(PENT, ["", "interior", "", "", ""], "A pentagon. At one corner the interior angle is marked inside, and one side is extended to show the exterior angle outside.", { W: 330, H: 230, extra: ln(B[0], B[1], ext[0], ext[1], { dash: "6 5", w: 1.6 }) + mark(B, ext, C, "exterior", { d: 60 }) }); })();
-const HEX = [[60, 150], [150, 190], [270, 170], [300, 80], [200, 20], [80, 50]];
+const HEX = [[60, 150], [150, 190], [270, 170], [300, 80], [200, 20], [80, 50]].map(([x, y]) => [x * 1.25 - 15, y * 1.25]);
 
 NOTES.M653 = {
   notes: [
@@ -357,7 +488,7 @@ NOTES.M653 = {
     { key: ["Sum of interior angles = (n − 2) × 180°"] },
     { ex: { q: "Find the sum of the interior angles of a pentagon.", w: ["n = 5: (5 − 2) × 180", "= 3 × 180 = **540°**"] } },
     { h: "An interior angle of an irregular polygon" },
-    { svg: angPoly(HEX, ["120°", "130°", "110°", "125°", "115°", "x"], "A hexagon with angles 120°, 130°, 110°, 125°, 115° and x.", { W: 330, H: 215 }), cap: "Not drawn accurately." },
+    { svg: angPoly(HEX, ["120°", "130°", "110°", "125°", "115°", "x"], "A hexagon with angles 120°, 130°, 110°, 125°, 115° and x.", { W: 380, H: 265 }), cap: "Not drawn accurately." },
     { ex: { q: "Find x.", w: ["Sum: (6 − 2) × 180 = 720°", "120 + 130 + 110 + 125 + 115 = 600", "x = 720 − 600 = **120°**"] } },
     { h: "An interior angle of a regular polygon" },
     { p: "In a **regular** polygon all the angles are equal. Divide the sum by the number of angles." },
@@ -394,7 +525,7 @@ NOTES.M653 = {
         { cells: ["12", null, null, null, null], ans: [null, "Dodecagon", "1800°", "150°", "30°"] }
       ] } },
       { name: "Section C – Irregular polygons", qs: [
-        { q: "Find x.", svg: angPoly(regPts(5, 150, 120, 95, 90 - 36).map((p, i) => i === 2 ? [p[0] + 20, p[1]] : p), ["100°", "120°", "95°", "110°", "x"], "A pentagon with angles 100°, 120°, 95°, 110° and x.", { W: 320, H: 230 }), a: "115°", w: ["Sum: 540°", "540 − 425"] },
+        { q: "Find x.", svg: angPoly(regPts(5, 170, 140, 125, 90 - 36), ["100°", "120°", "95°", "110°", "x"], "A pentagon with angles 100°, 120°, 95°, 110° and x.", { W: 360, H: 280 }), a: "115°", w: ["Sum: 540°", "540 − 425"] },
         { q: "A hexagon has angles 130°, 140°, 100°, 125°, 95° and x. Find x.", a: "130°", w: ["Sum: 720°", "720 − 590"] },
         { q: "The exterior angles of a pentagon are 70°, 80°, 65°, 75° and x. Find x.", a: "70°", w: ["360 − 290"] },
         { q: "An interior angle of a polygon is 145°. Find the exterior angle at that corner.", a: "35°", w: ["180 − 145"] }
