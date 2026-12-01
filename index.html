@@ -121,6 +121,9 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.85em; line-height: 1.15; margin: 0 2px; }
 .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
 .fr > span:last-child { padding: 0 3px; }
+/* Recurring decimal dot: a digit followed by U+0307 in the content gets a dot above it (Comic Sans has no combining dot). */
+.rd { position: relative; display: inline-block; }
+.rd::after { content: ""; position: absolute; left: 50%; top: -0.12em; width: 0.2em; height: 0.2em; margin-left: -0.1em; border-radius: 50%; background: currentColor; }
 .vec { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.15; font-size: 0.9em; padding: 1px 6px; margin: 0 2px; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; border-radius: 10px / 50%; }
 .ab { position: relative; display: inline-block; padding-top: 0.3em; line-height: 1; font-style: normal; }
 .ab::before { content: ""; position: absolute; left: 1px; right: 2px; top: 0.08em; border-top: 1.5px solid currentColor; }
@@ -297,6 +300,25 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/notes/y8/sequences.js"></script>
 <script src="content/notes/y8/ratio.js"></script>
 <script src="content/notes/y8/scale-diagrams.js"></script>
+<script src="content/notes/y8/significant-figures.js"></script>
+<script src="content/notes/y8/midpoints.js"></script>
+<script src="content/notes/y8/area-units.js"></script>
+<script src="content/notes/y8/circles.js"></script>
+<script src="content/notes/y8/standard-form.js"></script>
+<script src="content/notes/y8/venn.js"></script>
+<script src="content/notes/y8/hcf-lcm.js"></script>
+<script src="content/notes/y8/nets.js"></script>
+<script src="content/notes/y8/surface-area.js"></script>
+<script src="content/notes/y8/volume.js"></script>
+<script src="content/notes/y8/linear-graphs.js"></script>
+<script src="content/notes/y8/transformations.js"></script>
+<script src="content/notes/y8/angles.js"></script>
+<script src="content/notes/y8/statistics.js"></script>
+<script src="content/notes/y8/inequalities.js"></script>
+<script src="content/notes/y8/double-brackets.js"></script>
+<script src="content/notes/y8/fractions-review.js"></script>
+<script src="content/notes/y8/algebraic-fractions.js"></script>
+<script src="content/notes/y8/recurring-decimals.js"></script>
 <script src="content/notes/y9/fdp-review.js"></script>
 <script src="content/notes/y9/percentage-change.js"></script>
 <script src="content/notes/y9/probability.js"></script>
