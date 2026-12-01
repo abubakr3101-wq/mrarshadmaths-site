@@ -359,4 +359,6 @@ NOTES.M817 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y7P = { scale };
 })();
