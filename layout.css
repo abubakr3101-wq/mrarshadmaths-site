@@ -39,3 +39,4 @@
   .papers { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
   .papers .yr { grid-column: 1 / -1; }
 }
+.tally{vertical-align:middle;display:inline-block}

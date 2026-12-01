@@ -23,12 +23,24 @@ function fmt(s) {
   // [[AB]] -> AB with an arrow above it (the vector from A to B).
   s = s.replace(/\[\[([A-Z]{2})\]\]/g, '<span class="ab">$1</span>');
   s = s.replace(/~([^~]+)~/g, '<span class="nw">$1</span>');
+  // An empty answer box.
+  s = s.replace(/□/g, '<span class="bx"></span>');
   // Recurring decimals: a digit followed by a combining dot (U+0307) gets a drawn dot above it.
   s = s.replace(/([0-9])\u0307/g, '<span class="rd">$1</span>');
   // Unicode superscripts (10⁻³, x², 10ⁿ) → <sup> so they render the same size in every font.
   const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "−", "⁺": "+", "ⁿ": "n", "ᵐ": "m", "ᵇ": "b", "ˣ": "x" };
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵐᵇˣ]+/g, m => `<sup>${[...m].map(c => SUP[c]).join("")}</sup>`);
+  // [tally:7] -> drawn tally marks in gates of five. [tally:7!] -> seven single lines with no gates.
+  s = s.replace(/\[tally:(\d+)(!?)\]/g, (m, n, raw) => tallyMarks(+n, !!raw));
   return s;
+}
+function tallyMarks(n, raw) {
+  let x = 2, d = "";
+  const groups = raw ? 0 : Math.floor(n / 5), rest = raw ? n : n % 5;
+  for (let g = 0; g < groups; g++) { for (let i = 0; i < 4; i++) d += `M${x + i * 6},3V19`; d += `M${x - 3},16L${x + 21},6`; x += 34; }
+  for (let i = 0; i < rest; i++) d += `M${x + i * 6},3V19`;
+  const w = rest ? x + (rest - 1) * 6 + 4 : Math.max(x - 10, 4);
+  return `<svg class="tally" viewBox="0 0 ${w} 22" width="${w}" height="22" role="img" aria-label="${n} tally marks"><path d="${d}" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
 }
 
 const choice = (href, title, sub) => `<a class="choice" href="${href}"><span>${title}${sub ? `<small>${sub}</small>` : ""}</span><span class="arrow" aria-hidden="true">&rarr;</span></a>`;
