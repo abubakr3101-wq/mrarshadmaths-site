@@ -5,25 +5,8 @@
 window.TESTS = window.TESTS || {};
 (() => {
 const { nline, thermo, side } = window.Y7D;
-const { svg, t, cards, INK } = window.D;
-
-// Digit cards in a row, e.g. digits(["3", "8", "1", "6"]).
-function digits(list, label) {
-  const w = 46, h = 56, gap = 14;
-  let s = "";
-  list.forEach((d, i) => { const x = 2 + i * (w + gap); s += `<rect x="${x}" y="2" width="${w}" height="${h}" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + t(x + w / 2, 2 + h / 2, d, { size: 26, b: true }); });
-  const W = list.length * (w + gap) - gap + 4;
-  return svg(W, h + 4, s, label, W);
-}
-// Empty answer boxes with a decimal point, e.g. slots("□□.□□").
-function slots(pattern, label) {
-  const w = 42, h = 50; let x = 2, s = "";
-  for (const c of pattern) {
-    if (c === ".") { s += `<circle cx="${x + 8}" cy="${h - 4}" r="4" fill="${INK}"/>`; x += 18; }
-    else { s += `<rect x="${x}" y="2" width="${w}" height="${h}" fill="#fff" stroke="${INK}" stroke-width="2"/>`; x += w + 8; }
-  }
-  return svg(x, h + 4, s, label, x);
-}
+const { cards } = window.D;
+const { digits, slots } = window.TD;
 
 window.TESTS["y7-number-sense"] = {
   title: "Number Sense – End of Topic Test",
