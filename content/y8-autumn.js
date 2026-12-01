@@ -1,4 +1,5 @@
 // Year 8, Autumn term. Our own explanations and questions, following the Sparx Maths order.
+// Notes, worksheets and answers for each subtopic are in content/notes/y8/, keyed by Sparx code.
 window.Y8 = window.Y8 || [];
 window.Y8.push(
 {
