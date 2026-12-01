@@ -200,7 +200,10 @@ svg.dg { width: 100%; height: auto; display: block; font-family: var(--font); ov
 .pspace { display: none; }
 .nw { white-space: nowrap; }
 sup { font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
-.toolkit .gap { display: inline-block; width: 2.2em; }
+.toolkit .gap, .sheet .gap { display: inline-block; width: 2.2em; }
+.nums { margin-top: 6px; white-space: nowrap; }
+.parts { display: grid; gap: 6px 18px; margin-top: 6px; }
+.parts b { font-weight: 700; margin-right: 4px; }
 .sheet, .sheet * { color: #000; }
 .card.sheet { border: 2px solid #000; border-radius: 0; }
 .sheet svg [stroke="#1d4ed8"] { stroke: #000; }
@@ -240,6 +243,7 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
 .sec.cols2 ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sec.cols2 .q svg.dg { max-height: 260px; }
 .ext { border: 1.5px solid var(--ink); padding: 10px 14px 14px; }
+.sheet .mk { font-weight: 700; white-space: nowrap; padding-left: 8px; }
 .ext h3 { margin-top: 0; }
 .answers .wk { display: block; }
 .answers strong { display: block; }
@@ -248,7 +252,7 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
 @page { size: A4; margin: 6mm; }
 @media print {
   body { background: none; font-size: 13pt; }
-  body > header, footer, .back, .count, .topic-meta, .steps, .nav, .sheet-tools, .side, body:has(.sheet) .topic-h { display: none !important; }
+  body > header, footer, .back, .test-lede, .count, .topic-meta, .steps, .nav, .sheet-tools, .side, body:has(.sheet) .topic-h { display: none !important; }
   .ws-name { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; margin-bottom: 8px; }
   .ws-name span { white-space: nowrap; }
   .ws-name i { display: inline-block; border-bottom: 1.5px solid #000; width: 110px; }
@@ -393,6 +397,7 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/notes/y9/collecting-data.js"></script>
 <script src="content/notes/y9/grouped-data.js"></script>
 <script src="content/notes/y9/column-vectors.js"></script>
+<script src="content/tests/y7-number-sense.js"></script>
 <script src="content/y7-autumn.js"></script>
 <script src="content/y7-spring.js"></script>
 <script src="content/y7-summer.js"></script>

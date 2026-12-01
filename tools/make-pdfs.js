@@ -1,6 +1,7 @@
 // Makes a downloadable PDF of every worksheet and answer sheet, using the site's own print style.
 // Run from the repo root after adding or changing a worksheet:  node tools/make-pdfs.js
-// Writes pdf/<Sparx code>-worksheet.pdf, pdf/<Sparx code>-answers.pdf and content/pdfs.js (the list the site reads).
+// Writes pdf/<Sparx code>-worksheet.pdf, pdf/<Sparx code>-answers.pdf (and pdf/test-<lesson>-... for end of topic tests)
+// and content/pdfs.js (the list the site reads).
 // Only redoes a PDF when its notes file has changed, unless you pass --all.
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
@@ -49,6 +50,8 @@ async function printPage(page, url, hash, file, extra) {
     const add = (L, base) => L.topics.forEach((t, i) => { if (N[t.code] && N[t.code].sheet) list.push({ code: t.code, hash: `${base}/${i}` }); });
     [7, 8, 9].forEach(y => (window["Y" + y] || []).forEach(L => add(L, `#y${y}-${L.id}`)));
     (window.IGCSE || []).forEach(L => add(L, `#igcse-${L.id}`));
+    // End of topic tests: pdf/test-<lesson>-worksheet.pdf and -answers.pdf
+    Object.keys(window.TESTS || {}).forEach(id => list.push({ code: "test-" + id, hash: `#${id}/test` }));
     return list;
   });
   // Which notes file defines each code, so unchanged worksheets are skipped.
@@ -60,6 +63,11 @@ async function printPage(page, url, hash, file, extra) {
     for (const m of fs.readFileSync(p, "utf8").matchAll(/NOTES\[?\.?["']?([A-Z]\d+)/g)) srcFor[m[1]] = p;
   });
   if (fs.existsSync(notesDir)) walk(notesDir);
+  const testsDir = path.join(root, "content", "tests");
+  if (fs.existsSync(testsDir)) fs.readdirSync(testsDir).forEach(f => {
+    const p = path.join(testsDir, f);
+    for (const m of fs.readFileSync(p, "utf8").matchAll(/TESTS\["([\w-]+)"\]/g)) srcFor["test-" + m[1]] = p;
+  });
   const shared = ["index.html", "app.js", "content/diagrams.js", "content/tidy-labels.js"].map(f => fs.statSync(path.join(root, f)).mtimeMs);
   await page.emulateMedia({ media: "print" });
   let made = 0;

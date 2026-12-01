@@ -31,3 +31,14 @@ Content lives in `content/notes/y<year>-<term>.js`, keyed by Sparx code (`NOTES.
 - Title "<Title> – Answers", same section letters.
 - Working lines in black for anything beyond one step; final answer in bold RED. Filled-in table answers are red too.
 - Every answer is checked by calculation before publishing.
+
+## End of topic tests
+- One per lesson (Sparx "topic", e.g. Year 7 Number sense), in `content/tests/<year>-<lesson id>.js` as `TESTS["y7-number-sense"]`.
+  Add the file to index.html. The lesson page then shows an "End of topic test" link under the quick quiz.
+- Same printed style as worksheets (frame, Name + Date, black, answers in red), no Toolkit.
+- Sections by subtopic group (A, B, C) then Section D problem solving with spot the mistake, then a boxed
+  **Stretch and challenge** (`ext.prefix: "S"`) built from the Sparx "Deepen" ideas, with our own numbers.
+- Every Sparx learning point for every code in the lesson is tested at least once.
+- `m` = marks, shown as (2) on the right. `parts: [...]` = (a), (b) on their own lines (`cols: 2` for columns).
+  `line: "..."` = a list of numbers on its own line (three spaces = a wide gap).
+- PDFs: `pdf/test-<id>-worksheet.pdf` and `-answers.pdf`, made by `node tools/make-pdfs.js`.
