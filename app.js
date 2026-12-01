@@ -44,6 +44,14 @@ function tallyMarks(n, raw) {
 }
 
 const choice = (href, title, sub) => `<a class="choice" href="${href}"><span>${title}${sub ? `<small>${sub}</small>` : ""}</span><span class="arrow" aria-hidden="true">&rarr;</span></a>`;
+// Sparx code badge, e.g. [SPARX M502]. big = the large one at the top of a topic page.
+const sparx = (code, big) => code ? `<span class="sparx${big ? " big" : ""}"><small>Sparx</small>${code}</span>` : "";
+const finderBox = () => `
+    <div class="finder">
+      <label for="code">Got a Sparx code? Type it here</label>
+      <input id="code" type="text" autocomplete="off" spellcheck="false" placeholder="For example M502" maxlength="6">
+      <div class="results" aria-live="polite"></div>
+    </div>`;
 const soon = (title) => `<div class="choice off"><span>${title}<small>Coming soon</small></span></div>`;
 
 /* ---------- Simple pages ---------- */
@@ -65,7 +73,7 @@ function ks3() {
     <p class="lede">Pick your year.</p>
     <div class="choices">
       ${[7, 8, 9].map(n => choice("#y" + n, "Year " + n, `${YEARS[n].length} lessons`)).join("")}
-    </div>`;
+    </div>${finderBox()}`;
 }
 
 function igcse() {
@@ -148,20 +156,15 @@ function yearPage(y) {
   const lessons = YEARS[y].filter(L => L.term === y9Term).map(L => {
     const got = gotCount(`wo:y${y}-` + L.id), n = L.practice.length;
     const tick = got === n ? `<span class="tick">&#10003; Done</span>` : `<span class="arrow" aria-hidden="true">&rarr;</span>`;
-    return `<a class="choice" href="#y${y}-${L.id}"><span>${L.title}</span>${tick}</a>`;
+    return `<a class="choice" href="#y${y}-${L.id}"><span>${L.title}<span class="codes">${L.topics.map(t => `<b>${t.code}</b>`).join("")}</span></span>${tick}</a>`;
   }).join("");
   return `
     <a class="back" href="#ks3">&larr; KS3</a>
-    <h1>Year ${y}</h1>
+    <h1>Year ${y}</h1>${finderBox()}
     <div class="tabs" role="tablist" aria-label="Term">
       ${TERMS.map(t => `<button role="tab" class="term" data-term="${t}" aria-selected="${t === y9Term}" id="term-${t}">${t}</button>`).join("")}
     </div>
-    <div class="list">${lessons}</div>
-    <div class="finder">
-      <label for="code">Got a Sparx code?</label>
-      <input id="code" type="text" autocomplete="off" spellcheck="false" placeholder="For example U228" maxlength="6">
-      <div class="results" aria-live="polite"></div>
-    </div>`;
+    <div class="list">${lessons}</div>`;
 }
 
 function runFinder(input) {
@@ -171,7 +174,7 @@ function runFinder(input) {
   const hits = [];
   [7, 8, 9].forEach(y => YEARS[y].forEach(L => L.topics.forEach((t, i) => { if (t.code === q) hits.push({ y, L, t, i }); })));
   box.innerHTML = hits.length
-    ? hits.map(h => `<a class="choice" href="#y${h.y}-${h.L.id}${NOTES[h.t.code] ? "/" + h.i : ""}" data-topic="${h.i}"><span>${h.t.name}<small>Year ${h.y} · ${h.L.title}</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`).join("")
+    ? hits.map(h => `<a class="choice" href="#y${h.y}-${h.L.id}${NOTES[h.t.code] ? "/" + h.i : ""}" data-topic="${h.i}">${sparx(h.t.code)}<span class="ttl">${fmt(h.t.name)}<small>Year ${h.y} · ${h.L.title}</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`).join("")
     : `<p class="none">We couldn't find ${fmt(q)}. Check the code on your homework.</p>`;
 }
 
@@ -195,8 +198,8 @@ function findLesson(h) {
 function overview(ctx) {
   const { L } = ctx, n = L.practice.length, got = gotCount(ctx.key);
   const items = L.topics.map((t, i) => NOTES[t.code]
-    ? choice(`${ctx.hash}/${i}`, `${i + 1}. ${fmt(t.name)}`, NOTES[t.code].sheet ? "Notes and worksheet" : "Notes")
-    : soon(`${i + 1}. ${fmt(t.name)}`)).join("");
+    ? `<a class="choice" href="${ctx.hash}/${i}"><span class="ttl">${sparx(t.code)}<span class="nm">${fmt(t.name)}</span><small>${NOTES[t.code].sheet ? "Notes and worksheet" : "Notes"}</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>`
+    : `<div class="choice off"><span class="ttl">${sparx(t.code)}<span class="nm">${fmt(t.name)}</span><small>Coming soon</small></span></div>`).join("");
   return `
     <a class="back" href="${ctx.back}">&larr; ${ctx.backText}</a>
     <h1>${L.title}</h1>
@@ -309,7 +312,7 @@ function topicPage(ctx) {
   const tabLink = (k, label) => `<a href="${ctx.hash}/${i}${k === "notes" ? "" : "/" + k}" aria-current="${T === k ? "page" : "false"}">${label}</a>`;
   return `
     <a class="back" href="${ctx.hash}">&larr; ${L.title}</a>
-    <span class="count">Topic ${i + 1} of ${n}${t.code ? ` · Sparx ${t.code}` : ""}</span>
+    <div class="topic-meta">${sparx(t.code, true)}<span class="count">Topic ${i + 1} of ${n}</span></div>
     <h1 class="topic-h">${fmt(t.name)}</h1>
     ${N.sheet ? `<div class="steps">${tabLink("notes", "Notes")}${tabLink("sheet", "Worksheet")}${tabLink("answers", "Answers")}</div>` : ""}
     ${body}`;
@@ -322,7 +325,7 @@ function lesson(ctx) {
     const t = L.topics[view.i], n = L.topics.length, last = view.i === n - 1;
     body = `
       <div class="card">
-        <span class="count">Step ${view.i + 1} of ${n}${t.code ? ` · Sparx ${t.code}` : ""}</span>
+        <div class="topic-meta">${sparx(t.code)}<span class="count">Step ${view.i + 1} of ${n}</span></div>
         <h2>${fmt(t.name)}</h2>
         <p>${fmt(t.text)}</p>
         <div class="working"><span class="lbl">Example</span>${t.ex.map(fmt).join("<br>")}</div>

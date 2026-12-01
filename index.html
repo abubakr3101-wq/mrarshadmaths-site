@@ -65,6 +65,20 @@ p { margin: 0; }
 .back:hover { text-decoration: underline; }
 mark { background: var(--hi); color: var(--ink); padding: 0 4px; border-radius: 3px; }
 
+/* Sparx code badges: the code students see on their Sparx homework. */
+.sparx { display: inline-flex; align-items: baseline; gap: 6px; flex: none; background: var(--hi); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; padding: 3px 9px; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.5px; line-height: 1.2; }
+.sparx small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px; }
+.sparx.big { font-size: 1.6rem; padding: 4px 14px; border-width: 2.5px; border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); }
+.sparx.big small { font-size: 0.8rem; }
+.choice .ttl { flex: 1; }
+.ttl > .sparx { margin-bottom: 6px; }
+.ttl > .nm { display: block; }
+.choice.off .sparx { background: var(--paper); border-color: var(--line); color: var(--ink-2); }
+.topic-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 6px 0 2px; }
+.topic-meta .count { display: inline; }
+.codes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.codes b { font-size: 0.78rem; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 6px; background: var(--hi); }
+
 /* Big choice buttons */
 .choices { display: grid; gap: 12px; margin-top: 26px; }
 .choice {
@@ -87,7 +101,7 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .list .tick { color: var(--good); font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
 
 /* Code finder */
-.finder { margin-top: 40px; padding-top: 22px; border-top: 2px dashed var(--line); display: grid; gap: 8px; }
+.finder { margin-top: 22px; padding: 16px 18px; border: 2px solid var(--ink); border-radius: 12px; background: var(--pen-soft); display: grid; gap: 8px; }
 .finder label { font-weight: 700; }
 .finder input { font: inherit; text-transform: uppercase; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); width: 100%; max-width: 320px; }
 .finder input::placeholder { text-transform: none; color: var(--ink-2); }
@@ -232,7 +246,7 @@ sup { font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
 @page { size: A4; margin: 6mm; }
 @media print {
   body { background: none; font-size: 13pt; }
-  body > header, footer, .back, .count, .steps, .nav, .sheet-tools, .side, body:has(.sheet) .topic-h { display: none !important; }
+  body > header, footer, .back, .count, .topic-meta, .steps, .nav, .sheet-tools, .side, body:has(.sheet) .topic-h { display: none !important; }
   .ws-name { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; margin-bottom: 8px; }
   .ws-name span { white-space: nowrap; }
   .ws-name i { display: inline-block; border-bottom: 1.5px solid #000; width: 110px; }
