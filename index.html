@@ -121,6 +121,8 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.85em; line-height: 1.15; margin: 0 2px; }
 .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
 .fr > span:last-child { padding: 0 3px; }
+/* Answer box: □ in content text is drawn as a proper empty box. */
+.bx { display: inline-block; width: 1.05em; height: 1.05em; border: 1.6px solid currentColor; vertical-align: -0.18em; margin: 0 2px; box-sizing: border-box; }
 /* Recurring decimal dot: a digit followed by U+0307 in the content gets a dot above it (Comic Sans has no combining dot). */
 .rd { position: relative; display: inline-block; }
 .rd::after { content: ""; position: absolute; left: 50%; top: -0.12em; width: 0.2em; height: 0.2em; margin-left: -0.1em; border-radius: 50%; background: currentColor; }
@@ -319,6 +321,36 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/notes/y8/fractions-review.js"></script>
 <script src="content/notes/y8/algebraic-fractions.js"></script>
 <script src="content/notes/y8/recurring-decimals.js"></script>
+<script src="content/notes/y7/helpers.js"></script>
+<script src="content/notes/y7/number-sense.js"></script>
+<script src="content/notes/y7/adding-subtracting.js"></script>
+<script src="content/notes/y7/multiplying.js"></script>
+<script src="content/notes/y7/dividing.js"></script>
+<script src="content/notes/y7/negative-numbers.js"></script>
+<script src="content/notes/y7/order-of-operations.js"></script>
+<script src="content/notes/y7/expressions.js"></script>
+<script src="content/notes/y7/substitution.js"></script>
+<script src="content/notes/y7/equations.js"></script>
+<script src="content/notes/y7/time.js"></script>
+<script src="content/notes/y7/measures.js"></script>
+<script src="content/notes/y7/lines-shapes.js"></script>
+<script src="content/notes/y7/perimeter.js"></script>
+<script src="content/notes/y7/area.js"></script>
+<script src="content/notes/y7/coordinates.js"></script>
+<script src="content/notes/y7/factors.js"></script>
+<script src="content/notes/y7/fractions.js"></script>
+<script src="content/notes/y7/adding-fractions.js"></script>
+<script src="content/notes/y7/brackets.js"></script>
+<script src="content/notes/y7/angles.js"></script>
+<script src="content/notes/y7/unknown-angles.js"></script>
+<script src="content/notes/y7/averages.js"></script>
+<script src="content/notes/y7/tables-charts.js"></script>
+<script src="content/notes/y7/collecting-data.js"></script>
+<script src="content/notes/y7/proportion.js"></script>
+<script src="content/notes/y7/multiplying-fractions.js"></script>
+<script src="content/notes/y7/fractions-of-amounts.js"></script>
+<script src="content/notes/y7/fdp.js"></script>
+<script src="content/notes/y7/probability.js"></script>
 <script src="content/notes/y9/fdp-review.js"></script>
 <script src="content/notes/y9/percentage-change.js"></script>
 <script src="content/notes/y9/probability.js"></script>
