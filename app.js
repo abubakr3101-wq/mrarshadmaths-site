@@ -6,6 +6,7 @@ const YEARS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
 const IGP = window.IGCSE_PAPERS || { past: [], topics: [], problem: [] };
 const IAL = window.IAL || [];
 const NOTES = window.NOTES || {};
+const TESTS = window.TESTS || {};
 const TERMS = ["Autumn", "Spring", "Summer"];
 const app = document.getElementById("app");
 
@@ -189,7 +190,9 @@ function findLesson(h) {
   if (!ctx) return null;
   ctx.hash = "#" + base;
   ctx.hasNotes = ctx.L.topics.some(t => NOTES[t.code]);
+  ctx.id = base;
   if (a === "quiz") ctx.sub = "quiz";
+  else if (a === "test" && TESTS[base]) ctx.sub = { test: b === "answers" ? "answers" : "sheet" };
   else if (a !== undefined && NOTES[(ctx.L.topics[+a] || {}).code]) ctx.sub = { i: +a, tab: b || "notes" };
   return ctx;
 }
@@ -207,6 +210,7 @@ function overview(ctx) {
     <div class="list">${items}</div>
     <div class="list quiz-link">
       <a class="choice" href="${ctx.hash}/quiz"><span>Quick quiz<small>${n} questions on the whole lesson</small></span>${got === n ? `<span class="tick">&#10003; Done</span>` : `<span class="arrow" aria-hidden="true">&rarr;</span>`}</a>
+      ${TESTS[ctx.id] ? `<a class="choice" href="${ctx.hash}/test"><span>End of topic test<small>Every topic in this lesson, plus stretch and challenge</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>` : ""}
     </div>`;
 }
 
@@ -233,7 +237,7 @@ function numbered(S) {
   return S.sections.map(sec => sec.table
       ? { ...sec, table: { ...sec.table, rows: sec.table.rows.map(num) } }
       : { ...sec, qs: sec.qs.map(num) })
-    .concat(S.ext ? [{ name: S.ext.name || "Extension", ext: true, qs: S.ext.qs.map((Q, k) => ({ ...Q, no: "E" + (k + 1) })) }] : []);
+    .concat(S.ext ? [{ name: S.ext.name || "Extension", ext: true, qs: S.ext.qs.map((Q, k) => ({ ...Q, no: (S.ext.prefix || "E") + (k + 1) })) }] : []);
 }
 
 // A fill-in table section. Rows give cells (null = blank for students) and ans (the filled-in values).
@@ -246,6 +250,12 @@ function sheetTable(T, answers) {
 
 const studentWork = Q => Q.lines ? `<div class="stud">${Q.lines.map(l => `<span>${fmt(l)}</span>`).join("")}</div>${Q.after ? `<p>${fmt(Q.after)}</p>` : ""}` : "";
 
+// Lettered parts (a), (b), ... each on its own line, or in Q.cols columns.
+const gaps = h => h.replace(/ {3,}/g, '<span class="gap"></span>');
+const parts = Q => Q.parts ? `<div class="parts"${Q.cols ? ` style="grid-template-columns: repeat(${Q.cols}, minmax(0, 1fr))"` : ""}>${Q.parts.map((p, k) => `<span><b>(${"abcdefgh"[k]})</b> ${gaps(fmt(p))}</span>`).join("")}</div>` : "";
+// Marks for a question on a test, shown on the right, e.g. (2).
+const marks = Q => Q.m ? `<span class="mk">(${Q.m})</span>` : "";
+
 // On paper, a fixed frame is drawn on every page and these repeating header/footer
 // spacers keep the content off the frame at the top and bottom of each page.
 const paper = inner => `<table class="pframe"><thead><tr><td><div class="pspace"></div></td></tr></thead><tfoot><tr><td><div class="pspace"></div></td></tr></tfoot><tbody><tr><td>${inner}</td></tr></tbody></table>`;
@@ -254,7 +264,7 @@ function worksheet(t, S) {
   const secs = numbered(S).map(sec => {
     const head = `<h3>${fmt(sec.name)}${sec.note ? ` <span class="sec-note">${fmt(sec.note)}</span>` : ""}</h3>`;
     if (sec.table) return `<section class="sec">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}${sheetTable(sec.table, false)}</section>`;
-    const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? fmt(Q.q) : ""}${Q.svg || ""}${studentWork(Q)}</div></li>`).join("");
+    const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? gaps(fmt(Q.q)) : ""}${Q.line ? `<div class="nums">${gaps(fmt(Q.line))}</div>` : ""}${Q.svg || ""}${parts(Q)}${studentWork(Q)}</div>${marks(Q)}</li>`).join("");
     return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" + (sec.cols === 2 ? " cols2" : "") : ""}">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}<ol>${items}</ol></section>`;
   }).join("");
   return `
@@ -271,7 +281,7 @@ function answerSheet(t, S) {
     <section class="sec"><h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>${sheetTable(sec.table, true)}</section>` : `
     <section class="${sec.ext ? "ext" : "sec"}${sec.cols ? " cols" + (sec.cols === 2 ? " cols2" : "") : ""}">
       <h3>${fmt(sec.name.replace(/ –.*/, ""))}</h3>
-      <ol>${sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${(Q.w || []).map(l => `<span class="wk">${fmt(l)}</span>`).join("")}<strong>${fmt(Q.a)}</strong>${Q.asvg || ""}</div></li>`).join("")}</ol>
+      <ol>${sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${(Q.w || []).map(l => `<span class="wk">${fmt(l)}</span>`).join("")}<strong>${fmt(Q.a)}</strong>${Q.asvg || ""}</div>${marks(Q)}</li>`).join("")}</ol>
     </section>`).join("");
   return `
     <article class="card sheet answers">
@@ -316,6 +326,27 @@ function topicPage(ctx) {
     <h1 class="topic-h">${fmt(t.name)}</h1>
     ${N.sheet ? `<div class="steps">${tabLink("notes", "Notes")}${tabLink("sheet", "Worksheet")}${tabLink("answers", "Answers")}</div>` : ""}
     ${body}`;
+}
+
+/* ---------- End of topic test: the whole lesson, then Stretch and challenge ---------- */
+function testPage(ctx) {
+  const S = TESTS[ctx.id], T = ctx.sub.test, id = "test-" + ctx.id, t = { name: S.title };
+  const hasPdf = (window.PDFS || []).includes(id);
+  const kind = T === "sheet" ? "worksheet" : "answers";
+  const dl = hasPdf ? `<a class="btn" href="pdf/${id}-${kind}.pdf" download="${S.title.replace(/[{}~*\/:]/g, "")}${T === "sheet" ? "" : " - Answers"}.pdf">Download PDF</a>` : "";
+  const total = (S.sections.flatMap(sec => sec.qs || []).concat(S.ext ? S.ext.qs : [])).reduce((a, Q) => a + (Q.m || 0), 0);
+  const tabLink = (k, label) => `<a href="${ctx.hash}/test${k === "sheet" ? "" : "/" + k}" aria-current="${T === k ? "page" : "false"}">${label}</a>`;
+  return `
+    <a class="back" href="${ctx.hash}">&larr; ${ctx.L.title}</a>
+    <h1 class="topic-h">End of topic test</h1>
+    <p class="lede test-lede">${fmt(ctx.L.title)}. ${total} marks.</p>
+    <div class="steps">${tabLink("sheet", "Test")}${tabLink("answers", "Answers")}</div>
+    <div class="sheet-tools"><button class="btn print">Print</button>${dl}</div>
+    ${paper(T === "sheet" ? worksheet(t, S) : answerSheet(t, S))}
+    <div class="nav">
+      <a class="btn" href="${ctx.hash}">&larr; ${ctx.L.title}</a>
+      ${T === "sheet" ? `<a class="btn main" href="${ctx.hash}/test/answers">Check your answers &rarr;</a>` : `<span></span>`}
+    </div>`;
 }
 
 function lesson(ctx) {
@@ -392,7 +423,7 @@ function render(keepScroll) {
   const ctx = findLesson(h);
   if (ctx) {
     if (ctx.hasNotes && ctx.sub === "quiz" && view.mode !== "practice") view = { mode: "practice", i: 0 };
-    html = !ctx.hasNotes || ctx.sub === "quiz" ? lesson(ctx) : ctx.sub ? topicPage(ctx) : overview(ctx); level = h.startsWith("y") ? "ks3" : "igcse"; current = ctx; }
+    html = ctx.sub && ctx.sub.test ? testPage(ctx) : !ctx.hasNotes || ctx.sub === "quiz" ? lesson(ctx) : ctx.sub ? topicPage(ctx) : overview(ctx); level = h.startsWith("y") ? "ks3" : "igcse"; current = ctx; }
   else {
     current = null;
     if (h === "ks3") { html = ks3(); level = "ks3"; }
