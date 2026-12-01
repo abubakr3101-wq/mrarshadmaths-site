@@ -9,11 +9,22 @@ const big = s => s.replace('class="dg"', 'class="dg big"');
 const r2 = v => Math.round(v * 100) / 100;
 
 // ---------- 3D solids (drawn as bodies at an offset, so they can share one picture) ----------
-// Prism from a front face (screen points) pushed back by (dx, dy). Hidden edges are covered by the white front face.
-function prismBody(pts, dx, dy, fill) {
-  const back = pts.map(p => [p[0] + dx, p[1] + dy]);
-  let s = poly(back, { fill: "#fff" });
-  pts.forEach((p, i) => { s += ln(p[0], p[1], back[i][0], back[i][1]); });
+// Prism from a front face (screen points) pushed back by (dx, dy).
+// Only the faces you can really see are drawn: each side face whose outside points towards (dx, dy),
+// painted from the back forwards, then the front face. o.hidden draws the hidden edges dashed.
+function prismBody(pts, dx, dy, fill, o = {}) {
+  const n = pts.length, back = pts.map(p => [p[0] + dx, p[1] + dy]);
+  let area = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % n]; area += p[0] * q[1] - q[0] * p[1]; });
+  const sg = area > 0 ? 1 : -1, faces = [], seen = new Set();
+  pts.forEach((p, i) => {
+    const j = (i + 1) % n, q = pts[j], nx = sg * (q[1] - p[1]), ny = -sg * (q[0] - p[0]);
+    if (nx * dx + ny * dy > 1e-6) { faces.push({ i, j, d: ((p[0] + q[0]) * dx + (p[1] + q[1]) * dy) / 2 }); seen.add(i); seen.add(j); }
+  });
+  let s = "";
+  if (o.hidden) {
+    pts.forEach((p, i) => { const j = (i + 1) % n; if (!faces.some(f => f.i === i)) s += ln(back[i][0], back[i][1], back[j][0], back[j][1], { dash: "5 5", w: 1.4 }); if (!seen.has(i)) s += ln(p[0], p[1], back[i][0], back[i][1], { dash: "5 5", w: 1.4 }); });
+  }
+  faces.sort((a, b) => a.d - b.d).forEach(f => { s += poly([pts[f.i], pts[f.j], back[f.j], back[f.i]], { fill: "#fff" }); });
   s += poly(pts, { fill: fill || "#fff" });
   return s;
 }
