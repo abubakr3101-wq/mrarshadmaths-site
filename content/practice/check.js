@@ -192,6 +192,18 @@ window.PRC = (() => {
       if (p.simplest !== false && !near(r, 1)) return { msg: "Nearly! Simplify the ratio fully." };
       return { ok: true };
     }
+    if (k === "primes") {
+      // Product of primes, e.g. 2 × 2 × 3, 2^2 × 3 or 2²×3. ans = list of primes.
+      const t = clean(s).replace(/\s/g, "").replace(/[x]/gi, "*").replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, m => "^" + [...m].map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));
+      if (!/^\d+(\^\d+)?(\*\d+(\^\d+)?)*$/.test(t)) return { msg: "Write it as a product, like 2 × 3 × 5" };
+      const got = [], isP = n => n > 1 && [...Array(Math.floor(Math.sqrt(n)) + 1).keys()].slice(2).every(d => n % d);
+      t.split("*").forEach(f => { const [b, e] = f.split("^").map(Number); for (let i = 0; i < (e ?? 1); i++) got.push(b); });
+      const want = [].concat(p.ans).slice().sort((a, b) => a - b), mine = got.slice().sort((a, b) => a - b);
+      if (mine.reduce((a, b) => a * b, 1) !== want.reduce((a, b) => a * b, 1)) return { ok: false };
+      if (!mine.every(isP)) return { msg: "Nearly! Every number in the product must be prime. Keep splitting." };
+      if (p.index && /(^|\*)(\d+)\*\2(\*|$)/.test(t.split("*").sort().join("*")) ) return { msg: "Nearly! Write repeated factors in index form, like 2³" };
+      return { ok: true };
+    }
     if (k === "word") {
       const ok = [].concat(p.ans).some(a => a.toLowerCase().replace(/\s+/g, " ") === s.toLowerCase().replace(/\s+/g, " "));
       return { ok };
@@ -204,9 +216,10 @@ window.PRC = (() => {
     const k = p.kind || "num";
     if (p.show) return p.show;
     if (k === "num") return window.PR.show(p.ans, p.dp > 0 ? p.dp : undefined);
-    if (k === "frac") { const [n, d] = p.ans; return d === 1 ? String(n) : `{${n}/${d}}`; }
+    if (k === "frac") { const [n, d] = p.ans; return d === 1 ? String(n) : p.mixed && Math.abs(n) > d ? window.PR.fr(n, d, true) : `{${n}/${d}}`; }
     if (k === "pair") return `(${p.ans.map(v => window.PR.show(v)).join(", ")})`;
     if (k === "ratio") return p.ans.join(" : ");
+    if (k === "primes") { const c = {}; p.ans.forEach(v => c[v] = (c[v] || 0) + 1); return Object.keys(c).sort((a, b) => a - b).map(b => p.index && c[b] > 1 ? b + [...String(c[b])].map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("") : Array(c[b]).fill(b).join(" × ")).join(" × "); }
     if (k === "date") return `${p.ans[0]} ${MONTHS[p.ans[1] - 1][0].toUpperCase() + MONTHS[p.ans[1] - 1].slice(1)}`;
     return String([].concat(p.ans)[0]);
   }
