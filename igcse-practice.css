@@ -1,0 +1,73 @@
+/* IGCSE grade practice (content/igcse/practice.js). Uses the colours and buttons from index.html. */
+.igx-grades { margin-top: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.igx-gl { font-weight: 700; margin-right: 4px; }
+.igx-grade { font: inherit; font-weight: 700; font-size: 1.25rem; width: 2.6em; height: 2.6em; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.igx-grade:not(:disabled):hover { background: var(--hi); }
+.igx-grade[aria-pressed="true"] { background: var(--hi); box-shadow: 3px 3px 0 var(--ink); }
+.igx-grade:disabled { opacity: 0.3; cursor: default; }
+.igx-modes { margin-top: 16px; }
+
+.igx .topic-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.igx .gr { background: var(--hi); border: 2px solid var(--ink); border-radius: 8px; padding: 2px 10px; font-weight: 700; }
+
+/* The question, laid out like an exam paper: part letter, question, marks on the right. */
+.exam { display: grid; gap: 10px; line-height: 1.6; }
+.exam p { margin: 0; }
+.exam figure { margin: 4px 0; display: flex; justify-content: center; }
+.xpart { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; }
+.xpart .xl { font-weight: 700; }
+.xpart .xq { display: grid; gap: 6px; }
+.xpart .xm { font-weight: 700; white-space: nowrap; }
+.xtot { text-align: right; font-weight: 700; font-size: 0.95rem; color: var(--ink-2); }
+
+/* Step by step answers */
+.igx-steps { display: grid; gap: 12px; }
+.xstep { border: 2px solid var(--ink); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; background: var(--paper); }
+.xstep.right { border-color: var(--good); }
+.xstep.shown { border-color: var(--warn); }
+.xs-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.92rem; font-weight: 700; color: var(--ink-2); }
+.xs-marks { display: flex; gap: 6px; }
+.xs-ask { margin: 0; font-weight: 700; }
+.xstep .qline { margin: 0; }
+.xstep.right .prac-in { border-color: var(--good); background: var(--good-soft); color: var(--ink); opacity: 1; }
+.xstep.shown .prac-in { border-color: var(--warn); background: var(--warn-soft); color: var(--ink); opacity: 1; }
+.xstep.tried .prac-in { border-color: var(--warn); }
+.mk { display: inline-block; font-weight: 700; font-size: 0.9rem; border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 6px; background: var(--paper); color: var(--ink); white-space: nowrap; }
+.mk.on { border-color: var(--good); background: var(--good-soft); color: var(--good); }
+.mk.off { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+
+/* Mark scheme */
+.ms { border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
+.ms-title { background: var(--ink); color: var(--paper); font-weight: 700; padding: 6px 14px; }
+.ms-part { padding: 10px 14px; display: grid; gap: 8px; }
+.ms-part + .ms-part { border-top: 2px dashed var(--line); }
+.ms-pl { font-weight: 700; }
+.ms-row { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: start; line-height: 1.5; }
+.ms-row .mk { margin-top: 2px; }
+.ms-row.tick { cursor: pointer; padding: 4px 6px; border-radius: 8px; }
+.ms-row.tick:hover { background: var(--pen-soft); }
+.ms-row input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--good); cursor: pointer; }
+.ms-got { font-weight: 700; width: 1.2em; text-align: center; }
+.ms-got.y { color: var(--good); }
+.ms-got.n { color: var(--warn); }
+.ms-ans { padding-top: 4px; }
+.ms-ans b { color: #d10000; }
+.ms-key { margin: -4px 0 0; font-size: 0.88rem; color: var(--ink-2); }
+.igx-total { font-size: 1.05rem; }
+.igx .working .lbl { display: block; font-weight: 700; color: var(--pen); }
+
+@media (max-width: 520px) {
+  .xstep { padding: 12px; }
+  .igx-grade { width: 2.4em; height: 2.4em; }
+  .igx .prac-in.wide { width: 100%; }
+  .igx .prac-box { width: 100%; }
+}
+
+/* Symbol buttons under an answer box */
+.igx-field { display: grid; gap: 6px; }
+.igx-keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.igx-key { font: inherit; font-weight: 700; font-size: 1.05rem; min-width: 2.6em; padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--pen-soft); color: var(--ink); cursor: pointer; }
+.igx-key:hover { background: var(--hi); }
+.igx-pow { font-size: 0.95rem; }
+.igx-pow[aria-pressed="true"] { background: var(--hi); box-shadow: 2px 2px 0 var(--ink); }
+.igx-note { margin: 0; color: var(--ink-2); font-weight: 700; }
