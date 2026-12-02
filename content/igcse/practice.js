@@ -161,7 +161,7 @@ window.IGX = (() => {
     Q.total = steps.reduce((n, st) => n + st.marks.length, 0);
     const t = tally[topic] || (tally[topic] = { qs: 0, got: 0, of: 0 });
     t.qs++;
-    S = { topic, grade, Q, steps, pt: Q.parts.map(() => ({ typed: [], tries: 0, hint: false, state: "ask", msg: "" })), ticks: steps.map(st => st.marks.map(() => false)), done: false, counted: false };
+    S = { topic, grade, Q, steps, pt: Q.parts.map(P => ({ typed: [], tries: 0, hint: false, state: P.steps[P.steps.length - 1].kind === "none" ? "na" : "ask", msg: "" })), ticks: steps.map(st => st.marks.map(() => false)), done: false, counted: false };
   }
   const score = () => S.ticks.flat().filter(Boolean).length;
 
@@ -199,6 +199,10 @@ window.IGX = (() => {
     const fin = P.steps[P.steps.length - 1], hint = S.grade >= 9 ? null : fin.hint;
     const x = S.pt[p], done = x.state !== "ask", n = P.steps.reduce((a, st) => a + st.marks.length, 0);
     const multi = S.Q.parts.length > 1;
+    if (fin.kind === "none") return `<div class="xstep na" id="xs-${p}">
+      ${multi ? `<div class="xs-head"><span>Part ${P.label}</span><span class="xs-marks">${marksTxt(n)}</span></div>` : ""}
+      <p class="igx-note">Show this on paper. You will mark it with the mark scheme at the end.</p>
+    </div>`;
     let fb = "";
     if (x.state === "right") fb = `<div class="fb good"><b>Correct!</b></div>`;
     else if (x.state === "shown") fb = `<div class="fb bad">The answer is <b class="nw">${fmt(fin.show)}</b></div>`;
@@ -232,7 +236,7 @@ window.IGX = (() => {
   function card() {
     const Q = S.Q;
     const intro = S.done
-      ? (S.pt.every(x => x.state === "right") ? `<div class="fb good">All correct: full marks are ticked below.</div>` : `<div class="fb note">Look at your working on paper. Tick each method mark you earned, even where your final answer was wrong.</div>`)
+      ? (S.pt.every(x => x.state === "right") ? `<div class="fb good">All correct: full marks are ticked below.</div>` : S.pt.every(x => x.state !== "shown" && x.state !== "ask") && S.pt.some(x => x.state === "na") ? `<div class="fb note">Your answers are right and ticked below. Now tick the marks you earned for the "show that" part.</div>` : `<div class="fb note">Look at your working on paper. Tick each method mark you earned, even where your final answer was wrong.</div>`)
       : "";
     return `<div class="card igx" id="igx">
       <div class="topic-meta"><span class="gr">Grade ${S.grade}</span><span class="count">${marksTxt(Q.total)}</span></div>

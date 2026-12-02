@@ -168,7 +168,7 @@
         q: `The diagram shows a rectangle. All measurements are in centimetres. The area of the rectangle is ${A} cm².`,
         svg: rect(`x + ${p}`, `x − ${q}`),
         parts: [
-          { label: "(a)", q: "Write an equation in x and rearrange it to the form ~x² + bx + c = 0~", steps: [{ ask: "Write an equation for the area. Then rearrange it so that one side is 0.", kind: "quad", ans: asc(1, B, C), show: eq,
+          { label: "(a)", q: `Show that  ~${eq}~`, steps: [{ ask: "", kind: "none", ans: asc(1, B, C), show: eq,
             marks: [["M1", `for (x + ${p})(x − ${q}) = ${A}`], ["A1", `for ${eq}`]],
             hint: `Area = length × width, so (x + ${p})(x − ${q}) = ${A}. Expand, then subtract ${A}.`,
             award: t => { const E = X.eqn(t[0] || ""); return E && Math.abs((E.P.x2 || 0) - 1) < 1e-9 && Math.abs((E.P.x1 || 0) - B) < 1e-9 ? 1 : 0; } }] },
@@ -310,7 +310,7 @@
         q: "The diagram shows a right-angled triangle. All measurements are in centimetres.",
         svg: tri("x", `x + ${p}`, `x + ${q}`),
         parts: [
-          { label: "(a)", q: "Write an equation in x and rearrange it to the form ~x² + bx + c = 0~", steps: [{ ask: "Use Pythagoras' theorem to write an equation, then rearrange so that one side is 0.", kind: "quad", ans: asc(1, B, C), show: Q,
+          { label: "(a)", q: `Show that  ~${Q}~`, steps: [{ ask: "", kind: "none", ans: asc(1, B, C), show: Q,
             marks: [["M1", `for x² + (x + ${p})² = (x + ${q})²`], ["A1", `for ${Q}`]],
             hint: `The longest side is x + ${q}, so x² + (x + ${p})² = (x + ${q})². Expand each bracket squared carefully.`,
             award: t => { const E = X.eqn(t[0] || ""); return E && X.propTo(E.P, X.poly(asc(1, B, C))).hit >= 2 ? 1 : 0; } }] },
