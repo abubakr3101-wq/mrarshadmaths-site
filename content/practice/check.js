@@ -223,6 +223,39 @@ window.PRC = (() => {
       if (!(Math.abs(A) >= 1 && Math.abs(A) < 10)) return { msg: "Nearly! That's equal, but in standard form the first number must be at least 1 and less than 10." };
       return { ok: true };
     }
+    if (k === "eqn") {
+      // An equation of a line, e.g. y = 2x + 1, x = −3. Marked by algebra on each side. alt: other accepted words (e.g. "x-axis").
+      if ((p.alt || []).some(a => a.toLowerCase().replace(/[\s-]/g, "") === s.toLowerCase().replace(/[\s-]/g, ""))) return { ok: true };
+      const a = clean(s).split("="), b = clean(p.ans).split("=");
+      if (a.length !== 2) return { msg: `Write an equation with an = sign, like ${p.ans.includes("x") && p.ans.startsWith("y") ? "y = 2x + 1" : "x = 3"}` };
+      const A = a.map(parse), B = b.map(parse);
+      if (!A[0] || !A[1]) return { msg: "Check your equation: use x, y, numbers, + and −, like y = 2x + 1" };
+      return { ok: (same(A[0], B[0]) && same(A[1], B[1])) || (same(A[0], B[1]) && same(A[1], B[0])) };
+    }
+    if (k === "ineq") {
+      // An inequality, e.g. x > 3, x ≤ −2, −1 < x ≤ 4. Typed >= and <= are fine; 3 < x is the same as x > 3.
+      const norm = q => clean(q).replace(/\s/g, "").toLowerCase().replace(/≥|=>/g, ">=").replace(/≤|=</g, "<=");
+      const flip = q => { const m = q.match(/^(-?[\d.]+)(<=|>=|<|>)([a-z])$/); return m ? m[3] + { "<": ">", ">": "<", "<=": ">=", ">=": "<=" }[m[2]] + m[1] : q; };
+      const t = flip(norm(s)), want = norm(p.ans);
+      if (!/[<>]/.test(t)) return { msg: "Use an inequality sign, like x > 3 or x ≤ 5 (you can type >= or <=)" };
+      const num = q => q.replace(/(-?\d+\.?\d*)/g, m => String(+m));
+      return { ok: num(t) === num(want) };
+    }
+    if (k === "afrac") {
+      // An algebraic fraction. ans = [numerator, denominator] as expressions. Equal and fully simplified to get it right.
+      const t = clean(s).replace(/\s/g, ""); let d = 0, cut = -1, n = 0;
+      for (let i = 0; i < t.length; i++) { const c = t[i]; if (c === "(") d++; else if (c === ")") d--; else if (c === "/" && d === 0) { cut = i; n++; } }
+      if (n > 1) return { msg: "Write it as one fraction, like (x + 2)/3" };
+      const strip = q => /^\(.*\)$/.test(q) && (() => { let e = 0; for (let i = 0; i < q.length - 1; i++) { if (q[i] === "(") e++; else if (q[i] === ")") e--; if (e === 0) return false; } return true; })() ? q.slice(1, -1) : q;
+      const N = parse(cut < 0 ? t : strip(t.slice(0, cut))), Dd = parse(cut < 0 ? "1" : strip(t.slice(cut + 1)));
+      const AN = parse(p.ans[0]), AD = parse(p.ans[1]);
+      if (!N || !Dd) return { msg: "Write it as a fraction, like (x + 2)/3 or 2/(x + 1)" };
+      if (!same(mul(N, AD), mul(AN, Dd))) return { ok: false };
+      const kk = Object.keys(AD).find(q => AD[q]); const r = (Dd[kk] || 0) / AD[kk];
+      if (!r || !same(Dd, mul(AD, P(r)))) return { msg: "Nearly! That's equal, but it can be simplified more." };
+      if (Math.abs(r) !== 1) return { msg: "Nearly! That's equal, but it can be simplified more." };
+      return { ok: true };
+    }
     if (k === "pi") {
       // An answer in terms of π, e.g. 12π, 12pi, 6.25π. ans = the number in front of π.
       const t = clean(s).replace(/\s/g, "").toLowerCase().replace(/pi$/, "π").replace(/^π$/, "1π").replace(/\*π$/, "π");
@@ -246,6 +279,7 @@ window.PRC = (() => {
     if (k === "pair") return `(${p.ans.map(v => window.PR.show(v)).join(", ")})`;
     if (k === "ratio") return p.ans.join(" : ");
     if (k === "stdf") return `${window.PR.show(p.ans[0])} × 10${[...String(p.ans[1])].map(c => c === "-" ? "⁻" : SUP[c]).join("")}`;
+    if (k === "afrac") return p.show || `(${p.ans[0]})/(${p.ans[1]})`;
     if (k === "pi") return (p.ans === 1 ? "" : window.PR.show(p.ans)) + "π";
     if (k === "pow") return p.ans[1] === 1 ? String(p.ans[0]) : `${p.ans[0]}${[...String(p.ans[1])].map(c => c === "-" ? "⁻" : SUP[c]).join("")}`;
     if (k === "primes") { const c = {}; p.ans.forEach(v => c[v] = (c[v] || 0) + 1); return Object.keys(c).sort((a, b) => a - b).map(b => p.index && c[b] > 1 ? b + [...String(c[b])].map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("") : Array(c[b]).fill(b).join(" × ")).join(" × "); }
