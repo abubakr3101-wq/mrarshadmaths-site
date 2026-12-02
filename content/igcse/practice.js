@@ -93,7 +93,9 @@ window.IGX = (() => {
   }
 
   function mark(f, raw) {
-    const s = String(raw || "").trim();
+    let s = String(raw || "").trim();
+    // A unit typed after the answer (the box already shows it) is fine: 75π cm² or 12.5 cm.
+    if (f.unit) s = s.replace(new RegExp("\\s*" + f.unit.replace(/[²³]/g, m => "[" + m + (m === "²" ? "2" : "3") + "]?").replace(/\//g, "\\/") + "$"), "").trim() || s;
     if (!s) return { msg: "Type your answer in the box first." };
     if (f.kind === "quad") {
       const E = eqn(s), T = poly(f.ans);
@@ -215,7 +217,7 @@ window.IGX = (() => {
   }
   const chip = (code, on) => `<span class="mk${on === true ? " on" : on === false ? " off" : ""}">${code}${on === true ? " &#10003;" : on === false ? " &#10007;" : ""}</span>`;
   // Buttons under an answer box for symbols that are hard to find on a phone keyboard.
-  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], formula: ["²", "√", "(", ")", "/", "−"], afrac: ["²", "(", ")", "/", "−"], surd: ["√", "(", ")", "/", "−"], frac: ["/", "−"], line: ["y =", "/", "(", ")", "−"], stdf: ["× 10", "pow", "−"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
+  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], formula: ["²", "√", "(", ")", "/", "−"], afrac: ["²", "(", ")", "/", "−"], surd: ["√", "(", ")", "/", "−"], frac: ["/", "−"], pi: ["π", "/"], line: ["y =", "/", "(", ")", "−"], stdf: ["× 10", "pow", "−"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
   const ALG = ["expr", "quad", "csq", "eqv", "afrac", "formula", "line"];
   function keysFor(f, i, k) {
     const ks = KEYS[f.kind];
@@ -272,7 +274,7 @@ window.IGX = (() => {
   function card() {
     const Q = S.Q;
     const intro = S.done
-      ? (S.pt.every(x => x.state === "right") && !S.Q.parts.some(P => P.steps[P.steps.length - 1].autoTick != null) ? `<div class="fb good">All correct: full marks are ticked below.</div>` : S.pt.every(x => x.state !== "shown" && x.state !== "ask") && S.Q.parts.some(P => { const f = P.steps[P.steps.length - 1]; return f.kind === "none" || f.autoTick != null; }) ? `<div class="fb note">Your answers are right and ticked below. Now tick the marks you earned for the "show that" part.</div>` : `<div class="fb note">Look at your working on paper. Tick each method mark you earned, even where your final answer was wrong.</div>`)
+      ? (S.pt.every(x => x.state === "right") && !S.Q.parts.some(P => P.steps[P.steps.length - 1].autoTick != null) ? `<div class="fb good">All correct: full marks are ticked below.</div>` : S.pt.every(x => x.state !== "shown" && x.state !== "ask") && S.Q.parts.some(P => { const f = P.steps[P.steps.length - 1]; return f.kind === "none" || f.autoTick != null; }) ? `<div class="fb note">${S.Q.parts.map(P => P.steps[P.steps.length - 1].tickMsg).find(Boolean) || 'Your answers are right and ticked below. Now tick the marks you earned for the "show that" part.'}</div>` : `<div class="fb note">Look at your working on paper. Tick each method mark you earned, even where your final answer was wrong.</div>`)
       : "";
     return `<div class="card igx" id="igx">
       <div class="topic-meta"><span class="gr">Grade ${S.grade}</span><span class="count">${marksTxt(Q.total)}</span></div>
