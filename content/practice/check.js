@@ -157,7 +157,8 @@ window.PRC = (() => {
       const v = readNum(s);
       if (!v) return { msg: "Type your answer as a number, for example 4.5" };
       if (p.dp > 0 && near(v.v, p.ans) && v.dp !== p.dp) return { msg: p.dpMsg || `Nearly! Rounded to ${p.dp} decimal place${p.dp > 1 ? "s" : ""}, your answer needs exactly ${p.dp} digit${p.dp > 1 ? "s" : ""} after the decimal point, even if ${p.dp > 1 ? "some are" : "it is"} 0.` };
-      return { ok: near(v.v, p.ans) };
+      // tol: accept readings from a graph within this distance of the answer.
+      return { ok: p.tol ? Math.abs(v.v - p.ans) <= p.tol + 1e-9 : near(v.v, p.ans) };
     }
     if (k === "expr") {
       const a = parse(s), b = parse(p.ans);
@@ -302,7 +303,8 @@ window.PRC = (() => {
       if (!got.length || got.some(v => !v)) return { msg: `Write the solutions like x = 3 or x = −5` };
       const want = [...new Set([].concat(p.ans))].sort((a, b) => a - b), mine = [...new Set(got.map(v => +v.v.toFixed(6)))].sort((a, b) => a - b);
       if (mine.length < want.length && mine.every(v => want.some(w => near(v, w)))) return { msg: `Nearly! There ${want.length === 2 ? "are two solutions" : "is more than one solution"}. Find the other one too.` };
-      return { ok: mine.length === want.length && mine.every((v, i) => near(v, want[i])) };
+      const close = (a, b) => p.tol ? Math.abs(a - b) <= p.tol + 1e-9 : near(a, b);
+      return { ok: mine.length === want.length && mine.every((v, i) => close(v, want[i])) };
     }
     if (k === "pi") {
       // An answer in terms of π, e.g. 12π, 12pi, 6.25π. ans = the number in front of π.

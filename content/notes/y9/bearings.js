@@ -290,5 +290,5 @@ NOTES.U107 = {
   }
 };
 // Shared with the end of topic tests.
-window.Y9B = { bfig, back, journey, drawSpace, drawAns, placeMap, meas, go, north, arcB, fit, three };
+window.Y9B = { bfig, back, backAnti, journey, route, gridMap, drawSpace, drawAns, placeMap, meas, go, north, arcB, fit, three };
 })();

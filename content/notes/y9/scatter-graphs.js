@@ -330,5 +330,5 @@ NOTES.U128 = (() => {
   };
 })();
 // Shared with the end of topic tests.
-window.Y9SG = { sg, dt };
+window.Y9SG = { sg, dt, panel, POS, NEG, NONE, WPOS, WNEG };
 })();

@@ -517,5 +517,5 @@ NOTES.M881 = (() => {
   };
 })();
 // Shared with the end of topic tests.
-window.Y9T = { grid, sq, sh, mapS, mv, tr, refX, refY, refYX, rotCW, rotACW, rot180, enl, L0, T0, lab };
+window.Y9T = { grid, sq, panels, sh, mapS, mv, norm, mid, tr, refX, refY, refYX, refYNX, rotCW, rotACW, rot180, enl, R90, R180, R270, MIR, FLIP, SCALE, L0, T0, lab };
 })();

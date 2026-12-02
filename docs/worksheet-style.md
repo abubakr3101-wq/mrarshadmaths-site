@@ -50,6 +50,9 @@ Content lives in `content/notes/y<year>-<term>.js`, keyed by Sparx code (`NOTES.
   `time`, `frac`, `pair`, `ratio`, `word`, `date`, `primes`, `pow` (index form), `pi` (answer in terms of π),
   `stdf` (standard form, ans `[a, n]`), `eqn` (an equation such as y = 2x + 1; `alt` for words like "x-axis"),
   `ineq` (an inequality, either way round), `afrac` (algebraic fraction, ans `[top, bottom]`).
+  `roots` (solutions like x = 3 or x = −5, in any order; ans a list, `v` the letter), `formula` (rearranged formula: `v` is the
+  subject, `ans` an expression string such as "(c-b)/a", checked by substituting numbers; `show` for the display).
+  `tol` on `num` or `roots` accepts readings from a graph within that distance. Multi parts can each have their own kind.
   `dpMsg` overrides the rounding "nearly" message. Near misses get a "nearly" message (wrong rounding, not simplified, am/pm...).
 - Wrong answer: try again, then "Reveal a hint" (`hint`), then "Reveal answer" (worked solution `w`).
 - Lessons with practice no longer show the Quick quiz.
