@@ -340,5 +340,5 @@ window.PRC = (() => {
   }
   const keyboard = p => (p.kind || "num") === "num" && !p.neg ? "decimal" : "text";
 
-  return { readNum, parse, same, mark, show, keyboard, gcd };
+  return { readNum, parse, same, mark, show, keyboard, gcd, evalF };
 })();
