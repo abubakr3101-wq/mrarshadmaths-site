@@ -348,7 +348,7 @@ window.IGX = (() => {
   function page(h) {
     if (h === "igcse-practice") return listPage();
     const id = h.replace(/^igcse-practice-/, "");
-    const alias = { number: "percentages" }[id];
+    const alias = { number: "percentages", algebra: "simultaneous" }[id];
     return IGPRAC[id] ? topicPage(id) : alias ? topicPage(alias) : listPage();
   }
 

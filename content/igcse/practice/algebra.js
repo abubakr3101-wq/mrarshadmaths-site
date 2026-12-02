@@ -1,7 +1,7 @@
-// IGCSE grade practice: Equations, formulae and proof. Original questions in the style of Edexcel 4MA1 Higher.
+// IGCSE grade practice: linear and simultaneous equations, changing the subject, algebraic fractions and proof. Original questions in the style of Edexcel 4MA1 Higher.
 // Format: see content/igcse/practice.js.
 (() => {
-  const { ri, pick, show, alg, gcd } = window.PR;
+  const { ri, pick, show, alg, gcd, br } = window.PR;
   const nz = (lo, hi) => { let v; do v = ri(lo, hi); while (!v); return v; };
   const tryQ = f => { for (let i = 0; i < 500; i++) { const q = f(); if (q) return q; } };
   const X = window.IGX;
@@ -262,6 +262,7 @@
       }
       // o = a√(s/b)  ->  s = b o²/a²
       const a = ri(2, 6), b = ri(2, 9), sh = `${s} = {${b}${o}²/${a * a}}`;
+      if (gcd(b, a * a) !== 1) return null;
       return {
         parts: [{ label: "", q: `Make  ${s}  the subject of`, line: `${o} = ${a}√{${s}/${b}}`, steps: [{ ask: "", kind: "formula", v: s, label: `${s} =`, ans: `${b}*${o}^2/${a * a}`, show: sh, t: `${b}${o}^2/${a * a}`,
           marks: [["M1", `for dividing by ${a}, or for squaring both sides: ${o}² = {${a * a}${s}/${b}}`], ["M1", `for ${o}² = {${a * a}${s}/${b}} or {${o}²/${a * a}} = {${s}/${b}}`], ["A1", `for ${s} = ${b}${o}²/${a * a} or an equivalent formula`]],
@@ -313,7 +314,327 @@
     })
   ];
 
-  // Grades from the Maths Genie Edexcel IGCSE list (simultaneous equations and changing the subject 5,
-  // harder rearranging and algebraic fractions 7, proof 8-9) and where each type sits in the 4MA1 Higher papers.
-  window.IGPRAC.algebra = { cat: "algebra", name: "Equations, formulae and proof", blurb: "Simultaneous equations, rearranging formulae, algebraic fractions and proof", grades: G };
+  /* ====================================================================================
+     New question types (December 2026) and the split into separate topics.
+     ==================================================================================== */
+  const K = window.IGK, { part, showPart, num, money, names } = K;
+  const QD = (g, i) => () => window.IGPRAC.quadratics.grades[g][i]();
+  const co = (c, v) => (c === 1 ? "" : c === -1 ? "−" : show(c)) + v;
+  const O = G;   // the original generators, by grade and position
+  const NEW = {};
+
+  /* ---------- Linear equations ---------- */
+  // Brackets on both sides.
+  NEW.both = () => tryQ(() => {
+    const x = nz(-6, 9), a = ri(2, 6), b = ri(1, 4), c = nz(-9, 9), d = ri(2, 6), e = ri(1, 4);
+    if (a * b === d * e || a === d) return null;
+    const fn = a * (b * x + c) - d * e * x; if (fn % d) return null;
+    const f = fn / d; if (!f) return null;
+    return { parts: [part("", `Solve ~${a}(${lin(b, c)}) = ${d}(${lin(e, f)})~`, { ...num(x), neg: true, label: "x =" },
+      [["M1", `for expanding both brackets: ${lin(a * b, a * c)} = ${lin(d * e, d * f)}`], ["M1", `for collecting terms: ${show(a * b - d * e)}x = ${show(d * f - a * c)}`], ["A1", `for x = ${show(x)}`]], "Expand both brackets first.")],
+      w: [`~${lin(a * b, a * c)} = ${lin(d * e, d * f)}~`, `~${show(a * b - d * e)}x = ${show(d * f - a * c)}~`, `**x = ${show(x)}**`] };
+  });
+  // Form an equation from a context, then solve it.
+  NEW.form = () => tryQ(() => {
+    const T = ri(0, 3);
+    if (T === 0) {   // Triangle angles.
+      const x = ri(10, 30), a = ri(5, 40), b = ri(5, 30), c = 180 - 6 * x - a + b;
+      if (c < -20 || c > 40 || !c || 2 * x - b <= 0) return null;
+      const A = [x + a, 2 * x - b, 3 * x + c], big = Math.max(...A);
+      if (new Set(A).size < 3) return null;
+      return { q: `The sizes of the angles of a triangle, in degrees, are ~x + ${a}~, ~2x − ${b}~ and ~3x ${sgn(c)}~.`,
+        parts: [part("", "Work out the size of the largest angle of the triangle.", num(big, { unit: "°" }),
+          [["M1", `for x + ${a} + 2x − ${b} + 3x ${sgn(c)} = 180`], ["M1", `for 6x = ${180 - a + b - c}`], ["A1", `for ${big}°`]], "The angles of a triangle add up to 180°.")],
+        w: [`~x + ${a} + 2x − ${b} + 3x ${sgn(c)} = 180~`, `~6x ${sgn(a - b + c)} = 180~, so ~x = ${x}~`, `The angles are ${A.join("°, ")}°`, `**${big}°**`] };
+    }
+    if (T === 1) {   // Ages.
+      const [P, Qn, R] = names(3), b = ri(4, 15), k = ri(2, 4), d = ri(2, 9), S = (k + 2) * b + d;
+      return { q: `${P} is ${["", "", "twice", "three times", "four times"][k]} as old as ${Qn}. ${R} is ${d} years older than ${Qn}. The total of their three ages is ${S} years.`,
+        parts: [part("", `Work out ${P}'s age.`, num(k * b),
+          [["M1", `for ${k}x + x + x + ${d} = ${S}, where x is ${Qn}'s age`], ["M1", `for ${k + 2}x = ${S - d}`], ["A1", `for ${k * b}`]], `Let ${Qn}'s age be x. Write the other ages in terms of x.`)],
+        w: [`Let ${Qn}'s age be x. Then ${P} is ~${k}x~ and ${R} is ~x + ${d}~.`, `~${k}x + x + x + ${d} = ${S}~`, `~${k + 2}x = ${S - d}~, so ~x = ${b}~`, `**${P} is ${k * b}**`] };
+    }
+    if (T === 2) {   // Sharing money.
+      const [P, Qn, R] = names(3), x = ri(5, 40), d = ri(2, 15), m = pick([2, 3]), T2 = (2 + m) * x + d * (1 + m);
+      return { q: `${P}, ${Qn} and ${R} share £${T2}. ${Qn} gets £${d} more than ${P}. ${R} gets ${m === 2 ? "twice" : "three times"} as much as ${Qn}.`,
+        parts: [part("", `How much money does ${R} get?`, { ...money(m * (x + d)), pre: "£" },
+          [["M1", `for x + x + ${d} + ${m}(x + ${d}) = ${T2}`], ["M1", `for ${2 + m}x = ${T2 - d * (1 + m)}`], ["A1", `for £${m * (x + d)}`]], `Let ${P}'s share be £x.`)],
+        w: [`Let ${P} get £x. ${Qn} gets ~x + ${d}~ and ${R} gets ~${m}(x + ${d})~.`, `~x + x + ${d} + ${m}x + ${m * d} = ${T2}~`, `~${2 + m}x = ${T2 - d * (1 + m)}~, so ~x = ${x}~`, `**${R} gets £${m * (x + d)}**`] };
+    }
+    const x = ri(3, 12), a = ri(1, 5), b = ri(1, 6), P = 8 * x - 2 * a + 2 * b, L = 3 * x - a, W = x + b;
+    if (L <= W) return null;
+    return { q: `The length of a rectangle is ~(3x − ${a})~ cm. The width of the rectangle is ~(x + ${b})~ cm. The perimeter of the rectangle is ${P} cm.`,
+      parts: [part("", "Work out the area of the rectangle.", num(L * W, { unit: "cm²" }),
+        [["M1", `for 2(3x − ${a}) + 2(x + ${b}) = ${P}`], ["M1", `for x = ${x}`], ["M1", `for ${L} × ${W}`], ["A1", `for ${L * W} cm²`]], "Use the perimeter to find x first.")],
+      w: [`~2(3x − ${a}) + 2(x + ${b}) = ${P}~`, `~8x ${sgn(2 * b - 2 * a)} = ${P}~, so ~x = ${x}~`, `Length ${L} cm, width ${W} cm`, `**Area = ${L * W} cm²**`] };
+  });
+  // Fractions on both sides.
+  NEW.fracBoth = () => tryQ(() => {
+    const x = nz(-5, 10), a = ri(1, 5), b = nz(-9, 9), c = ri(2, 6), d = ri(1, 5), f = ri(2, 6);
+    if (c === f || f * a === c * d || gcd(gcd(a, b), c) > 1 || gcd(d, f) > 1) return null;
+    const en = f * (a * x + b) - c * d * x; if (en % c) return null;
+    const e = en / c; if (!e || gcd(gcd(d, e), f) > 1) return null;
+    return { parts: [part("", `Solve ~{${lin(a, b)}/${c}} = {${lin(d, e)}/${f}}~`, { ...num(x), neg: true, label: "x =" },
+      [["M1", `for ${f}(${lin(a, b)}) = ${c}(${lin(d, e)})`], ["M1", `for ${show(f * a - c * d)}x = ${show(c * e - f * b)}`], ["A1", `for x = ${show(x)}`]], `Multiply both sides by ${c * f}.`)],
+      w: [`~${f}(${lin(a, b)}) = ${c}(${lin(d, e)})~`, `~${lin(f * a, f * b)} = ${lin(c * d, c * e)}~`, `~${show(f * a - c * d)}x = ${show(c * e - f * b)}~`, `**x = ${show(x)}**`] };
+  });
+  // More contexts: quadrilateral angles, isosceles triangle, comparing prices.
+  NEW.form2 = () => tryQ(() => {
+    const T = ri(0, 2);
+    if (T === 0) {
+      const x = ri(20, 45), a = ri(5, 40), b = ri(5, 40), c = 360 - 7 * x - a + b;
+      if (c < -20 || c > 60 || !c || 3 * x - b <= 0) return null;
+      const A = [2 * x, x + a, 3 * x - b, x + c];
+      if (new Set(A).size < 4) return null;
+      const big = pick([true, false]), v = big ? Math.max(...A) : Math.min(...A);
+      return { q: `The sizes of the angles of a quadrilateral, in degrees, are ~2x~, ~x + ${a}~, ~3x − ${b}~ and ~x ${sgn(c)}~.`,
+        parts: [part("", `Work out the size of the ${big ? "largest" : "smallest"} angle.`, num(v, { unit: "°" }),
+          [["M1", `for 2x + x + ${a} + 3x − ${b} + x ${sgn(c)} = 360`], ["M1", `for x = ${x}`], ["A1", `for ${v}°`]], "The angles of a quadrilateral add up to 360°.")],
+        w: [`~7x ${sgn(a - b + c)} = 360~, so ~x = ${x}~`, `The angles are ${A.join("°, ")}°`, `**${v}°**`] };
+    }
+    if (T === 1) {
+      const a = ri(1, 9), b = ri(1, 12); if ((a + b) % 2) return null;
+      const x = (a + b) / 2, c = ri(1, 2 * x - 1), side = 3 * x - a, base = 2 * x - c;
+      if (side <= 0 || base <= 0 || base >= 2 * side) return null;
+      return { q: `ABC is an isosceles triangle with AB = AC. AB = ~(3x − ${a})~ cm, AC = ~(x + ${b})~ cm and BC = ~(2x − ${c})~ cm.`,
+        parts: [part("", "Work out the perimeter of the triangle.", num(2 * side + base, { unit: "cm" }),
+          [["M1", `for 3x − ${a} = x + ${b}`], ["M1", `for x = ${x}`], ["A1", `for ${2 * side + base} cm`]], "AB and AC are equal, so make an equation.")],
+        w: [`~3x − ${a} = x + ${b}~, so ~2x = ${a + b}~ and ~x = ${x}~`, `AB = AC = ${side} cm, BC = ${base} cm`, `**${2 * side + base} cm**`] };
+    }
+    const ctx = pick([["Gym A", "Gym B", "a joining fee", "per visit", "visits"], ["Taxi firm A", "Taxi firm B", "a fixed charge", "per mile", "miles"], ["Hire company A", "Hire company B", "a fixed charge", "per hour", "hours"]]);
+    const q = ri(4, 12), s = ri(1, q - 1), g = ri(3, 15), p = ri(2, 20), r = p + (q - s) * g;
+    if (r > 120) return null;
+    return { q: `${ctx[0]} charges ${ctx[2]} of £${p} and then £${q} ${ctx[3]}. ${ctx[1]} charges ${ctx[2]} of £${r} and then £${s} ${ctx[3]}.`,
+      parts: [part("", `For how many ${ctx[4]} is the total cost the same for both?`, num(g),
+        [["M1", `for ${p} + ${q}n = ${r} + ${s}n`], ["M1", `for ${q - s}n = ${r - p}`], ["A1", `for ${g}`]], "Write the total cost of each in terms of n, then make them equal.")],
+      w: [`~${p} + ${q}n = ${r} + ${s}n~`, `~${q - s}n = ${r - p}~`, `**n = ${g}**`] };
+  });
+
+  /* ---------- Simultaneous equations ---------- */
+  // Where two lines cross.
+  NEW.cross = () => tryQ(() => {
+    const x = nz(-5, 6), y = nz(-6, 8), m = nz(-4, 4), c = y - m * x, p = ri(1, 5), q = nz(-4, 4), r = p * x + q * y;
+    if (p + q * m === 0 || !c) return null;
+    const ans = `(${show(x)}, ${show(y)})`;
+    return { q: `The line L₁ has equation ~y = ${lin(m, c)}~. The line L₂ has equation ~${alg([[p, "x"], [q, "y"]])} = ${show(r)}~. L₁ and L₂ meet at the point P.`,
+      parts: [part("", "Find the coordinates of P.", { kind: "pair", ans: [x, y], t: `(${x}, ${y})`, show: ans },
+        [["M1", `for substituting: ${p === 1 ? "" : p}x ${q < 0 ? "−" : "+"} ${Math.abs(q) === 1 ? "" : Math.abs(q)}(${lin(m, c)}) = ${show(r)}`], ["M1", `for x = ${show(x)}`], ["A1", `for ${ans}`]], "Substitute the first equation into the second.")],
+      w: [`~${alg([[p, "x"], [q * m, "x"], [q * c, ""]])} = ${show(r)}~`, `~${show(p + q * m)}x = ${show(r - q * c)}~, so ~x = ${show(x)}~`, `~y = ${show(m)} × ${br(x)} ${sgn(c)} = ${show(y)}~`, `**${ans}**`] };
+  });
+  // Line through two points: find m and c.
+  NEW.mc = () => tryQ(() => {
+    const m = nz(-5, 5), c = nz(-9, 9), x1 = ri(-3, 3), x2 = x1 + ri(1, 5), y1 = m * x1 + c, y2 = m * x2 + c;
+    return { q: `The straight line with equation ~y = mx + c~ passes through the points ~(${show(x1)}, ${show(y1)})~ and ~(${show(x2)}, ${show(y2)})~.`,
+      parts: [{ label: "", q: "Find the value of m and the value of c.", steps: [{ ask: "", fields: [{ label: "m =", kind: "num", neg: true, ans: m }, { label: "c =", kind: "num", neg: true, ans: c }], show: `m = ${show(m)}, c = ${show(c)}`,
+        marks: [["M1", `for ${show(y1)} = ${show(x1)}m + c and ${show(y2)} = ${show(x2)}m + c`], ["M1", `for ${x2 - x1}m = ${show(y2 - y1)}`], ["A1", `for m = ${show(m)} and c = ${show(c)}`]],
+        hint: "Substitute each point into y = mx + c to get two equations." }] }],
+      w: [`~${show(y1)} = ${x1 === 0 ? "" : show(x1) + "m + "}c~ and ~${show(y2)} = ${show(x2)}m + c~`, `Subtract: ~${x2 - x1}m = ${show(y2 - y1)}~, so ~m = ${show(m)}~`, `~c = ${show(y1)} − ${br(m * x1)} = ${show(c)}~`, `**m = ${show(m)}, c = ${show(c)}**`] };
+  });
+  // Worded problems.
+  NEW.worded = () => tryQ(() => {
+    const T = ri(0, 2);
+    if (T === 0) {   // Taxi: fixed charge and rate.
+      const f = ri(4, 10) / 2, r = ri(4, 12) / 4, d1 = ri(2, 6), d2 = d1 + ri(3, 9), d3 = d2 + ri(2, 10), C = d => f + r * d;
+      return { q: `A taxi company charges a fixed amount plus an amount for each mile. A journey of ${d1} miles costs £${C(d1).toFixed(2)}. A journey of ${d2} miles costs £${C(d2).toFixed(2)}.`,
+        parts: [part("", `Work out the cost of a journey of ${d3} miles.`, { ...money(C(d3)), pre: "£" },
+          [["M1", `for f + ${d1}r = ${C(d1).toFixed(2)} and f + ${d2}r = ${C(d2).toFixed(2)}`], ["M1", `for r = ${r.toFixed(2)} or f = ${f.toFixed(2)}`], ["A1", `for £${C(d3).toFixed(2)}`]], "Let f be the fixed charge and r the cost per mile.")],
+        w: [`~f + ${d1}r = ${C(d1).toFixed(2)}~ and ~f + ${d2}r = ${C(d2).toFixed(2)}~`, `Subtract: ~${d2 - d1}r = ${(C(d2) - C(d1)).toFixed(2)}~, so ~r = ${r.toFixed(2)}~`, `~f = ${f.toFixed(2)}~`, `~${f.toFixed(2)} + ${d3} × ${r.toFixed(2)} = ${C(d3).toFixed(2)}~`, `**£${C(d3).toFixed(2)}**`] };
+    }
+    if (T === 1) {   // Heads and legs.
+      const an = pick([["hens", "sheep"], ["ducks", "goats"], ["chickens", "cows"]]), h = ri(5, 30), s = ri(5, 30), H = h + s, L = 2 * h + 4 * s;
+      return { q: `A farm has only ${an[0]} and ${an[1]}. Altogether the animals have ${H} heads and ${L} legs.`,
+        parts: [part("", `How many ${an[1]} are there?`, num(s),
+          [["M1", `for h + s = ${H} and 2h + 4s = ${L}`], ["M1", `for a correct method to eliminate one variable, e.g. 2s = ${L - 2 * H}`], ["A1", `for ${s}`]], "Each animal has one head. Write one equation for heads and one for legs.")],
+        w: [`~h + s = ${H}~ and ~2h + 4s = ${L}~`, `Double the first: ~2h + 2s = ${2 * H}~`, `Subtract: ~2s = ${L - 2 * H}~`, `**${s} ${an[1]}**`] };
+    }
+    const big = ri(8, 40), small = ri(2, big - 1), p = ri(2, 4), q = ri(2, 4), S = big + small, D = p * big - q * small;
+    if (p === q) return null;
+    return { q: `The sum of two numbers is ${S}. ${p === 2 ? "Twice" : p === 3 ? "Three times" : "Four times"} the larger number minus ${q === 2 ? "twice" : q === 3 ? "three times" : "four times"} the smaller number is ${show(D)}.`,
+      parts: [{ label: "", q: "Find the two numbers.", steps: [{ ask: "", fields: [{ label: "Larger", kind: "num", neg: true, ans: big }, { label: "Smaller", kind: "num", neg: true, ans: small }], show: `${big} and ${small}`,
+        marks: [["M1", `for x + y = ${S} and ${p}x − ${q}y = ${show(D)}`], ["M1", "for a correct method to eliminate one variable"], ["A1", `for ${big} and ${small}`]],
+        hint: "Let the larger number be x and the smaller be y." }] }],
+      w: [`~x + y = ${S}~ and ~${p}x − ${q}y = ${show(D)}~`, `Multiply the first by ${q}: ~${q}x + ${q}y = ${q * S}~`, `Add: ~${p + q}x = ${q * S + D}~, so ~x = ${big}~`, `~y = ${S} − ${big} = ${small}~`, `**${big} and ${small}**`] };
+  });
+  // Perimeter and diagonal of a rectangle.
+  NEW.rectDiag = () => {
+    const [a, b, c] = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10], [9, 12, 15], [20, 21, 29], [12, 16, 20]]), P = 2 * (a + b);
+    return { q: `A rectangle has a perimeter of ${P} cm. Each diagonal of the rectangle is ${c} cm long.`,
+      parts: [{ label: "", q: "Work out the length and the width of the rectangle. Show clear algebraic working.", steps: [{ ask: "", fields: [{ label: "Length", kind: "num", ans: b, unit: "cm" }, { label: "Width", kind: "num", ans: a, unit: "cm" }], show: `${b} cm by ${a} cm`,
+        marks: [["M1", `for x + y = ${a + b} and x² + y² = ${c * c}`], ["M1", `for substituting to get a quadratic, e.g. x² + (${a + b} − x)² = ${c * c}`], ["M1", `for x² − ${a + b}x + ${a * b} = 0 and solving`], ["A1", `for ${b} cm and ${a} cm`]] }] }],
+      w: [`~x + y = ${a + b}~ and ~x² + y² = ${c * c}~`, `~x² + (${a + b} − x)² = ${c * c}~`, `~2x² − ${2 * (a + b)}x + ${(a + b) ** 2 - c * c} = 0~, so ~x² − ${a + b}x + ${a * b} = 0~`, `~(x − ${a})(x − ${b}) = 0~`, `**${b} cm by ${a} cm**`] };
+  };
+
+  /* ---------- Changing the subject ---------- */
+  // Real formulae, sometimes followed by a substitution.
+  NEW.realF = () => tryQ(() => {
+    const F = pick([
+      { f: "v = u + at", s: "t", ans: "(v-u)/a", sh: "t = {v − u/a}", w: ["~v − u = at~"], why: "v is the final speed, u is the starting speed, a is the acceleration and t is the time.",
+        sub: () => { const u = ri(0, 10), a = ri(2, 6), t = ri(2, 9); return [`v = ${u + a * t}, u = ${u} and a = ${a}`, t, `~t = {${u + a * t} − ${u}/${a}} = ${t}~`]; } },
+      { f: "v = u + at", s: "a", ans: "(v-u)/t", sh: "a = {v − u/t}", w: ["~v − u = at~"], why: "v is the final speed, u is the starting speed, a is the acceleration and t is the time.",
+        sub: () => { const u = ri(0, 10), a = ri(2, 6), t = ri(2, 9); return [`v = ${u + a * t}, u = ${u} and t = ${t}`, a, `~a = {${u + a * t} − ${u}/${t}} = ${a}~`]; } },
+      { f: "F = {9C/5} + 32", s: "C", ans: "5*(F-32)/9", sh: "C = {5(F − 32)/9}", w: ["~F − 32 = {9C/5}~", "~5(F − 32) = 9C~"], why: "F is a temperature in degrees Fahrenheit and C is the same temperature in degrees Celsius.",
+        sub: () => { const k = ri(-4, 8); return [`F = ${9 * k + 32}`, 5 * k, `~C = {5(${9 * k + 32} − 32)/9} = ${5 * k}~`]; } },
+      { f: "P = 2(l + w)", s: "w", ans: "P/2-l", sh: "w = {P/2} − l", w: ["~{P/2} = l + w~"], why: "P is the perimeter of a rectangle with length l and width w.",
+        sub: () => { const l = ri(5, 20), w = ri(2, l - 1); return [`P = ${2 * (l + w)} and l = ${l}`, w, `~w = {${2 * (l + w)}/2} − ${l} = ${w}~`]; } },
+      { f: "A = {(a + b)h/2}", s: "h", ans: "2*A/(a+b)", sh: "h = {2A/a + b}", w: ["~2A = (a + b)h~"], why: "A is the area of a trapezium with parallel sides a and b and height h.",
+        sub: () => { const a = ri(3, 10), b = ri(3, 12), h = ri(2, 9); return [`A = ${(a + b) * h / 2}, a = ${a} and b = ${b}`, h, `~h = {2 × ${(a + b) * h / 2}/${a} + ${b}} = ${h}~`]; } }
+    ]);
+    const [given, val, wv] = F.sub(), two = Math.random() < 0.5;
+    const pa = { label: two ? "(a)" : "", q: `Make  ${F.s}  the subject of the formula  ~${F.f}~`, steps: [{ ask: "", kind: "formula", v: F.s, label: `${F.s} =`, ans: F.ans, t: F.ans, show: F.sh,
+      marks: [["M1", `for a correct first step, e.g. ${F.w[0].replace(/~/g, "")}`], ["A1", `for ${F.sh.replace(/\{(.*)\/(.*)\}/, "($1)/($2)")} or an equivalent formula`]], hint: "Undo the operations one at a time, doing the same to both sides." }] };
+    const parts = [pa];
+    if (two) parts.push(part("(b)", `Work out the value of ${F.s} when ${given}.`, { ...num(val), neg: true, label: `${F.s} =` }, [["M1", "for correct substitution"], ["A1", `for ${show(val)}`]], "Use your answer to part (a)."));
+    return { q: F.why, parts, w: [...F.w, `**${F.sh}**`, ...(two ? [wv, `**${F.s} = ${show(val)}**`] : [])] };
+  });
+  // Formulae with a square.
+  NEW.squareF = () => tryQ(() => {
+    const T = ri(0, 2);
+    if (T === 0) return { q: "E is the kinetic energy of an object with mass m moving at speed v.",
+      parts: [part("", "Make v the subject of the formula ~E = {1/2}mv²~", { kind: "formula", v: "v", label: "v =", ans: "√(2*E/m)", t: "√(2E/m)", show: "v = √{2E/m}" },
+        [["M1", "for 2E = mv² or v² = 2E/m"], ["A1", "for v = √(2E/m) or an equivalent formula"]], "Get v² on its own, then square root.")],
+      w: ["~2E = mv²~", "~v² = {2E/m}~", "**v = √{2E/m}**"] };
+    if (T === 1) return { q: "V is the volume of a pyramid with a square base of side x and height h.",
+      parts: [part("", "Make x the subject of the formula ~V = {1/3}x²h~", { kind: "formula", v: "x", label: "x =", ans: "√(3*V/h)", t: "√(3V/h)", show: "x = √{3V/h}" },
+        [["M1", "for 3V = x²h or x² = 3V/h"], ["A1", "for x = √(3V/h) or an equivalent formula"]], "Get x² on its own, then square root.")],
+      w: ["~3V = x²h~", "~x² = {3V/h}~", "**x = √{3V/h}**"] };
+    const [s, o] = letters(), a = ri(2, 9), b = ri(1, 9), sh = `${s} = √{${o} − ${b}/${a}}`;
+    return { parts: [part("", `Make ${s} the subject of ~${o} = ${a}${s}² + ${b}~`, { kind: "formula", v: s, label: `${s} =`, ans: `√((${o}-${b})/${a})`, t: `√((${o}-${b})/${a})`, show: sh },
+      [["M1", `for ${o} − ${b} = ${a}${s}²`], ["A1", `for ${s} = √((${o} − ${b})/${a}) or an equivalent formula`]], `Get ${s}² on its own, then square root.`)],
+      w: [`~${o} − ${b} = ${a}${s}²~`, `~${s}² = {${o} − ${b}/${a}}~`, `**${sh}**`] };
+  });
+  // Formulae from science.
+  NEW.sciF = () => {
+    if (Math.random() < 0.5) return { q: "For a lens, ~f = {uv/u + v}~, where f is the focal length, u is the distance of the object and v is the distance of the image.",
+      parts: [part("", "Make u the subject of the formula.", { kind: "formula", v: "u", label: "u =", ans: "f*v/(v-f)", t: "fv/(v-f)", show: "u = {fv/v − f}" },
+        [["M1", "for f(u + v) = uv"], ["M1", "for fv = uv − fu or a similar step with the u terms on one side"], ["M1", "for fv = u(v − f)"], ["A1", "for u = fv/(v − f) or an equivalent formula"]], "Multiply by the denominator, collect the u terms, then factorise.")],
+      w: ["~fu + fv = uv~", "~fv = uv − fu~", "~fv = u(v − f)~", "**u = {fv/v − f}**"] };
+    return { q: "An object moves with constant acceleration a. It travels a distance s in time t, starting with speed u.",
+      parts: [part("", "Make u the subject of the formula ~a = {2(s − ut)/t²}~", { kind: "formula", v: "u", label: "u =", ans: "(2*s-a*t^2)/(2*t)", t: "(2s-at^2)/(2t)", show: "u = {2s − at²/2t}" },
+        [["M1", "for at² = 2(s − ut) or at² = 2s − 2ut"], ["M1", "for 2ut = 2s − at²"], ["A1", "for u = (2s − at²)/(2t) or an equivalent formula"]], "Multiply both sides by t² first.")],
+      w: ["~at² = 2s − 2ut~", "~2ut = 2s − at²~", "**u = {2s − at²/2t}**"] };
+  };
+  // Square roots and a square in the denominator.
+  NEW.rootF = () => tryQ(() => {
+    if (Math.random() < 0.5) return { q: "The distance to the horizon, d miles, seen from a height of h feet, is given by ~d = √{3h/2}~",
+      parts: [part("", "Make h the subject of the formula.", { kind: "formula", v: "h", label: "h =", ans: "2*d^2/3", t: "2d^2/3", show: "h = {2d²/3}" },
+        [["M1", "for squaring both sides: d² = 3h/2"], ["A1", "for h = 2d²/3 or an equivalent formula"]], "Square both sides first.")],
+      w: ["~d² = {3h/2}~", "~2d² = 3h~", "**h = {2d²/3}**"] };
+    const [s, o] = letters(), a = ri(1, 9), b = ri(2, 9), sh = `${s} = √{${b}/${o} − ${a}}`;
+    return { parts: [part("", `Make ${s} the subject of ~${o} = ${a} + {${b}/${s}²}~`, { kind: "formula", v: s, label: `${s} =`, ans: `√(${b}/(${o}-${a}))`, t: `√(${b}/(${o}-${a}))`, show: sh },
+      [["M1", `for ${o} − ${a} = ${b}/${s}²`], ["M1", `for ${s}² = ${b}/(${o} − ${a})`], ["A1", `for ${s} = √(${b}/(${o} − ${a})) or an equivalent formula`]], `Get the fraction on its own first.`)],
+      w: [`~${o} − ${a} = {${b}/${s}²}~`, `~${s}²(${o} − ${a}) = ${b}~`, `~${s}² = {${b}/${o} − ${a}}~`, `**${sh}**`] };
+  });
+  // Grade 9: reciprocals and a root around a fraction.
+  NEW.hardF = () => tryQ(() => {
+    if (Math.random() < 0.5) return { q: "For a lens, ~{1/u} + {1/v} = {1/f}~",
+      parts: [part("", "Make v the subject of the formula.", { kind: "formula", v: "v", label: "v =", ans: "u*f/(u-f)", t: "uf/(u-f)", show: "v = {uf/u − f}" },
+        [["M1", "for multiplying through by uvf: vf + uf = uv"], ["M1", "for uf = uv − vf"], ["M1", "for uf = v(u − f)"], ["A1", "for v = uf/(u − f) or an equivalent formula"]])],
+      w: ["~vf + uf = uv~", "~uf = uv − vf~", "~uf = v(u − f)~", "**v = {uf/u − f}**"] };
+    const [s, o] = letters(), a = ri(2, 9), sh = `${s} = {${a}/${o}² − 1}`;
+    return { parts: [part("", `Make ${s} the subject of ~${o} = √{${s} + ${a}/${s}}~`, { kind: "formula", v: s, label: `${s} =`, ans: `${a}/(${o}^2-1)`, t: `${a}/(${o}^2-1)`, show: sh },
+      [["M1", `for squaring: ${o}² = (${s} + ${a})/${s}`], ["M1", `for ${o}²${s} = ${s} + ${a}`], ["M1", `for ${s}(${o}² − 1) = ${a}`], ["A1", `for ${s} = ${a}/(${o}² − 1) or an equivalent formula`]])],
+      w: [`~${o}² = {${s} + ${a}/${s}}~`, `~${o}²${s} = ${s} + ${a}~`, `~${o}²${s} − ${s} = ${a}~`, `~${s}(${o}² − 1) = ${a}~`, `**${sh}**`] };
+  });
+
+  /* ---------- Algebraic fractions ---------- */
+  // Simplify with a common factor in the numerator.
+  NEW.simpF = () => tryQ(() => {
+    const k = ri(2, 7), p = nz(-8, 8), q = nz(-8, 8), T = ri(0, 1);
+    if (p === q) return null;
+    const den = alg([[1, "x²"], [p + q, "x"], [p * q, ""]]);
+    const top = T ? alg([[k, "x²"], [k * p, "x"]]) : lin(k, k * p);
+    const rn = T ? `${k}x` : `${k}`, sh = `{${rn}/x ${sgn(q)}}`;
+    return { parts: [part("", `Simplify fully ~{${top}/${den}}~`, { kind: "afrac", ans: [rn, asc(`x+${q}`)], t: asc(`${rn}/(x+${q})`), show: sh },
+      [["M1", `for ${T ? `${k}x(x ${sgn(p)})` : `${k}(x ${sgn(p)})`} or (x ${sgn(p)})(x ${sgn(q)})`], ["A1", `for ${rn}/(x ${sgn(q)})`]], "Factorise the top and the bottom, then cancel.")],
+      w: [`~{${T ? `${k}x` : k}(x ${sgn(p)})/(x ${sgn(p)})(x ${sgn(q)})}~`, `**${sh}**`] };
+  });
+  // Multiply two algebraic fractions.
+  NEW.mulF = () => tryQ(() => {
+    const p = nz(-7, 7), q = nz(-7, 7), k = ri(1, 7), m = ri(2, 5);
+    if (p === q || Math.abs(p) === k || Math.abs(q) === k) return null;
+    const n1 = alg([[1, "x²"], [p + q, "x"], [p * q, ""]]), sh = `{${lin(m, m * p)}/x + ${k}}`;
+    return { parts: [part("", `Simplify fully ~{${n1}/x² − ${k * k}} × {${lin(m, -m * k)}/x ${sgn(q)}}~`, { kind: "afrac", ans: [asc(`${m}x+${m * p}`), `x+${k}`], t: asc(`(${m}x+${m * p})/(x+${k})`), show: sh },
+      [["M1", `for (x ${sgn(p)})(x ${sgn(q)}) or (x + ${k})(x − ${k})`], ["M1", `for ${m}(x − ${k}) and cancelling at least one common factor`], ["A1", `for ${m}(x ${sgn(p)})/(x + ${k}) or (${lin(m, m * p)})/(x + ${k})`]], "Factorise everything, then cancel the common brackets.")],
+      w: [`~{(x ${sgn(p)})(x ${sgn(q)})/(x + ${k})(x − ${k})} × {${m}(x − ${k})/x ${sgn(q)}}~`, `Cancel ~(x ${sgn(q)})~ and ~(x − ${k})~:`, `**${sh}**`] };
+  });
+  // Add or subtract with a quadratic denominator.
+  NEW.addQ = () => tryQ(() => {
+    const a = nz(-9, 9), b = ri(1, 6), k = ri(1, 7), sg = pick([1, -1]);
+    const nx = sg * b, nc = a - sg * b * k;
+    if (!nc || a - sg * 2 * b * k === 0 || nx * k + nc === 0) return null;
+    const N = lin(nx, nc), sh = `{${N}/(x + ${k})(x − ${k})}`;
+    return { parts: [part("", `Write ~{${show(a)}/x² − ${k * k}} ${sg > 0 ? "+" : "−"} {${b}/x + ${k}}~ as a single fraction in its simplest form.`, { kind: "afrac", ans: [asc(`${nx}x+${nc}`), `(x+${k})(x-${k})`], t: asc(`(${nx}x+${nc})/((x+${k})(x-${k}))`), show: sh },
+      [["M1", `for x² − ${k * k} = (x + ${k})(x − ${k})`], ["M1", `for ${show(a)} ${sg > 0 ? "+" : "−"} ${b}(x − ${k}) over a common denominator`], ["A1", `for (${N})/((x + ${k})(x − ${k})) or (${N})/(x² − ${k * k})`]])],
+      w: [`~x² − ${k * k} = (x + ${k})(x − ${k})~`, `~{${show(a)} ${sg > 0 ? "+" : "−"} ${b}(x − ${k})/(x + ${k})(x − ${k})}~`, `**${sh}**`] };
+  });
+
+  /* ---------- Proof ---------- */
+  // Consecutive numbers.
+  NEW.consec = () => pick([
+    () => proofQ("Prove algebraically that the sum of any three consecutive integers is always a multiple of 3.", "", "3n + 3", "3n+3", "3n + 3",
+      "for n + (n + 1) + (n + 2)", "for 3n + 3 = 3(n + 1) and saying this is a multiple of 3",
+      ["~n + (n + 1) + (n + 2) = 3n + 3~", "**3n + 3 = 3(n + 1)**, which is a multiple of 3."], "Call the integers n, n + 1 and n + 2."),
+    () => proofQ("Prove algebraically that the sum of any four consecutive integers is always 2 more than a multiple of 4.", "", "4n + 6", "4n+6", "4n + 6",
+      "for n + (n + 1) + (n + 2) + (n + 3)", "for 4n + 6 = 4(n + 1) + 2 and a conclusion",
+      ["~n + (n + 1) + (n + 2) + (n + 3) = 4n + 6~", "**4n + 6 = 4(n + 1) + 2**, which is 2 more than a multiple of 4."], "Call the integers n, n + 1, n + 2 and n + 3."),
+    () => proofQ("Prove algebraically that the sum of any three consecutive even numbers is always a multiple of 6.", "", "6n + 6", "6n+6", "6n + 6",
+      "for 2n + (2n + 2) + (2n + 4)", "for 6n + 6 = 6(n + 1) and saying this is a multiple of 6",
+      ["~2n + (2n + 2) + (2n + 4) = 6n + 6~", "**6n + 6 = 6(n + 1)**, which is a multiple of 6."], "An even number can be written as 2n."),
+    () => proofQ("Prove algebraically that the sum of any three consecutive odd numbers is always odd.", "", "6n + 9", "6n+9", "6n + 9",
+      "for (2n + 1) + (2n + 3) + (2n + 5)", "for 6n + 9 = 2(3n + 4) + 1 and saying this is odd",
+      ["~(2n + 1) + (2n + 3) + (2n + 5) = 6n + 9~", "**6n + 9 = 2(3n + 4) + 1**, which is odd."], "An odd number can be written as 2n + 1.")
+  ])();
+  // Identities and simple expansions.
+  NEW.ident = () => tryQ(() => {
+    if (Math.random() < 0.5) {
+      const a = ri(1, 9), b = ri(1, 9), c = ri(1, 12), P = a + b - c, Qc = a * b;
+      if (!P) return null;
+      const E = lin(P, Qc);
+      return proofQ(`Show that ~(x + ${a})(x + ${b}) − x(x + ${c})~ simplifies to ~px + q~, where p and q are integers.`, "", E, asc(`${P}x+${Qc}`), E,
+        `for x² + ${a + b}x + ${Qc} or x² + ${c}x`, `for ${E} with p = ${P} and q = ${Qc}`,
+        [`~(x + ${a})(x + ${b}) = x² + ${a + b}x + ${Qc}~`, `~x(x + ${c}) = x² + ${c}x~`, `**${E}**, so p = ${P} and q = ${Qc}`], "Expand both parts, then subtract.");
+    }
+    const a = ri(1, 9), E = `${2 * a}n`;
+    return proofQ(`n is an integer. Prove that ~(n + ${a})² − n² − ${a * a}~ is always even.`, "", E, `${2 * a}n`, E,
+      `for n² + ${2 * a}n + ${a * a}`, `for ${E} = 2(${a === 1 ? "" : a}n) and saying this is even`,
+      [`~(n + ${a})² = n² + ${2 * a}n + ${a * a}~`, `~n² + ${2 * a}n + ${a * a} − n² − ${a * a} = ${E}~`, `**${E} = 2 × ${a === 1 ? "" : a}n**, which is even.`], "Expand the bracket first.");
+  });
+  // Odd and even, and multiples.
+  NEW.oddEven = () => pick([
+    () => proofQ("n is an integer. Prove algebraically that ~n² + (n + 1)²~ is always odd.", "", "2n² + 2n + 1", "2n^2+2n+1", "2n² + 2n + 1",
+      "for n² + n² + 2n + 1", "for 2(n² + n) + 1 and saying this is odd",
+      ["~n² + (n + 1)² = n² + n² + 2n + 1~", "~= 2n² + 2n + 1~", "**2(n² + n) + 1**, which is 1 more than an even number, so it is odd."], "Expand the bracket and collect terms."),
+    () => proofQ("Prove algebraically that the product of any two odd numbers is always odd.", "", "4mn + 2m + 2n + 1", "4mn+2m+2n+1", "4mn + 2m + 2n + 1",
+      "for (2m + 1)(2n + 1) with at least 3 of the 4 terms correct", "for 2(2mn + m + n) + 1 and saying this is odd",
+      ["~(2m + 1)(2n + 1) = 4mn + 2m + 2n + 1~", "**2(2mn + m + n) + 1**, which is odd."], "Use 2m + 1 and 2n + 1 for the two odd numbers."),
+    () => { const a = pick([1, 2, 3, 5]), E = `${4 * a}n`; return proofQ(`n is an integer. Prove algebraically that ~(n + ${a})² − (n − ${a})²~ is always a multiple of ${4 * a}.`, "", E, E, E,
+      `for n² + ${2 * a}n + ${a * a} or n² − ${2 * a}n + ${a * a}`, `for ${E} = ${4 * a} × n and a conclusion`,
+      [`~(n + ${a})² = n² + ${2 * a}n + ${a * a}~`, `~(n − ${a})² = n² − ${2 * a}n + ${a * a}~`, `Subtract: **${E} = ${4 * a} × n**, a multiple of ${4 * a}.`], "Expand both brackets, then subtract."); },
+    () => proofQ("Prove algebraically that the difference between the squares of any two consecutive odd numbers is always a multiple of 8.", "", "8n", "8n", "8n",
+      "for (2n + 1)² − (2n − 1)² with at least one bracket expanded correctly", "for 8n = 8 × n and saying this is a multiple of 8",
+      ["~(2n + 1)² = 4n² + 4n + 1~", "~(2n − 1)² = 4n² − 4n + 1~", "Subtract: **8n**, which is a multiple of 8."], "Use 2n − 1 and 2n + 1 for the two odd numbers.")
+  ])();
+  // Always positive: complete the square.
+  NEW.positive = () => tryQ(() => {
+    const p = nz(-6, 6), q = ri(1, 9), b = 2 * p, c = p * p + q, F = `(x ${sgn(p)})² + ${q}`;
+    return { parts: [{ label: "", q: `Prove that ~${alg([[1, "x²"], [b, "x"], [c, ""]])} > 0~ for all values of x.`, steps: [{ ask: "", kind: "csq", form: "(x + m)² + n", ans: asc(`(x+${p})^2+${q}`), t: asc(`(x+${p})^2+${q}`), show: F,
+      label: "Completed square form", autoTick: 2, note: "Then finish the proof on paper.",
+      marks: [["M1", `for (x ${sgn(p)})²`], ["A1", `for ${F}`], ["C1", `for saying (x ${sgn(p)})² ≥ 0, so ${F} ≥ ${q} > 0`]] }] }],
+      w: [`~${alg([[1, "x²"], [b, "x"], [c, ""]])} = ${F}~`, `~(x ${sgn(p)})² ≥ 0~ for all x`, `**So ${F} ≥ ${q}**, which is always positive.`] };
+  });
+
+  // Grades from the Maths Genie Edexcel IGCSE list (linear equations 4-5, simultaneous equations 5,
+  // changing the subject 5, harder rearranging and algebraic fractions 7, proof 8-9, non-linear simultaneous 8)
+  // and where each type sits in the 4MA1 Higher papers.
+  const T = (id, name, blurb, grades) => { window.IGPRAC[id] = { cat: "algebra", name, blurb, grades }; };
+  T("linear", "Linear equations", "Brackets, fractions, and forming equations from real situations", {
+    5: [O[5][2], NEW.both, NEW.form], 6: [NEW.fracBoth, NEW.form2, O[6][2]] });
+  T("simultaneous", "Simultaneous equations", "Linear pairs, worded problems, and a line meeting a curve", {
+    5: [O[5][0], NEW.cross, O[6][1]], 6: [O[6][0], NEW.mc, NEW.worded], 8: [QD(8, 2), QD(9, 1)], 9: [QD(9, 2), NEW.rectDiag] });
+  T("rearrange", "Changing the subject", "Rearranging formulae, from one step to the subject appearing twice", {
+    5: [O[5][1], NEW.realF], 6: [NEW.squareF, NEW.realF], 7: [O[7][0], NEW.sciF], 8: [O[8][2], NEW.rootF], 9: [O[9][1], NEW.hardF] });
+  T("algfrac", "Algebraic fractions", "Simplifying, adding, multiplying and dividing algebraic fractions", {
+    7: [O[7][1], O[7][2], NEW.simpF], 8: [O[8][1], QD(7, 2), NEW.mulF], 9: [O[9][2], NEW.addQ] });
+  T("proof", "Algebraic proof", "Proving facts about integers, odd and even numbers, and identities", {
+    7: [NEW.consec, NEW.ident], 8: [O[8][0], NEW.oddEven], 9: [O[9][0], NEW.positive] });
 })();
