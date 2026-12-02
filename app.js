@@ -157,7 +157,7 @@ function gotCount(key) { return Object.values(store.get(key) || {}).filter(v => 
 function yearPage(y) {
   const lessons = YEARS[y].filter(L => L.term === y9Term).map(L => {
     const got = gotCount(`wo:y${y}-` + L.id), n = L.practice.length;
-    const tick = got === n ? `<span class="tick">&#10003; Done</span>` : `<span class="arrow" aria-hidden="true">&rarr;</span>`;
+    const tick = got === n && !PRACTICE[`y${y}-` + L.id] ? `<span class="tick">&#10003; Done</span>` : `<span class="arrow" aria-hidden="true">&rarr;</span>`;
     return `<a class="choice" href="#y${y}-${L.id}"><span>${L.title}<span class="codes">${L.topics.map(t => `<b>${t.code}</b>`).join("")}</span></span>${tick}</a>`;
   }).join("");
   return `
@@ -212,7 +212,7 @@ function overview(ctx) {
     <div class="list">${items}</div>
     <div class="list quiz-link">
       ${PRACTICE[ctx.id] ? `<a class="choice" href="${ctx.hash}/practice"><span>Practice<small>New questions every time, marked straight away</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>` : ""}
-      <a class="choice" href="${ctx.hash}/quiz"><span>Quick quiz<small>${n} questions on the whole lesson</small></span>${got === n ? `<span class="tick">&#10003; Done</span>` : `<span class="arrow" aria-hidden="true">&rarr;</span>`}</a>
+      ${PRACTICE[ctx.id] ? "" : `<a class="choice" href="${ctx.hash}/quiz"><span>Quick quiz<small>${n} questions on the whole lesson</small></span>${got === n ? `<span class="tick">&#10003; Done</span>` : `<span class="arrow" aria-hidden="true">&rarr;</span>`}</a>`}
       ${TESTS[ctx.id] ? `<a class="choice" href="${ctx.hash}/test"><span>End of topic test<small>Every topic in this lesson, plus stretch and challenge</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>` : ""}
     </div>`;
 }
@@ -296,7 +296,7 @@ function answerSheet(t, S) {
 function topicPage(ctx) {
   const { L } = ctx, { i, tab } = ctx.sub, t = L.topics[i], N = NOTES[t.code], n = L.topics.length;
   const nextI = L.topics.findIndex((x, j) => j > i && NOTES[x.code]);
-  const next = nextI > -1 ? `<a class="btn main" href="${ctx.hash}/${nextI}">Next topic &rarr;</a>` : `<a class="btn main" href="${ctx.hash}/quiz">Quick quiz &rarr;</a>`;
+  const next = nextI > -1 ? `<a class="btn main" href="${ctx.hash}/${nextI}">Next topic &rarr;</a>` : PRACTICE[ctx.id] ? `<a class="btn main" href="${ctx.hash}/practice">Practice &rarr;</a>` : `<a class="btn main" href="${ctx.hash}/quiz">Quick quiz &rarr;</a>`;
   const canPrac = !!(PRACTICE[ctx.id] && PRACTICE[ctx.id][t.code]);
   const T = N.sheet && ["sheet", "answers"].includes(tab) ? tab : canPrac && tab === "practice" ? "practice" : "notes";
   const hasPdf = (window.PDFS || []).includes(t.code);
@@ -448,16 +448,13 @@ function pracNext() {
   Object.assign(p, { state: "ask", chosen: [], typed: [], msg: "", tries: 0, hint: false, n: p.n + 1 });
 }
 
-function readNum(s) {
-  s = String(s).replace(/[\s,  ]/g, "").replace(/[−–—]/g, "-").replace(/^\+/, "");
-  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
-  return { v: parseFloat(s), dp: (s.split(".")[1] || "").length };
-}
-const near = (a, b) => Math.abs(a - b) < 1e-9;
-const showAns = P => PR.show(P.ans, P.dp > 0 ? P.dp : undefined);
+// Typed answers (numbers, algebra, times, fractions, coordinates, ratios, words) are marked by PRC in content/practice/check.js.
+const TYPED = ["num", "expr", "time", "frac", "pair", "ratio", "word", "date"];
+const unitFix = (P, s) => (P.pre || "") + s + (P.unit ? " " + P.unit : "");
 function pracAnswer(Q) {
-  if (Q.kind === "num") return showAns(Q);
-  if (Q.kind === "multi") return Q.parts.map(P => `${P.label.replace(/ .*/, "")} ${showAns(P)}`).join(", ");
+  if (Q.show) return Q.show;
+  if (TYPED.includes(Q.kind)) return unitFix(Q, PRC.show(Q));
+  if (Q.kind === "multi") return Q.parts.map(P => `${/^\([a-z]\)/.test(P.label) ? P.label.slice(0, 3) : P.label + ":"} ${unitFix(P, PRC.show(P))}`).join(", ");
   return Q.ans.join(Q.kind === "order" ? ", " : " and ");
 }
 
@@ -466,13 +463,11 @@ function pracCheck() {
   p.msg = "";
   p.typed = [...app.querySelectorAll(".prac-in")].map(i => i.value);
   let ok;
-  if (Q.kind === "num" || Q.kind === "multi") {
-    const parts = Q.kind === "num" ? [Q] : Q.parts, vals = p.typed.map(readNum);
-    const bad = vals.findIndex(v => v === null);
-    if (bad > -1) { p.msg = p.typed[bad].trim() ? "Type your answer as a number, for example 4.5" : "Type your answer in the box first."; return pracShow(bad); }
-    const dpMiss = parts.findIndex((P, k) => P.dp > 0 && near(vals[k].v, P.ans) && vals[k].dp !== P.dp);
-    if (dpMiss > -1) { const d = parts[dpMiss].dp; p.msg = `Nearly! Rounded to ${d} decimal place${d > 1 ? "s" : ""}, your answer needs exactly ${d} digit${d > 1 ? "s" : ""} after the decimal point, even if ${d > 1 ? "some are" : "it is"} 0.`; return pracShow(dpMiss); }
-    ok = parts.every((P, k) => near(vals[k].v, P.ans));
+  if (TYPED.includes(Q.kind) || Q.kind === "multi") {
+    const parts = Q.kind === "multi" ? Q.parts : [Q], res = parts.map((P, k) => PRC.mark(P, p.typed[k]));
+    const hold = res.findIndex(r => r.msg);
+    if (hold > -1) { p.msg = res[hold].msg; return pracShow(hold); }
+    ok = res.every(r => r.ok);
   } else if (Q.kind === "pick") {
     const need = Q.pickN || 1;
     if (p.chosen.length !== need) { p.msg = need > 1 ? `Choose ${need} answers.` : "Tap your answer first."; return pracShow(); }
@@ -497,12 +492,14 @@ function pracReveal() {
   pracShow();
 }
 
+// Wide diagrams (number lines, rulers) get class "wide" so they can be drawn bigger and with bigger labels on phones.
+const pracFig = h => String(h || "").replace(/<svg class="dg([^"]*)"([^>]*?)viewBox="0 0 ([\d.]+) ([\d.]+)"/g, (m, c, mid, w, ht) => `<svg class="dg${c}${+w > 2.5 * +ht ? " wide" : ""}"${mid}viewBox="0 0 ${w} ${ht}"`);
 function pracCard() {
   const p = prac, Q = p.Q, done = p.state !== "ask";
-  const field = (k, label) => `<label class="prac-field"><span>${fmt(label)}</span><input class="prac-in" data-k="${k}" type="text" inputmode="${Q.neg ? "text" : "decimal"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${attr(p.typed[k] || "")}"${done ? " disabled" : ""}></label>`;
+  const field = (k, label, P) => `<label class="prac-field"><span>${fmt(label)}</span><span class="prac-box">${P.pre ? `<span class="pre">${fmt(P.pre)}</span>` : ""}<input class="prac-in${P.kind === "expr" || P.wide ? " wide" : ""}" data-k="${k}" type="text" inputmode="${PRC.keyboard(P)}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${attr(p.typed[k] || "")}"${done ? " disabled" : ""}>${P.unit ? `<span class="unit">${fmt(P.unit)}</span>` : ""}</span></label>`;
   let ans;
-  if (Q.kind === "num") ans = `<div class="prac-fields">${field(0, "Your answer")}</div>`;
-  else if (Q.kind === "multi") ans = `<div class="prac-fields">${Q.parts.map((P, k) => field(k, P.label)).join("")}</div>`;
+  if (TYPED.includes(Q.kind)) ans = `<div class="prac-fields">${field(0, Q.label || "Your answer", Q)}</div>`;
+  else if (Q.kind === "multi") ans = `<div class="prac-fields">${Q.parts.map((P, k) => field(k, P.label, P)).join("")}</div>`;
   else if (Q.kind === "pick") ans = `<div class="prac-opts" role="group" aria-label="Answers">${Q.opts.map((o, i) => `<button class="opt${Q.big ? " big" : ""}" data-i="${i}" aria-pressed="${p.chosen.includes(i)}"${done ? " disabled" : ""}>${fmt(o)}</button>`).join("")}</div>`;
   else {
     const chip = i => `<button class="chip" data-i="${i}"${done ? " disabled" : ""}>${fmt(Q.opts[i])}</button>`;
@@ -516,7 +513,7 @@ function pracCard() {
   let fb = "";
   if (p.state === "right") fb = `<div class="fb good"><b>Correct!</b> ${p.streak >= 3 ? `That's ${p.streak} in a row.` : p.praise}</div>`;
   else if (p.state === "wrong") fb = `<div class="fb bad">The answer is <b class="nw">${fmt(pracAnswer(Q))}</b></div>
-      <div class="working"><span class="lbl">How to do it</span>${Q.wsvg || ""}${Q.w.map(fmt).join("<br>")}</div>`;
+      <div class="working"><span class="lbl">How to do it</span>${pracFig(Q.wsvg)}${Q.w.map(fmt).join("<br>")}</div>`;
   else if (p.msg) fb = `<div class="fb note">${fmt(p.msg)}</div>`;
   else if (p.tries) fb = `<div class="fb bad"><b>Not quite.</b> ${p.tries === 1 ? "Have another go." : p.hint ? "Try again, or reveal the answer." : "Try again, or reveal a hint."}</div>`;
   if (p.state === "ask" && p.hint) fb += `<div class="fb hint"><b>Hint</b> ${fmt(Q.hint || Q.w[0])}</div>`;
@@ -525,7 +522,7 @@ function pracCard() {
       <div class="topic-meta">${p.codes.length > 1 ? sparx(Q.code) : ""}<span class="count">Question ${p.n}</span></div>
       <p class="qtext">${fmt(Q.q)}</p>
       ${Q.line ? `<p class="qline">${fmt(Q.line)}</p>` : ""}
-      ${Q.svg ? `<figure>${Q.svg}</figure>` : ""}
+      ${Q.svg ? `<figure>${pracFig(Q.svg)}</figure>` : ""}
       ${ans}
       <div class="prac-fb" aria-live="polite">${fb}</div>
       <div class="prac-btns">${done ? `<button class="btn main prac-next">Next question &rarr;</button>` : `<button class="btn main prac-check">Check</button>${p.tries >= 2 && !p.hint ? `<button class="btn prac-hint">Reveal a hint</button>` : ""}${p.hint ? `<button class="btn prac-reveal">Reveal answer</button>` : ""}`}</div>

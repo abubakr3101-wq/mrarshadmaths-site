@@ -46,5 +46,29 @@ window.PR = (() => {
     return out.map((p, i) => i && !p.startsWith("and") ? ", " + p : (i ? " " + p : p)).join("");
   }
 
-  return { ri, pick, shuffle, distinct, group, fromInt, show, roundInt, words, ONES };
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  const money = v => "£" + (Math.round(v * 100) / 100).toFixed(2);
+  // A fraction for fmt(): {3/4}. Whole numbers stay plain. mixed: true writes 1{2/3}.
+  function fr(n, d, mixed) {
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(n, d) || 1; n /= g; d /= g;
+    if (d === 1) return show(n);
+    const sg = n < 0 ? "−" : ""; n = Math.abs(n);
+    if (mixed && n > d) return `${sg}${Math.floor(n / d)}{${n % d}/${d}}`;
+    return `${sg}{${n}/${d}}`;
+  }
+  // Algebra in nice print: alg([[3, "x"], [-1, "y"], [4, ""]]) = "3x − y + 4". Zero terms are dropped.
+  function alg(terms) {
+    let out = "";
+    terms.filter(([c]) => c !== 0).forEach(([c, v], i) => {
+      const a = Math.abs(c), body = v ? (a === 1 ? "" : show(a)) + v : show(a);
+      out += i === 0 ? (c < 0 ? "−" : "") + body : (c < 0 ? " − " : " + ") + body;
+    });
+    return out || "0";
+  }
+  // A number with brackets if negative, for substitution working: (−3).
+  const br = v => v < 0 ? `(${show(v)})` : show(v);
+  const sgnShow = v => (v < 0 ? "− " : "+ ") + show(Math.abs(v));
+
+  return { ri, pick, shuffle, distinct, group, fromInt, show, roundInt, words, ONES, gcd, money, fr, alg, br, sgnShow };
 })();

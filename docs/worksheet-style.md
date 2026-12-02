@@ -44,8 +44,12 @@ Content lives in `content/notes/y<year>-<term>.js`, keyed by Sparx code (`NOTES.
 - PDFs: `pdf/test-<id>-worksheet.pdf` and `-answers.pdf`, made by `node tools/make-pdfs.js`.
 
 ## Self-marking practice
-- One file per lesson: `content/practice/<year>-<lesson id>.js` sets `PRACTICE["y7-number-sense"] = { M763: [gen, ...], ... }`.
-  Add it to index.html after `content/practice/helpers.js`.
+- One file per lesson: `content/practice/<year>/<lesson id>.js` sets `PRACTICE["y7-<lesson id>"] = { M763: [gen, ...], ... }`
+  (the key is the lesson's page id, e.g. `y7-adding-subtracting`). Add it to index.html after `content/practice/helpers.js` and `check.js`.
+- Marking lives in `content/practice/check.js` (`PRC.mark`). Typed kinds: `num`, `expr` (algebra, any equivalent order),
+  `time`, `frac`, `pair`, `ratio`, `word`, `date`. Near misses get a "nearly" message (wrong rounding, not simplified, am/pm...).
+- Wrong answer: try again, then "Reveal a hint" (`hint`), then "Reveal answer" (worked solution `w`).
+- Lessons with practice no longer show the Quick quiz.
 - One generator per Sparx learning point, in the Sparx "Example pairs" order. Each call returns a fresh random question:
   `{ q, line, svg, kind, ans, dp, w, wsvg }`. Kinds: `num` (typed number; `dp` = exact decimal places for rounding;
   `neg: true` when the answer can be negative), `multi` (several typed parts), `pick` (tap the answer, `pickN` for two),

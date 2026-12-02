@@ -1,0 +1,216 @@
+// Self-marking practice: reading and marking typed answers (window.PRC).
+// A typed answer "part" is { kind, ans, ... }:
+//   num   ans = number. dp = exact decimal places needed. Ignores spaces, commas, £ in front and units after (cm, kg, %).
+//   expr  ans = "5x + 3". Marked by algebra, so 3 + 5x and x5+3 are both right. simplify: true (default) wants
+//         like terms collected; expand: true wants no brackets; factor: true wants brackets (with a full HCF outside).
+//   time  ans = "14:35" (24 hour) or "2:35 pm" (12 hour, am/pm needed).
+//   frac  ans = [n, d]. simplest: true wants lowest terms. mixed: true wants a mixed number. Whole numbers are fine.
+//   pair  ans = [x, y], typed as (3, −2).
+//   ratio ans = [a, b, ...], typed as 3:4. simplest: true wants lowest terms.
+//   word  ans = "Tuesday" or ["metres", "m"]. Not case sensitive.
+// mark(part, text) returns { ok: true/false } or { msg } when the answer can't be marked yet (a format nudge).
+window.PRC = (() => {
+  const clean = s => String(s).replace(/[−–—]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/³/g, "^3").trim();
+  const near = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+
+  function readNum(s) {
+    s = clean(s).replace(/[\s,  ]/g, "").replace(/^£/, "").replace(/^\+/, "");
+    s = s.replace(/(?<=\d)(p|%|°c?|°|[a-z]{1,4}\d?|ml|l)$/i, "");
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+    return { v: parseFloat(s), dp: (s.split(".")[1] || "").length };
+  }
+
+  /* ---------- Algebra: expressions become polynomials { "x2y1": coef } ---------- */
+  function tokens(s) {
+    const out = []; let i = 0;
+    s = clean(s).replace(/\s+/g, "");
+    while (i < s.length) {
+      const c = s[i];
+      const m = s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);
+      if (m) { out.push({ t: "n", v: parseFloat(m[0]) }); i += m[0].length; continue; }
+      if (/[a-z]/i.test(c)) { out.push({ t: "v", v: c }); i++; continue; }
+      if ("+-*/^()".includes(c)) { out.push({ t: c }); i++; continue; }
+      return null;
+    }
+    return out;
+  }
+  const key = m => Object.keys(m).sort().map(v => v + m[v]).join("");
+  const unkey = k => { const m = {}; (k.match(/[a-zA-Z]\d+/g) || []).forEach(p => m[p[0]] = +p.slice(1)); return m; };
+  const P = (c, k = "") => ({ [k]: c });
+  function add(a, b, sgn = 1) { const r = { ...a }; for (const k in b) r[k] = (r[k] || 0) + sgn * b[k]; return r; }
+  function mul(a, b) {
+    const r = {};
+    for (const ka in a) for (const kb in b) {
+      const m = unkey(ka), n = unkey(kb); for (const v in n) m[v] = (m[v] || 0) + n[v];
+      const k = key(m); r[k] = (r[k] || 0) + a[ka] * b[kb];
+    }
+    return r;
+  }
+  const isConst = a => Object.keys(a).every(k => k === "" || Math.abs(a[k]) < 1e-12);
+  function parse(s) {
+    const T = tokens(s); if (!T || !T.length) return null;
+    let i = 0;
+    const peek = () => T[i], eat = t => (T[i] && T[i].t === t) ? T[i++] : null;
+    function expr() {
+      let r = term(); if (!r) return null;
+      for (;;) { if (eat("+")) { const b = term(); if (!b) return null; r = add(r, b); } else if (eat("-")) { const b = term(); if (!b) return null; r = add(r, b, -1); } else return r; }
+    }
+    function term() {
+      let r = factor(); if (!r) return null;
+      for (;;) {
+        if (eat("*")) { const b = factor(); if (!b) return null; r = mul(r, b); }
+        else if (eat("/")) { const b = factor(); if (!b || !isConst(b) || !b[""]) return null; r = mul(r, P(1 / b[""])); }
+        else if (peek() && (peek().t === "n" || peek().t === "v" || peek().t === "(")) { const b = factor(); if (!b) return null; r = mul(r, b); }
+        else return r;
+      }
+    }
+    function factor() {
+      if (eat("-")) { const f = factor(); return f && mul(f, P(-1)); }
+      if (eat("+")) return factor();
+      let b;
+      const t = T[i++]; if (!t) return null;
+      if (t.t === "n") b = P(t.v);
+      else if (t.t === "v") b = P(1, t.v.toLowerCase() + "1");
+      else if (t.t === "(") { b = expr(); if (!b || !eat(")")) return null; }
+      else return null;
+      if (eat("^")) { const e = T[i++]; if (!e || e.t !== "n" || e.v % 1) return null; let r = P(1); for (let k = 0; k < e.v; k++) r = mul(r, b); b = r; }
+      return b;
+    }
+    const r = expr();
+    if (!r || i !== T.length) return null;
+    for (const k in r) if (Math.abs(r[k]) < 1e-12) delete r[k];
+    return r;
+  }
+  const same = (a, b) => { const ks = new Set([...Object.keys(a), ...Object.keys(b)]); for (const k of ks) if (!near(a[k] || 0, b[k] || 0)) return false; return true; };
+  // How many terms the student wrote at the top level (outside brackets).
+  function topTerms(s) {
+    s = clean(s).replace(/\s+/g, ""); let d = 0, n = 1;
+    for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === "(") d++; else if (c === ")") d--; else if (d === 0 && (c === "+" || c === "-") && i > 0 && !"*/^(+-".includes(s[i - 1])) n++; }
+    return n;
+  }
+
+  /* ---------- Times ---------- */
+  function readTime(s, twelve) {
+    const m = String(s).trim().toLowerCase().replace(/\s+/g, " ").match(/^(\d{1,2})\s*[:.]?\s*(\d{2})\s*(a\.?m\.?|p\.?m\.?)?$/);
+    if (!m) return null;
+    let h = +m[1], mi = +m[2]; const ap = m[3] ? m[3][0] : null;
+    if (mi > 59 || h > 23) return null;
+    if (ap) { if (h < 1 || h > 12) return null; h = h % 12 + (ap === "p" ? 12 : 0); }
+    return { min: h * 60 + mi, ap: !!ap };
+  }
+  const timeMin = a => { const t = readTime(a); return t && t.min; };
+
+  /* ---------- Dates: "4 June", "4th June", "June 4", "4/6" give [4, 6] ---------- */
+  const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+  function readDate(s) {
+    s = String(s).trim().toLowerCase().replace(/,/g, " ").replace(/\s+/g, " ");
+    let m = s.match(/^(\d{1,2})\s*\/\s*(\d{1,2})(\s*\/\s*\d{2,4})?$/);
+    if (m) return +m[2] >= 1 && +m[2] <= 12 ? [+m[1], +m[2]] : null;
+    m = s.match(/^(?:the )?(\d{1,2})(?:st|nd|rd|th)?(?: of)? ([a-z]+)$/) || s.match(/^([a-z]+) (?:the )?(\d{1,2})(?:st|nd|rd|th)?$/);
+    if (!m) return null;
+    const [day, mon] = /\d/.test(m[1]) ? [+m[1], m[2]] : [+m[2], m[1]];
+    const mi = MONTHS.findIndex(x => x.startsWith(mon.slice(0, 3)) && x.startsWith(mon));
+    return mi < 0 ? null : [day, mi + 1];
+  }
+
+  /* ---------- Fractions ---------- */
+  function readFrac(s) {
+    s = clean(s).replace(/\s+/g, " ");
+    let m = s.match(/^(-)?\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if (m) return { n: (m[1] ? -1 : 1) * (+m[2] * +m[4] + +m[3]), d: +m[4], mixed: true, num: +m[3] };
+    m = s.match(/^(-)?\s*(\d+)\s*\/\s*(\d+)$/);
+    if (m) return +m[3] ? { n: (m[1] ? -1 : 1) * +m[2], d: +m[3], num: +m[2] } : null;
+    const v = readNum(s);
+    if (v && v.dp === 0) return { n: v.v, d: 1, whole: true };
+    if (v) return { dec: v.v };
+    return null;
+  }
+
+  function mark(p, raw) {
+    const s = String(raw == null ? "" : raw).trim();
+    if (!s) return { msg: "Type your answer in the box first." };
+    const k = p.kind || "num";
+    if (k === "num") {
+      const v = readNum(s);
+      if (!v) return { msg: "Type your answer as a number, for example 4.5" };
+      if (p.dp > 0 && near(v.v, p.ans) && v.dp !== p.dp) return { msg: `Nearly! Rounded to ${p.dp} decimal place${p.dp > 1 ? "s" : ""}, your answer needs exactly ${p.dp} digit${p.dp > 1 ? "s" : ""} after the decimal point, even if ${p.dp > 1 ? "some are" : "it is"} 0.` };
+      return { ok: near(v.v, p.ans) };
+    }
+    if (k === "expr") {
+      const a = parse(s), b = parse(p.ans);
+      if (!a) return { msg: "Check your answer: use letters, numbers, + and −, for example 3x + 2" };
+      if (!same(a, b)) return { ok: false };
+      if (p.factor) {
+        if (!/\(/.test(s)) return { msg: "Nearly! That's equal, but the question wants it factorised, with brackets." };
+        if (p.full && !p.test(s)) return { msg: "Nearly! Take out the highest common factor so nothing else can come out of the bracket." };
+        return { ok: true };
+      }
+      if (p.expand !== false && /\(/.test(s) && !/\(/.test(p.ans)) return { msg: "Nearly! Multiply out the brackets to finish." };
+      if (p.simplify !== false && topTerms(s) > topTerms(p.ans)) return { msg: "Nearly! Collect the like terms to simplify fully." };
+      if (p.test && !p.test(s)) return { msg: "Nearly! Simplify your answer fully." };
+      return { ok: true };
+    }
+    if (k === "time" && p.clock) {
+      const t = readTime(s);
+      if (!t) return { msg: "Type the time like 3:25" };
+      return { ok: t.min % 720 === timeMin(p.ans) % 720 };
+    }
+    if (k === "date") {
+      const d = readDate(s);
+      if (!d) return { msg: "Type the date like 14 March" };
+      return { ok: d[0] === p.ans[0] && d[1] === p.ans[1] };
+    }
+    if (k === "time") {
+      const twelve = /[ap]m/i.test(p.ans), t = readTime(s);
+      if (!t) return { msg: twelve ? "Type the time like 2:35 pm" : "Type the time like 14:35" };
+      if (twelve && !t.ap) return { msg: "Nearly! Write am or pm after the time." };
+      if (!twelve && t.ap) return { msg: "This one needs the 24 hour clock, like 14:35 (no am or pm)." };
+      if (!twelve && !/^\d{2}\s*[:.]?\s*\d{2}$/.test(s.replace(/\s/g, "")) ) { if (t.min === timeMin(p.ans)) return { msg: "Nearly! 24 hour times use 4 digits, like 09:05" }; }
+      return { ok: t.min === timeMin(p.ans) };
+    }
+    if (k === "frac") {
+      const f = readFrac(s), [n, d] = p.ans;
+      if (!f) return { msg: "Type a fraction like 3/4, or a mixed number like 1 2/3" };
+      if (f.dec != null) return near(f.dec, n / d) && p.dec ? { ok: true } : near(f.dec, n / d) ? { msg: "Nearly! Write it as a fraction, like 3/4" } : { ok: false };
+      if (!near(f.n / f.d, n / d)) return { ok: false };
+      if (p.mixed && !f.mixed && !f.whole && Math.abs(f.n) > f.d) return { msg: "Nearly! Write it as a mixed number, like 1 2/3" };
+      if (p.improper && f.mixed) return { msg: "Nearly! Write it as an improper fraction, like 5/3" };
+      if (p.simplest !== false && !f.whole && gcd(f.mixed ? f.num : f.n, f.d) > 1) return { msg: "Nearly! Simplify your fraction fully." };
+      return { ok: true };
+    }
+    if (k === "pair") {
+      const m = clean(s).replace(/\s/g, "").match(/^\(?(-?[\d.]+),(-?[\d.]+)\)?$/);
+      if (!m) return { msg: "Type the coordinates like (3, −2)" };
+      return { ok: near(+m[1], p.ans[0]) && near(+m[2], p.ans[1]) };
+    }
+    if (k === "ratio") {
+      const parts = clean(s).replace(/\s/g, "").split(":");
+      if (parts.length !== p.ans.length || parts.some(x => !/^-?\d+(\.\d+)?$/.test(x))) return { msg: `Type the ratio like ${p.ans.map((_, i) => i + 2).join(":")}` };
+      const v = parts.map(Number), r = v[0] / p.ans[0];
+      if (!(r > 0) || !p.ans.every((a, i) => near(v[i], a * r))) return { ok: false };
+      if (p.simplest !== false && !near(r, 1)) return { msg: "Nearly! Simplify the ratio fully." };
+      return { ok: true };
+    }
+    if (k === "word") {
+      const ok = [].concat(p.ans).some(a => a.toLowerCase().replace(/\s+/g, " ") === s.toLowerCase().replace(/\s+/g, " "));
+      return { ok };
+    }
+    return { ok: false };
+  }
+
+  // The answer as students should see it.
+  function show(p) {
+    const k = p.kind || "num";
+    if (p.show) return p.show;
+    if (k === "num") return window.PR.show(p.ans, p.dp > 0 ? p.dp : undefined);
+    if (k === "frac") { const [n, d] = p.ans; return d === 1 ? String(n) : `{${n}/${d}}`; }
+    if (k === "pair") return `(${p.ans.map(v => window.PR.show(v)).join(", ")})`;
+    if (k === "ratio") return p.ans.join(" : ");
+    if (k === "date") return `${p.ans[0]} ${MONTHS[p.ans[1] - 1][0].toUpperCase() + MONTHS[p.ans[1] - 1].slice(1)}`;
+    return String([].concat(p.ans)[0]);
+  }
+  const keyboard = p => (p.kind || "num") === "num" && !p.neg ? "decimal" : "text";
+
+  return { readNum, parse, same, mark, show, keyboard, gcd };
+})();
