@@ -19,6 +19,8 @@ const store = {
 // Escape HTML, then {{a,b}} -> column vector and {a/b} -> stacked fraction.
 function fmt(s) {
   s = String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  // ^{−2/3} -> a power written out in full, e.g. 8^{−2/3}.
+  s = s.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
   s = s.replace(/\{\{([^{},]+),([^{}]+)\}\}/g, '<span class="vec"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");

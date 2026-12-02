@@ -15,6 +15,10 @@
 //   pts   ans = [[x, y], ...]. Coordinates typed like (1, 2) and (3, 4).
 //   csq   ans = expression. Completed square form like 2(x - 3)^2 + 5: equal to ans, with x appearing once.
 //   ors   ans = ["x < -3", "x > 4"]. Inequalities joined by "or".
+//   eqv   ans = polynomial. An equation straight from a diagram, with brackets: any equation equivalent to ans = 0.
+//   surd  ans = exact value written with √, e.g. "7 + 2√5". Equal in value, surds simplified, no √ on the bottom.
+// A final step can set autoTick: n (a correct box ticks only the first n marks; the rest are shown on paper)
+// and note: the line shown under that box.
 window.IGPRAC = window.IGPRAC || {};
 window.IGX = (() => {
   const GRADES = [5, 6, 7, 8, 9];
@@ -141,6 +145,20 @@ window.IGX = (() => {
       }
       return { ok: true };
     }
+    if (f.kind === "surd") {
+      // An exact answer with square roots, e.g. 4√3, 7 + 2√5, (3 + √2)/7. ans = the same written as an expression.
+      // Right when equal in value, with every √ simplified and (where asked) no √ on the bottom of a fraction.
+      const t = clean(s).replace(/sqrt/gi, "√").replace(/\s/g, "");
+      let v, want;
+      try { v = PRC.evalF(t, {}); want = PRC.evalF(clean(f.ans).replace(/\s/g, ""), {}); } catch (e) { return { msg: "Write it like 4√3 or 2 + 5√3 (use the √ button)." }; }
+      if (/\d\.\d/.test(t)) return near(v, want) ? { msg: "Nearly! Give the exact answer, with √, not a decimal." } : { ok: false };
+      if (!near(v, want)) return { ok: false };
+      const roots = [...t.matchAll(/√\(?(\d+)\)?/g)].map(m => +m[1]);
+      if (roots.some(n => [...Array(Math.floor(Math.sqrt(n)) + 1).keys()].slice(2).some(d => n % (d * d) === 0) || Number.isInteger(Math.sqrt(n)))) return { msg: "Nearly! Simplify the surd fully, for example √12 = 2√3" };
+      if (/\/.*√/.test(t)) return { msg: "Nearly! Rationalise the denominator, so there is no √ on the bottom." };
+      if (f.terms && t.replace(/^-/, "").split(/[+-]/).length > f.terms && !/\(/.test(t)) return { msg: "Nearly! Collect like terms." };
+      return { ok: true };
+    }
     return PRC.mark(f, s);
   }
   const fieldsOf = st => st.fields || [st];
@@ -189,13 +207,13 @@ window.IGX = (() => {
   }
   const chip = (code, on) => `<span class="mk${on === true ? " on" : on === false ? " off" : ""}">${code}${on === true ? " &#10003;" : on === false ? " &#10007;" : ""}</span>`;
   // Buttons under an answer box for symbols that are hard to find on a phone keyboard.
-  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
-  const ALG = ["expr", "quad", "csq", "eqv"];
+  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], formula: ["²", "√", "(", ")", "/", "−"], afrac: ["²", "(", ")", "/", "−"], surd: ["√", "(", ")", "/", "−"], frac: ["/", "−"], stdf: ["× 10", "pow", "−"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
+  const ALG = ["expr", "quad", "csq", "eqv", "afrac", "formula"];
   function keysFor(f, i, k) {
     const ks = KEYS[f.kind];
     if (!ks) return "";
     const letter = f.kind === "expr" && /[a-wyz]/i.test(String(f.ans).replace(/x/g, "")) ? (String(f.ans).match(/[a-wyz]/i) || ["x"])[0] : "x";
-    return `<div class="igx-keys" aria-label="Symbols">${ks.map(t => { if (t === "pow") { const on = powerOn.has(i + ":" + k); return `<button type="button" class="igx-key igx-pow" data-s="${i}" data-k="${k}" aria-pressed="${on}" title="Type a power">${on ? "&darr; back down" : "&#9633;<sup>n</sup>"}</button>`; } const ins = t === "x²" ? letter + "²" : t === "or" || t === "and" ? ` ${t} ` : t === "= 0" ? " = 0" : t === "x =" ? "x = " : t; return `<button type="button" class="igx-key" data-s="${i}" data-k="${k}" data-ins="${esc(ins)}">${t === "x²" ? letter + "²" : t === "²" || t === "³" ? "&#9633;" + t : t}</button>`; }).join("")}</div>`;
+    return `<div class="igx-keys" aria-label="Symbols">${ks.map(t => { if (t === "pow") { const on = powerOn.has(i + ":" + k); return `<button type="button" class="igx-key igx-pow" data-s="${i}" data-k="${k}" aria-pressed="${on}" title="Type a power">${on ? "&darr; back down" : "&#9633;<sup>n</sup>"}</button>`; } const ins = t === "x²" ? letter + "²" : t === "or" || t === "and" ? ` ${t} ` : t === "= 0" ? " = 0" : t === "x =" ? "x = " : t === "× 10" ? " × 10" : t; return `<button type="button" class="igx-key" data-s="${i}" data-k="${k}" data-ins="${esc(ins)}">${t === "x²" ? letter + "²" : t === "²" || t === "³" ? "&#9633;" + t : t}</button>`; }).join("")}</div>`;
   }
   function field(f, k, i, x, done) {
     return `<div class="igx-field"><label class="prac-field"><span>${fmt(f.label || "Answer")}</span><span class="prac-box">${f.pre ? `<span class="pre">${fmt(f.pre)}</span>` : ""}<input class="prac-in igx-in${f.wide !== false && f.kind !== "num" ? " wide" : ""}" data-s="${i}" data-k="${k}" type="text" inputmode="${f.kind === "num" && !f.neg ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(x.typed[k] || "")}"${done ? " disabled" : ""}>${f.unit ? `<span class="unit">${fmt(f.unit)}</span>` : ""}</span></label>${done ? "" : keysFor(f, i, k)}</div>`;
@@ -222,7 +240,7 @@ window.IGX = (() => {
     return `<div class="xstep ${x.state}${!done && x.tries ? " tried" : ""}" id="xs-${p}">
       ${multi ? `<div class="xs-head"><span>Part ${P.label}</span><span class="xs-marks">${marksTxt(n)}</span></div>` : ""}
       <div class="prac-fields">${fieldsOf(fin).map((f, k) => field({ ...f, label: f.label || "Answer" }, k, p, x, done)).join("")}</div>
-      ${fin.autoTick != null && !done ? `<p class="igx-note">Then show on paper that it simplifies to the equation in the question.</p>` : ""}
+      ${fin.autoTick != null && !done ? `<p class="igx-note">${fin.note || "Then show on paper that it simplifies to the equation in the question."}</p>` : ""}
       <div class="prac-fb" aria-live="polite">${fb}</div>
       ${btns ? `<div class="prac-btns">${btns}</div>` : ""}
     </div>`;
@@ -265,12 +283,15 @@ window.IGX = (() => {
 
   function topicPage(id) {
     const T = IGPRAC[id];
-    if (!S || S.topic !== id || S.grade !== pref.grade) newQuestion(id, pref.grade);
+    // A topic may start above grade 5 (proportion starts at 6): use the nearest grade it has.
+    const has = g => (T.grades[g] || []).length > 0;
+    const g = has(pref.grade) ? pref.grade : GRADES.filter(has).sort((a, b) => Math.abs(a - pref.grade) - Math.abs(b - pref.grade))[0];
+    if (!S || S.topic !== id || S.grade !== g) newQuestion(id, g);
     return `<div class="igx-page" data-topic="${id}">
       <a class="back" href="#igcse-practice">&larr; Grade practice</a>
       <h1>${T.name}</h1>
       <p class="lede">Pick the grade you are aiming for. Questions are in the style of the Edexcel IGCSE Higher papers.</p>
-      <div class="igx-grades" role="group" aria-label="Target grade"><span class="igx-gl">Grade</span>${GRADES.map(g => `<button class="igx-grade" data-g="${g}" aria-pressed="${g === pref.grade}"${(T.grades[g] || []).length ? "" : " disabled"}>${g}</button>`).join("")}</div>
+      <div class="igx-grades" role="group" aria-label="Target grade"><span class="igx-gl">Grade</span>${GRADES.map(x => `<button class="igx-grade" data-g="${x}" aria-pressed="${x === g}"${has(x) ? "" : " disabled"}>${x}</button>`).join("")}</div>
       <div id="igx-wrap">${card()}</div>
     </div>`;
   }
