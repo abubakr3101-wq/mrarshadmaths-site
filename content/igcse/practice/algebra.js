@@ -315,5 +315,5 @@
 
   // Grades from the Maths Genie Edexcel IGCSE list (simultaneous equations and changing the subject 5,
   // harder rearranging and algebraic fractions 7, proof 8-9) and where each type sits in the 4MA1 Higher papers.
-  window.IGPRAC.algebra = { name: "Equations, formulae and proof", blurb: "Simultaneous equations, rearranging formulae, algebraic fractions and proof", grades: G };
+  window.IGPRAC.algebra = { cat: "algebra", name: "Equations, formulae and proof", blurb: "Simultaneous equations, rearranging formulae, algebraic fractions and proof", grades: G };
 })();

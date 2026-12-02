@@ -135,6 +135,12 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.85em; line-height: 1.15; margin: 0 2px; }
 .fr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
 .fr > span:last-child { padding: 0 3px; }
+/* Square roots: the bar runs over everything inside (see roots() in app.js). */
+.rt { display: inline-flex; align-items: stretch; white-space: nowrap; vertical-align: middle; }
+.rt .rs { width: 0.62em; min-height: 1.1em; align-self: stretch; height: auto; flex: none; overflow: visible; }
+.rt .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.rt .rad { border-top: 1.5px solid currentColor; padding: 0.1em 2px 0 2px; line-height: 1.2; }
+.rt .rad .fr { margin: 0 1px; }
 /* Answer box: □ in content text is drawn as a proper empty box. */
 .bx { display: inline-block; width: 1.05em; height: 1.05em; border: 1.6px solid currentColor; vertical-align: -0.18em; margin: 0 2px; box-sizing: border-box; }
 /* Recurring decimal dot: a digit followed by U+0307 in the content gets a dot above it (Comic Sans has no combining dot). */
@@ -347,7 +353,7 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 
 <style>body { margin: 0; }</style>
 <link rel="stylesheet" href="layout.css?v=20261207">
-<link rel="stylesheet" href="igcse-practice.css?v=20261213">
+<link rel="stylesheet" href="igcse-practice.css?v=20261217">
 </head>
 <body>
 <header>
@@ -452,7 +458,7 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/notes/y9/grouped-data.js?v=20261207"></script>
 <script src="content/notes/y9/column-vectors.js?v=20261207"></script>
 <script src="content/practice/helpers.js?v=20261207"></script>
-<script src="content/practice/check.js?v=20261216"></script>
+<script src="content/practice/check.js?v=20261217"></script>
 <script src="content/practice/y7-number-sense.js?v=20261207"></script>
 <script src="content/practice/y7/adding-subtracting.js?v=20261207"></script>
 <script src="content/practice/y7/multiplying.js?v=20261207"></script>
@@ -523,17 +529,20 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/y9-spring.js?v=20261207"></script>
 <script src="content/y9-summer.js?v=20261207"></script>
 <script src="content/igcse-papers.js?v=20261207"></script>
-<script src="content/igcse/practice.js?v=20261216"></script>
-<script src="content/igcse/practice/number.js?v=20261216"></script>
-<script src="content/igcse/practice/indices.js?v=20261216"></script>
-<script src="content/igcse/practice/algebra.js?v=20261216"></script>
-<script src="content/igcse/practice/quadratics.js?v=20261215"></script>
-<script src="content/igcse/practice/proportion.js?v=20261216"></script>
+<script src="content/igcse/practice.js?v=20261217"></script>
+<script src="content/igcse/practice/number.js?v=20261217"></script>
+<script src="content/igcse/practice/indices.js?v=20261217"></script>
+<script src="content/igcse/practice/algebra.js?v=20261217"></script>
+<script src="content/igcse/practice/quadratics.js?v=20261217"></script>
+<script src="content/igcse/practice/functions.js?v=20261217"></script>
+<script src="content/igcse/practice/sequences.js?v=20261217"></script>
+<script src="content/igcse/practice/calculus.js?v=20261217"></script>
+<script src="content/igcse/practice/proportion.js?v=20261217"></script>
 <script src="content/ial.js?v=20261207"></script>
 <script src="content/pdfs.js?v=20261207"></script>
 <script src="content/tidy-labels.js?v=20261207"></script>
-<script src="app.js?v=20261216"></script>
-<script src="sidemenu.js?v=20261208"></script>
+<script src="app.js?v=20261217"></script>
+<script src="sidemenu.js?v=20261217"></script>
 
 </body>
 </html>

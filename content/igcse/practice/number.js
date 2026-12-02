@@ -266,5 +266,5 @@
 
   // Grades from the Maths Genie Edexcel IGCSE list (reverse percentages 5, recurring decimals 6, bounds 7,
   // harder bounds 8-9) and where each type sits in the 4MA1 Higher papers.
-  window.IGPRAC.number = { name: "Percentages, recurring decimals and bounds", blurb: "Reverse and compound percentages, recurring decimals, upper and lower bounds", grades: G };
+  window.IGPRAC.number = { cat: "number", name: "Percentages, recurring decimals and bounds", blurb: "Reverse and compound percentages, recurring decimals, upper and lower bounds", grades: G };
 })();

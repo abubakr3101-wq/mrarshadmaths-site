@@ -19,6 +19,7 @@ const store = {
 // Escape HTML, then {{a,b}} -> column vector and {a/b} -> stacked fraction.
 function fmt(s) {
   s = String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  s = roots(s);
   // ^{−2/3} -> a power written out in full, e.g. 8^{−2/3}.
   s = s.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
   s = s.replace(/\{\{([^{},]+),([^{}]+)\}\}/g, '<span class="vec"><span>$1</span><span>$2</span></span>');
@@ -34,9 +35,35 @@ function fmt(s) {
   // Unicode superscripts (10⁻³, x², 10ⁿ) → <sup> so they render the same size in every font.
   const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "−", "⁺": "+", "ⁿ": "n", "ᵐ": "m", "ᵇ": "b", "ˣ": "x" };
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵐᵇˣ]+/g, m => `<sup>${[...m].map(c => SUP[c]).join("")}</sup>`);
+  s = s.replace(/\u0001/g, '<span class="rt" role="text"><svg class="rs" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 14.5 L3 13 L6 23 L9.6 0.8 L10 0.8" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="sr">√</span><span class="rad">').replace(/\u0002/g, "</span></span>");
   // [tally:7] -> drawn tally marks in gates of five. [tally:7!] -> seven single lines with no gates.
   s = s.replace(/\[tally:(\d+)(!?)\]/g, (m, n, raw) => tallyMarks(+n, !!raw));
   return s;
+}
+// Square roots get a bar over the whole of what is inside: √(3x + 1) and √{a/b} lose their brackets and
+// get the bar instead; √49, √2.5 and √x get a bar over the number or letter. Marked with \u0001…\u0002 here,
+// turned into HTML at the end of fmt().
+function roots(s) {
+  let out = "", i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === "√" && (s[i + 1] === "(" || s[i + 1] === "{")) {
+      const open = s[i + 1], close = open === "(" ? ")" : "}";
+      let d = 0, j = i + 1;
+      for (; j < s.length; j++) { if (s[j] === open) d++; else if (s[j] === close && --d === 0) break; }
+      if (j < s.length) {
+        const inner = s.slice(i + 2, j);
+        out += "\u0001" + roots(open === "{" ? "{" + inner + "}" : inner) + "\u0002";
+        i = j + 1; continue;
+      }
+    }
+    if (c === "√") {
+      const m = s.slice(i + 1).match(/^(\d+(?:\.\d+)?(?:\.\.\.|…)?|[a-zA-Z](?![a-zA-Z]))/);
+      if (m) { out += "\u0001" + m[0] + "\u0002"; i += 1 + m[0].length; continue; }
+    }
+    out += c; i++;
+  }
+  return out;
 }
 function tallyMarks(n, raw) {
   let x = 2, d = "";

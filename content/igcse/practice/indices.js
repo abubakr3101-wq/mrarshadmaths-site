@@ -271,5 +271,5 @@
 
   // Grades from the Maths Genie Edexcel IGCSE list (standard form 5, fractional and negative indices 6, surds 7,
   // harder surds and index equations 8-9) and where each type sits in the 4MA1 Higher papers.
-  window.IGPRAC.indices = { name: "Indices, surds and standard form", blurb: "Laws of indices, fractional and negative powers, surds and standard form", grades: G };
+  window.IGPRAC.indices = { cat: "number", name: "Indices, surds and standard form", blurb: "Laws of indices, fractional and negative powers, surds and standard form", grades: G };
 })();
