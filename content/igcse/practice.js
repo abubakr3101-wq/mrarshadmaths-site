@@ -161,16 +161,9 @@ window.IGX = (() => {
     Q.total = steps.reduce((n, st) => n + st.marks.length, 0);
     const t = tally[topic] || (tally[topic] = { qs: 0, got: 0, of: 0 });
     t.qs++;
-    S = { topic, grade, Q, steps, mode: pref.mode, si: 0, st: steps.map(() => ({ typed: [], tries: 0, hint: false, best: 0, state: "ask", msg: "" })), ticks: steps.map(st => st.marks.map(() => false)), marking: false, done: false, counted: false };
+    S = { topic, grade, Q, steps, pt: Q.parts.map(() => ({ typed: [], tries: 0, hint: false, state: "ask", msg: "" })), ticks: steps.map(st => st.marks.map(() => false)), done: false, counted: false };
   }
-  function restart(mode) {
-    // Same question, fresh answers, other way of answering.
-    S.mode = mode;
-    S.si = 0; S.done = false; S.marking = false; S.counted = false;
-    S.st = S.steps.map(() => ({ typed: [], tries: 0, hint: false, best: 0, state: "ask", msg: "" }));
-    S.ticks = S.steps.map(st => st.marks.map(() => false));
-  }
-  const score = () => S.mode === "self" ? S.ticks.flat().filter(Boolean).length : S.st.reduce((n, x) => n + x.best, 0);
+  const score = () => S.ticks.flat().filter(Boolean).length;
 
   /* ---------- Drawing ---------- */
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -198,43 +191,35 @@ window.IGX = (() => {
   function field(f, k, i, x, done) {
     return `<div class="igx-field"><label class="prac-field"><span>${fmt(f.label || "Answer")}</span><span class="prac-box">${f.pre ? `<span class="pre">${fmt(f.pre)}</span>` : ""}<input class="prac-in igx-in${f.wide !== false && f.kind !== "num" ? " wide" : ""}" data-s="${i}" data-k="${k}" type="text" inputmode="${f.kind === "num" && !f.neg ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(x.typed[k] || "")}"${done ? " disabled" : ""}>${f.unit ? `<span class="unit">${fmt(f.unit)}</span>` : ""}</span></label>${done ? "" : keysFor(f, i, k)}</div>`;
   }
-  // Answer boxes are labelled neutrally ("Working: equation", "Final answer"), so the question reads like the exam
-  // and never tells the student the method. Hints come only after two wrong tries, and never at grade 9.
-  const NOUN = { quad: "equation", sols: "solutions", expr: "expression", csq: "expression", pts: "coordinates", pair: "coordinates", num: "value", ineq: "inequality", ors: "inequality" };
-  function boxLabel(st, i, f) {
-    if (f.label) return f.label;
-    const same = S.steps.filter(t => t.part === st.part), last = same[same.length - 1] === st;
-    if (same.length === 1) return "Answer";
-    return last ? "Final answer" : `Working: ${NOUN[f.kind] || "answer"}`;
-  }
-  function stepHtml(st0, i) {
-    const st = S.grade >= 9 ? { ...st0, hint: null } : st0;
-    const x = S.st[i], done = x.state !== "ask", n = st.marks.length;
-    const head = `<div class="xs-head"><span>Step ${i + 1} of ${S.steps.length}${st.part ? ` &middot; part ${st.part}` : ""}</span><span class="xs-marks">${done ? st.marks.map((m, k) => chip(m[0], k < x.best)).join("") : marksTxt(n)}</span></div>`;
+  // Each part of the question has one answer box (its final answer), marked straight away.
+  // When every part is done, the mark scheme appears as tick boxes: a correct answer ticks all its marks
+  // (as in the real mark schemes), otherwise students tick the method marks they earned on paper.
+  // Hints come only after two wrong tries, and never at grade 9.
+  function partHtml(P, p) {
+    const fin = P.steps[P.steps.length - 1], hint = S.grade >= 9 ? null : fin.hint;
+    const x = S.pt[p], done = x.state !== "ask", n = P.steps.reduce((a, st) => a + st.marks.length, 0);
+    const multi = S.Q.parts.length > 1;
     let fb = "";
-    if (x.state === "right") fb = `<div class="fb good"><b>Correct!</b> ${n > 1 ? `All ${n} marks.` : "1 mark."}</div>`;
-    else if (x.state === "shown") fb = `<div class="fb bad">The answer is <b class="nw">${fmt(st.show)}</b>${x.best ? ` You keep ${marksTxt(x.best)} for your method.` : ""}</div>`;
+    if (x.state === "right") fb = `<div class="fb good"><b>Correct!</b></div>`;
+    else if (x.state === "shown") fb = `<div class="fb bad">The answer is <b class="nw">${fmt(fin.show)}</b></div>`;
     else if (x.msg) fb = `<div class="fb note">${fmt(x.msg)}</div>`;
-    else if (x.tries) fb = `<div class="fb bad"><b>Not quite.</b> ${x.best ? `Your method earns ${st.marks.slice(0, x.best).map(m => m[0]).join(" ")} so far. ` : ""}${x.tries === 1 ? "Have another go." : x.hint ? "Try again, or reveal the answer." : "Try again, or reveal a hint."}</div>`;
-    if (!done && x.hint) fb += `<div class="fb hint"><b>Hint</b> ${fmt(st.hint)}</div>`;
-    const btns = done ? "" : `<div class="prac-btns"><button class="btn main igx-check">Check</button>${x.tries >= 2 && !x.hint && st.hint ? `<button class="btn igx-hint">Reveal a hint</button>` : ""}${x.hint || (x.tries >= 2 && !st.hint) ? `<button class="btn igx-reveal">Reveal answer</button>` : ""}</div>`;
-    return `<div class="xstep ${x.state}${!done && x.tries ? " tried" : ""}" id="xs-${i}">
-      ${head}
-      <div class="prac-fields">${fieldsOf(st).map((f, k) => field({ ...f, label: boxLabel(st, i, f) }, k, i, x, done)).join("")}</div>
+    else if (x.tries) fb = `<div class="fb bad"><b>Not quite.</b> ${x.tries === 1 ? "Have another go." : x.hint || !hint ? "Try again, or reveal the answer." : "Try again, or reveal a hint."}</div>`;
+    if (!done && x.hint && hint) fb += `<div class="fb hint"><b>Hint</b> ${fmt(hint)}</div>`;
+    const btns = done ? "" : `${x.tries >= 2 && !x.hint && hint ? `<button class="btn igx-hint" data-p="${p}">Reveal a hint</button>` : ""}${x.tries >= 2 && (x.hint || !hint) ? `<button class="btn igx-reveal" data-p="${p}">Reveal answer</button>` : ""}`;
+    return `<div class="xstep ${x.state}${!done && x.tries ? " tried" : ""}" id="xs-${p}">
+      ${multi ? `<div class="xs-head"><span>Part ${P.label}</span><span class="xs-marks">${marksTxt(n)}</span></div>` : ""}
+      <div class="prac-fields">${fieldsOf(fin).map((f, k) => field({ ...f, label: f.label || "Answer" }, k, p, x, done)).join("")}</div>
       <div class="prac-fb" aria-live="polite">${fb}</div>
-      ${btns}
+      ${btns ? `<div class="prac-btns">${btns}</div>` : ""}
     </div>`;
   }
-  // The mark scheme, part by part. In "self" mode every mark is a tick box.
-  function msHtml(self) {
+  // The mark scheme, part by part, as tick boxes.
+  function msHtml() {
     let out = "", lastPart = null;
     S.steps.forEach((st, i) => {
       if (st.part !== lastPart) { out += `${lastPart !== null ? "</div>" : ""}<div class="ms-part">${st.part ? `<div class="ms-pl">${st.part}</div>` : ""}`; lastPart = st.part; }
       st.marks.forEach((m, k) => {
-        const on = self ? S.ticks[i][k] : k < S.st[i].best;
-        out += self
-          ? `<label class="ms-row tick"><input type="checkbox" class="igx-tick" data-s="${i}" data-k="${k}"${on ? " checked" : ""}><b class="mk">${m[0]}</b><span>${fmt(m[1])}</span></label>`
-          : `<div class="ms-row"><span class="ms-got ${on ? "y" : "n"}" aria-label="${on ? "earned" : "not earned"}">${on ? "&#10003;" : "&#10007;"}</span><b class="mk">${m[0]}</b><span>${fmt(m[1])}</span></div>`;
+        out += `<label class="ms-row tick"><input type="checkbox" class="igx-tick" data-s="${i}" data-k="${k}"${S.ticks[i][k] ? " checked" : ""}><b class="mk">${m[0]}</b><span>${fmt(m[1])}</span></label>`;
       });
       const last = i === S.steps.length - 1 || S.steps[i + 1].part !== st.part;
       if (last) out += `<div class="ms-ans">Answer: <b>${fmt(st.show)}</b></div>`;
@@ -243,28 +228,19 @@ window.IGX = (() => {
       <p class="ms-key">M = method mark. A = accuracy mark (needs the method mark before it). B = a mark on its own.</p>`;
   }
   const worked = () => `<div class="working"><span class="lbl">Worked solution</span>${S.Q.w.map(fmt).join("<br>")}</div>`;
-  function result() {
-    const got = score(), of = S.Q.total;
-    const msg = got === of ? "Full marks!" : got >= of / 2 ? "Good work. Check the marks you missed below." : "Keep going. Look at the worked solution, then try another.";
-    return `<div class="fb ${got === of ? "good" : got ? "note" : "bad"} igx-total"><b>You scored ${got} out of ${of}.</b> ${msg}</div>`;
-  }
+  const totalTxt = () => `Your score: ${score()} out of ${S.Q.total}`;
   function card() {
     const Q = S.Q;
-    let body;
-    if (S.mode === "steps") {
-      const shown = S.steps.slice(0, S.si + 1).map((st, i) => stepHtml(st, i)).join("");
-      body = `<div class="igx-steps">${shown}</div>${S.done ? `${result()}${msHtml(false)}${worked()}` : ""}`;
-    } else {
-      body = S.marking
-        ? `<p class="xs-ask">Tick every mark you earned. The answers and the worked solution are below.</p>${msHtml(true)}<div class="fb note igx-total"><b>Your score: ${score()} out of ${Q.total}</b></div>${worked()}`
-        : `<div class="fb note">Write your working on paper, just like in the exam. When you have finished, press <b>Mark my work</b>.</div>`;
-    }
-    const finished = S.mode === "steps" ? S.done : S.marking;
+    const intro = S.done
+      ? (S.pt.every(x => x.state === "right") ? `<div class="fb good">All correct: full marks are ticked below.</div>` : `<div class="fb note">Look at your working on paper. Tick each method mark you earned, even where your final answer was wrong.</div>`)
+      : "";
     return `<div class="card igx" id="igx">
       <div class="topic-meta"><span class="gr">Grade ${S.grade}</span><span class="count">${marksTxt(Q.total)}</span></div>
       ${examQ(Q)}
-      ${body}
-      <div class="prac-btns">${finished ? `<button class="btn main igx-next">Next question &rarr;</button>` : S.mode === "self" ? `<button class="btn main igx-mark">Mark my work</button>` : ""}${finished ? "" : `<button class="btn igx-skip">Skip this one</button>`}</div>
+      ${S.done ? "" : `<p class="igx-note">Work it out on paper, then type your final answer${Q.parts.length > 1 ? "s" : ""}.</p>`}
+      <div class="igx-steps">${Q.parts.map(partHtml).join("")}</div>
+      ${S.done ? `${intro}${msHtml()}<div class="fb note igx-total"><b>${totalTxt()}</b></div>${worked()}` : ""}
+      <div class="prac-btns">${S.done ? `<button class="btn main igx-next">Next question &rarr;</button>` : `<button class="btn main igx-check">Check</button><button class="btn igx-skip">Skip this one</button>`}</div>
     </div>
     <p class="prac-score">${tallyText()}</p>`;
   }
@@ -281,10 +257,6 @@ window.IGX = (() => {
       <h1>${T.name}</h1>
       <p class="lede">Pick the grade you are aiming for. Questions are in the style of the Edexcel IGCSE Higher papers.</p>
       <div class="igx-grades" role="group" aria-label="Target grade"><span class="igx-gl">Grade</span>${GRADES.map(g => `<button class="igx-grade" data-g="${g}" aria-pressed="${g === pref.grade}"${(T.grades[g] || []).length ? "" : " disabled"}>${g}</button>`).join("")}</div>
-      <div class="steps igx-modes" role="tablist">
-        <button role="tab" class="igx-mode" data-m="steps" aria-selected="${S.mode === "steps"}">Answer step by step</button>
-        <button role="tab" class="igx-mode" data-m="self" aria-selected="${S.mode === "self"}">Work on paper, mark it myself</button>
-      </div>
       <div id="igx-wrap">${card()}</div>
     </div>`;
   }
@@ -292,7 +264,7 @@ window.IGX = (() => {
     const ids = Object.keys(IGPRAC);
     return `<a class="back" href="#igcse">&larr; IGCSE</a>
       <h1>Grade practice</h1>
-      <p class="lede">Pick a topic, then the grade you are aiming for (5 to 9). Every question is marked like the real exam, with its mark scheme.</p>
+      <p class="lede">Pick a topic, then the grade you are aiming for (5 to 9). Every question comes with its mark scheme.</p>
       <div class="choices">${ids.map(id => choice("#igcse-practice-" + id, IGPRAC[id].name, IGPRAC[id].blurb)).join("")}</div>`;
   }
   function page(h) {
@@ -309,39 +281,42 @@ window.IGX = (() => {
     wrap.innerHTML = card();
     window.tidyLabels && window.tidyLabels(wrap);
     const touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
-    if (focus === "next") { const b = wrap.querySelector(".igx-next"); if (b) { b.focus({ preventScroll: true }); (wrap.querySelector(".igx-total") || b).scrollIntoView({ block: "nearest", behavior: "smooth" }); } }
+    if (focus === "done") { const m = wrap.querySelector(".igx-total") ; const intro = wrap.querySelector(".ms"); (intro || m).scrollIntoView({ block: "start", behavior: "smooth" }); }
     else if (focus && typeof focus === "object") {
       const inp = wrap.querySelector(`.igx-in[data-s="${focus.s}"][data-k="${focus.k || 0}"]`);
-      const box = document.getElementById("xs-" + focus.s);
-      if (box && focus.scroll) box.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      if (inp && !touch) inp.focus({ preventScroll: !!focus.scroll });
+      if (inp && !touch) inp.focus({ preventScroll: true });
     }
   }
-  const readTyped = i => [...document.querySelectorAll(`.igx-in[data-s="${i}"]`)].map(el => el.value);
+  const readTyped = p => [...document.querySelectorAll(`.igx-in[data-s="${p}"]`)].map(el => el.value);
   function count() {
     if (S.counted) return;
     S.counted = true;
     const t = tally[S.topic]; t.got += score(); t.of += S.Q.total;
   }
-  function advance(i) {
-    if (i < S.steps.length - 1) { S.si = i + 1; redraw({ s: i + 1, scroll: true }); }
-    else { S.done = true; count(); redraw("next"); }
+  function finishIfDone() {
+    if (!S.pt.every(x => x.state !== "ask")) return false;
+    S.done = true;
+    // A correct final answer scores every mark in that part.
+    S.steps.forEach((st, i) => { const p = S.Q.parts.findIndex(P => P.label === st.part); if (S.pt[p].state === "right") S.ticks[i] = st.marks.map(() => true); });
+    redraw("done");
+    return true;
   }
   function check() {
-    const i = S.si, st = S.steps[i], x = S.st[i];
-    x.typed = readTyped(i); x.msg = "";
-    const r = markStep(st, x.typed);
-    if (r.msg) { x.msg = r.msg; return redraw({ s: i, k: r.at }); }
-    x.tries++;
-    x.best = Math.max(x.best, r.got);
-    if (r.ok) { x.state = "right"; return advance(i); }
-    redraw({ s: i });
+    let firstMsg = null;
+    S.Q.parts.forEach((P, p) => {
+      const x = S.pt[p];
+      if (x.state !== "ask") return;
+      x.typed = readTyped(p); x.msg = "";
+      const r = markStep(P.steps[P.steps.length - 1], x.typed);
+      if (r.msg) { x.msg = r.msg; if (firstMsg === null) firstMsg = { s: p, k: r.at }; return; }
+      x.tries++;
+      if (r.ok) x.state = "right";
+    });
+    if (finishIfDone()) return;
+    const open = S.pt.findIndex(x => x.state === "ask");
+    redraw(firstMsg || { s: open });
   }
-  function reveal() {
-    const i = S.si, x = S.st[i];
-    x.typed = readTyped(i); x.state = "shown";
-    advance(i);
-  }
+  function keepTyped() { S.Q.parts.forEach((P, p) => { if (S.pt[p].state === "ask") S.pt[p].typed = readTyped(p); }); }
 
   function onClick(e) {
     const pg = e.target.closest(".igx-page");
@@ -366,15 +341,13 @@ window.IGX = (() => {
       return;
     }
     if (b.classList.contains("igx-grade")) { pref.grade = +b.dataset.g; ls.set(pref); newQuestion(S.topic, pref.grade); return render(true); }
-    if (b.classList.contains("igx-mode")) { if (S.mode === b.dataset.m) return; pref.mode = b.dataset.m; ls.set(pref); if (S.counted || S.st.some(x => x.tries) || S.marking) newQuestion(S.topic, S.grade); restart(pref.mode); return render(true); }
     if (b.classList.contains("igx-check")) return check();
-    if (b.classList.contains("igx-hint")) { const x = S.st[S.si]; x.hint = true; x.typed = readTyped(S.si); return redraw({ s: S.si }); }
-    if (b.classList.contains("igx-reveal")) return reveal();
-    if (b.classList.contains("igx-mark")) { S.marking = true; return redraw(); }
+    if (b.classList.contains("igx-hint")) { keepTyped(); S.pt[+b.dataset.p].hint = true; return redraw({ s: +b.dataset.p }); }
+    if (b.classList.contains("igx-reveal")) { keepTyped(); S.pt[+b.dataset.p].state = "shown"; if (!finishIfDone()) redraw({ s: S.pt.findIndex(x => x.state === "ask") }); return; }
     if (b.classList.contains("igx-next") || b.classList.contains("igx-skip")) {
-      if (S.mode === "self" && S.marking) count();
+      if (S.done) count();
       if (b.classList.contains("igx-skip")) tally[S.topic].qs--;
-      newQuestion(S.topic, S.grade); restart(pref.mode);
+      newQuestion(S.topic, S.grade);
       redraw({ s: 0 });
       document.getElementById("igx").scrollIntoView({ block: "start", behavior: "smooth" });
     }
@@ -383,12 +356,12 @@ window.IGX = (() => {
     if (!e.target.classList.contains("igx-tick") || !S) return;
     S.ticks[+e.target.dataset.s][+e.target.dataset.k] = e.target.checked;
     const t = document.querySelector(".igx-total b");
-    if (t) t.textContent = `Your score: ${score()} out of ${S.Q.total}`;
+    if (t) t.textContent = totalTxt();
   }
   function onKey(e) {
     if (e.key !== "Enter" || !S || !e.target.classList.contains("igx-in")) return;
     e.preventDefault();
-    if (S.mode === "steps" && S.st[S.si].state === "ask") check();
+    if (!S.done) check();
   }
   const app = document.getElementById("app");
   app.addEventListener("click", onClick);

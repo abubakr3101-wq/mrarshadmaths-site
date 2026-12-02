@@ -70,3 +70,4 @@
 .igx-key:hover { background: var(--hi); }
 .igx-pow { font-size: 0.95rem; }
 .igx-pow[aria-pressed="true"] { background: var(--hi); box-shadow: 2px 2px 0 var(--ink); }
+.igx-note { margin: 0; color: var(--ink-2); font-weight: 700; }
