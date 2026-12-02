@@ -73,3 +73,14 @@
 .igx-pow { font-size: 0.95rem; }
 .igx-pow[aria-pressed="true"] { background: var(--hi); box-shadow: 2px 2px 0 var(--ink); }
 .igx-note { margin: 0; color: var(--ink-2); font-weight: 700; }
+
+/* Column vector answer box */
+.igx-colv { display: inline-flex; flex-direction: column; gap: 6px; padding: 6px 10px; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); border-radius: 16px / 50%; }
+.igx-colrow { display: inline-flex; align-items: center; gap: 6px; }
+.igx .prac-in.igx-colin { width: 4.5em; text-align: center; }
+
+/* Data tables in questions */
+.igx-table { border-collapse: collapse; margin: 6px auto; font-size: 1rem; background: #fff; }
+.igx-table th, .igx-table td { border: 1.5px solid var(--ink); padding: 6px 12px; text-align: center; min-width: 3em; }
+.igx-table th { font-weight: 700; }
+.igx-tablewrap { overflow-x: auto; max-width: 100%; }
