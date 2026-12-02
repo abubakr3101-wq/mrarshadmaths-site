@@ -68,3 +68,5 @@
 .igx-keys { display: flex; flex-wrap: wrap; gap: 6px; }
 .igx-key { font: inherit; font-weight: 700; font-size: 1.05rem; min-width: 2.6em; padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--pen-soft); color: var(--ink); cursor: pointer; }
 .igx-key:hover { background: var(--hi); }
+.igx-pow { font-size: 0.95rem; }
+.igx-pow[aria-pressed="true"] { background: var(--hi); box-shadow: 2px 2px 0 var(--ink); }

@@ -28,7 +28,11 @@ window.IGX = (() => {
   const queues = {};            // each generator comes up once before any repeats
 
   /* ---------- Reading answers ---------- */
-  const clean = s => String(s).replace(/[−–—]/g, "-").replace(/²/g, "^2").replace(/×/g, "*").trim();
+  const SUPS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const clean = s => String(s).replace(/⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => "^" + [...m].map(c => c === "⁻" ? "-" : SUPS.indexOf(c)).join("")).replace(/[−–—]/g, "-").replace(/×/g, "*").trim();
+  // The power button: while it is on, typed digits and minus signs go up as a power.
+  const UP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "-": "⁻", "−": "⁻", n: "ⁿ" };
+  const powerOn = new Set();
   function num(s) {
     s = clean(s).replace(/[\s{}]/g, "").replace(/^\((.*)\)$/, "$1");
     let m = s.match(/^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
@@ -183,13 +187,13 @@ window.IGX = (() => {
   }
   const chip = (code, on) => `<span class="mk${on === true ? " on" : on === false ? " off" : ""}">${code}${on === true ? " &#10003;" : on === false ? " &#10007;" : ""}</span>`;
   // Buttons under an answer box for symbols that are hard to find on a phone keyboard.
-  const KEYS = { expr: ["x²", "²", "(", ")", "−"], quad: ["x²", "²", "(", ")", "−", "= 0"], csq: ["x²", "²", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
+  const KEYS = { expr: ["x²", "pow", "²", "³", "(", ")", "−"], quad: ["x²", "pow", "²", "(", ")", "−", "= 0"], csq: ["x²", "pow", "²", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
   const ALG = ["expr", "quad", "csq"];
   function keysFor(f, i, k) {
     const ks = KEYS[f.kind];
     if (!ks) return "";
     const letter = f.kind === "expr" && /[a-wyz]/i.test(String(f.ans).replace(/x/g, "")) ? (String(f.ans).match(/[a-wyz]/i) || ["x"])[0] : "x";
-    return `<div class="igx-keys" aria-label="Symbols">${ks.map(t => { const ins = t === "x²" ? letter + "²" : t === "or" || t === "and" ? ` ${t} ` : t === "= 0" ? " = 0" : t === "x =" ? "x = " : t; return `<button type="button" class="igx-key" data-s="${i}" data-k="${k}" data-ins="${esc(ins)}">${t === "x²" ? letter + "²" : t}</button>`; }).join("")}</div>`;
+    return `<div class="igx-keys" aria-label="Symbols">${ks.map(t => { if (t === "pow") { const on = powerOn.has(i + ":" + k); return `<button type="button" class="igx-key igx-pow" data-s="${i}" data-k="${k}" aria-pressed="${on}" title="Type a power">${on ? "&darr; back down" : "&#9633;<sup>n</sup> power"}</button>`; } const ins = t === "x²" ? letter + "²" : t === "or" || t === "and" ? ` ${t} ` : t === "= 0" ? " = 0" : t === "x =" ? "x = " : t; return `<button type="button" class="igx-key" data-s="${i}" data-k="${k}" data-ins="${esc(ins)}">${t === "x²" ? letter + "²" : t === "²" || t === "³" ? "&#9633;" + t : t}</button>`; }).join("")}</div>`;
   }
   function field(f, k, i, x, done) {
     return `<div class="igx-field"><label class="prac-field"><span>${fmt(f.label || "Answer")}</span><span class="prac-box">${f.pre ? `<span class="pre">${fmt(f.pre)}</span>` : ""}<input class="prac-in igx-in${f.wide !== false && f.kind !== "num" ? " wide" : ""}" data-s="${i}" data-k="${k}" type="text" inputmode="${f.kind === "num" && !f.neg ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(x.typed[k] || "")}"${done ? " disabled" : ""}>${f.unit ? `<span class="unit">${fmt(f.unit)}</span>` : ""}</span></label>${done ? "" : keysFor(f, i, k)}</div>`;
@@ -291,6 +295,7 @@ window.IGX = (() => {
 
   /* ---------- Actions ---------- */
   function redraw(focus) {
+    powerOn.clear();
     const wrap = document.getElementById("igx-wrap");
     if (!wrap) return;
     wrap.innerHTML = card();
@@ -335,6 +340,14 @@ window.IGX = (() => {
     if (!pg || !S) return;
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
+    if (b.classList.contains("igx-pow")) {
+      const id = b.dataset.s + ":" + b.dataset.k, on = !powerOn.has(id);
+      if (on) powerOn.add(id); else powerOn.delete(id);
+      b.setAttribute("aria-pressed", on); b.innerHTML = on ? "&darr; back down" : "&#9633;<sup>n</sup> power";
+      const inp = document.querySelector(`.igx-in[data-s="${b.dataset.s}"][data-k="${b.dataset.k}"]`);
+      if (inp) inp.focus({ preventScroll: true });
+      return;
+    }
     if (b.classList.contains("igx-key")) {
       const inp = document.querySelector(`.igx-in[data-s="${b.dataset.s}"][data-k="${b.dataset.k}"]`);
       if (!inp || inp.disabled) return;
@@ -377,6 +390,14 @@ window.IGX = (() => {
   app.addEventListener("input", e => {
     const el = e.target;
     if (!el.classList || !el.classList.contains("igx-in")) return;
+    if (powerOn.has(el.dataset.s + ":" + el.dataset.k) && e.inputType === "insertText" && e.data) {
+      const end = el.selectionStart, start = end - e.data.length;
+      if (start >= 0 && el.value.slice(start, end) === e.data) {
+        const up = [...e.data].map(c => UP[c] || c).join("");
+        el.value = el.value.slice(0, start) + up + el.value.slice(end);
+        el.setSelectionRange(start + up.length, start + up.length);
+      }
+    }
     const v = el.value, nv = v.replace(/\^2/g, "²").replace(/\^3/g, "³");
     if (nv === v) return;
     const pos = (el.selectionStart || v.length) - (v.length - nv.length);
