@@ -421,5 +421,5 @@
     8: [csq1, ineq, simul],
     9: G[9]
   };
-  window.IGPRAC.quadratics = { name: "Quadratics", blurb: "Factorising, the formula, completing the square, inequalities and simultaneous equations", grades };
+  window.IGPRAC.quadratics = { cat: "algebra", name: "Quadratics", blurb: "Factorising, the formula, completing the square, inequalities and simultaneous equations", grades };
 })();

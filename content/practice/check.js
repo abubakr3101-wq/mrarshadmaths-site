@@ -287,7 +287,7 @@ window.PRC = (() => {
       const letters = [...new Set((clean(p.ans).replace(/sqrt/gi, "") + t.replace(/sqrt/gi, "")).match(/[a-z]/gi) || [])];
       let tried = 0;
       for (let n = 0; n < 40 && tried < 6; n++) {
-        const vars = {}; letters.forEach(L => vars[L] = 1.5 + Math.random() * 6);
+        const vars = {}; letters.forEach(L => vars[L] = 1.5 + Math.random() * (6 + n));
         let A, B; try { A = evalF(p.ans, vars); } catch (e) { return { ok: false }; }
         if (!isFinite(A)) continue;
         try { B = evalF(t, vars); } catch (e) { return { msg: "Check your answer: use letters, numbers, + − × ÷ and brackets, like (c − b)/a" }; }

@@ -16,6 +16,7 @@
 //   csq   ans = expression. Completed square form like 2(x - 3)^2 + 5: equal to ans, with x appearing once.
 //   ors   ans = ["x < -3", "x > 4"]. Inequalities joined by "or".
 //   eqv   ans = polynomial. An equation straight from a diagram, with brackets: any equation equivalent to ans = 0.
+//   line  ans = "y - 2x - 1": an equation of a line in any equivalent form.
 //   surd  ans = exact value written with √, e.g. "7 + 2√5". Equal in value, surds simplified, no √ on the bottom.
 // A final step can set autoTick: n (a correct box ticks only the first n marks; the rest are shown on paper)
 // and note: the line shown under that box.
@@ -145,6 +146,13 @@ window.IGX = (() => {
       }
       return { ok: true };
     }
+    if (f.kind === "line") {
+      // An equation of a straight line in any form: ans = "y - 2x - 1" (= 0). y = 2x + 1 and 2x − y + 1 = 0 are both right.
+      if (!s.includes("=")) return { msg: "Write an equation, like y = 2x + 1" };
+      const E = eqn(s);
+      if (!E) return { msg: "Check your equation: use x, y, numbers, + and −, like y = 2x + 1" };
+      return { ok: propTo(E.P, poly(f.ans)).ok };
+    }
     if (f.kind === "surd") {
       // An exact answer with square roots, e.g. 4√3, 7 + 2√5, (3 + √2)/7. ans = the same written as an expression.
       // Right when equal in value, with every √ simplified and (where asked) no √ on the bottom of a fraction.
@@ -207,13 +215,13 @@ window.IGX = (() => {
   }
   const chip = (code, on) => `<span class="mk${on === true ? " on" : on === false ? " off" : ""}">${code}${on === true ? " &#10003;" : on === false ? " &#10007;" : ""}</span>`;
   // Buttons under an answer box for symbols that are hard to find on a phone keyboard.
-  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], formula: ["²", "√", "(", ")", "/", "−"], afrac: ["²", "(", ")", "/", "−"], surd: ["√", "(", ")", "/", "−"], frac: ["/", "−"], stdf: ["× 10", "pow", "−"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
-  const ALG = ["expr", "quad", "csq", "eqv", "afrac", "formula"];
+  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], formula: ["²", "√", "(", ")", "/", "−"], afrac: ["²", "(", ")", "/", "−"], surd: ["√", "(", ")", "/", "−"], frac: ["/", "−"], line: ["y =", "/", "(", ")", "−"], stdf: ["× 10", "pow", "−"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
+  const ALG = ["expr", "quad", "csq", "eqv", "afrac", "formula", "line"];
   function keysFor(f, i, k) {
     const ks = KEYS[f.kind];
     if (!ks) return "";
     const letter = f.kind === "expr" && /[a-wyz]/i.test(String(f.ans).replace(/x/g, "")) ? (String(f.ans).match(/[a-wyz]/i) || ["x"])[0] : "x";
-    return `<div class="igx-keys" aria-label="Symbols">${ks.map(t => { if (t === "pow") { const on = powerOn.has(i + ":" + k); return `<button type="button" class="igx-key igx-pow" data-s="${i}" data-k="${k}" aria-pressed="${on}" title="Type a power">${on ? "&darr; back down" : "&#9633;<sup>n</sup>"}</button>`; } const ins = t === "x²" ? letter + "²" : t === "or" || t === "and" ? ` ${t} ` : t === "= 0" ? " = 0" : t === "x =" ? "x = " : t === "× 10" ? " × 10" : t; return `<button type="button" class="igx-key" data-s="${i}" data-k="${k}" data-ins="${esc(ins)}">${t === "x²" ? letter + "²" : t === "²" || t === "³" ? "&#9633;" + t : t}</button>`; }).join("")}</div>`;
+    return `<div class="igx-keys" aria-label="Symbols">${ks.map(t => { if (t === "pow") { const on = powerOn.has(i + ":" + k); return `<button type="button" class="igx-key igx-pow" data-s="${i}" data-k="${k}" aria-pressed="${on}" title="Type a power">${on ? "&darr; back down" : "&#9633;<sup>n</sup>"}</button>`; } const ins = t === "x²" ? letter + "²" : t === "or" || t === "and" ? ` ${t} ` : t === "= 0" ? " = 0" : t === "x =" ? "x = " : t === "y =" ? "y = " : t === "× 10" ? " × 10" : t; return `<button type="button" class="igx-key" data-s="${i}" data-k="${k}" data-ins="${esc(ins)}">${t === "x²" ? letter + "²" : t === "²" || t === "³" ? "&#9633;" + t : t}</button>`; }).join("")}</div>`;
   }
   function field(f, k, i, x, done) {
     return `<div class="igx-field"><label class="prac-field"><span>${fmt(f.label || "Answer")}</span><span class="prac-box">${f.pre ? `<span class="pre">${fmt(f.pre)}</span>` : ""}<input class="prac-in igx-in${f.wide !== false && f.kind !== "num" ? " wide" : ""}" data-s="${i}" data-k="${k}" type="text" inputmode="${f.kind === "num" && !f.neg ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(x.typed[k] || "")}"${done ? " disabled" : ""}>${f.unit ? `<span class="unit">${fmt(f.unit)}</span>` : ""}</span></label>${done ? "" : keysFor(f, i, k)}</div>`;
@@ -295,12 +303,14 @@ window.IGX = (() => {
       <div id="igx-wrap">${card()}</div>
     </div>`;
   }
+  // Topics are grouped like the specification. A topic file sets cat to one of these.
+  const CATS = [["number", "Number"], ["algebra", "Algebra"], ["geometry", "Geometry"], ["stats", "Statistics and probability"]];
+  const inCat = c => Object.keys(IGPRAC).filter(id => (IGPRAC[id].cat || "number") === c);
   function listPage() {
-    const ids = Object.keys(IGPRAC);
     return `<a class="back" href="#igcse">&larr; IGCSE</a>
       <h1>Grade practice</h1>
       <p class="lede">Pick a topic, then the grade you are aiming for (5 to 9). Every question comes with its mark scheme.</p>
-      <div class="choices">${ids.map(id => choice("#igcse-practice-" + id, IGPRAC[id].name, IGPRAC[id].blurb)).join("")}</div>`;
+      ${CATS.map(([c, name]) => { const ids = inCat(c); return `<h2 class="igx-cat">${name}</h2>${ids.length ? `<div class="choices">${ids.map(id => choice("#igcse-practice-" + id, IGPRAC[id].name, IGPRAC[id].blurb)).join("")}</div>` : `<p class="igx-soon">Coming soon</p>`}`; }).join("")}`;
   }
   function page(h) {
     if (h === "igcse-practice") return listPage();
@@ -422,5 +432,5 @@ window.IGX = (() => {
   // Keep the cursor in the box when a symbol button is pressed.
   app.addEventListener("mousedown", e => { if (e.target.closest(".igx-key")) e.preventDefault(); });
 
-  return { page, mark, markStep, num, nums, eqn, propTo, poly, now: () => S };
+  return { CATS, inCat, page, mark, markStep, num, nums, eqn, propTo, poly, now: () => S };
 })();

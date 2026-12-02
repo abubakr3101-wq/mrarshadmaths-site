@@ -215,5 +215,5 @@
 
   // Grades from the Maths Genie Edexcel IGCSE list (direct and inverse proportion 6, proportion with powers
   // and roots 7, harder proportion 8-9) and where each type sits in the 4MA1 Higher papers.
-  window.IGPRAC.proportion = { name: "Direct and inverse proportion", blurb: "Proportion with squares, cubes and roots, and percentage changes", grades: G };
+  window.IGPRAC.proportion = { cat: "number", name: "Direct and inverse proportion", blurb: "Proportion with squares, cubes and roots, and percentage changes", grades: G };
 })();
