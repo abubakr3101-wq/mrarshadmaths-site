@@ -169,6 +169,26 @@ window.IGX = (() => {
       if (f.terms && t.replace(/^-/, "").split(/[+-]/).length > f.terms && !/\(/.test(t)) return { msg: "Nearly! Collect like terms." };
       return { ok: true };
     }
+    if (f.kind === "primes") {
+      // A product of prime factors, ans = the number: 2³ × 3 × 5 (or 2^3 × 3 × 5, 2*2*2*3*5). Index form if f.index.
+      const t = clean(s).replace(/\s/g, "").replace(/[x×.]/gi, "*");
+      if (/^\d+$/.test(t)) return +t === f.ans ? { msg: "Nearly! Write it as a product of its prime factors, like 2³ × 3 × 5" } : { ok: false };
+      const fs = t.split("*");
+      if (!fs.every(x => /^\d+(\^\d+)?$/.test(x))) return { msg: "Write it like 2³ × 3 × 5 (use × between the primes)." };
+      let prod = 1; const bases = [];
+      for (const x of fs) { const [b, e = 1] = x.split("^").map(Number); if (b < 2 || [...Array(Math.floor(Math.sqrt(b)) + 1).keys()].slice(2).some(d => b % d === 0)) return prod === f.ans ? { ok: false } : { ok: false }; prod *= b ** e; bases.push(b); }
+      if (prod !== f.ans) return { ok: false };
+      if (f.index && bases.length !== new Set(bases).size) return { msg: "Nearly! Write repeated primes as a power, like 2³" };
+      return { ok: true };
+    }
+    if (f.kind === "set") {
+      // A list of numbers in any order, ans = [numbers]. Braces are fine: {2, 4, 6}.
+      const t = clean(s).replace(/[{}\s]/g, "");
+      if (!/^-?[\d.]+(,-?[\d.]+)*$/.test(t)) return { msg: "List the numbers with commas, like 2, 4, 6" };
+      const got = t.split(",").map(Number), want = [...f.ans].sort((a, b) => a - b), g = [...got].sort((a, b) => a - b);
+      if (new Set(got).size !== got.length) return { msg: "Nearly! Write each number only once." };
+      return { ok: g.length === want.length && g.every((v, i) => near(v, want[i])) };
+    }
     return PRC.mark(f, s);
   }
   const fieldsOf = st => st.fields || [st];
@@ -217,7 +237,7 @@ window.IGX = (() => {
   }
   const chip = (code, on) => `<span class="mk${on === true ? " on" : on === false ? " off" : ""}">${code}${on === true ? " &#10003;" : on === false ? " &#10007;" : ""}</span>`;
   // Buttons under an answer box for symbols that are hard to find on a phone keyboard.
-  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], formula: ["²", "√", "(", ")", "/", "−"], afrac: ["²", "(", ")", "/", "−"], surd: ["√", "(", ")", "/", "−"], frac: ["/", "−"], pi: ["π", "/"], line: ["y =", "/", "(", ")", "−"], stdf: ["× 10", "pow", "−"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
+  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], formula: ["²", "√", "(", ")", "/", "−"], afrac: ["²", "(", ")", "/", "−"], surd: ["√", "(", ")", "/", "−"], frac: ["/", "−"], pi: ["π", "/"], line: ["y =", "/", "(", ")", "−"], stdf: ["× 10", "pow", "−"], primes: ["×", "pow"], set: [",", "{", "}"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
   const ALG = ["expr", "quad", "csq", "eqv", "afrac", "formula", "line"];
   function keysFor(f, i, k) {
     const ks = KEYS[f.kind];
