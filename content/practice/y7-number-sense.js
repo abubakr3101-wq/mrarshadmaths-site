@@ -24,7 +24,8 @@
         return {
           q: "What number goes in the box?", kind: "num", ans,
           svg: nl({ min: start, max: end, step, labels: [start, end], box: ans }, `Number line from ${show(start)} to ${show(end)} with ${n} equal gaps and a box on one of the marks.`),
-          w: [`From ${show(start)} to ${show(end)} is ${show(end - start)}`, `There are ${n} gaps, so each gap is ${show(end - start)} ÷ ${n} = ${show(step)}`, `Count ${k} gap${k > 1 ? "s" : ""} on from ${show(start)}`, `**${show(ans)}**`]
+          hint: `From ${show(start)} to ${show(end)} is ${show(end - start)}. Count the gaps, then share ${show(end - start)} between them.`,
+          w: [`From ${show(start)} to ${show(end)} is ${show(end - start)}`, `There are ${n} gaps, so each gap is ~${show(end - start)} ÷ ${n} = ${show(step)}~`, `Count ${k} gap${k > 1 ? "s" : ""} on from ${show(start)}`, `**${show(ans)}**`]
         };
       },
       // Identifying a missing decimal on a number line
@@ -56,6 +57,7 @@
         return {
           q: `The arrow is pointing to the number halfway between ${a} and ${b}. What number is the arrow pointing to?`, kind: "num", ans: mid,
           svg: nl({ min: a, max: b, step: (b - a) / 2, u: 150, arrow: mid, labels: [a, b] }, `Number line from ${a} to ${b} with an arrow halfway between them.`),
+          hint: tens ? `How far is it from ${a} to ${b}? Halve it.` : "Halfway between two whole numbers next to each other is a .5 number.",
           w: tens ? [`From ${a} to ${b} is 10`, `Half of 10 is 5, so halfway is ${a} + 5`, `**${mid}**`] : [`Halfway between two whole numbers next to each other is .5`, `**${show(mid)}**`]
         };
       }
@@ -76,6 +78,7 @@
         return {
           q: "Write down the number that should go in the box.", kind: "num", ans: parts[gap],
           line: `${n} = ${parts.map((p, i) => i === gap ? "□" : p).join(" + ")}`,
+          hint: "Split the number into hundreds, tens and ones.",
           w: [`${n} is ${h} hundreds, ${t} tens and ${o} ones`, `~${n} = ${parts.join(" + ")}~`, `**${parts[gap]}**`]
         };
       },
@@ -84,6 +87,7 @@
         const h = ri(1, 9), zeroTens = Math.random() < 0.6, t = zeroTens ? 0 : ri(1, 9), o = zeroTens ? ri(1, 9) : 0, n = 100 * h + 10 * t + o;
         return {
           q: `Write ${words(n)} in figures.`, kind: "num", ans: n,
+          hint: "Write the hundreds, tens and ones digits. If there are none of one of them, write a 0 in that column.",
           w: [`${h} hundreds, ${t} tens and ${o} ones`, zeroTens ? "There are no tens, so put a 0 in the tens column." : "There are no ones, so put a 0 in the ones column.", `**${n}**`]
         };
       },
@@ -93,6 +97,7 @@
         const n = m * 1e6 + th * 1000 + r, s = show(n);
         return {
           q: `Write down the number ${words(n)} in figures.`, kind: "num", ans: n,
+          hint: "After the millions, the thousands and the last part each need three digits. Fill any gaps with zeros.",
           w: [`Millions: ${m}`, `Thousands: ${th}, written as ${String(th).padStart(3, "0")}`, `Then: ${r}, written as ${String(r).padStart(3, "0")}`, "Every group after the millions needs three digits, so fill the gaps with zeros.", `**${s}**`]
         };
       }
@@ -105,6 +110,7 @@
         const o = ri(1, 9), t = ri(1, 9), ans = o + t / 10;
         const said = Math.random() < 0.7 ? `${ONES[o]} ones and ${ONES[t]} tenths` : `${ONES[t]} tenths and ${ONES[o]} ones`;
         return { q: `Write, in figures, the number that has only ${said}.`, kind: "num", ans,
+          hint: "The ones go before the decimal point. The tenths go straight after it.",
           w: [`${o} ones is ${o}`, `${t} tenths is 0.${t}`, `**${show(ans)}**`] };
       },
       // Ordering decimals with 1 d.p.
@@ -126,6 +132,7 @@
         const h = ri(1, 9), o = ri(1, 9), t = ri(1, 9), ans = 100 * h + o + t / 10;
         const bits = shuffle([`${t} tenths`, `${o} ones`, `${h} hundreds`]);
         return { q: `Write, in figures, the decimal which has ${bits[0]}, ${bits[1]} and ${bits[2]}.`, kind: "num", ans,
+          hint: "Put each digit in its column: hundreds, tens, ones, then tenths after the decimal point. An empty column needs a 0.",
           w: [`Hundreds: ${h}, tens: 0, ones: ${o}, tenths: ${t}`, "There are no tens, so put a 0 in the tens column.", `**${show(ans)}**`] };
       }
     ],
@@ -140,6 +147,7 @@
         const opts = shuffle([a, b]).map(v => show(v) + " °C"), lo = Math.min(a, b, 0) - 1, hi = Math.max(a, b, 0) + 1;
         return {
           q: `Which temperature is ${low ? "lower" : "higher"}?`, kind: "pick", opts, ans: [show(ansV) + " °C"],
+          hint: "Picture a thermometer. The further below 0, the colder (lower) the temperature.",
           w: [`On a thermometer, ${show(Math.min(a, b))} °C is further down than ${show(Math.max(a, b))} °C.`, `**${show(ansV)} °C** is ${low ? "lower" : "higher"}`],
           wsvg: nl({ min: lo, max: hi, step: 1, labels: [lo, 0, hi], marks: [[a, show(a)], [b, show(b)]], u: Math.min(40, 480 / (hi - lo)) }, `Number line with ${show(a)} and ${show(b)} marked.`)
         };
@@ -174,6 +182,7 @@
         return {
           q: "Write < or > in the box to make the statement correct.", kind: "pick", line: `${show(a)} □ ${show(b)}`,
           opts: ["<", ">"], ans: [sym], big: true,
+          hint: "< means \"is less than\". On a number line, the number further to the left is smaller.",
           w: [`${show(Math.min(a, b))} is further left on the number line, so it is smaller.`, `< means "is less than". > means "is greater than".`, `**${show(a)} ${sym} ${show(b)}**`]
         };
       },
@@ -266,6 +275,7 @@
         const r2 = roundInt(N, 3, 2), r1 = roundInt(N, 3, 1);
         return {
           q: `Round ${fromInt(N, 3)} to`, kind: "multi",
+          hint: "Round the original number each time. Don't round your answer to (a).",
           parts: [{ label: "(a) 2 decimal places", ans: r2 / 100, dp: 2 }, { label: "(b) 1 decimal place", ans: r1 / 10, dp: 1 }],
           w: [`(a) The third decimal place is ${N % 10}, so round up: **${fromInt(r2, 2)}**`, `(b) Go back to the original number ${fromInt(N, 3)}. Don't round your answer to (a).`, `The second decimal place is 4, so round down: **${fromInt(r1, 1)}**`]
         };

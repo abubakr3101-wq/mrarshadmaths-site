@@ -445,7 +445,7 @@ function pracNext() {
   p.last = p.queue.pop();
   const G = p.gens[p.last];
   p.Q = { ...G.g(), code: G.c };
-  Object.assign(p, { state: "ask", chosen: [], typed: [], msg: "", n: p.n + 1 });
+  Object.assign(p, { state: "ask", chosen: [], typed: [], msg: "", tries: 0, hint: false, n: p.n + 1 });
 }
 
 function readNum(s) {
@@ -481,9 +481,19 @@ function pracCheck() {
     if (p.chosen.length < Q.opts.length) { p.msg = "Tap every number to put them all in order."; return pracShow(); }
     ok = p.chosen.every((i, k) => Q.opts[i] === Q.ans[k]);
   }
-  p.state = ok ? "right" : "wrong";
+  p.tries++;
+  // Wrong: no answer yet. They try again; after a second miss they can reveal a hint, then the answer.
+  if (!ok) { p.streak = 0; return pracShow(); }
+  p.state = "right";
   p.done++;
-  if (ok) { p.right++; p.streak++; p.praise = PR.pick(["Well done.", "Nice work.", "Great.", "Spot on."]); } else p.streak = 0;
+  p.right++; p.streak++;
+  p.praise = p.tries > 1 ? "You got there." : PR.pick(["Well done.", "Nice work.", "Great.", "Spot on."]);
+  pracShow();
+}
+function pracReveal() {
+  const p = prac;
+  p.typed = [...app.querySelectorAll(".prac-in")].map(i => i.value);
+  p.state = "wrong"; p.done++; p.streak = 0;
   pracShow();
 }
 
@@ -505,18 +515,20 @@ function pracCard() {
   }
   let fb = "";
   if (p.state === "right") fb = `<div class="fb good"><b>Correct!</b> ${p.streak >= 3 ? `That's ${p.streak} in a row.` : p.praise}</div>`;
-  else if (p.state === "wrong") fb = `<div class="fb bad"><b>Not quite.</b> The answer is <b class="nw">${fmt(pracAnswer(Q))}</b></div>
+  else if (p.state === "wrong") fb = `<div class="fb bad">The answer is <b class="nw">${fmt(pracAnswer(Q))}</b></div>
       <div class="working"><span class="lbl">How to do it</span>${Q.wsvg || ""}${Q.w.map(fmt).join("<br>")}</div>`;
   else if (p.msg) fb = `<div class="fb note">${fmt(p.msg)}</div>`;
+  else if (p.tries) fb = `<div class="fb bad"><b>Not quite.</b> ${p.tries === 1 ? "Have another go." : p.hint ? "Try again, or reveal the answer." : "Try again, or reveal a hint."}</div>`;
+  if (p.state === "ask" && p.hint) fb += `<div class="fb hint"><b>Hint</b> ${fmt(Q.hint || Q.w[0])}</div>`;
   return `
-    <div class="card prac ${p.state}" id="prac">
+    <div class="card prac ${p.state}${p.state === "ask" && p.tries ? " tried" : ""}" id="prac">
       <div class="topic-meta">${p.codes.length > 1 ? sparx(Q.code) : ""}<span class="count">Question ${p.n}</span></div>
       <p class="qtext">${fmt(Q.q)}</p>
       ${Q.line ? `<p class="qline">${fmt(Q.line)}</p>` : ""}
       ${Q.svg ? `<figure>${Q.svg}</figure>` : ""}
       ${ans}
       <div class="prac-fb" aria-live="polite">${fb}</div>
-      <div>${done ? `<button class="btn main prac-next">Next question &rarr;</button>` : `<button class="btn main prac-check">Check</button>`}</div>
+      <div class="prac-btns">${done ? `<button class="btn main prac-next">Next question &rarr;</button>` : `<button class="btn main prac-check">Check</button>${p.tries >= 2 && !p.hint ? `<button class="btn prac-hint">Reveal a hint</button>` : ""}${p.hint ? `<button class="btn prac-reveal">Reveal answer</button>` : ""}`}</div>
     </div>
     <p class="prac-score">${p.done ? `${p.right} out of ${p.done} correct${p.streak >= 2 ? `, ${p.streak} in a row` : ""}` : "Answer as many as you like."}</p>`;
 }
@@ -558,6 +570,8 @@ function pracClick(e) {
   if (!el || el.disabled) return true;
   if (el.classList.contains("prac-check")) pracCheck();
   else if (el.classList.contains("prac-next")) { pracNext(); pracShow(); }
+  else if (el.classList.contains("prac-hint")) { p.hint = true; p.typed = [...app.querySelectorAll(".prac-in")].map(i => i.value); pracShow(); }
+  else if (el.classList.contains("prac-reveal")) pracReveal();
   else if (el.classList.contains("opt")) {
     const i = +el.dataset.i;
     if ((p.Q.pickN || 1) === 1) p.chosen = [i];

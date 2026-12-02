@@ -182,6 +182,10 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .fb.bad { background: var(--warn-soft); }
 .fb.bad > b:first-child { color: var(--warn); }
 .fb.note { background: var(--pen-soft); }
+.fb.hint { background: #fffbe0; border-left: 6px solid var(--hi); border-radius: 4px 10px 10px 4px; }
+.fb.hint b { display: block; font-size: 0.9rem; }
+.prac-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.prac.tried .prac-in { border-color: var(--warn); }
 .prac .working svg.dg { max-width: 520px; }
 .prac-score { margin-top: 12px; color: var(--ink-2); font-weight: 700; }
 .prac-topic { margin-top: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-weight: 700; }
@@ -339,7 +343,7 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 </style>
 
 <style>body { margin: 0; }</style>
-<link rel="stylesheet" href="layout.css?v=20261203">
+<link rel="stylesheet" href="layout.css?v=20261204">
 </head>
 <body>
 <header>
@@ -359,118 +363,118 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
   <div class="wrap">KS3 follows the Sparx Maths order. The notes and questions are our own. IGCSE and IAL past papers &copy; Pearson Education Ltd.</div>
 </footer>
 
-<script src="content/diagrams.js?v=20261203"></script>
-<script src="content/notes/y8/percentages-of-amounts.js?v=20261203"></script>
-<script src="content/notes/y8/percentage-change.js?v=20261203"></script>
-<script src="content/notes/y8/money.js?v=20261203"></script>
-<script src="content/notes/y8/index-laws.js?v=20261203"></script>
-<script src="content/notes/y8/equations.js?v=20261203"></script>
-<script src="content/notes/y8/sequences.js?v=20261203"></script>
-<script src="content/notes/y8/ratio.js?v=20261203"></script>
-<script src="content/notes/y8/scale-diagrams.js?v=20261203"></script>
-<script src="content/notes/y8/significant-figures.js?v=20261203"></script>
-<script src="content/notes/y8/midpoints.js?v=20261203"></script>
-<script src="content/notes/y8/area-units.js?v=20261203"></script>
-<script src="content/notes/y8/circles.js?v=20261203"></script>
-<script src="content/notes/y8/standard-form.js?v=20261203"></script>
-<script src="content/notes/y8/venn.js?v=20261203"></script>
-<script src="content/notes/y8/hcf-lcm.js?v=20261203"></script>
-<script src="content/notes/y8/nets.js?v=20261203"></script>
-<script src="content/notes/y8/surface-area.js?v=20261203"></script>
-<script src="content/notes/y8/volume.js?v=20261203"></script>
-<script src="content/notes/y8/linear-graphs.js?v=20261203"></script>
-<script src="content/notes/y8/transformations.js?v=20261203"></script>
-<script src="content/notes/y8/angles.js?v=20261203"></script>
-<script src="content/notes/y8/statistics.js?v=20261203"></script>
-<script src="content/notes/y8/inequalities.js?v=20261203"></script>
-<script src="content/notes/y8/double-brackets.js?v=20261203"></script>
-<script src="content/notes/y8/fractions-review.js?v=20261203"></script>
-<script src="content/notes/y8/algebraic-fractions.js?v=20261203"></script>
-<script src="content/notes/y8/recurring-decimals.js?v=20261203"></script>
-<script src="content/notes/y7/helpers.js?v=20261203"></script>
-<script src="content/notes/y7/number-sense.js?v=20261203"></script>
-<script src="content/notes/y7/adding-subtracting.js?v=20261203"></script>
-<script src="content/notes/y7/multiplying.js?v=20261203"></script>
-<script src="content/notes/y7/dividing.js?v=20261203"></script>
-<script src="content/notes/y7/negative-numbers.js?v=20261203"></script>
-<script src="content/notes/y7/order-of-operations.js?v=20261203"></script>
-<script src="content/notes/y7/expressions.js?v=20261203"></script>
-<script src="content/notes/y7/substitution.js?v=20261203"></script>
-<script src="content/notes/y7/equations.js?v=20261203"></script>
-<script src="content/notes/y7/time.js?v=20261203"></script>
-<script src="content/notes/y7/measures.js?v=20261203"></script>
-<script src="content/notes/y7/lines-shapes.js?v=20261203"></script>
-<script src="content/notes/y7/perimeter.js?v=20261203"></script>
-<script src="content/notes/y7/area.js?v=20261203"></script>
-<script src="content/notes/y7/coordinates.js?v=20261203"></script>
-<script src="content/notes/y7/factors.js?v=20261203"></script>
-<script src="content/notes/y7/fractions.js?v=20261203"></script>
-<script src="content/notes/y7/adding-fractions.js?v=20261203"></script>
-<script src="content/notes/y7/brackets.js?v=20261203"></script>
-<script src="content/notes/y7/angles.js?v=20261203"></script>
-<script src="content/notes/y7/unknown-angles.js?v=20261203"></script>
-<script src="content/notes/y7/averages.js?v=20261203"></script>
-<script src="content/notes/y7/tables-charts.js?v=20261203"></script>
-<script src="content/notes/y7/collecting-data.js?v=20261203"></script>
-<script src="content/notes/y7/proportion.js?v=20261203"></script>
-<script src="content/notes/y7/multiplying-fractions.js?v=20261203"></script>
-<script src="content/notes/y7/fractions-of-amounts.js?v=20261203"></script>
-<script src="content/notes/y7/fdp.js?v=20261203"></script>
-<script src="content/notes/y7/probability.js?v=20261203"></script>
-<script src="content/notes/y9/fdp-review.js?v=20261203"></script>
-<script src="content/notes/y9/percentage-change.js?v=20261203"></script>
-<script src="content/notes/y9/probability.js?v=20261203"></script>
-<script src="content/notes/y9/standard-form.js?v=20261203"></script>
-<script src="content/notes/y9/inequalities.js?v=20261203"></script>
-<script src="content/notes/y9/quadratic-equations.js?v=20261203"></script>
-<script src="content/notes/y9/rearranging-formulae.js?v=20261203"></script>
-<script src="content/notes/y9/constructions.js?v=20261203"></script>
-<script src="content/notes/y9/circles-cylinders.js?v=20261203"></script>
-<script src="content/notes/y9/error-intervals.js?v=20261203"></script>
-<script src="content/notes/y9/plans-elevations.js?v=20261203"></script>
-<script src="content/notes/y9/pythagoras.js?v=20261203"></script>
-<script src="content/notes/y9/ratio.js?v=20261203"></script>
-<script src="content/notes/y9/proportion.js?v=20261203"></script>
-<script src="content/notes/y9/linear-graphs.js?v=20261203"></script>
-<script src="content/notes/y9/speed-rates.js?v=20261203"></script>
-<script src="content/notes/y9/distance-time.js?v=20261203"></script>
-<script src="content/notes/y9/quadratic-graphs.js?v=20261203"></script>
-<script src="content/notes/y9/angles.js?v=20261203"></script>
-<script src="content/notes/y9/bearings.js?v=20261203"></script>
-<script src="content/notes/y9/transformations.js?v=20261203"></script>
-<script src="content/notes/y9/similarity-congruence.js?v=20261203"></script>
-<script src="content/notes/y9/scatter-graphs.js?v=20261203"></script>
-<script src="content/notes/y9/collecting-data.js?v=20261203"></script>
-<script src="content/notes/y9/grouped-data.js?v=20261203"></script>
-<script src="content/notes/y9/column-vectors.js?v=20261203"></script>
-<script src="content/practice/helpers.js?v=20261203"></script>
-<script src="content/practice/y7-number-sense.js?v=20261203"></script>
-<script src="content/tests/helpers.js?v=20261203"></script>
-<script src="content/tests/y7-number-sense.js?v=20261203"></script>
-<script src="content/tests/y7-autumn.js?v=20261203"></script>
-<script src="content/tests/y7-spring.js?v=20261203"></script>
-<script src="content/tests/y7-summer.js?v=20261203"></script>
-<script src="content/tests/y8-autumn.js?v=20261203"></script>
-<script src="content/tests/y8-spring.js?v=20261203"></script>
-<script src="content/tests/y8-summer.js?v=20261203"></script>
-<script src="content/tests/y9-autumn.js?v=20261203"></script>
-<script src="content/tests/y9-spring.js?v=20261203"></script>
-<script src="content/tests/y9-summer.js?v=20261203"></script>
-<script src="content/y7-autumn.js?v=20261203"></script>
-<script src="content/y7-spring.js?v=20261203"></script>
-<script src="content/y7-summer.js?v=20261203"></script>
-<script src="content/y8-autumn.js?v=20261203"></script>
-<script src="content/y8-spring.js?v=20261203"></script>
-<script src="content/y8-summer.js?v=20261203"></script>
-<script src="content/y9-autumn.js?v=20261203"></script>
-<script src="content/y9-spring.js?v=20261203"></script>
-<script src="content/y9-summer.js?v=20261203"></script>
-<script src="content/igcse-papers.js?v=20261203"></script>
-<script src="content/ial.js?v=20261203"></script>
-<script src="content/pdfs.js?v=20261203"></script>
-<script src="content/tidy-labels.js?v=20261203"></script>
-<script src="app.js?v=20261203"></script>
-<script src="sidemenu.js?v=20261203"></script>
+<script src="content/diagrams.js?v=20261204"></script>
+<script src="content/notes/y8/percentages-of-amounts.js?v=20261204"></script>
+<script src="content/notes/y8/percentage-change.js?v=20261204"></script>
+<script src="content/notes/y8/money.js?v=20261204"></script>
+<script src="content/notes/y8/index-laws.js?v=20261204"></script>
+<script src="content/notes/y8/equations.js?v=20261204"></script>
+<script src="content/notes/y8/sequences.js?v=20261204"></script>
+<script src="content/notes/y8/ratio.js?v=20261204"></script>
+<script src="content/notes/y8/scale-diagrams.js?v=20261204"></script>
+<script src="content/notes/y8/significant-figures.js?v=20261204"></script>
+<script src="content/notes/y8/midpoints.js?v=20261204"></script>
+<script src="content/notes/y8/area-units.js?v=20261204"></script>
+<script src="content/notes/y8/circles.js?v=20261204"></script>
+<script src="content/notes/y8/standard-form.js?v=20261204"></script>
+<script src="content/notes/y8/venn.js?v=20261204"></script>
+<script src="content/notes/y8/hcf-lcm.js?v=20261204"></script>
+<script src="content/notes/y8/nets.js?v=20261204"></script>
+<script src="content/notes/y8/surface-area.js?v=20261204"></script>
+<script src="content/notes/y8/volume.js?v=20261204"></script>
+<script src="content/notes/y8/linear-graphs.js?v=20261204"></script>
+<script src="content/notes/y8/transformations.js?v=20261204"></script>
+<script src="content/notes/y8/angles.js?v=20261204"></script>
+<script src="content/notes/y8/statistics.js?v=20261204"></script>
+<script src="content/notes/y8/inequalities.js?v=20261204"></script>
+<script src="content/notes/y8/double-brackets.js?v=20261204"></script>
+<script src="content/notes/y8/fractions-review.js?v=20261204"></script>
+<script src="content/notes/y8/algebraic-fractions.js?v=20261204"></script>
+<script src="content/notes/y8/recurring-decimals.js?v=20261204"></script>
+<script src="content/notes/y7/helpers.js?v=20261204"></script>
+<script src="content/notes/y7/number-sense.js?v=20261204"></script>
+<script src="content/notes/y7/adding-subtracting.js?v=20261204"></script>
+<script src="content/notes/y7/multiplying.js?v=20261204"></script>
+<script src="content/notes/y7/dividing.js?v=20261204"></script>
+<script src="content/notes/y7/negative-numbers.js?v=20261204"></script>
+<script src="content/notes/y7/order-of-operations.js?v=20261204"></script>
+<script src="content/notes/y7/expressions.js?v=20261204"></script>
+<script src="content/notes/y7/substitution.js?v=20261204"></script>
+<script src="content/notes/y7/equations.js?v=20261204"></script>
+<script src="content/notes/y7/time.js?v=20261204"></script>
+<script src="content/notes/y7/measures.js?v=20261204"></script>
+<script src="content/notes/y7/lines-shapes.js?v=20261204"></script>
+<script src="content/notes/y7/perimeter.js?v=20261204"></script>
+<script src="content/notes/y7/area.js?v=20261204"></script>
+<script src="content/notes/y7/coordinates.js?v=20261204"></script>
+<script src="content/notes/y7/factors.js?v=20261204"></script>
+<script src="content/notes/y7/fractions.js?v=20261204"></script>
+<script src="content/notes/y7/adding-fractions.js?v=20261204"></script>
+<script src="content/notes/y7/brackets.js?v=20261204"></script>
+<script src="content/notes/y7/angles.js?v=20261204"></script>
+<script src="content/notes/y7/unknown-angles.js?v=20261204"></script>
+<script src="content/notes/y7/averages.js?v=20261204"></script>
+<script src="content/notes/y7/tables-charts.js?v=20261204"></script>
+<script src="content/notes/y7/collecting-data.js?v=20261204"></script>
+<script src="content/notes/y7/proportion.js?v=20261204"></script>
+<script src="content/notes/y7/multiplying-fractions.js?v=20261204"></script>
+<script src="content/notes/y7/fractions-of-amounts.js?v=20261204"></script>
+<script src="content/notes/y7/fdp.js?v=20261204"></script>
+<script src="content/notes/y7/probability.js?v=20261204"></script>
+<script src="content/notes/y9/fdp-review.js?v=20261204"></script>
+<script src="content/notes/y9/percentage-change.js?v=20261204"></script>
+<script src="content/notes/y9/probability.js?v=20261204"></script>
+<script src="content/notes/y9/standard-form.js?v=20261204"></script>
+<script src="content/notes/y9/inequalities.js?v=20261204"></script>
+<script src="content/notes/y9/quadratic-equations.js?v=20261204"></script>
+<script src="content/notes/y9/rearranging-formulae.js?v=20261204"></script>
+<script src="content/notes/y9/constructions.js?v=20261204"></script>
+<script src="content/notes/y9/circles-cylinders.js?v=20261204"></script>
+<script src="content/notes/y9/error-intervals.js?v=20261204"></script>
+<script src="content/notes/y9/plans-elevations.js?v=20261204"></script>
+<script src="content/notes/y9/pythagoras.js?v=20261204"></script>
+<script src="content/notes/y9/ratio.js?v=20261204"></script>
+<script src="content/notes/y9/proportion.js?v=20261204"></script>
+<script src="content/notes/y9/linear-graphs.js?v=20261204"></script>
+<script src="content/notes/y9/speed-rates.js?v=20261204"></script>
+<script src="content/notes/y9/distance-time.js?v=20261204"></script>
+<script src="content/notes/y9/quadratic-graphs.js?v=20261204"></script>
+<script src="content/notes/y9/angles.js?v=20261204"></script>
+<script src="content/notes/y9/bearings.js?v=20261204"></script>
+<script src="content/notes/y9/transformations.js?v=20261204"></script>
+<script src="content/notes/y9/similarity-congruence.js?v=20261204"></script>
+<script src="content/notes/y9/scatter-graphs.js?v=20261204"></script>
+<script src="content/notes/y9/collecting-data.js?v=20261204"></script>
+<script src="content/notes/y9/grouped-data.js?v=20261204"></script>
+<script src="content/notes/y9/column-vectors.js?v=20261204"></script>
+<script src="content/practice/helpers.js?v=20261204"></script>
+<script src="content/practice/y7-number-sense.js?v=20261204"></script>
+<script src="content/tests/helpers.js?v=20261204"></script>
+<script src="content/tests/y7-number-sense.js?v=20261204"></script>
+<script src="content/tests/y7-autumn.js?v=20261204"></script>
+<script src="content/tests/y7-spring.js?v=20261204"></script>
+<script src="content/tests/y7-summer.js?v=20261204"></script>
+<script src="content/tests/y8-autumn.js?v=20261204"></script>
+<script src="content/tests/y8-spring.js?v=20261204"></script>
+<script src="content/tests/y8-summer.js?v=20261204"></script>
+<script src="content/tests/y9-autumn.js?v=20261204"></script>
+<script src="content/tests/y9-spring.js?v=20261204"></script>
+<script src="content/tests/y9-summer.js?v=20261204"></script>
+<script src="content/y7-autumn.js?v=20261204"></script>
+<script src="content/y7-spring.js?v=20261204"></script>
+<script src="content/y7-summer.js?v=20261204"></script>
+<script src="content/y8-autumn.js?v=20261204"></script>
+<script src="content/y8-spring.js?v=20261204"></script>
+<script src="content/y8-summer.js?v=20261204"></script>
+<script src="content/y9-autumn.js?v=20261204"></script>
+<script src="content/y9-spring.js?v=20261204"></script>
+<script src="content/y9-summer.js?v=20261204"></script>
+<script src="content/igcse-papers.js?v=20261204"></script>
+<script src="content/ial.js?v=20261204"></script>
+<script src="content/pdfs.js?v=20261204"></script>
+<script src="content/tidy-labels.js?v=20261204"></script>
+<script src="app.js?v=20261204"></script>
+<script src="sidemenu.js?v=20261204"></script>
 
 </body>
 </html>
