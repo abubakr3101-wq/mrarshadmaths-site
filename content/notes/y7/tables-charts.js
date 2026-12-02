@@ -367,4 +367,6 @@ NOTES.M738 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y7C = { tab, bars, backBars, picto };
 })();

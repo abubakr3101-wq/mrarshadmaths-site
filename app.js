@@ -264,7 +264,7 @@ function worksheet(t, S) {
   const secs = numbered(S).map(sec => {
     const head = `<h3>${fmt(sec.name)}${sec.note ? ` <span class="sec-note">${fmt(sec.note)}</span>` : ""}</h3>`;
     if (sec.table) return `<section class="sec">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}${sheetTable(sec.table, false)}</section>`;
-    const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? gaps(fmt(Q.q)) : ""}${Q.line ? `<div class="nums">${gaps(fmt(Q.line))}</div>` : ""}${Q.svg || ""}${parts(Q)}${studentWork(Q)}</div>${marks(Q)}</li>`).join("");
+    const items = sec.qs.map(Q => `<li><span class="no">${Q.no}.</span><div class="q">${Q.q ? gaps(fmt(Q.q)) : ""}${Q.line ? [].concat(Q.line).map(l => `<div class="nums">${gaps(fmt(l))}</div>`).join("") : ""}${Q.svg || ""}${parts(Q)}${studentWork(Q)}</div>${marks(Q)}</li>`).join("");
     return sec.ext ? `<section class="ext">${head}<ol>${items}</ol></section>` : `<section class="sec${sec.cols ? " cols" + (sec.cols === 2 ? " cols2" : "") : ""}">${head}${sec.svg ? `<div class="sec-fig">${sec.svg}</div>` : ""}<ol>${items}</ol></section>`;
   }).join("");
   return `
