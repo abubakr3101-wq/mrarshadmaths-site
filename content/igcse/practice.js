@@ -336,7 +336,7 @@ window.IGX = (() => {
   const ORDER = ["fractions", "hcf", "ratio", "percentages", "recurring", "bounds", "standardform", "indices", "surds", "proportion", "measures", "sets",
     "expand", "linear", "simultaneous", "inequalities", "rearrange", "algfrac", "proof", "algebra", "quadratics", "functions", "graphs", "transformgraphs", "kinematics", "sequences", "calculus",
     "angles", "bearings", "pythagoras", "trig", "sinecos", "triarea", "threed", "transformations", "coords", "sectors", "mensuration", "similarity", "congruence", "constructions", "circles", "vectors",
-    "averages", "grouped", "cumfreq", "boxplots", "statistics", "probability", "trees", "conditional"];
+    "averages", "grouped", "cumfreq", "boxplots", "histograms", "probability", "trees", "conditional"];
   const rank = id => { const i = ORDER.indexOf(id); return i < 0 ? 999 : i; };
   const inCat = c => Object.keys(IGPRAC).filter(id => (IGPRAC[id].cat || "number") === c).sort((a, b) => rank(a) - rank(b));
   function listPage() {
@@ -348,7 +348,7 @@ window.IGX = (() => {
   function page(h) {
     if (h === "igcse-practice") return listPage();
     const id = h.replace(/^igcse-practice-/, "");
-    const alias = { number: "percentages", algebra: "simultaneous" }[id];
+    const alias = { number: "percentages", algebra: "simultaneous", statistics: "averages" }[id];
     return IGPRAC[id] ? topicPage(id) : alias ? topicPage(alias) : listPage();
   }
 

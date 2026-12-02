@@ -79,7 +79,7 @@
     () => tryQ(() => {
       const [c1, c2] = pick(COL), r = ri(2, 9), b = ri(2, 9), n = r + b;
       return {
-        q: `There are ${r} ${c1} counters and ${b} ${c2} counters in a bag. Ali takes a counter at random from the bag and puts it back. He then takes another counter at random from the bag.`,
+        q: `There are ${r} ${c1} counters and ${b} ${c2} counters in a bag. Ali takes a counter at random from the bag and puts it back. Ali then takes another counter at random from the bag.`,
         parts: [{ label: "", q: "Work out the probability that both counters are the same colour.", steps: [{ ask: "", ...frac(r * r + b * b, n * n),
           marks: [["M1", `for ${F(r, n)} × ${F(r, n)} or ${F(b, n)} × ${F(b, n)}`], ["M1", `for ${F(r * r, n * n)} + ${F(b * b, n * n)}`], ["A1", `for ${F(r * r + b * b, n * n)} oe`]],
           hint: "Both " + c1 + " OR both " + c2 + ". Work out each, then add." }] }],
@@ -122,7 +122,7 @@
       const [c1, c2] = pick(COL), r = ri(3, 9), b = ri(3, 9), n = r + b, same = Math.random() < 0.5;
       const num = same ? r * (r - 1) + b * (b - 1) : 2 * r * b, den = n * (n - 1);
       return {
-        q: `There are ${r} ${c1} sweets and ${b} ${c2} sweets in a bag. Priya takes a sweet at random from the bag and eats it. She then takes another sweet at random from the bag.`,
+        q: `There are ${r} ${c1} sweets and ${b} ${c2} sweets in a bag. Priya takes a sweet at random from the bag and eats it. Priya then takes another sweet at random from the bag.`,
         parts: [{ label: "", q: `Work out the probability that the two sweets are ${same ? "the same colour" : "different colours"}.`, steps: [{ ask: "", ...frac(num, den),
           marks: same ? [["M1", `for ${F(r, n)} × {${r - 1}/${n - 1}} or ${F(b, n)} × {${b - 1}/${n - 1}}`], ["M1", `for {${r * (r - 1)}/${den}} + {${b * (b - 1)}/${den}}`], ["A1", `for ${F(num, den)} oe`]]
             : [["M1", `for {${r}/${n}} × {${b}/${n - 1}} or {${b}/${n}} × {${r}/${n - 1}}`], ["M1", `for {${r * b}/${den}} + {${r * b}/${den}}`], ["A1", `for ${F(num, den)} oe`]],
@@ -209,7 +209,7 @@
       for (let m = k + 1; m < 60; m++) if (m !== n && pn * m * (m - 1) === pd * k * (k - 1)) return null;
       const col = pick(["orange", "lemon", "strawberry"]);
       return {
-        q: `There are n sweets in a bag. ${k} of the sweets are ${col}. Sam takes a sweet at random and eats it. He then takes another sweet at random and eats it. The probability that Sam eats two ${col} sweets is ${F(pn, pd)}.`,
+        q: `There are n sweets in a bag. ${k} of the sweets are ${col}. Sam takes a sweet at random and eats it. Sam then takes another sweet at random and eats it. The probability that Sam eats two ${col} sweets is ${F(pn, pd)}.`,
         parts: [{ label: "", q: "Work out the value of n.", steps: [{ ask: "", kind: "num", ans: n, t: String(n), show: `n = ${n}`,
           marks: [["M1", `for {${k}/n} × {${k - 1}/(n − 1)}`], ["M1", `for ${k * (k - 1)}/(n(n − 1)) = ${F(pn, pd)}`], ["M1", `for n² − n − ${n * (n - 1)} = 0`], ["A1", `for n = ${n}`]] }] }],
         w: [`~{${k}/n} × {${k - 1}/(n − 1)} = ${F(pn, pd)}~`, `~${pn}n(n − 1) = ${pd * k * (k - 1)}~, so ~n² − n − ${n * (n - 1)} = 0~`, `~(n − ${n})(n + ${n - 1}) = 0~, and n > 0`, `**n = ${n}**`]
