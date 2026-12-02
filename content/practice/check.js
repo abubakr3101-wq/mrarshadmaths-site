@@ -10,7 +10,8 @@
 //   word  ans = "Tuesday" or ["metres", "m"]. Not case sensitive.
 // mark(part, text) returns { ok: true/false } or { msg } when the answer can't be marked yet (a format nudge).
 window.PRC = (() => {
-  const clean = s => String(s).replace(/[−–—]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/³/g, "^3").trim();
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const clean = s => String(s).replace(/([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, m => "^" + [...m].map(c => c === "⁻" ? "-" : SUP.indexOf(c)).join("")).replace(/[−–—]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/³/g, "^3").trim();
   const near = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
   const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 
@@ -204,6 +205,14 @@ window.PRC = (() => {
       if (p.index && /(^|\*)(\d+)\*\2(\*|$)/.test(t.split("*").sort().join("*")) ) return { msg: "Nearly! Write repeated factors in index form, like 2³" };
       return { ok: true };
     }
+    if (k === "pow") {
+      // A power in index form, e.g. 5^7, 5⁷, 3^-2. ans = [base, exponent].
+      const [b, e] = p.ans, t = clean(s).replace(/\s/g, "").toLowerCase();
+      let m = t.match(/^\(?(-?[\d.]+|[a-z])\)?\^\(?(-?\d+)\)?$/);
+      if (!m && e === 1 && t === String(b).toLowerCase()) return { ok: true };
+      if (!m) { const v = readNum(s); if (v && typeof b === "number" && near(v.v, Math.pow(b, e))) return { msg: `Nearly! That's the value. Leave your answer in index form, like ${b}${[...String(e)].map(c => c === "-" ? "⁻" : SUP[c]).join("")}` }; return { msg: "Write your answer as a power, like 5^7" }; }
+      return { ok: String(b).toLowerCase() === m[1] && +m[2] === e };
+    }
     if (k === "word") {
       const ok = [].concat(p.ans).some(a => a.toLowerCase().replace(/\s+/g, " ") === s.toLowerCase().replace(/\s+/g, " "));
       return { ok };
@@ -219,6 +228,7 @@ window.PRC = (() => {
     if (k === "frac") { const [n, d] = p.ans; return d === 1 ? String(n) : p.mixed && Math.abs(n) > d ? window.PR.fr(n, d, true) : `{${n}/${d}}`; }
     if (k === "pair") return `(${p.ans.map(v => window.PR.show(v)).join(", ")})`;
     if (k === "ratio") return p.ans.join(" : ");
+    if (k === "pow") return p.ans[1] === 1 ? String(p.ans[0]) : `${p.ans[0]}${[...String(p.ans[1])].map(c => c === "-" ? "⁻" : SUP[c]).join("")}`;
     if (k === "primes") { const c = {}; p.ans.forEach(v => c[v] = (c[v] || 0) + 1); return Object.keys(c).sort((a, b) => a - b).map(b => p.index && c[b] > 1 ? b + [...String(c[b])].map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("") : Array(c[b]).fill(b).join(" × ")).join(" × "); }
     if (k === "date") return `${p.ans[0]} ${MONTHS[p.ans[1] - 1][0].toUpperCase() + MONTHS[p.ans[1] - 1].slice(1)}`;
     return String([].concat(p.ans)[0]);
