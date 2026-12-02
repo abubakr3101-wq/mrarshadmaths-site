@@ -264,7 +264,116 @@
     })
   ];
 
-  // Grades from the Maths Genie Edexcel IGCSE list (reverse percentages 5, recurring decimals 6, bounds 7,
-  // harder bounds 8-9) and where each type sits in the 4MA1 Higher papers.
-  window.IGPRAC.number = { cat: "number", name: "Percentages, recurring decimals and bounds", blurb: "Reverse and compound percentages, recurring decimals, upper and lower bounds", grades: G };
+  /* ---------- Extra question styles (split topics) ---------- */
+  const K = window.IGK;
+  const NEW = {};
+  // Percentage change: profit, loss, rise or fall, in different settings.
+  NEW.pchange = () => tryQ(() => {
+    const c = pick([
+      ["A house was bought for", "and sold for", "Work out the percentage profit.", "profit", 120000, 400000, 1000],
+      ["A car was bought for", "and sold two years later for", "Work out the percentage loss.", "loss", 6000, 30000, 100],
+      ["The population of a town was", "ten years ago. It is now", "Work out the percentage change in the population.", "change", 8000, 90000, 10],
+      ["A phone cost", "last year. It now costs", "Work out the percentage change in the price.", "change", 150, 900, 1]]);
+    const a = ri(c[4] / c[6], c[5] / c[6]) * c[6], up = c[3] === "profit" || (c[3] === "change" && Math.random() < 0.5), r = up ? ri(3, 40) : ri(3, 35), b = Math.round(a * (1 + (up ? r : -r) / 100) / c[6]) * c[6];
+    const pc = (b - a) / a * 100; if (!safe(pc, 1) || b === a) return null;
+    const A = Math.round(Math.abs(pc) * 10) / 10, money = c[0].includes("bought") || c[0].includes("cost");
+    const fmt = v => money ? m2(v) : v.toLocaleString("en-GB");
+    return { q: `${c[0]} ${fmt(a)} ${c[1]} ${fmt(b)}.`, parts: [K.part("", `${c[2]} Give your answer correct to 1 decimal place.`, K.dp(Math.abs(pc), 1, { unit: "%" }),
+      [["M1", `for ${fmt(Math.abs(b - a))} ÷ ${fmt(a)}`], ["A1", `for ${A.toFixed(1)}`]], "Percentage change = change ÷ original × 100.")],
+      w: [`Change = ${fmt(Math.abs(b - a))}`, `~${Math.abs(b - a)} ÷ ${a} × 100 = ${show(Math.abs(pc), 4)}…~`, `**${A.toFixed(1)}% ${b > a ? "increase" : "decrease"}**`] };
+  });
+  // Simple interest against compound interest.
+  NEW.simpcomp = () => tryQ(() => {
+    const [a, b] = K.names(2), P = ri(20, 150) * 100, r1 = pick([2, 2.5, 3, 3.5, 4]), r2c = pick([1.5, 2, 2.5, 3, 3.5]), n = ri(3, 6);
+    const S = P * (1 + r1 * n / 100), C = P * (1 + r2c / 100) ** n, d = Math.abs(S - C); if (!safe(d, 2) || d < 1) return null;
+    const who = S > C ? a : b;
+    return { q: `${a} invests ${m2(P)} for ${n} years at ${r1}% per year simple interest. ${b} invests ${m2(P)} for ${n} years at ${r2c}% per year compound interest.`,
+      parts: [K.part("", `Who has more money at the end of ${n} years, and how much more? Give the amount correct to the nearest penny.`, { kind: "num", pre: "£", dp: 2, ans: r2(d), t: r2(d).toFixed(2), show: `${who}, ${pence(r2(d))}` },
+        [["M1", `for ${P} × ${r1 * n / 100} or ${pence(r2(S))}`], ["M1", `for ${P} × ${show(1 + r2c / 100)}^${n}`], ["A1", `for ${who} and ${pence(r2(d))}`]], "Simple interest is the same every year. Compound interest is added on to the total each year.", { autoTick: 2, note: `Then write down who has more money.` })],
+      w: [`${a}: ~${P} + ${P} × ${show(r1 / 100)} × ${n} = ${S.toFixed(2)}~`, `${b}: ~${P} × ${show(1 + r2c / 100)}^{${n}} = ${C.toFixed(2)}~`, `**${who}, by ${pence(r2(d))}**`] };
+  });
+  // Percentage change in area or volume.
+  NEW.areachange = () => tryQ(() => {
+    const cube = Math.random() < 0.35;
+    if (cube) { const p = pick([10, 20, 30]), f = (1 + p / 100) ** 3, pc = (f - 1) * 100; if (!Number.isInteger(Math.round(pc * 1000))) return null;
+      return { q: `The length of each edge of a cube is increased by ${p}%.`, parts: [K.part("", "Work out the percentage increase in the volume of the cube.", K.num(pc, { unit: "%" }), [["M1", `for ${show(1 + p / 100)}³`], ["A1", `for ${show(pc)}`]], "Use a multiplier for each edge.")],
+        w: [`~${show(1 + p / 100)}³ = ${show(f)}~`, `**${show(pc)}%**`] }; }
+    const p = pick([10, 20, 25, 30, 40, 50]), q = pick([10, 20, 25, 30, 40]), f = (1 + p / 100) * (1 - q / 100), pc = (f - 1) * 100; if (Math.abs(pc) < 0.5) return null;
+    const shape = pick(["rectangle", "rectangular garden", "photo"]);
+    return { q: `The length of a ${shape} is increased by ${p}%. The width of the ${shape} is decreased by ${q}%.`,
+      parts: [K.part("", `Work out the percentage ${pc > 0 ? "increase" : "decrease"} in the area of the ${shape}.`, K.num(Math.abs(pc), { unit: "%" }), [["M1", `for ${show(1 + p / 100)} × ${show(1 - q / 100)}`], ["A1", `for ${show(Math.abs(pc))}`]], "Multiply the two multipliers.")],
+      w: [`~${show(1 + p / 100)} × ${show(1 - q / 100)} = ${show(f)}~`, `**${show(Math.abs(pc))}% ${pc > 0 ? "increase" : "decrease"}**`] };
+  });
+  // Overall percentage increase after several years.
+  NEW.overall = () => tryQ(() => {
+    const r = pick([2, 3, 4, 5, 6, 8]), n = ri(3, 8), pc = ((1 + r / 100) ** n - 1) * 100; if (!safe(pc, 1)) return null;
+    const ctx = pick([`The value of a house increases by ${r}% each year`, `The number of members of a gym increases by ${r}% each year`, `The number of bees in a hive increases by ${r}% each week`]);
+    const unit = ctx.includes("week") ? "weeks" : "years";
+    return { q: `${ctx}.`, parts: [K.part("", `Work out the total percentage increase after ${n} ${unit}. Give your answer correct to 1 decimal place.`, K.dp(pc, 1, { unit: "%" }), [["M1", `for ${show(1 + r / 100)}^${n}`], ["A1", `for ${(Math.round(pc * 10) / 10).toFixed(1)}`]], "You do not need the starting amount. Use the multiplier.")],
+      w: [`~${show(1 + r / 100)}^{${n}} = ${((1 + r / 100) ** n).toFixed(5)}…~`, `**${(Math.round(pc * 10) / 10).toFixed(1)}%**`] };
+  });
+  // Recurring decimal greater than 1, written as a mixed number.
+  NEW.recurBig = () => tryQ(() => {
+    const W = ri(1, 9), N = ri(10, 98), block = String(N); if (block[0] === block[1]) return null;
+    const [n, d] = frac(W * 99 + N, 99); if (d === 99 && Math.random() < 0.5) return null;
+    const dec = `${W}.${dot(block[0])}${dot(block[1])}`;
+    return { parts: [K.part("", `Write ~${dec}~ as a mixed number in its simplest form.`, K.frac(n, d, { mixed: true }), [["M1", `for 100x − x = ${W * 100 + N - W}`], ["A1", `for ${fr(n, d, true)}`]], "Let x be the number and multiply by 100.")],
+      w: [`~x = ${W}.${block}${block}…~, ~100x = ${W}${block}.${block}…~`, `~99x = ${W * 100 + N - W}~`, `~x = ${fr(n, d, true)}~`, `**${fr(n, d, true)}**`] };
+  });
+  // Prove a recurring decimal is a given fraction.
+  NEW.recurProve = () => tryQ(() => {
+    const two = Math.random() < 0.5, pre = String(ri(1, 9)), N = ri(1, 9), block = String(N);
+    let dec, n, d, wk;
+    if (two) { const B = ri(10, 98); if (String(B)[0] === String(B)[1]) return null; [n, d] = frac(B, 99); if (d === 99) return null; dec = recur("", String(B)); wk = `100x − x = ${B}`; }
+    else { if (block === pre) return null; const top = +(pre + block) - +pre; [n, d] = frac(top, 90); dec = recur(pre, block); wk = `100x − 10x = ${top}`; }
+    return { parts: [K.showPart("", `Prove algebraically that the recurring decimal ~${dec}~ can be written as ~${fr(n, d)}~`, [["M1", `for two recurring decimals that subtract to give a whole number, e.g. ${wk}`], ["A1", `for completing to ${fr(n, d)}`]])],
+      w: [`Let ~x = ${dec}~`, wk, `So ~x = ${fr(n, d)}~`] };
+  });
+  // Sum of two recurring decimals.
+  NEW.recurSum = () => tryQ(() => {
+    const a = ri(1, 9), B = ri(10, 98); if (String(B)[0] === String(B)[1]) return null;
+    const [n, d] = frac(a * 11 + B, 99);
+    return { parts: [K.part("", `Work out ~0.${dot(String(a))} + ${recur("", String(B))}~. Give your answer as a fraction in its simplest form.`, K.frac(n, d), [["M1", `for ${fr(a, 9)} or ${fr(B, 99)}`], ["M1", `for ${fr(a * 11, 99)} + ${fr(B, 99)}`], ["A1", `for ${fr(n, d)}`]], "Write each recurring decimal as a fraction first.")],
+      w: [`~0.${dot(String(a))} = {${a}/9} = {${a * 11}/99}~`, `~${recur("", String(B))} = {${B}/99}~`, `~{${a * 11 + B}/99} = ${fr(n, d)}~`, `**${fr(n, d)}**`] };
+  });
+  // Error interval.
+  NEW.errInt = () => tryQ(() => {
+    const t = pick(["1dp", "10", "2sf", "trunc"]);
+    let x, lo, hi, desc, ctx;
+    if (t === "1dp") { x = ri(11, 199) / 10; lo = x - 0.05; hi = x + 0.05; desc = "correct to 1 decimal place"; ctx = pick(["the length of a pencil, l cm", "the mass of a bag of flour, m kg"]); }
+    else if (t === "10") { x = ri(3, 99) * 10; lo = x - 5; hi = x + 5; desc = "correct to the nearest 10"; ctx = pick(["the height of a building, h metres", "the distance of a race, d metres"]); }
+    else if (t === "2sf") { x = ri(10, 99) * 100; lo = x - 50; hi = x + 50; desc = "correct to 2 significant figures"; ctx = pick(["the mass of a lorry, m kg", "the length of a bridge, l metres"]); }
+    else { x = ri(111, 999) / 10; lo = x; hi = x + 0.1; desc = "truncated to 1 decimal place"; ctx = pick(["the time a runner takes, t seconds", "the volume of a bottle, v ml"]); }
+    const L = ctx.match(/, (\w) /)[1];
+    const L1 = show(r2(lo + 0)), H1 = show(r2(hi));
+    return { q: `${ctx[0].toUpperCase() + ctx.slice(1)}, is ${show(x)} ${desc}.`,
+      parts: [K.part("", `Write down the error interval for ${L}.`, { kind: "ineq", ans: `${L1} <= ${L} < ${H1}`, t: `${L1} <= ${L} < ${H1}`, show: `${L1} ≤ ${L} < ${H1}` }, [["B1", `for ${L1} or ${H1} in the right place`], ["B1", `for ${L1} ≤ ${L} < ${H1}`]], t === "trunc" ? "Truncating chops off the digits, so the value can be up to 0.1 more." : "Halve the unit of rounding, then go that far either side.")],
+      w: [`Lower bound ${L1}, upper bound ${H1}`, `**${L1} ≤ ${L} < ${H1}**`] };
+  });
+  // Upper bound of a total: a lift or a van.
+  NEW.liftLoad = () => tryQ(() => {
+    const n = ri(4, 12), m = ri(55, 95), cap = n * (m + 0.5) + ri(-20, 20), maxT = n * (m + 0.5), cont = pick([["people", "A lift has a safe load of", "kg. Each of", "people has a mass of", "kg, correct to the nearest kg."], ["boxes", "A van can safely carry", "kg. Each of", "boxes has a mass of", "kg, correct to the nearest kg."]]);
+    if (Math.abs(cap - maxT) < 1) return null;
+    const C = Math.round(cap);
+    return { q: `${cont[1]} ${C} ${cont[2]} ${n} ${cont[3]} ${m} ${cont[4]}`,
+      parts: [K.part("(a)", `Work out the upper bound of the total mass of the ${n} ${cont[0]}.`, K.num(maxT, { unit: "kg" }), [["M1", `for ${m + 0.5}`], ["A1", `for ${show(maxT)}`]], "Use the upper bound of each mass."),
+        K.part("(b)", `Can the ${cont[0]} always be carried safely? Write yes or no.`, { kind: "word", ans: maxT <= C ? ["yes"] : ["no"], t: maxT <= C ? "yes" : "no", show: maxT <= C ? "Yes" : "No" }, [["B1", `for ${maxT <= C ? "yes" : "no"}, comparing ${show(maxT)} with ${C}`]], "Compare the greatest possible total with the safe load.")],
+      w: [`(a) ~${n} × ${m + 0.5} = ${show(maxT)}~`, `**${show(maxT)} kg**`, `(b) ${show(maxT)} ${maxT <= C ? "≤" : ">"} ${C}, so **${maxT <= C ? "yes" : "no"}**`] };
+  });
+  // Least number of whole pieces.
+  NEW.pieces = () => tryQ(() => {
+    const L = ri(20, 60) * 10, p = ri(12, 45), lbL = L - 5, ubP = p + 0.5, k = Math.floor(lbL / ubP); if (Math.floor((L + 5) / (p - 0.5)) === k) return null;
+    const ctx = pick([["A plank of wood is", "cm long, correct to the nearest 10 cm. Shelves of length", "cm, correct to the nearest cm, are cut from the plank."], ["A roll of fabric is", "cm long, correct to the nearest 10 cm. Strips of length", "cm, correct to the nearest cm, are cut from the roll."]]);
+    return { q: `${ctx[0]} ${L} ${ctx[1]} ${p} ${ctx[2]}`,
+      parts: [K.part("", "Work out the greatest number of pieces that can definitely be cut.", K.num(k), [["B1", `for ${lbL} or ${ubP}`], ["M1", `for ${lbL} ÷ ${ubP}`], ["A1", `for ${k}`]], "Use the shortest possible length and the longest possible piece.")],
+      w: [`Shortest length ${lbL} cm, longest piece ${ubP} cm`, `~${lbL} ÷ ${ubP} = ${show(lbL / ubP, 3)}…~`, `**${k}**`] };
+  });
+
+  const pick2 = (g, i) => G[g][i];
+  window.IGPRAC.percentages = { cat: "number", name: "Percentages", blurb: "Percentage change, reverse percentages, compound interest and depreciation", grades: {
+    5: [pick2(5, 0), pick2(5, 1), pick2(5, 2), NEW.pchange], 6: [pick2(6, 1), NEW.simpcomp, NEW.pchange], 7: [pick2(6, 2), NEW.areachange, NEW.overall], 8: [pick2(8, 1), pick2(8, 2), NEW.overall], 9: [pick2(9, 2), NEW.areachange, pick2(8, 1)] } };
+  window.IGPRAC.recurring = { cat: "number", name: "Recurring decimals", blurb: "Changing recurring decimals to fractions, with algebraic proof", grades: {
+    6: [pick2(6, 0), NEW.recurBig, NEW.recurProve], 7: [pick2(7, 0), NEW.recurProve, NEW.recurBig], 8: [NEW.recurSum, pick2(7, 0), NEW.recurProve] } };
+  window.IGPRAC.bounds = { cat: "number", name: "Rounding and bounds", blurb: "Error intervals, upper and lower bounds in calculations", grades: {
+    6: [NEW.errInt, NEW.liftLoad], 7: [pick2(7, 1), pick2(7, 2), NEW.liftLoad], 8: [pick2(8, 0), NEW.pieces, pick2(7, 2)], 9: [pick2(9, 0), pick2(9, 1), NEW.pieces] } };
 })();
