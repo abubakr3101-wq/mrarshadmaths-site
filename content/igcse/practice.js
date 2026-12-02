@@ -133,7 +133,7 @@ window.IGX = (() => {
   const fieldsOf = st => st.fields || [st];
   // Mark one step: { ok, got (marks earned), msg }.
   function markStep(st, typed) {
-    const res = fieldsOf(st).map((f, k) => mark(f, typed[k]));
+    const res = fieldsOf(st).map((f, k) => mark(f, ALG.includes(f.kind) ? String(typed[k] || "").replace(/([a-z])([23])(?![\d.])/gi, "$1^$2") : typed[k]));
     const hold = res.findIndex(r => r.msg);
     if (hold > -1) return { msg: res[hold].msg, at: hold };
     if (res.every(r => r.ok)) return { ok: true, got: st.marks.length };
@@ -182,8 +182,17 @@ window.IGX = (() => {
     </div>`;
   }
   const chip = (code, on) => `<span class="mk${on === true ? " on" : on === false ? " off" : ""}">${code}${on === true ? " &#10003;" : on === false ? " &#10007;" : ""}</span>`;
+  // Buttons under an answer box for symbols that are hard to find on a phone keyboard.
+  const KEYS = { expr: ["x²", "²", "(", ")", "−"], quad: ["x²", "²", "(", ")", "−", "= 0"], csq: ["x²", "²", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
+  const ALG = ["expr", "quad", "csq"];
+  function keysFor(f, i, k) {
+    const ks = KEYS[f.kind];
+    if (!ks) return "";
+    const letter = f.kind === "expr" && /[a-wyz]/i.test(String(f.ans).replace(/x/g, "")) ? (String(f.ans).match(/[a-wyz]/i) || ["x"])[0] : "x";
+    return `<div class="igx-keys" aria-label="Symbols">${ks.map(t => { const ins = t === "x²" ? letter + "²" : t === "or" || t === "and" ? ` ${t} ` : t === "= 0" ? " = 0" : t === "x =" ? "x = " : t; return `<button type="button" class="igx-key" data-s="${i}" data-k="${k}" data-ins="${esc(ins)}">${t === "x²" ? letter + "²" : t}</button>`; }).join("")}</div>`;
+  }
   function field(f, k, i, x, done) {
-    return `<label class="prac-field"><span>${fmt(f.label || "Answer")}</span><span class="prac-box">${f.pre ? `<span class="pre">${fmt(f.pre)}</span>` : ""}<input class="prac-in igx-in${f.wide !== false && f.kind !== "num" ? " wide" : ""}" data-s="${i}" data-k="${k}" type="text" inputmode="${f.kind === "num" && !f.neg ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(x.typed[k] || "")}"${done ? " disabled" : ""}>${f.unit ? `<span class="unit">${fmt(f.unit)}</span>` : ""}</span></label>`;
+    return `<div class="igx-field"><label class="prac-field"><span>${fmt(f.label || "Answer")}</span><span class="prac-box">${f.pre ? `<span class="pre">${fmt(f.pre)}</span>` : ""}<input class="prac-in igx-in${f.wide !== false && f.kind !== "num" ? " wide" : ""}" data-s="${i}" data-k="${k}" type="text" inputmode="${f.kind === "num" && !f.neg ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(x.typed[k] || "")}"${done ? " disabled" : ""}>${f.unit ? `<span class="unit">${fmt(f.unit)}</span>` : ""}</span></label>${done ? "" : keysFor(f, i, k)}</div>`;
   }
   function stepHtml(st, i) {
     const x = S.st[i], done = x.state !== "ask", n = st.marks.length;
@@ -326,6 +335,15 @@ window.IGX = (() => {
     if (!pg || !S) return;
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
+    if (b.classList.contains("igx-key")) {
+      const inp = document.querySelector(`.igx-in[data-s="${b.dataset.s}"][data-k="${b.dataset.k}"]`);
+      if (!inp || inp.disabled) return;
+      const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? a, ins = b.dataset.ins;
+      inp.value = inp.value.slice(0, a) + ins + inp.value.slice(z);
+      const at = a + ins.length;
+      inp.focus({ preventScroll: true }); inp.setSelectionRange(at, at);
+      return;
+    }
     if (b.classList.contains("igx-grade")) { pref.grade = +b.dataset.g; ls.set(pref); newQuestion(S.topic, pref.grade); return render(true); }
     if (b.classList.contains("igx-mode")) { if (S.mode === b.dataset.m) return; pref.mode = b.dataset.m; ls.set(pref); if (S.counted || S.st.some(x => x.tries) || S.marking) newQuestion(S.topic, S.grade); restart(pref.mode); return render(true); }
     if (b.classList.contains("igx-check")) return check();
@@ -355,6 +373,17 @@ window.IGX = (() => {
   app.addEventListener("click", onClick);
   app.addEventListener("change", onChange);
   app.addEventListener("keydown", onKey);
+  // Typing x^2 turns into x² straight away, so the answer box shows the maths as it will be marked.
+  app.addEventListener("input", e => {
+    const el = e.target;
+    if (!el.classList || !el.classList.contains("igx-in")) return;
+    const v = el.value, nv = v.replace(/\^2/g, "²").replace(/\^3/g, "³");
+    if (nv === v) return;
+    const pos = (el.selectionStart || v.length) - (v.length - nv.length);
+    el.value = nv; el.setSelectionRange(pos, pos);
+  });
+  // Keep the cursor in the box when a symbol button is pressed.
+  app.addEventListener("mousedown", e => { if (e.target.closest(".igx-key")) e.preventDefault(); });
 
   return { page, mark, markStep, num, nums, eqn, propTo, poly, now: () => S };
 })();
