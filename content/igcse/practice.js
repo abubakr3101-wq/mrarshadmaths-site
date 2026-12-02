@@ -225,6 +225,11 @@ window.IGX = (() => {
     const letter = f.kind === "expr" && /[a-wyz]/i.test(String(f.ans).replace(/x/g, "")) ? (String(f.ans).match(/[a-wyz]/i) || ["x"])[0] : "x";
     return `<div class="igx-keys" aria-label="Symbols">${ks.map(t => { if (t === "pow") { const on = powerOn.has(i + ":" + k); return `<button type="button" class="igx-key igx-pow" data-s="${i}" data-k="${k}" aria-pressed="${on}" title="Type a power">${on ? "&darr; back down" : "&#9633;<sup>n</sup>"}</button>`; } const ins = t === "x²" ? letter + "²" : t === "or" || t === "and" ? ` ${t} ` : t === "= 0" ? " = 0" : t === "x =" ? "x = " : t === "y =" ? "y = " : t === "× 10" ? " × 10" : t; return `<button type="button" class="igx-key" data-s="${i}" data-k="${k}" data-ins="${esc(ins)}">${t === "x²" ? letter + "²" : t === "²" || t === "³" ? "&#9633;" + t : t}</button>`; }).join("")}</div>`;
   }
+  // A column vector answer: two number boxes stacked inside one pair of brackets, each with a minus key.
+  function colField(fin, i, x, done) {
+    const box = k => `<span class="igx-colrow"><input class="prac-in igx-in igx-colin" data-s="${i}" data-k="${k}" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${k ? "Bottom" : "Top"} number" value="${esc(x.typed[k] || "")}"${done ? " disabled" : ""}>${done ? "" : `<button type="button" class="igx-key" data-s="${i}" data-k="${k}" data-ins="−">−</button>`}</span>`;
+    return `<div class="igx-field"><div class="prac-field"><span>${fmt(fin.label || "Answer")}</span><span class="prac-box">${fin.pre ? `<span class="pre">${fmt(fin.pre)}</span>` : ""}<span class="igx-colv">${box(0)}${box(1)}</span></span></div></div>`;
+  }
   function field(f, k, i, x, done) {
     return `<div class="igx-field"><label class="prac-field"><span>${fmt(f.label || "Answer")}</span><span class="prac-box">${f.pre ? `<span class="pre">${fmt(f.pre)}</span>` : ""}<input class="prac-in igx-in${f.wide !== false && f.kind !== "num" ? " wide" : ""}" data-s="${i}" data-k="${k}" type="text" inputmode="${f.kind === "num" && !f.neg ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(x.typed[k] || "")}"${done ? " disabled" : ""}>${f.unit ? `<span class="unit">${fmt(f.unit)}</span>` : ""}</span></label>${done ? "" : keysFor(f, i, k)}</div>`;
   }
@@ -249,7 +254,7 @@ window.IGX = (() => {
     const btns = done ? "" : `${x.tries >= 2 && !x.hint && hint ? `<button class="btn igx-hint" data-p="${p}">Reveal a hint</button>` : ""}${x.tries >= 2 && (x.hint || !hint) ? `<button class="btn igx-reveal" data-p="${p}">Reveal answer</button>` : ""}`;
     return `<div class="xstep ${x.state}${!done && x.tries ? " tried" : ""}" id="xs-${p}">
       ${multi ? `<div class="xs-head"><span>Part ${P.label}</span><span class="xs-marks">${marksTxt(n)}</span></div>` : ""}
-      <div class="prac-fields">${fieldsOf(fin).map((f, k) => field({ ...f, label: f.label || "Answer" }, k, p, x, done)).join("")}</div>
+      <div class="prac-fields">${fin.col ? colField(fin, p, x, done) : fieldsOf(fin).map((f, k) => field({ ...f, label: f.label || "Answer" }, k, p, x, done)).join("")}</div>
       ${fin.autoTick != null && !done ? `<p class="igx-note">${fin.note || "Then show on paper that it simplifies to the equation in the question."}</p>` : ""}
       <div class="prac-fb" aria-live="polite">${fb}</div>
       ${btns ? `<div class="prac-btns">${btns}</div>` : ""}

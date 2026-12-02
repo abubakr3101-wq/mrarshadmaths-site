@@ -16,7 +16,7 @@ window.IGGEO = (() => {
   const add = (p, v, k) => [p[0] + v[0] * k, p[1] + v[1] * k];
   // Polygon diagram. P: { A: [x, y], ... } in maths units. opts:
   //   order: ["A","B","C"] (the outline), extra: [["A","D"], ...] (more lines, e.g. a diagonal or height)
-  //   sides: { AB: "8 cm" }, angles: { A: "40°" }, right: ["B"], hide: ["D"] (vertex letters not shown), dashed: [["A","D"]]
+  //   arrows: [["O","A"]] (vector arrowheads), sides: { AB: "8 cm" }, angles: { A: "40°" }, right: ["B"], hide: ["D"] (vertex letters not shown), dashed: [["A","D"]]
   function poly(P, o = {}) {
     const W = o.w || 320, H = o.h || 230, pad = o.pad || 34;
     const names = Object.keys(P), T = fit(names.map(n => P[n]), W, H, pad), Q = {};
@@ -25,6 +25,9 @@ window.IGGEO = (() => {
     let s = `<path d="M${order.map(n => f(Q[n][0]) + " " + f(Q[n][1])).join(" L")} Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`;
     (o.extra || []).forEach(([a, b]) => s += `<line x1="${f(Q[a][0])}" y1="${f(Q[a][1])}" x2="${f(Q[b][0])}" y2="${f(Q[b][1])}" stroke="currentColor" stroke-width="2"/>`);
     (o.dashed || []).forEach(([a, b]) => s += `<line x1="${f(Q[a][0])}" y1="${f(Q[a][1])}" x2="${f(Q[b][0])}" y2="${f(Q[b][1])}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/>`);
+    // Arrowheads at the middle of a side, pointing from the first point to the second (vectors).
+    (o.arrows || []).forEach(([a, b]) => { const m = [(Q[a][0] + Q[b][0]) / 2, (Q[a][1] + Q[b][1]) / 2], u = unit(Q[a], Q[b]), n = [-u[1], u[0]], tip = add(m, u, 6);
+      s += `<path d="M${f(tip[0] - u[0] * 11 + n[0] * 6)} ${f(tip[1] - u[1] * 11 + n[1] * 6)} L${f(tip[0])} ${f(tip[1])} L${f(tip[0] - u[0] * 11 - n[0] * 6)} ${f(tip[1] - u[1] * 11 - n[1] * 6)}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`; });
     // Neighbours of each vertex along all drawn lines (for angle marks).
     const nb = n => { const out = []; const segs = order.map((m, i) => [m, order[(i + 1) % order.length]]).concat(o.extra || []); segs.forEach(([a, b]) => { if (a === n) out.push(b); if (b === n) out.push(a); }); return out; };
     (o.right || []).forEach(n => {
@@ -47,7 +50,7 @@ window.IGGEO = (() => {
       const ref = o.inside && o.inside.includes(key) ? null : cen;
       if (ref && (m[0] - ref[0]) * nrm[0] + (m[1] - ref[1]) * nrm[1] < 0) nrm = [-nrm[0], -nrm[1]];
       const p = add(m, nrm, 16 + Math.abs(nrm[0]) * lab.length * 4);
-      s += txt(p, lab);
+      s += o.bold ? txt(p, lab).replace("<text ", '<text font-weight="700" ') : txt(p, lab);
     });
     names.filter(n => !(o.hide || []).includes(n)).forEach(n => {
       const d = unit(cen, Q[n]);
