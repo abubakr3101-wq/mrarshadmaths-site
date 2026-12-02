@@ -7,6 +7,7 @@ const IGP = window.IGCSE_PAPERS || { past: [], topics: [], problem: [] };
 const IAL = window.IAL || [];
 const NOTES = window.NOTES || {};
 const TESTS = window.TESTS || {};
+const PRACTICE = window.PRACTICE || {};
 const TERMS = ["Autumn", "Spring", "Summer"];
 const app = document.getElementById("app");
 
@@ -192,6 +193,7 @@ function findLesson(h) {
   ctx.hasNotes = ctx.L.topics.some(t => NOTES[t.code]);
   ctx.id = base;
   if (a === "quiz") ctx.sub = "quiz";
+  else if (a === "practice" && PRACTICE[base]) ctx.sub = "practice";
   else if (a === "test" && TESTS[base]) ctx.sub = { test: b === "answers" ? "answers" : "sheet" };
   else if (a !== undefined && NOTES[(ctx.L.topics[+a] || {}).code]) ctx.sub = { i: +a, tab: b || "notes" };
   return ctx;
@@ -209,6 +211,7 @@ function overview(ctx) {
     ${L.intro ? `<p class="lede">${fmt(L.intro)}</p>` : ""}
     <div class="list">${items}</div>
     <div class="list quiz-link">
+      ${PRACTICE[ctx.id] ? `<a class="choice" href="${ctx.hash}/practice"><span>Practice<small>New questions every time, marked straight away</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>` : ""}
       <a class="choice" href="${ctx.hash}/quiz"><span>Quick quiz<small>${n} questions on the whole lesson</small></span>${got === n ? `<span class="tick">&#10003; Done</span>` : `<span class="arrow" aria-hidden="true">&rarr;</span>`}</a>
       ${TESTS[ctx.id] ? `<a class="choice" href="${ctx.hash}/test"><span>End of topic test<small>Every topic in this lesson, plus stretch and challenge</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>` : ""}
     </div>`;
@@ -294,7 +297,8 @@ function topicPage(ctx) {
   const { L } = ctx, { i, tab } = ctx.sub, t = L.topics[i], N = NOTES[t.code], n = L.topics.length;
   const nextI = L.topics.findIndex((x, j) => j > i && NOTES[x.code]);
   const next = nextI > -1 ? `<a class="btn main" href="${ctx.hash}/${nextI}">Next topic &rarr;</a>` : `<a class="btn main" href="${ctx.hash}/quiz">Quick quiz &rarr;</a>`;
-  const T = N.sheet && ["sheet", "answers"].includes(tab) ? tab : "notes";
+  const canPrac = !!(PRACTICE[ctx.id] && PRACTICE[ctx.id][t.code]);
+  const T = N.sheet && ["sheet", "answers"].includes(tab) ? tab : canPrac && tab === "practice" ? "practice" : "notes";
   const hasPdf = (window.PDFS || []).includes(t.code);
   const dl = kind => hasPdf ? `<a class="btn" href="pdf/${t.code}-${kind}.pdf" download="${t.name.replace(/[{}~*\/:]/g, "")} - ${kind === "worksheet" ? "Worksheet" : "Answers"}.pdf">Download PDF</a>` : "";
   const tools = kind => `<div class="sheet-tools"><button class="btn print">Print</button>${dl(kind)}</div>`;
@@ -312,6 +316,11 @@ function topicPage(ctx) {
         <span></span>
         <a class="btn main" href="${ctx.hash}/${i}/answers">Check your answers &rarr;</a>
       </div>`;
+  else if (T === "practice") body = practiceBody(ctx, [t.code]) + `
+      <div class="nav">
+        <a class="btn" href="${ctx.hash}/${i}">&larr; Notes</a>
+        ${next}
+      </div>`;
   else body = `
       ${tools("answers")}
       ${paper(answerSheet(t, N.sheet))}
@@ -324,7 +333,7 @@ function topicPage(ctx) {
     <a class="back" href="${ctx.hash}">&larr; ${L.title}</a>
     <div class="topic-meta">${sparx(t.code, true)}<span class="count">Topic ${i + 1} of ${n}</span></div>
     <h1 class="topic-h">${fmt(t.name)}</h1>
-    ${N.sheet ? `<div class="steps">${tabLink("notes", "Notes")}${tabLink("sheet", "Worksheet")}${tabLink("answers", "Answers")}</div>` : ""}
+    ${N.sheet ? `<div class="steps">${tabLink("notes", "Notes")}${tabLink("sheet", "Worksheet")}${tabLink("answers", "Answers")}${canPrac ? tabLink("practice", "Practice") : ""}</div>` : ""}
     ${body}`;
 }
 
@@ -414,6 +423,164 @@ function lesson(ctx) {
     ${body}`;
 }
 
+/* ---------- Self-marking practice: a fresh random question each time, marked straight away ---------- */
+// Questions come from generators in content/practice/<lesson>.js (one per Sparx learning point).
+let prac = null;
+const pracPick = {};
+const attr = v => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const plain = s => String(s).replace(/[~*]/g, "").replace(/\{([^{}\/]+)\/([^{}]+)\}/g, "$1/$2");
+
+function pracStart(ctx, codes) {
+  const P = PRACTICE[ctx.id], gens = codes.flatMap(c => (P[c] || []).map(g => ({ c, g })));
+  prac = { key: ctx.id + ":" + codes.join(","), codes, gens, queue: [], last: -1, n: 0, done: 0, right: 0, streak: 0 };
+  pracNext();
+}
+// Every learning point comes up once (in a random order) before any repeats.
+function pracNext() {
+  const p = prac;
+  if (!p.queue.length) {
+    p.queue = PR.shuffle(p.gens.map((_, k) => k));
+    if (p.queue.length > 1 && p.queue[p.queue.length - 1] === p.last) p.queue.unshift(p.queue.pop());
+  }
+  p.last = p.queue.pop();
+  const G = p.gens[p.last];
+  p.Q = { ...G.g(), code: G.c };
+  Object.assign(p, { state: "ask", chosen: [], typed: [], msg: "", n: p.n + 1 });
+}
+
+function readNum(s) {
+  s = String(s).replace(/[\s,  ]/g, "").replace(/[−–—]/g, "-").replace(/^\+/, "");
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  return { v: parseFloat(s), dp: (s.split(".")[1] || "").length };
+}
+const near = (a, b) => Math.abs(a - b) < 1e-9;
+const showAns = P => PR.show(P.ans, P.dp > 0 ? P.dp : undefined);
+function pracAnswer(Q) {
+  if (Q.kind === "num") return showAns(Q);
+  if (Q.kind === "multi") return Q.parts.map(P => `${P.label.replace(/ .*/, "")} ${showAns(P)}`).join(", ");
+  return Q.ans.join(Q.kind === "order" ? ", " : " and ");
+}
+
+function pracCheck() {
+  const p = prac, Q = p.Q;
+  p.msg = "";
+  p.typed = [...app.querySelectorAll(".prac-in")].map(i => i.value);
+  let ok;
+  if (Q.kind === "num" || Q.kind === "multi") {
+    const parts = Q.kind === "num" ? [Q] : Q.parts, vals = p.typed.map(readNum);
+    const bad = vals.findIndex(v => v === null);
+    if (bad > -1) { p.msg = p.typed[bad].trim() ? "Type your answer as a number, for example 4.5" : "Type your answer in the box first."; return pracShow(bad); }
+    const dpMiss = parts.findIndex((P, k) => P.dp > 0 && near(vals[k].v, P.ans) && vals[k].dp !== P.dp);
+    if (dpMiss > -1) { const d = parts[dpMiss].dp; p.msg = `Nearly! Rounded to ${d} decimal place${d > 1 ? "s" : ""}, your answer needs exactly ${d} digit${d > 1 ? "s" : ""} after the decimal point, even if ${d > 1 ? "some are" : "it is"} 0.`; return pracShow(dpMiss); }
+    ok = parts.every((P, k) => near(vals[k].v, P.ans));
+  } else if (Q.kind === "pick") {
+    const need = Q.pickN || 1;
+    if (p.chosen.length !== need) { p.msg = need > 1 ? `Choose ${need} answers.` : "Tap your answer first."; return pracShow(); }
+    ok = p.chosen.every(i => Q.ans.includes(Q.opts[i]));
+  } else {
+    if (p.chosen.length < Q.opts.length) { p.msg = "Tap every number to put them all in order."; return pracShow(); }
+    ok = p.chosen.every((i, k) => Q.opts[i] === Q.ans[k]);
+  }
+  p.state = ok ? "right" : "wrong";
+  p.done++;
+  if (ok) { p.right++; p.streak++; p.praise = PR.pick(["Well done.", "Nice work.", "Great.", "Spot on."]); } else p.streak = 0;
+  pracShow();
+}
+
+function pracCard() {
+  const p = prac, Q = p.Q, done = p.state !== "ask";
+  const field = (k, label) => `<label class="prac-field"><span>${fmt(label)}</span><input class="prac-in" data-k="${k}" type="text" inputmode="${Q.neg ? "text" : "decimal"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${attr(p.typed[k] || "")}"${done ? " disabled" : ""}></label>`;
+  let ans;
+  if (Q.kind === "num") ans = `<div class="prac-fields">${field(0, "Your answer")}</div>`;
+  else if (Q.kind === "multi") ans = `<div class="prac-fields">${Q.parts.map((P, k) => field(k, P.label)).join("")}</div>`;
+  else if (Q.kind === "pick") ans = `<div class="prac-opts" role="group" aria-label="Answers">${Q.opts.map((o, i) => `<button class="opt${Q.big ? " big" : ""}" data-i="${i}" aria-pressed="${p.chosen.includes(i)}"${done ? " disabled" : ""}>${fmt(o)}</button>`).join("")}</div>`;
+  else {
+    const chip = i => `<button class="chip" data-i="${i}"${done ? " disabled" : ""}>${fmt(Q.opts[i])}</button>`;
+    const left = Q.opts.map((_, i) => i).filter(i => !p.chosen.includes(i));
+    ans = `<div class="ord">
+      <span class="ord-lbl">Your order${done ? "" : " (tap a number to put it back)"}</span>
+      <div class="ord-row slots">${p.chosen.map(chip).join("")}${left.map(() => `<span class="chip empty"></span>`).join("")}</div>
+      ${left.length ? `<span class="ord-lbl">Tap the numbers in order</span><div class="ord-row pool">${left.map(chip).join("")}</div>` : ""}
+    </div>`;
+  }
+  let fb = "";
+  if (p.state === "right") fb = `<div class="fb good"><b>Correct!</b> ${p.streak >= 3 ? `That's ${p.streak} in a row.` : p.praise}</div>`;
+  else if (p.state === "wrong") fb = `<div class="fb bad"><b>Not quite.</b> The answer is <b class="nw">${fmt(pracAnswer(Q))}</b></div>
+      <div class="working"><span class="lbl">How to do it</span>${Q.wsvg || ""}${Q.w.map(fmt).join("<br>")}</div>`;
+  else if (p.msg) fb = `<div class="fb note">${fmt(p.msg)}</div>`;
+  return `
+    <div class="card prac ${p.state}" id="prac">
+      <div class="topic-meta">${p.codes.length > 1 ? sparx(Q.code) : ""}<span class="count">Question ${p.n}</span></div>
+      <p class="qtext">${fmt(Q.q)}</p>
+      ${Q.line ? `<p class="qline">${fmt(Q.line)}</p>` : ""}
+      ${Q.svg ? `<figure>${Q.svg}</figure>` : ""}
+      ${ans}
+      <div class="prac-fb" aria-live="polite">${fb}</div>
+      <div>${done ? `<button class="btn main prac-next">Next question &rarr;</button>` : `<button class="btn main prac-check">Check</button>`}</div>
+    </div>
+    <p class="prac-score">${p.done ? `${p.right} out of ${p.done} correct${p.streak >= 2 ? `, ${p.streak} in a row` : ""}` : "Answer as many as you like."}</p>`;
+}
+
+function practiceBody(ctx, codes) {
+  if (!prac || prac.key !== ctx.id + ":" + codes.join(",")) pracStart(ctx, codes);
+  return `<div id="prac-wrap">${pracCard()}</div>`;
+}
+
+// Redraw just the practice card, then put the cursor where the student needs it.
+function pracShow(focusK) {
+  const wrap = document.getElementById("prac-wrap");
+  if (!wrap) return;
+  wrap.innerHTML = pracCard();
+  window.tidyLabels && window.tidyLabels(wrap);
+  const touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  if (prac.state === "ask") { const inp = wrap.querySelectorAll(".prac-in")[focusK || 0]; if (inp && !touch) inp.focus(); }
+  else { wrap.querySelector(".prac-next").focus({ preventScroll: true }); wrap.querySelector(".prac-fb").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+}
+
+function practicePage(ctx) {
+  const P = PRACTICE[ctx.id], topics = ctx.L.topics.filter(t => P[t.code]);
+  const sel = pracPick[ctx.id] && P[pracPick[ctx.id]] ? pracPick[ctx.id] : "all";
+  const codes = sel === "all" ? topics.map(t => t.code) : [sel];
+  return `
+    <a class="back" href="${ctx.hash}">&larr; ${ctx.L.title}</a>
+    <h1>Practice</h1>
+    <p class="lede">Type your answer and press Check. You get a new question every time.</p>
+    <div class="prac-topic"><label for="prac-topic">Topic</label>
+      <select id="prac-topic"><option value="all">Everything in ${ctx.L.title}</option>${topics.map(t => `<option value="${t.code}"${t.code === sel ? " selected" : ""}>${t.code} ${attr(plain(t.name))}</option>`).join("")}</select>
+    </div>
+    ${practiceBody(ctx, codes)}
+    <div class="nav"><a class="btn" href="${ctx.hash}">&larr; ${ctx.L.title}</a></div>`;
+}
+
+function pracClick(e) {
+  if (!prac || !e.target.closest("#prac")) return false;
+  const p = prac, el = e.target.closest("button");
+  if (!el || el.disabled) return true;
+  if (el.classList.contains("prac-check")) pracCheck();
+  else if (el.classList.contains("prac-next")) { pracNext(); pracShow(); }
+  else if (el.classList.contains("opt")) {
+    const i = +el.dataset.i;
+    if ((p.Q.pickN || 1) === 1) p.chosen = [i];
+    else p.chosen = p.chosen.includes(i) ? p.chosen.filter(x => x !== i) : p.chosen.concat(i).slice(-p.Q.pickN);
+    p.msg = ""; pracShow();
+  } else if (el.classList.contains("chip")) {
+    const i = +el.dataset.i;
+    p.chosen = p.chosen.includes(i) ? p.chosen.filter(x => x !== i) : p.chosen.concat(i);
+    p.msg = ""; pracShow();
+  }
+  return true;
+}
+app.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || !prac || !e.target.classList.contains("prac-in")) return;
+  e.preventDefault();
+  if (prac.state === "ask") pracCheck();
+});
+app.addEventListener("change", e => {
+  if (e.target.id !== "prac-topic" || !current) return;
+  pracPick[current.id] = e.target.value;
+  render(true);
+});
+
 /* ---------- Routing ---------- */
 let current = null;
 
@@ -423,7 +590,7 @@ function render(keepScroll) {
   const ctx = findLesson(h);
   if (ctx) {
     if (ctx.hasNotes && ctx.sub === "quiz" && view.mode !== "practice") view = { mode: "practice", i: 0 };
-    html = ctx.sub && ctx.sub.test ? testPage(ctx) : !ctx.hasNotes || ctx.sub === "quiz" ? lesson(ctx) : ctx.sub ? topicPage(ctx) : overview(ctx); level = h.startsWith("y") ? "ks3" : "igcse"; current = ctx; }
+    html = ctx.sub === "practice" ? practicePage(ctx) : ctx.sub && ctx.sub.test ? testPage(ctx) : !ctx.hasNotes || ctx.sub === "quiz" ? lesson(ctx) : ctx.sub ? topicPage(ctx) : overview(ctx); level = h.startsWith("y") ? "ks3" : "igcse"; current = ctx; }
   else {
     current = null;
     if (h === "ks3") { html = ks3(); level = "ks3"; }
@@ -449,6 +616,7 @@ let pendingTopic = null;
 app.addEventListener("input", e => { if (e.target.id === "code") runFinder(e.target); });
 
 app.addEventListener("click", e => {
+  if (pracClick(e)) return;
   const hit = e.target.closest(".results a");
   if (hit) { pendingTopic = +hit.dataset.topic; return; }
 
