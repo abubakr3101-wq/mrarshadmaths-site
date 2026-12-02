@@ -14,7 +14,7 @@
   const num1 = (A, unit, extra = {}) => ({ kind: "num", dp: 1, ans: A, t: A.toFixed(1), unit, show: `${A.toFixed(1)}${unit === "°" ? "°" : unit ? " " + unit : ""}`, ...extra });
   const vec = (x, y) => `{{${show(x)},${show(y)}}}`;
   const colAns = (x, y) => ({ col: true, fields: [{ kind: "num", neg: true, ans: x, t: String(x) }, { kind: "num", neg: true, ans: y, t: String(y) }], show: vec(x, y) });
-  const MS = (g, i) => () => window.IGPRAC.mensuration.grades[g][i]();
+  const MS = (g, i) => () => window.IGPRAC.mensuration.raw[g][i]();
   const G = {};
 
   /* =================================== Transformations =================================== */
