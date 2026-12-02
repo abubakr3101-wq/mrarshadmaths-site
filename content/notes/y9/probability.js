@@ -189,4 +189,6 @@ NOTES.U280 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9P = { ftable, probScale };
 })();

@@ -318,4 +318,6 @@ NOTES.U533 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9PC = { pctBars, dataTable };
 })();

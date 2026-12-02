@@ -197,4 +197,6 @@ NOTES.U337 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9IN = { nl, blank, tri };
 })();

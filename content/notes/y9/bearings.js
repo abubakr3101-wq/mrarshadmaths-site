@@ -36,7 +36,7 @@ function bfig(b, marks, o = {}) {
   (o.refs || []).forEach(r => { const E = go(A, r, 60); s += ln(...A, ...E, { w: 1.4, dash: "5 4" }); pts.push(E); });
   s += ln(...A, ...B) + dot(...A) + dot(...B);
   marks.forEach(([b1, b2, lab]) => s += arcB(A, b1, b2, lab));
-  const reflex = marks.some(([b1, b2]) => ((b2 - b1) % 360 + 360) % 360 > 180), la = go(A, reflex ? (b + 360) / 2 : b + 180, 16), lb = go(B, b, 14);
+  const reflex = marks.some(([b1, b2]) => ((b2 - b1) % 360 + 360) % 360 > 180), la = go(A, reflex ? (b + 360) / 2 : b + 180, o.laD || 16), lb = go(B, b, 14);
   s += t(la[0], la[1], o.A || "A", { size: 15, b: true }) + t(lb[0], lb[1], o.B === undefined ? "B" : o.B, { size: 15, b: true });
   pts.push(la, lb);
   return fit(s, pts, o.label || `Point B on a bearing of ${three(b)} from A.`, o.max || 200, 8);
@@ -80,7 +80,7 @@ function drawSpace(name) {
   return svg(W, H, s, `A box to draw in, with point ${name} and a north line.`, 300);
 }
 // Answer for a drawing question.
-const drawAns = (b, name, end = "") => bfig(b, [[0, b, three(b)]], { A: name, B: end, len: 90, label: `A line from ${name} on a bearing of ${three(b)}.` });
+const drawAns = (b, name, end = "") => bfig(b, [[0, b, three(b)]], { A: name, B: end, len: 90, laD: b > 300 ? 42 : 16, label: `A line from ${name} on a bearing of ${three(b)}.` });
 
 // A map: a centre place with a north line, and places at exact bearings from it.
 function placeMap(centre, places, label) {
@@ -289,4 +289,6 @@ NOTES.U107 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9B = { bfig, back, journey, drawSpace, drawAns, placeMap, meas, go, north, arcB, fit, three };
 })();

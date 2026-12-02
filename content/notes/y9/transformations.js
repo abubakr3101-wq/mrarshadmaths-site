@@ -516,4 +516,6 @@ NOTES.M881 = (() => {
     }
   };
 })();
+// Shared with the end of topic tests.
+window.Y9T = { grid, sq, sh, mapS, mv, tr, refX, refY, refYX, rotCW, rotACW, rot180, enl, L0, T0, lab };
 })();

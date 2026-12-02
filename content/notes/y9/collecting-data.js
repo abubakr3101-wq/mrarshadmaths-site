@@ -484,4 +484,6 @@ NOTES.U717 = (() => {
     }
   };
 })();
+// Shared with the end of topic tests.
+window.Y9CD = { bars, backBars, lines, pie, stemLeaf, sc2 };
 })();

@@ -220,4 +220,6 @@ NOTES.U743 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9PE = { iso, viewSvg, blankGrid, prism, dimView, viewsRow, shp, viewRow, inner };
 })();

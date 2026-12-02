@@ -445,4 +445,6 @@ NOTES.U187 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9S = { sas, sss, asa, rect, turn, shape, row, one, nested, hourglass, box, sssFig, sasFig, asaFig };
 })();

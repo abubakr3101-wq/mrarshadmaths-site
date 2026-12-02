@@ -166,4 +166,6 @@ NOTES.U301 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9EI = { iv };
 })();

@@ -148,4 +148,6 @@ NOTES.U256 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9SR = { route };
 })();

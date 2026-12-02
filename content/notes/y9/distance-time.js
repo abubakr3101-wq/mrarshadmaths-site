@@ -390,4 +390,6 @@ NOTES.U966 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9DT = { DT, clock, labs };
 })();

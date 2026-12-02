@@ -220,4 +220,6 @@ NOTES.U245 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9K = { angBis, perpBis, perpFrom, perpAt };
 })();
