@@ -416,5 +416,16 @@
     })
   ];
 
-  window.IGPRAC.quadratics = { name: "Quadratics", blurb: "Factorising, the formula, completing the square, inequalities and simultaneous equations", grades: G };
+  // Grades checked against the Maths Genie Edexcel IGCSE list (solving quadratics 5, triple brackets 6,
+  // harder factorising / formula / algebraic fractions 7, completing the square / quadratic inequalities /
+  // quadratic simultaneous equations 8-9) and against where each type sits in the 4MA1 Higher papers.
+  const [fac, triple, rectQ] = G[6], [formula, csq1, ineq] = G[7], [simul, fracEq, pyth] = G[8];
+  const grades = {
+    5: G[5],
+    6: [triple, rectQ, pyth],
+    7: [fac, formula, fracEq],
+    8: [csq1, ineq, simul],
+    9: G[9]
+  };
+  window.IGPRAC.quadratics = { name: "Quadratics", blurb: "Factorising, the formula, completing the square, inequalities and simultaneous equations", grades };
 })();
