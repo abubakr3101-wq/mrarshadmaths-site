@@ -450,5 +450,5 @@ NOTES.U427 = {
   }
 };
 // Shared with the end of topic tests.
-window.Y9A = { mk, par, tick, fit, straight, around, tri, cross, parallel, parTri, polyA, drawPoly, polyPts, regular, triVO, at };
+window.Y9A = { mk, mkBig, par, tick, fit, straight, around, tri, cross, parallel, parTri, polyA, drawPoly, polyPts, regular, triVO, triPoint, zigF, withPar, blob, kitePts, kiteT, isoTrap, at };
 })();

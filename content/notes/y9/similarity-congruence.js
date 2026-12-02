@@ -446,5 +446,5 @@ NOTES.U187 = {
   }
 };
 // Shared with the end of topic tests.
-window.Y9S = { sas, sss, asa, rect, turn, shape, row, one, nested, hourglass, box, sssFig, sasFig, asaFig };
+window.Y9S = { sas, sss, asa, rect, turn, shape, row, one, nested, hourglass, box, sssFig, sasFig, asaFig, gpick, nrm, gr, rt, r90, r180, r270, fx, kk, at, TRAP, PARA, LL, two, sketch };
 })();
