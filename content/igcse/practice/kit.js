@@ -44,6 +44,7 @@ window.IGK = (() => {
         for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = c.f(x); if (!isFinite(y) || y < y0 - 1e-9 || y > y1 + 1e-9) { pen = false; continue; } d += `${pen ? "L" : "M"}${f2(X(x))} ${f2(Y(y))} `; pen = true; } }
       s += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"${c.dashed ? ' stroke-dasharray="6 5"' : ""}/>`;
     });
+    (o.texts || []).forEach(([x, y, t]) => { s += `<text x="${f2(X(x))}" y="${f2(Y(y) + 5)}" text-anchor="middle" font-size="15" font-weight="700">${t}</text>`; });
     (o.dots || []).forEach(([x, y, t]) => { s += `<circle cx="${f2(X(x))}" cy="${f2(Y(y))}" r="3.5" fill="currentColor"/>`; if (t) s += `<text x="${f2(X(x) + 7)}" y="${f2(Y(y) - 7)}" font-size="13">${t}</text>`; });
     return `<svg class="dg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label || "Graph"}" style="max-width:${W}px">${s}</svg>`;
   };
