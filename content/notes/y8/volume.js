@@ -19,7 +19,8 @@ function standPrism(labs, label) {
 }
 const trapPrism = (a, b, h, L, label) => P([[40, 170], [220, 170], [170, 90], [90, 90]], 130, -70, [[130, 186, b], [130, 82, a], [96, 130, h, "start"], [270, 140, L, "start"]], label, 380, 200).replace("</svg>", `<line x1="90" y1="90" x2="90" y2="170" stroke="#17223b" stroke-width="1.4" stroke-dasharray="5 5"/></svg>`);
 const paraPrism = (b, h, L, label) => P([[40, 170], [180, 170], [220, 100], [80, 100]], 120, -60, [[110, 186, b], [86, 135, h, "start"], [260, 150, L, "start"]], label, 380, 200).replace("</svg>", `<line x1="80" y1="100" x2="80" y2="170" stroke="#17223b" stroke-width="1.4" stroke-dasharray="5 5"/></svg>`);
-const lPrism = (labs, label) => P([[40, 200], [180, 200], [180, 140], [110, 140], [110, 60], [40, 60]], 130, -70, labs, label, 360, 230);
+// Drawn 70 down so the back edges stay inside the picture; callers give labels for the old position.
+const lPrism = (labs, label) => P([[40, 270], [180, 270], [180, 210], [110, 210], [110, 130], [40, 130]], 130, -70, labs.map(l => [l[0], l[1] + 70, ...l.slice(2)]), label, 360, 296);
 // Cuboid with a dashed diagonal across the front face (an extra measurement).
 const cuboidDiag = (w, h, d, o, diag, label) => { const Y = 16 + d * 0.45; return cuboid(w, h, d, o, label).replace("</svg>", `<line x1="60" y1="${Y + h}" x2="${60 + w}" y2="${Y}" stroke="#17223b" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${60 + w / 2 - 6}" y="${Y + h / 2 - 8}" font-size="15" text-anchor="end" fill="#17223b" dominant-baseline="middle">${diag}</text></svg>`); };
 
@@ -98,7 +99,7 @@ NOTES.M722 = {
     { svg: triPrism(160, 120, 150, { ap: 1, lb: "8 cm", lh: "6 cm", ls: "10 cm", lL: "12 cm" }, "A triangular prism with right-angled triangle ends of sides 6 cm, 8 cm and 10 cm. Length 12 cm."), cap: "The sloping side, 10 cm, is not needed for the volume." },
     { ex: { q: "Find the volume of this prism.", w: ["Cross-section: {1/2} × 8 × 6 = 24 cm²", "Volume: 24 × 12 = **288 cm³**"] } },
     { h: "Standing on its end" },
-    { svg: standPrism([[105, 84, "5 cm"], [128, 48, "4 cm", "start"], [176, 140, "10 cm", "start"]], "A triangular prism standing on its end. The triangle has base 5 cm and height 4 cm. The prism is 10 cm tall."), cap: "Now the length of the prism is its height, 10 cm." },
+    { svg: standPrism([[80, 86, "5 cm"], [128, 48, "4 cm", "start"], [176, 140, "10 cm", "start"]], "A triangular prism standing on its end. The triangle has base 5 cm and height 4 cm. The prism is 10 cm tall."), cap: "Now the length of the prism is its height, 10 cm." },
     { ex: { q: "Find the volume of this prism.", w: ["Cross-section: {1/2} × 5 × 4 = 10 cm²", "Volume: 10 × 10 = **100 cm³**"] } },
     { h: "Compound cross-sections" },
     { svg: lPrism([[110, 216, "8 cm"], [32, 130, "6 cm", "end"], [145, 154, "4 cm"], [104, 100, "3 cm", "end"], [250, 170, "10 cm", "start"]], "A prism with an L-shaped cross-section. The L is 8 cm by 6 cm with a 4 cm by 3 cm rectangle missing from the top right. The prism is 10 cm long."), cap: "Find the area of the L-shape first." },
@@ -132,7 +133,7 @@ NOTES.M722 = {
       ] } },
       { name: "Section C – Diagrams", note: "Find the volume of each prism. Not all the measurements are needed.", qs: [
         { q: "Find the volume of this prism.", svg: triPrism(120, 150, 140, { ap: 1, lb: "5 cm", lh: "12 cm", ls: "13 cm", lL: "10 cm" }, "A triangular prism with right-angled triangle ends of sides 5 cm, 12 cm and 13 cm. Length 10 cm."), a: "300 cm³", w: ["{1/2} × 5 × 12 = 30", "30 × 10"] },
-        { q: "Find the volume of this prism.", svg: standPrism([[105, 84, "6 cm"], [128, 48, "4 cm", "start"], [176, 140, "9 cm", "start"]], "A triangular prism standing on its end. The triangle has base 6 cm and height 4 cm. The prism is 9 cm tall."), a: "108 cm³", w: ["{1/2} × 6 × 4 = 12", "12 × 9"] },
+        { q: "Find the volume of this prism.", svg: standPrism([[80, 86, "6 cm"], [128, 48, "4 cm", "start"], [176, 140, "9 cm", "start"]], "A triangular prism standing on its end. The triangle has base 6 cm and height 4 cm. The prism is 9 cm tall."), a: "108 cm³", w: ["{1/2} × 6 × 4 = 12", "12 × 9"] },
         { q: "Find the volume of this prism.", svg: trapPrism("5 cm", "9 cm", "4 cm", "10 cm", "A prism with a trapezium cross-section. Parallel sides 5 cm and 9 cm, height 4 cm. Length 10 cm."), a: "280 cm³", w: ["{1/2} × 14 × 4 = 28", "28 × 10"] },
         { q: "Find the volume of this prism.", svg: paraPrism("8 cm", "3 cm", "6 cm", "A prism with a parallelogram cross-section of base 8 cm and height 3 cm. Length 6 cm."), a: "144 cm³", w: ["8 × 3 = 24", "24 × 6"] }
       ] },
@@ -226,4 +227,6 @@ NOTES.M465 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8VOL = { P, standPrism, trapPrism, paraPrism, lPrism, cuboidDiag };
 })();

@@ -151,4 +151,6 @@ NOTES.M533 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8PC = Object.assign(window.Y8PC || {}, { pctBars });
 })();

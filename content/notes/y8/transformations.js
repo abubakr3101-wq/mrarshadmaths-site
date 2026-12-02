@@ -171,4 +171,6 @@ NOTES.M290 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8T = { TG, plain, move, FLAG, flagAt, rot90, mirX };
 })();

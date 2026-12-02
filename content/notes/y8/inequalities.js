@@ -148,4 +148,6 @@ NOTES.M118 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8IN = { nl, blank };
 })();

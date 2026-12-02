@@ -489,4 +489,6 @@ NOTES.U854 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8ST = { pie, equalPie, lineG, stemLeaf, blankCircle, bars };
 })();

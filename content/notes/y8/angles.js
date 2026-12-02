@@ -549,4 +549,6 @@ NOTES.M653 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8AN = { mark, angPoly, arrowMark, quad, quadR, dart, triLine, triPoint, triVert, quadLine, triQuad, par, para, trap, kite, regPts };
 })();

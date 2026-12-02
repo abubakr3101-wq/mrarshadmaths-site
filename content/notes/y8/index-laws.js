@@ -286,4 +286,6 @@ NOTES.M568 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8I = { raise, ladder, twoRects };
 })();

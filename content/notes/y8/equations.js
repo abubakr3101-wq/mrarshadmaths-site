@@ -35,7 +35,8 @@ function machine(input, ops, output, label) {
 // Two angles on a straight line, split by a ray.
 function lineAngles(l1, l2, label, split = 65) {
   const cx = 170, cy = 110, R = 130, a = split;
-  let s = ln(cx - R, cy, cx + R, cy) + ln(cx, cy, cx + R * Math.cos(a * Math.PI / 180), cy - R * Math.sin(a * Math.PI / 180));
+  const Rr = Math.min(R, (cy - 6) / Math.sin(a * Math.PI / 180)); // keep the ray inside the picture
+  let s = ln(cx - R, cy, cx + R, cy) + ln(cx, cy, cx + Rr * Math.cos(a * Math.PI / 180), cy - Rr * Math.sin(a * Math.PI / 180));
   s += arc(cx, cy, 26, 0, a, { w: 1.6 }) + arc(cx, cy, 34, a, 180, { w: 1.6 });
   s += t(cx + 62 * Math.cos(a / 2 * Math.PI / 180), cy - 50 * Math.sin(a / 2 * Math.PI / 180) - 6, l1, { size: 16, a: "start" });
   s += t(cx + 62 * Math.cos((a + 180) / 2 * Math.PI / 180), cy - 62 * Math.sin((a + 180) / 2 * Math.PI / 180), l2, { size: 16 });
@@ -351,4 +352,6 @@ NOTES.M957 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8E = { shape, machine, lineAngles, rect4 };
 })();

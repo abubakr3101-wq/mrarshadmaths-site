@@ -224,4 +224,6 @@ NOTES.M544 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8LG = { G, blank };
 })();
