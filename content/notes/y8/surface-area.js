@@ -18,6 +18,7 @@ function rtPrismNet(a, b, c, L, labs, label) {
   const W = x0 + a + b + c + 60;
   return big(svg(W, y0 + L + b + 16, s, label, W));
 }
+window.Y8S.rtPrismNet = rtPrismNet;
 const hexPrism = (lab, label) => { const pts = [0, 60, 120, 180, 240, 300].map(a => [80 + 50 * Math.cos(a * Math.PI / 180), 150 - 50 * Math.sin(a * Math.PI / 180)]); return big(svg(330, 220, prismBody(pts, 150, -80) + t(80, 150, lab[0], { size: 15, b: true }) + t(110, 208, lab[1], { size: 15 }) + t(220, 140, lab[2], { size: 15, a: "start" }), label, 330)); };
 const lPrism = (() => { const p = [[40, 200], [160, 200], [160, 140], [100, 140], [100, 80], [40, 80]]; return big(svg(340, 230, prismBody(p, 130, -70) + t(100, 216, "6 cm", { size: 15 }) + t(32, 140, "6 cm", { size: 15, a: "end" }) + t(130, 154, "3 cm", { size: 15 }) + t(94, 110, "3 cm", { size: 15, a: "end" }) + t(240, 174, "5 cm", { size: 15, a: "start" }), "A prism with an L-shaped cross-section. The L is a 6 cm by 6 cm square with a 3 cm by 3 cm square missing from a corner. The prism is 5 cm long.", 340)); })();
 

@@ -47,7 +47,10 @@ Content lives in `content/notes/y<year>-<term>.js`, keyed by Sparx code (`NOTES.
 - One file per lesson: `content/practice/<year>/<lesson id>.js` sets `PRACTICE["y7-<lesson id>"] = { M763: [gen, ...], ... }`
   (the key is the lesson's page id, e.g. `y7-adding-subtracting`). Add it to index.html after `content/practice/helpers.js` and `check.js`.
 - Marking lives in `content/practice/check.js` (`PRC.mark`). Typed kinds: `num`, `expr` (algebra, any equivalent order),
-  `time`, `frac`, `pair`, `ratio`, `word`, `date`. Near misses get a "nearly" message (wrong rounding, not simplified, am/pm...).
+  `time`, `frac`, `pair`, `ratio`, `word`, `date`, `primes`, `pow` (index form), `pi` (answer in terms of π),
+  `stdf` (standard form, ans `[a, n]`), `eqn` (an equation such as y = 2x + 1; `alt` for words like "x-axis"),
+  `ineq` (an inequality, either way round), `afrac` (algebraic fraction, ans `[top, bottom]`).
+  `dpMsg` overrides the rounding "nearly" message. Near misses get a "nearly" message (wrong rounding, not simplified, am/pm...).
 - Wrong answer: try again, then "Reveal a hint" (`hint`), then "Reveal answer" (worked solution `w`).
 - Lessons with practice no longer show the Quick quiz.
 - One generator per Sparx learning point, in the Sparx "Example pairs" order. Each call returns a fresh random question:

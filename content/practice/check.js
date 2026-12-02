@@ -10,7 +10,8 @@
 //   word  ans = "Tuesday" or ["metres", "m"]. Not case sensitive.
 // mark(part, text) returns { ok: true/false } or { msg } when the answer can't be marked yet (a format nudge).
 window.PRC = (() => {
-  const clean = s => String(s).replace(/[−–—]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/³/g, "^3").trim();
+  const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const clean = s => String(s).replace(/([⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, m => "^" + [...m].map(c => c === "⁻" ? "-" : SUP.indexOf(c)).join("")).replace(/[−–—]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/³/g, "^3").trim();
   const near = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
   const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 
@@ -134,7 +135,7 @@ window.PRC = (() => {
     if (k === "num") {
       const v = readNum(s);
       if (!v) return { msg: "Type your answer as a number, for example 4.5" };
-      if (p.dp > 0 && near(v.v, p.ans) && v.dp !== p.dp) return { msg: `Nearly! Rounded to ${p.dp} decimal place${p.dp > 1 ? "s" : ""}, your answer needs exactly ${p.dp} digit${p.dp > 1 ? "s" : ""} after the decimal point, even if ${p.dp > 1 ? "some are" : "it is"} 0.` };
+      if (p.dp > 0 && near(v.v, p.ans) && v.dp !== p.dp) return { msg: p.dpMsg || `Nearly! Rounded to ${p.dp} decimal place${p.dp > 1 ? "s" : ""}, your answer needs exactly ${p.dp} digit${p.dp > 1 ? "s" : ""} after the decimal point, even if ${p.dp > 1 ? "some are" : "it is"} 0.` };
       return { ok: near(v.v, p.ans) };
     }
     if (k === "expr") {
@@ -204,6 +205,64 @@ window.PRC = (() => {
       if (p.index && /(^|\*)(\d+)\*\2(\*|$)/.test(t.split("*").sort().join("*")) ) return { msg: "Nearly! Write repeated factors in index form, like 2³" };
       return { ok: true };
     }
+    if (k === "pow") {
+      // A power in index form, e.g. 5^7, 5⁷, 3^-2. ans = [base, exponent].
+      const [b, e] = p.ans, t = clean(s).replace(/\s/g, "").toLowerCase();
+      let m = t.match(/^\(?(-?[\d.]+|[a-z])\)?\^\(?(-?\d+)\)?$/);
+      if (!m && e === 1 && t === String(b).toLowerCase()) return { ok: true };
+      if (!m) { const v = readNum(s); if (v && typeof b === "number" && near(v.v, Math.pow(b, e))) return { msg: `Nearly! That's the value. Leave your answer in index form, like ${b}${[...String(e)].map(c => c === "-" ? "⁻" : SUP[c]).join("")}` }; return { msg: "Write your answer as a power, like 5^7" }; }
+      return { ok: String(b).toLowerCase() === m[1] && +m[2] === e };
+    }
+    if (k === "stdf") {
+      // Standard form a × 10^n. ans = [a, n]. Accepts ×, x, *, 10^n, 10⁶, 10^(-3).
+      const [a, n] = p.ans, t = clean(s).replace(/\s/g, "").toLowerCase();
+      const m = t.match(/^(-?\d*\.?\d+)(?:\*|x)10\^\(?(-?\d+)\)?$/);
+      if (!m) { const v = readNum(s); if (v && near(v.v, a * 10 ** n)) return { msg: "Nearly! That's the right number. Now write it in standard form, like 4.5 × 10^6" }; return v ? { ok: false } : { msg: "Write it like 4.5 × 10^6 (you can type x for ×)" }; }
+      const A = +m[1], N = +m[2];
+      if (!near(A * 10 ** N, a * 10 ** n)) return { ok: false };
+      if (!(Math.abs(A) >= 1 && Math.abs(A) < 10)) return { msg: "Nearly! That's equal, but in standard form the first number must be at least 1 and less than 10." };
+      return { ok: true };
+    }
+    if (k === "eqn") {
+      // An equation of a line, e.g. y = 2x + 1, x = −3. Marked by algebra on each side. alt: other accepted words (e.g. "x-axis").
+      if ((p.alt || []).some(a => a.toLowerCase().replace(/[\s-]/g, "") === s.toLowerCase().replace(/[\s-]/g, ""))) return { ok: true };
+      const a = clean(s).split("="), b = clean(p.ans).split("=");
+      if (a.length !== 2) return { msg: `Write an equation with an = sign, like ${p.ans.includes("x") && p.ans.startsWith("y") ? "y = 2x + 1" : "x = 3"}` };
+      const A = a.map(parse), B = b.map(parse);
+      if (!A[0] || !A[1]) return { msg: "Check your equation: use x, y, numbers, + and −, like y = 2x + 1" };
+      return { ok: (same(A[0], B[0]) && same(A[1], B[1])) || (same(A[0], B[1]) && same(A[1], B[0])) };
+    }
+    if (k === "ineq") {
+      // An inequality, e.g. x > 3, x ≤ −2, −1 < x ≤ 4. Typed >= and <= are fine; 3 < x is the same as x > 3.
+      const norm = q => clean(q).replace(/\s/g, "").toLowerCase().replace(/≥|=>/g, ">=").replace(/≤|=</g, "<=");
+      const flip = q => { const m = q.match(/^(-?[\d.]+)(<=|>=|<|>)([a-z])$/); return m ? m[3] + { "<": ">", ">": "<", "<=": ">=", ">=": "<=" }[m[2]] + m[1] : q; };
+      const t = flip(norm(s)), want = norm(p.ans);
+      if (!/[<>]/.test(t)) return { msg: "Use an inequality sign, like x > 3 or x ≤ 5 (you can type >= or <=)" };
+      const num = q => q.replace(/(-?\d+\.?\d*)/g, m => String(+m));
+      return { ok: num(t) === num(want) };
+    }
+    if (k === "afrac") {
+      // An algebraic fraction. ans = [numerator, denominator] as expressions. Equal and fully simplified to get it right.
+      const t = clean(s).replace(/\s/g, ""); let d = 0, cut = -1, n = 0;
+      for (let i = 0; i < t.length; i++) { const c = t[i]; if (c === "(") d++; else if (c === ")") d--; else if (c === "/" && d === 0) { cut = i; n++; } }
+      if (n > 1) return { msg: "Write it as one fraction, like (x + 2)/3" };
+      const strip = q => /^\(.*\)$/.test(q) && (() => { let e = 0; for (let i = 0; i < q.length - 1; i++) { if (q[i] === "(") e++; else if (q[i] === ")") e--; if (e === 0) return false; } return true; })() ? q.slice(1, -1) : q;
+      const N = parse(cut < 0 ? t : strip(t.slice(0, cut))), Dd = parse(cut < 0 ? "1" : strip(t.slice(cut + 1)));
+      const AN = parse(p.ans[0]), AD = parse(p.ans[1]);
+      if (!N || !Dd) return { msg: "Write it as a fraction, like (x + 2)/3 or 2/(x + 1)" };
+      if (!same(mul(N, AD), mul(AN, Dd))) return { ok: false };
+      const kk = Object.keys(AD).find(q => AD[q]); const r = (Dd[kk] || 0) / AD[kk];
+      if (!r || !same(Dd, mul(AD, P(r)))) return { msg: "Nearly! That's equal, but it can be simplified more." };
+      if (Math.abs(r) !== 1) return { msg: "Nearly! That's equal, but it can be simplified more." };
+      return { ok: true };
+    }
+    if (k === "pi") {
+      // An answer in terms of π, e.g. 12π, 12pi, 6.25π. ans = the number in front of π.
+      const t = clean(s).replace(/\s/g, "").toLowerCase().replace(/pi$/, "π").replace(/^π$/, "1π").replace(/\*π$/, "π");
+      const m = t.match(/^(-?\d*\.?\d+)π$/);
+      if (!m) { const v = readNum(s); if (v && Math.abs(v.v - p.ans * Math.PI) < 0.06 * Math.max(1, Math.abs(p.ans))) return { msg: "Nearly! Leave your answer in terms of π, like 12π" }; return v ? { ok: false } : { msg: "Write your answer in terms of π, like 12π" }; }
+      return { ok: near(+m[1], p.ans) };
+    }
     if (k === "word") {
       const ok = [].concat(p.ans).some(a => a.toLowerCase().replace(/\s+/g, " ") === s.toLowerCase().replace(/\s+/g, " "));
       return { ok };
@@ -219,6 +278,10 @@ window.PRC = (() => {
     if (k === "frac") { const [n, d] = p.ans; return d === 1 ? String(n) : p.mixed && Math.abs(n) > d ? window.PR.fr(n, d, true) : `{${n}/${d}}`; }
     if (k === "pair") return `(${p.ans.map(v => window.PR.show(v)).join(", ")})`;
     if (k === "ratio") return p.ans.join(" : ");
+    if (k === "stdf") return `${window.PR.show(p.ans[0])} × 10${[...String(p.ans[1])].map(c => c === "-" ? "⁻" : SUP[c]).join("")}`;
+    if (k === "afrac") return p.show || `(${p.ans[0]})/(${p.ans[1]})`;
+    if (k === "pi") return (p.ans === 1 ? "" : window.PR.show(p.ans)) + "π";
+    if (k === "pow") return p.ans[1] === 1 ? String(p.ans[0]) : `${p.ans[0]}${[...String(p.ans[1])].map(c => c === "-" ? "⁻" : SUP[c]).join("")}`;
     if (k === "primes") { const c = {}; p.ans.forEach(v => c[v] = (c[v] || 0) + 1); return Object.keys(c).sort((a, b) => a - b).map(b => p.index && c[b] > 1 ? b + [...String(c[b])].map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("") : Array(c[b]).fill(b).join(" × ")).join(" × "); }
     if (k === "date") return `${p.ans[0]} ${MONTHS[p.ans[1] - 1][0].toUpperCase() + MONTHS[p.ans[1] - 1].slice(1)}`;
     return String([].concat(p.ans)[0]);

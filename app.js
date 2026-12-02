@@ -449,7 +449,7 @@ function pracNext() {
 }
 
 // Typed answers (numbers, algebra, times, fractions, coordinates, ratios, words) are marked by PRC in content/practice/check.js.
-const TYPED = ["num", "expr", "time", "frac", "pair", "ratio", "word", "date", "primes"];
+const TYPED = ["num", "expr", "time", "frac", "pair", "ratio", "word", "date", "primes", "pow", "pi", "stdf", "eqn", "ineq", "afrac"];
 const unitFix = (P, s) => (P.pre || "") + s + (P.unit ? " " + P.unit : "");
 function pracAnswer(Q) {
   if (Q.show) return Q.show;
