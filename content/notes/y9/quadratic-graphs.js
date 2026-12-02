@@ -345,4 +345,6 @@ NOTES.U601 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9QG = { G, sk, dots, both, hline, lineF, yvals, blank };
 })();

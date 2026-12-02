@@ -173,4 +173,6 @@ NOTES.U577 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9R = { bars, triLab };
 })();

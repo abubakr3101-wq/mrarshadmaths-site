@@ -186,7 +186,7 @@ function netFig(rLab, hLab, label) {
   const x = 40, y = 70, w = 230, h = 90, r = 36;
   let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(29,78,216,0.08)" stroke="#17223b" stroke-width="2"/>`;
   s += `<circle cx="${x + 40}" cy="${y - r}" r="${r}" fill="none" stroke="#17223b" stroke-width="2"/><circle cx="${x + 40}" cy="${y + h + r}" r="${r}" fill="none" stroke="#17223b" stroke-width="2"/>`;
-  s += ln(x + 40, y - r, x + 40 + r, y - r, { w: 1.5 }) + t(x + 40 + r / 2 + 4, y - r - 10, rLab, { size: 15 });
+  s += ln(x + 40, y - r, x + 40 + r, y - r, { w: 1.5 }) + t(x + 40 + r / 2 + 4, y - r - 15, rLab, { size: 15 });
   s += t(x + w + 10, y + h / 2, hLab, { size: 15, a: "start" });
   return svg(x + w + 70, y + h + 2 * r + 10, s, label, 340).replace('class="dg"', 'class="dg big"');
 }
@@ -376,4 +376,6 @@ NOTES.U915 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9C = { SF, cyl, netFig };
 })();

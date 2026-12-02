@@ -360,4 +360,6 @@ NOTES.U840 = (() => {
 const keep = v => typeof v === "string" ? v.replace(/(\d) ([<≤]) ([a-z]) ([<≤]) (\d)/g, "$1\u00a0$2\u00a0$3\u00a0$4\u00a0$5")
   : Array.isArray(v) ? v.map(keep) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, keep(x)])) : v;
 ["U312", "U877", "U840"].forEach(c => NOTES[c] = keep(NOTES[c]));
+// Shared with the end of topic tests.
+window.Y9GD = { tab, vt, ht, fp, one };
 })();

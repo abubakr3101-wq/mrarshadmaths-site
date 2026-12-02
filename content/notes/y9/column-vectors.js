@@ -331,4 +331,6 @@ const plain = v => String(v).replace(/\*\*/g, "");
   const S = NOTES[c].sheet;
   [...S.sections, S.ext].forEach(sec => (sec.qs || []).forEach(Q => { if (Q.a) Q.a = plain(Q.a); if (Q.w) Q.w = Q.w.map(plain); }));
 });
+// Shared with the end of topic tests.
+window.Y9V = { vg };
 })();

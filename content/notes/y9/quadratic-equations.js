@@ -223,4 +223,6 @@ NOTES.U228 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9Q = { areaModel };
 })();

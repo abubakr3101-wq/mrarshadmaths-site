@@ -255,4 +255,6 @@ NOTES.U828 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y9PY = { shape, rt, fig, rtAt, coord, proveTri };
 })();
