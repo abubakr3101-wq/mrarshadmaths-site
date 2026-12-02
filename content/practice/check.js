@@ -128,6 +128,27 @@ window.PRC = (() => {
     return null;
   }
 
+  /* ---------- Formulae: evaluate an expression with numbers for the letters (allows ÷ by letters and square roots) ---------- */
+  function evalF(src, vars) {
+    const s = clean(src).replace(/sqrt/gi, "√").replace(/\s+/g, "");
+    let i = 0;
+    const peek = () => s[i];
+    function expr() { let r = term(); while (peek() === "+" || peek() === "-") { const o = s[i++]; const b = term(); r = o === "+" ? r + b : r - b; } return r; }
+    function term() { let r = unary(); for (;;) { const c = peek(); if (c === "*" || c === "/") { i++; const b = unary(); r = c === "*" ? r * b : r / b; } else if (c && /[\d.a-z(√]/i.test(c)) r *= unary(); else return r; } }
+    function unary() { if (peek() === "-") { i++; return -unary(); } if (peek() === "+") { i++; return unary(); } return power(); }
+    function power() { const b = atom(); if (peek() === "^") { i++; return Math.pow(b, unary()); } return b; }
+    function atom() {
+      const c = peek();
+      if (c === "(") { i++; const r = expr(); if (peek() !== ")") throw 0; i++; return r; }
+      if (c === "√") { i++; return Math.sqrt(atom()); }
+      const m = s.slice(i).match(/^\d+(\.\d+)?|^\.\d+/);
+      if (m) { i += m[0].length; return parseFloat(m[0]); }
+      if (c && /[a-z]/i.test(c)) { i++; if (!(c in vars)) throw 0; return vars[c]; }
+      throw 0;
+    }
+    const r = expr(); if (i !== s.length) throw 0; return r;
+  }
+
   function mark(p, raw) {
     const s = String(raw == null ? "" : raw).trim();
     if (!s) return { msg: "Type your answer in the box first." };
@@ -256,6 +277,33 @@ window.PRC = (() => {
       if (Math.abs(r) !== 1) return { msg: "Nearly! That's equal, but it can be simplified more." };
       return { ok: true };
     }
+    if (k === "formula") {
+      // A rearranged formula. ans = the expression for the subject p.v, e.g. "(c - b)/a". Checked by trying numbers for the letters.
+      let t = clean(s).replace(/\s/g, "").replace(/sqrt/gi, "√");
+      const m = t.match(/^([a-z])=(.+)$/i) || t.match(/^(.+)=([a-z])$/i);
+      if (m) { const [L, R] = /^[a-z]$/i.test(m[1]) && m[1] === p.v ? [m[1], m[2]] : [m[2], m[1]]; if (L !== p.v) return { msg: `Start your answer with ${p.v} =` }; t = R; }
+      if (t.includes(p.v)) return { msg: `Nearly! ${p.v} should only appear on one side, on its own.` };
+      const letters = [...new Set((clean(p.ans).replace(/sqrt/gi, "") + t.replace(/sqrt/gi, "")).match(/[a-z]/gi) || [])];
+      let tried = 0;
+      for (let n = 0; n < 40 && tried < 6; n++) {
+        const vars = {}; letters.forEach(L => vars[L] = 1.5 + Math.random() * 6);
+        let A, B; try { A = evalF(p.ans, vars); } catch (e) { return { ok: false }; }
+        if (!isFinite(A)) continue;
+        try { B = evalF(t, vars); } catch (e) { return { msg: "Check your answer: use letters, numbers, + − × ÷ and brackets, like (c − b)/a" }; }
+        if (!(Math.abs(A - B) < 1e-6 * Math.max(1, Math.abs(A)))) return { ok: false };
+        tried++;
+      }
+      return { ok: tried > 0 };
+    }
+    if (k === "roots") {
+      // Solutions of an equation, e.g. "x = 3 or x = −5", "3, -5", "x=3 x=-5". ans = list of numbers (any order).
+      const t = clean(s).toLowerCase().replace(/\b(or|and)\b/g, ",").replace(/[a-z]\s*=/g, ",").replace(/\s+/g, ",");
+      const got = t.split(",").filter(Boolean).map(x => readNum(x));
+      if (!got.length || got.some(v => !v)) return { msg: `Write the solutions like x = 3 or x = −5` };
+      const want = [...new Set([].concat(p.ans))].sort((a, b) => a - b), mine = [...new Set(got.map(v => +v.v.toFixed(6)))].sort((a, b) => a - b);
+      if (mine.length < want.length && mine.every(v => want.some(w => near(v, w)))) return { msg: `Nearly! There ${want.length === 2 ? "are two solutions" : "is more than one solution"}. Find the other one too.` };
+      return { ok: mine.length === want.length && mine.every((v, i) => near(v, want[i])) };
+    }
     if (k === "pi") {
       // An answer in terms of π, e.g. 12π, 12pi, 6.25π. ans = the number in front of π.
       const t = clean(s).replace(/\s/g, "").toLowerCase().replace(/pi$/, "π").replace(/^π$/, "1π").replace(/\*π$/, "π");
@@ -279,6 +327,8 @@ window.PRC = (() => {
     if (k === "pair") return `(${p.ans.map(v => window.PR.show(v)).join(", ")})`;
     if (k === "ratio") return p.ans.join(" : ");
     if (k === "stdf") return `${window.PR.show(p.ans[0])} × 10${[...String(p.ans[1])].map(c => c === "-" ? "⁻" : SUP[c]).join("")}`;
+    if (k === "formula") return p.show || `${p.v} = ${p.ans}`;
+    if (k === "roots") return [...new Set([].concat(p.ans))].map(v => `${p.v || "x"} = ${window.PR.show(v)}`).join(" or ");
     if (k === "afrac") return p.show || `(${p.ans[0]})/(${p.ans[1]})`;
     if (k === "pi") return (p.ans === 1 ? "" : window.PR.show(p.ans)) + "π";
     if (k === "pow") return p.ans[1] === 1 ? String(p.ans[0]) : `${p.ans[0]}${[...String(p.ans[1])].map(c => c === "-" ? "⁻" : SUP[c]).join("")}`;
