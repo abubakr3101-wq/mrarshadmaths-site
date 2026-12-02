@@ -168,9 +168,9 @@
         q: `The diagram shows a rectangle. All measurements are in centimetres. The area of the rectangle is ${A} cm².`,
         svg: rect(`x + ${p}`, `x − ${q}`),
         parts: [
-          { label: "(a)", q: `Show that  ~${eq}~`, steps: [{ ask: "", kind: "none", ans: asc(1, B, C), show: eq,
-            marks: [["M1", `for (x + ${p})(x − ${q}) = ${A}`], ["A1", `for ${eq}`]],
-            hint: `Area = length × width, so (x + ${p})(x − ${q}) = ${A}. Expand, then subtract ${A}.`,
+          { label: "(a)", q: `Show that  ~${eq}~`, steps: [{ ask: "", kind: "eqv", autoTick: 1, label: "Write the equation you get from the diagram", ans: asc(1, B, C), show: `(x + ${p})(x − ${q}) = ${A}`,
+            marks: [["M1", `for (x + ${p})(x − ${q}) = ${A}`], ["A1", `for expanding and rearranging correctly to ${eq}`]],
+            hint: "Use the area of a rectangle: length × width.",
             award: t => { const E = X.eqn(t[0] || ""); return E && Math.abs((E.P.x2 || 0) - 1) < 1e-9 && Math.abs((E.P.x1 || 0) - B) < 1e-9 ? 1 : 0; } }] },
           { label: "(b)", q: "Work out the perimeter of the rectangle.", steps: [
             { ask: `Solve ~${eq}~`, kind: "sols", ans: [Xv, other], show: ors([show(Xv), show(other)]),
@@ -310,9 +310,9 @@
         q: "The diagram shows a right-angled triangle. All measurements are in centimetres.",
         svg: tri("x", `x + ${p}`, `x + ${q}`),
         parts: [
-          { label: "(a)", q: `Show that  ~${Q}~`, steps: [{ ask: "", kind: "none", ans: asc(1, B, C), show: Q,
-            marks: [["M1", `for x² + (x + ${p})² = (x + ${q})²`], ["A1", `for ${Q}`]],
-            hint: `The longest side is x + ${q}, so x² + (x + ${p})² = (x + ${q})². Expand each bracket squared carefully.`,
+          { label: "(a)", q: `Show that  ~${Q}~`, steps: [{ ask: "", kind: "eqv", autoTick: 1, label: "Write the equation you get from the diagram", ans: asc(1, B, C), show: `x² + (x + ${p})² = (x + ${q})²`,
+            marks: [["M1", `for x² + (x + ${p})² = (x + ${q})²`], ["A1", `for expanding and rearranging correctly to ${Q}`]],
+            hint: "Use Pythagoras' theorem. Which side is the hypotenuse?",
             award: t => { const E = X.eqn(t[0] || ""); return E && X.propTo(E.P, X.poly(asc(1, B, C))).hit >= 2 ? 1 : 0; } }] },
           { label: "(b)", q: "Work out the area of the triangle.", steps: [
             { ask: `Solve ~${Q}~`, kind: "sols", ans: [a0, other], show: ors([show(a0), show(other)]),

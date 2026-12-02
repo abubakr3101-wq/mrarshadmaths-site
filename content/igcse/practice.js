@@ -98,6 +98,15 @@ window.IGX = (() => {
       if (r.ok && /\(/.test(s)) return { msg: "Nearly! Multiply out the brackets and collect like terms." };
       return { ok: r.ok };
     }
+    if (f.kind === "eqv") {
+      // The first equation from a diagram, before simplifying: any equation equivalent to ans = 0.
+      if (!s.includes("=")) return { msg: "Write an equation, with an = sign." };
+      const E = eqn(s);
+      if (!E) return { msg: "Check your equation: use x, numbers, brackets, + and −. Type ^2 for squared." };
+      const r = propTo(E.P, poly(f.ans));
+      if (r.ok && !/\(/.test(s)) return { msg: "Nearly! Write the equation straight from the diagram, before you expand any brackets." };
+      return { ok: r.ok };
+    }
     if (f.kind === "sols") {
       const got = nums(s), want = [].concat(f.ans);
       if (!got) return { msg: "Write the solutions like x = 3 or x = −5" };
@@ -180,8 +189,8 @@ window.IGX = (() => {
   }
   const chip = (code, on) => `<span class="mk${on === true ? " on" : on === false ? " off" : ""}">${code}${on === true ? " &#10003;" : on === false ? " &#10007;" : ""}</span>`;
   // Buttons under an answer box for symbols that are hard to find on a phone keyboard.
-  const KEYS = { expr: ["²", "pow", "(", ")", "−"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
-  const ALG = ["expr", "quad", "csq"];
+  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
+  const ALG = ["expr", "quad", "csq", "eqv"];
   function keysFor(f, i, k) {
     const ks = KEYS[f.kind];
     if (!ks) return "";
@@ -213,6 +222,7 @@ window.IGX = (() => {
     return `<div class="xstep ${x.state}${!done && x.tries ? " tried" : ""}" id="xs-${p}">
       ${multi ? `<div class="xs-head"><span>Part ${P.label}</span><span class="xs-marks">${marksTxt(n)}</span></div>` : ""}
       <div class="prac-fields">${fieldsOf(fin).map((f, k) => field({ ...f, label: f.label || "Answer" }, k, p, x, done)).join("")}</div>
+      ${fin.autoTick != null && !done ? `<p class="igx-note">Then show on paper that it simplifies to the equation in the question.</p>` : ""}
       <div class="prac-fb" aria-live="polite">${fb}</div>
       ${btns ? `<div class="prac-btns">${btns}</div>` : ""}
     </div>`;
@@ -236,7 +246,7 @@ window.IGX = (() => {
   function card() {
     const Q = S.Q;
     const intro = S.done
-      ? (S.pt.every(x => x.state === "right") ? `<div class="fb good">All correct: full marks are ticked below.</div>` : S.pt.every(x => x.state !== "shown" && x.state !== "ask") && S.pt.some(x => x.state === "na") ? `<div class="fb note">Your answers are right and ticked below. Now tick the marks you earned for the "show that" part.</div>` : `<div class="fb note">Look at your working on paper. Tick each method mark you earned, even where your final answer was wrong.</div>`)
+      ? (S.pt.every(x => x.state === "right") && !S.Q.parts.some(P => P.steps[P.steps.length - 1].autoTick != null) ? `<div class="fb good">All correct: full marks are ticked below.</div>` : S.pt.every(x => x.state !== "shown" && x.state !== "ask") && S.Q.parts.some(P => { const f = P.steps[P.steps.length - 1]; return f.kind === "none" || f.autoTick != null; }) ? `<div class="fb note">Your answers are right and ticked below. Now tick the marks you earned for the "show that" part.</div>` : `<div class="fb note">Look at your working on paper. Tick each method mark you earned, even where your final answer was wrong.</div>`)
       : "";
     return `<div class="card igx" id="igx">
       <div class="topic-meta"><span class="gr">Grade ${S.grade}</span><span class="count">${marksTxt(Q.total)}</span></div>
@@ -301,7 +311,7 @@ window.IGX = (() => {
     if (!S.pt.every(x => x.state !== "ask")) return false;
     S.done = true;
     // A correct final answer scores every mark in that part.
-    S.steps.forEach((st, i) => { const p = S.Q.parts.findIndex(P => P.label === st.part); if (S.pt[p].state === "right") S.ticks[i] = st.marks.map(() => true); });
+    S.steps.forEach((st, i) => { const p = S.Q.parts.findIndex(P => P.label === st.part); if (S.pt[p].state === "right") { const fin = S.Q.parts[p].steps[S.Q.parts[p].steps.length - 1], n = fin.autoTick ?? st.marks.length; S.ticks[i] = st.marks.map((_, k) => k < n); } });
     redraw("done");
     return true;
   }
