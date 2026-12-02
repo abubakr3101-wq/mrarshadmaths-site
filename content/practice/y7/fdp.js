@@ -1,0 +1,126 @@
+// Self-marking practice: Year 7 Proportion, Multiplying and dividing fractions, Fractions of amounts, and Fractions, decimals and percentages.
+// One generator per Sparx learning point.
+(() => {
+  const { ri, pick, shuffle, show, fr, money } = window.PR;
+  const r6 = v => Math.round(v * 1e6) / 1e6;
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const F = (n, d) => `{${n}/${d}}`;
+  const simp = (n, d) => { const g = gcd(Math.abs(n), Math.abs(d)); return [n / g, d / g]; };
+  const coprime = d => { let n; do n = ri(1, d - 1); while (gcd(n, d) > 1); return n; };
+  const M = (w, n, d) => `${w}${F(n, d)}`;
+  const imp = ([w, n, d]) => [w * d + n, d];
+  const mixedNum = () => { const d = ri(2, 6); return [ri(1, 4), coprime(d), d]; };
+  const out = (n, d, mixed) => fr(n, d, mixed);
+  const prod = (a, b, q, hint, w, extra = {}) => { const [n, d] = simp(a[0] * b[0], a[1] * b[1]); return { q: extra.mixed && n > d ? "Work out the answer. Give it as a mixed number in its simplest form." : "Work out the answer. Give it in its simplest form.", line: q, kind: "frac", ans: [n, d], ...extra, hint, w: [...w, `**${out(n, d, extra.mixed)}**`] }; };
+
+  window.PRACTICE["y7-proportion-y7"] = {
+    M478: [
+      () => { const c = ri(15, 95), n = ri(3, 9), [it, unit] = pick([["pen", "pens"], ["apple", "apples"], ["stamp", "stamps"]]); return { q: `One ${it} costs ${c}p. How much do ${n} ${unit} cost, in pence?`, kind: "num", ans: c * n, unit: "p", hint: "Multiply the cost of one by how many.", w: [`~${c} × ${n} = ${c * n}~`, `**${c * n}p**`] }; },
+      () => { const c = ri(12, 60), n = ri(3, 9); return { q: `${n} tickets cost £${c * n}. How much does one ticket cost?`, kind: "num", pre: "£", ans: c, hint: "Divide the total cost by the number of tickets.", w: [`~${c * n} ÷ ${n} = ${c}~`, `**£${c}**`] }; },
+      () => { const n = ri(2, 4), m = ri(2, 5), g = ri(20, 90) * 5; return { q: `${n} bags of flour weigh ${n * g} g. How much do ${n * m} bags weigh?`, kind: "num", ans: n * m * g, unit: "g", hint: `${n * m} bags is ${m} times as many as ${n} bags.`, w: [`~${n * m} ÷ ${n} = ${m}~`, `~${n * g} × ${m} = ${n * m * g}~`, `**${n * m * g} g**`] }; },
+      () => { const n = ri(2, 4), m = ri(2, 5), c = ri(3, 12); return { q: `${n * m} identical books cost £${n * m * c}. How much do ${n} of the books cost?`, kind: "num", pre: "£", ans: n * c, hint: `${n} books is ${n * m} ÷ ${m}.`, w: [`~${n * m} ÷ ${m} = ${n}~`, `~${n * m * c} ÷ ${m} = ${n * c}~`, `**£${n * c}**`] }; },
+      () => { const a = ri(3, 8), b = ri(2, 12), u = ri(2, 9) * pick([1, 5, 10]); if (a === b) return window.PRACTICE["y7-proportion-y7"].M478[4](); return { q: `${a} pencils cost ${a * u}p. How much do ${b} pencils cost, in pence?`, kind: "num", ans: b * u, unit: "p", hint: "Find the cost of 1 pencil first.", w: [`One pencil: ~${a * u} ÷ ${a} = ${u}p~`, `~${u} × ${b} = ${b * u}~`, `**${b * u}p**`] }; },
+      () => { const s = pick([2, 4, 5, 6]), t = pick([3, 8, 10, 12].filter(v => v !== s)), per = ri(2, 6) * 10, [it, u] = pick([["flour", "g"], ["milk", "ml"], ["sugar", "g"], ["butter", "g"]]); return { q: `A recipe for ${s} people uses ${s * per} ${u} of ${it}. How much ${it} is needed for ${t} people?`, kind: "num", ans: t * per, unit: u, hint: "Find how much is needed for 1 person first.", w: [`One person: ~${s * per} ÷ ${s} = ${per}~`, `~${per} × ${t} = ${t * per}~`, `**${t * per} ${u}**`] }; }
+    ]
+  };
+
+  window.PRACTICE["y7-multiplying-fractions"] = {
+    M216: [
+      () => { const d = ri(2, 12), n = coprime(d), flip = Math.random() < 0.5, [a, b] = flip ? [d + n, d] : [n, d], g = gcd(a, b), [A, B] = [a / g, b / g]; return { q: `Write down the reciprocal of ~${F(A, B)}~`, kind: "frac", ans: [B, A], hint: "Flip the fraction upside down.", w: [`**${F(B, A)}**`] }; },
+      () => { const t = Math.random() < 0.5, n = ri(2, 12); return t ? { q: `Write down the reciprocal of ~${F(1, n)}~`, kind: "frac", ans: [n, 1], show: String(n), hint: "Flip it: 1 on the bottom means a whole number.", w: [`~${F(n, 1)} = ${n}~`, `**${n}**`] } : { q: `Write down the reciprocal of ${n}.`, kind: "frac", ans: [1, n], hint: `Write ${n} as ~${F(n, 1)}~ then flip it.`, w: [`**${F(1, n)}**`] }; },
+      () => { const m = mixedNum(), [a, b] = imp(m); return { q: `Write down the reciprocal of ~${M(...m)}~`, kind: "frac", ans: [b, a], hint: "Change it to an improper fraction first, then flip it.", w: [`~${M(...m)} = ${F(a, b)}~`, `**${F(b, a)}**`] }; },
+      () => { const n = ri(2, 6), d = n * ri(1, 3) + coprime(n); return { q: `Write down the reciprocal of ~${F(n, d)}~. Give your answer as a mixed number.`, kind: "frac", mixed: true, ans: [d, n], hint: "Flip it, then change the improper fraction to a mixed number.", w: [`~${F(d, n)} = ${fr(d, n, true)}~`, `**${fr(d, n, true)}**`] }; }
+    ],
+    M157: [
+      () => { const d = ri(3, 9), n = coprime(d), k = ri(2, 4); if (gcd(k, d) > 1) return window.PRACTICE["y7-multiplying-fractions"].M157[0](); return prod([k, 1], [n, d], `${k} × ${F(n, d)}`, "Multiply the numerator by the whole number.", [`~${F(k * n, d)}~`]); },
+      () => { const d1 = ri(2, 7), d2 = ri(2, 7), a = [coprime(d1), d1], b = [coprime(d2), d2]; if (gcd(a[0], b[1]) > 1 || gcd(b[0], a[1]) > 1) return window.PRACTICE["y7-multiplying-fractions"].M157[1](); return prod(a, b, `${F(...a)} × ${F(...b)}`, "Multiply the numerators, then multiply the denominators.", [`~${F(a[0] * b[0], a[1] * b[1])}~`]); },
+      () => { const d = ri(4, 12), n = coprime(d), k = ri(2, 9); if (gcd(k, d) === 1) return window.PRACTICE["y7-multiplying-fractions"].M157[2](); const [p, q] = simp(k * n, d); return prod([k, 1], [n, d], `${F(n, d)} × ${k}`, "Multiply, then simplify.", [`~${F(k * n, d)}~ then simplify`]); },
+      () => { const d = pick([2, 3, 4, 5, 8, 10]), n = coprime(d), q = ri(2, 9), tot = d * q, u = pick(["kg", "m", "litres"]); return { q: `Work out ~${F(n, d)}~ of ${tot} ${u}.`, kind: "num", ans: n * q, unit: u, hint: `Divide ${tot} by ${d}, then multiply by ${n}.`, w: [`~${F(n, d)} × ${tot} = ${tot} ÷ ${d} × ${n}~`, `~${tot} ÷ ${d} = ${q}~`, `~${q} × ${n} = ${n * q}~`, `**${n * q} ${u}**`] }; },
+      () => { let a, b; do { const d1 = ri(2, 9), d2 = ri(2, 9); a = [coprime(d1), d1]; b = [coprime(d2), d2]; } while ((gcd(a[0], b[1]) > 1) === (gcd(b[0], a[1]) > 1)); return prod(a, b, `${F(...a)} × ${F(...b)}`, "Simplify first by cancelling a numerator with a denominator, or simplify at the end.", [`~${F(a[0] * b[0], a[1] * b[1])}~ then simplify`]); },
+      () => { let a, b; do { const d1 = ri(3, 12), d2 = ri(3, 12); a = [ri(2, d1 - 1), d1]; b = [ri(2, d2 - 1), d2]; } while (gcd(...a) > 1 || gcd(...b) > 1 || gcd(a[0], b[1]) === 1 || gcd(b[0], a[1]) === 1); return prod(a, b, `${F(...a)} × ${F(...b)}`, "You can cancel twice: each numerator with the other denominator.", [`~${F(a[0] * b[0], a[1] * b[1])}~ then simplify`]); }
+    ],
+    M110: [
+      () => { const k = ri(2, 9), d = ri(2, 8); return { q: "Work out the answer.", line: `${k} ÷ ${F(1, d)}`, kind: "num", ans: k * d, hint: `How many ${F(1, d)}s are in ${k}? Each whole has ${d}.`, w: [`~${k} × ${d} = ${k * d}~`, `**${k * d}**`] }; },
+      () => { const k = ri(2, 9), d = ri(3, 8), n = coprime(d); const [p, q] = simp(k * d, n); return { q: "Work out the answer. Give it in its simplest form.", line: `${k} ÷ ${F(n, d)}`, kind: "frac", ans: [p, q], hint: "Dividing by a fraction is the same as multiplying by its reciprocal.", w: [`~${k} × ${F(d, n)} = ${F(k * d, n)}~`, `**${fr(p, q, p > q)}**`] }; },
+      () => { const d1 = ri(2, 7), d2 = ri(2, 7), a = [coprime(d1), d1], b = [coprime(d2), d2]; if (gcd(a[0], b[0]) > 1 || gcd(a[1], b[1]) > 1) return window.PRACTICE["y7-multiplying-fractions"].M110[2](); const [p, q] = simp(a[0] * b[1], a[1] * b[0]);
+        return { q: "Work out the answer. Give it in its simplest form.", line: `${F(...a)} ÷ ${F(...b)}`, kind: "frac", ans: [p, q], hint: "Keep the first fraction, change ÷ to ×, flip the second fraction.", w: [`~${F(...a)} × ${F(b[1], b[0])} = ${F(a[0] * b[1], a[1] * b[0])}~`, `**${fr(p, q, p > q)}**`] }; },
+      () => { const n = ri(2, 5), d = ri(n + 1, 9), k = n * ri(2, 6); if (gcd(n, d) > 1) return window.PRACTICE["y7-multiplying-fractions"].M110[3](); const [p, q] = simp(k * d, n);
+        return { q: "Work out the answer. Give it in its simplest form.", line: `${k} ÷ ${F(n, d)}`, kind: "frac", ans: [p, q], hint: "Multiply by the reciprocal, then simplify.", w: [`~${k} × ${F(d, n)} = ${F(k * d, n)}~`, `**${fr(p, q, p > q)}**`] }; },
+      () => { let a, b; do { const d1 = ri(3, 12), d2 = ri(3, 12); a = [coprime(d1), d1]; b = [coprime(d2), d2]; } while (gcd(a[0], b[0]) === 1 && gcd(a[1], b[1]) === 1 || a[0] * b[1] === a[1] * b[0]); const [p, q] = simp(a[0] * b[1], a[1] * b[0]);
+        return { q: "Work out the answer. Give it in its simplest form.", line: `${F(...a)} ÷ ${F(...b)}`, kind: "frac", ans: [p, q], hint: "Change it to a multiplication, then cancel before you multiply.", w: [`~${F(...a)} × ${F(b[1], b[0])} = ${F(a[0] * b[1], a[1] * b[0])}~`, `**${fr(p, q, p > q)}**`] }; }
+    ],
+    M197: [
+      () => { const m = mixedNum(), k = ri(2, 5), [a, b] = imp(m); if (gcd(k, b) > 1) return window.PRACTICE["y7-multiplying-fractions"].M197[0](); return prod([a, b], [k, 1], `${M(...m)} × ${k}`, "Change the mixed number into an improper fraction first.", [`~${F(a, b)} × ${k} = ${F(a * k, b)}~`], { mixed: true }); },
+      () => { const m = [ri(2, 4), ...(() => { const d = ri(2, 5); return [coprime(d), d]; })()], d2 = ri(2, 7), f = [coprime(d2), d2], [a, b] = imp(m); if (gcd(a, d2) > 1 || gcd(f[0], b) > 1) return window.PRACTICE["y7-multiplying-fractions"].M197[1](); return prod([a, b], f, `${F(...f)} × ${M(...m)}`, "Change the mixed number into an improper fraction first.", [`~${F(...f)} × ${F(a, b)} = ${F(a * f[0], b * d2)}~`], { mixed: true }); },
+      () => { const d = ri(2, 6), n = coprime(d), w = ri(1, 4), k = d * ri(1, 3), [a] = imp([w, n, d]); return { q: "Work out the answer.", line: `${M(w, n, d)} × ${k}`, kind: "num", ans: a * k / d, hint: "Change it to an improper fraction, then multiply. It works out to a whole number.", w: [`~${F(a, d)} × ${k} = ${F(a * k, d)} = ${a * k / d}~`, `**${a * k / d}**`] }; },
+      () => { const m = mixedNum(), [a, b] = imp(m), d2 = ri(2, 9), f = [coprime(d2), d2]; if (gcd(a, d2) === 1 && gcd(f[0], b) === 1) return window.PRACTICE["y7-multiplying-fractions"].M197[3](); return prod([a, b], f, `${F(...f)} × ${M(...m)}`, "Change to an improper fraction, then cancel before you multiply.", [`~${F(...f)} × ${F(a, b)} = ${F(a * f[0], b * d2)}~`], { mixed: true }); },
+      () => { const m1 = mixedNum(), m2 = mixedNum(), A = imp(m1), B = imp(m2); return prod(A, B, `${M(...m1)} × ${M(...m2)}`, "Change both into improper fractions, then multiply.", [`~${F(...A)} × ${F(...B)} = ${F(A[0] * B[0], A[1] * B[1])}~`], { mixed: true }); }
+    ],
+    M265: [
+      () => { const k = ri(2, 9), m = mixedNum(), [a, b] = imp(m), [p, q] = simp(k * b, a); if (p % q === 0) return window.PRACTICE["y7-multiplying-fractions"].M265[0](); return { q: "Work out the answer. Give it in its simplest form.", line: `${k} ÷ ${M(...m)}`, kind: "frac", ans: [p, q], hint: "Change the mixed number into an improper fraction, then multiply by its reciprocal.", w: [`~${k} × ${F(b, a)} = ${F(k * b, a)}~`, `**${fr(p, q, p > q)}**`] }; },
+      () => { const m = mixedNum(), [a, b] = imp(m), d = ri(2, 7), n = coprime(d), [p, q] = simp(a * d, b * n); if (gcd(a, n) > 1 || gcd(b, d) > 1) return window.PRACTICE["y7-multiplying-fractions"].M265[1](); return { q: "Work out the answer. Give it as a mixed number in its simplest form.", line: `${M(...m)} ÷ ${F(n, d)}`, kind: "frac", mixed: true, ans: [p, q], hint: "Improper fraction first, then multiply by the reciprocal.", w: [`~${F(a, b)} × ${F(d, n)} = ${F(a * d, b * n)}~`, `**${fr(p, q, true)}**`] }; },
+      () => { const m = mixedNum(), [a, b] = imp(m), t = ri(2, 5), k = a * t / b; if (!Number.isInteger(k)) return window.PRACTICE["y7-multiplying-fractions"].M265[2](); return { q: "Work out the answer.", line: `${k} ÷ ${M(...m)}`, kind: "num", ans: t, hint: "Change the mixed number into an improper fraction, then multiply by its reciprocal.", w: [`~${k} × ${F(b, a)} = ${F(k * b, a)} = ${t}~`, `**${t}**`] }; },
+      () => { const m = mixedNum(), [a, b] = imp(m), d = ri(2, 9), n = coprime(d), [p, q] = simp(a * d, b * n); if (gcd(a, n) === 1 && gcd(b, d) === 1) return window.PRACTICE["y7-multiplying-fractions"].M265[3](); return { q: "Work out the answer. Give it as a mixed number in its simplest form.", line: `${M(...m)} ÷ ${F(n, d)}`, kind: "frac", mixed: true, ans: [p, q], hint: "Change to multiplying by the reciprocal, then cancel.", w: [`~${F(a, b)} × ${F(d, n)} = ${F(a * d, b * n)}~`, `**${fr(p, q, true)}**`] }; },
+      () => { const m1 = mixedNum(), m2 = mixedNum(), A = imp(m1), B = imp(m2), [p, q] = simp(A[0] * B[1], A[1] * B[0]); return { q: "Work out the answer. Give it in its simplest form.", line: `${M(...m1)} ÷ ${M(...m2)}`, kind: "frac", ans: [p, q], hint: "Change both into improper fractions. Then multiply by the reciprocal of the second.", w: [`~${F(...A)} × ${F(B[1], B[0])} = ${F(A[0] * B[1], A[1] * B[0])}~`, `**${fr(p, q, p > q)}**`] }; }
+    ]
+  };
+
+  const ofW = (n, d, x) => [`~${x} ÷ ${d} = ${show(x / d)}~`, ...(n > 1 ? [`~${show(x / d)} × ${n} = ${show(r6(x * n / d))}~`] : [])];
+  window.PRACTICE["y7-fractions-of-amounts-y7"] = {
+    M695: [
+      () => { const d = ri(2, 10), x = d * ri(2, 12); return { q: `Work out ~${F(1, d)}~ of ${x}.`, kind: "num", ans: x / d, hint: `Divide by ${d}.`, w: [...ofW(1, d, x), `**${x / d}**`] }; },
+      () => { const d = ri(3, 10), n = coprime(d), x = d * ri(2, 12); return { q: `Work out ~${F(n, d)}~ of ${x}.`, kind: "num", ans: n * x / d, hint: "Divide by the denominator, then multiply by the numerator.", w: [...ofW(n, d, x), `**${n * x / d}**`] }; },
+      () => { const d = ri(3, 8), n = coprime(d), x = d * ri(3, 15), [t, u] = pick([[`A school has ${x} students. ${"%f"} of them walk to school. How many students walk?`, ""], [`A rope is ${x} m long. ${"%f"} of it is cut off. How long is the piece cut off?`, "m"], [`Sam has £${x}. Sam spends ${"%f"} of it. How much does Sam spend?`, "£"]]);
+        return { q: t.replace("%f", `~${F(n, d)}~`), kind: "num", ans: n * x / d, unit: u === "m" ? "m" : undefined, pre: u === "£" ? "£" : undefined, hint: "Divide by the denominator, then multiply by the numerator.", w: [...ofW(n, d, x), `**${u === "£" ? "£" : ""}${n * x / d}${u === "m" ? " m" : ""}**`] }; },
+      () => { const d = pick([2, 4, 5, 8, 10]), n = coprime(d), x = ri(3, 30); if ((n * x) % d === 0) return window.PRACTICE["y7-fractions-of-amounts-y7"].M695[3](); const a = r6(n * x / d); return { q: `Work out ~${F(n, d)}~ of ${x}. Give your answer as a decimal.`, kind: "num", ans: a, hint: "Divide by the denominator (your answer will have a decimal), then multiply by the numerator.", w: [...ofW(n, d, x), `**${show(a)}**`] }; },
+      () => { const d = ri(3, 8), n = coprime(d), x = d * ri(4, 15), left = x - n * x / d; return { q: `There are ${x} sweets in a bag. Ali eats ~${F(n, d)}~ of them. How many sweets are left?`, kind: "num", ans: left, hint: "Work out how many Ali eats, then take it away. Or find the fraction left first.", w: [...ofW(n, d, x), `~${x} − ${n * x / d} = ${left}~`, `**${left}**`] }; }
+    ],
+    M684: [
+      () => { const d = ri(6, 25), x = d * ri(12, 99); return { q: `Use a calculator to work out ~${F(1, d)}~ of ${x}.`, kind: "num", ans: x / d, hint: `Divide by ${d}.`, w: [`~${x} ÷ ${d} = ${x / d}~`, `**${x / d}**`] }; },
+      () => { const d = ri(7, 25), n = coprime(d), x = d * ri(12, 99); return { q: `Use a calculator to work out ~${F(n, d)}~ of ${x}.`, kind: "num", ans: n * x / d, hint: "Divide by the denominator, then multiply by the numerator.", w: [`~${x} ÷ ${d} × ${n} = ${n * x / d}~`, `**${n * x / d}**`] }; },
+      () => { const d = ri(6, 16), n = coprime(d), x = d * ri(20, 150); return { q: `A football stadium holds ${x} people. ~${F(n, d)}~ of the seats are taken. How many people are in the stadium? You may use a calculator.`, kind: "num", ans: n * x / d, hint: "Divide by the denominator, then multiply by the numerator.", w: [`~${x} ÷ ${d} × ${n} = ${n * x / d}~`, `**${n * x / d}**`] }; },
+      () => { const d = pick([8, 16, 20, 25, 40]), n = coprime(d), x = ri(11, 99); if ((n * x) % d === 0) return window.PRACTICE["y7-fractions-of-amounts-y7"].M684[3](); const a = r6(n * x / d); return { q: `Use a calculator to work out ~${F(n, d)}~ of ${x}. Give your answer as a decimal.`, kind: "num", ans: a, hint: "Divide by the denominator, then multiply by the numerator.", w: [`~${x} ÷ ${d} × ${n} = ${show(a)}~`, `**${show(a)}**`] }; }
+    ]
+  };
+
+  // ---------- Fractions, decimals and percentages ----------
+  const dec = v => show(r6(v));
+  const fdpOrder = (items, hint) => { const s = items.slice().sort((a, b) => a[1] - b[1]); return { q: "Write these in order, starting with the smallest.", kind: "order", opts: shuffle(items.map(x => x[0])), ans: s.map(x => x[0]), hint, w: [`As decimals: ${s.map(x => dec(x[1])).join(", ")}`, `**${s.map(x => x[0]).join(", ")}**`] }; };
+  const distinctV = (n, f) => { let o; do o = Array.from({ length: n }, f); while (new Set(o.map(x => x[1])).size < n || new Set(o.map(x => x[0])).size < n); return o; };
+  window.PRACTICE["y7-fdp-y7"] = {
+    M958: [
+      () => { const n = ri(1, 9); const [p, q] = simp(n, 10); return { q: `Write ${dec(n / 10)} as a fraction in its simplest form.`, kind: "frac", ans: [p, q], hint: "One decimal place means tenths.", w: [`~${dec(n / 10)} = ${F(n, 10)}~`, `**${F(p, q)}**`] }; },
+      () => { const n = ri(1, 9); return { q: `Write ~${F(n, 10)}~ as a decimal.`, kind: "num", ans: n / 10, hint: "Tenths go in the first place after the decimal point.", w: [`**${dec(n / 10)}**`] }; },
+      () => { let n; do n = ri(1, 99); while (gcd(n, 100) > 1); return { q: `Write ${dec(n / 100)} as a fraction.`, kind: "frac", ans: [n, 100], hint: "Two decimal places means hundredths.", w: [`**${F(n, 100)}**`] }; },
+      () => { const n = ri(1, 99); return { q: `Write ~${F(n, 100)}~ as a decimal.`, kind: "num", ans: n / 100, hint: "Hundredths: the second place after the decimal point.", w: [`**${dec(n / 100)}**`] }; },
+      () => { let n; do n = ri(2, 98); while (gcd(n, 100) === 1 || n % 10 === 0); const [p, q] = simp(n, 100); return { q: `Write ${dec(n / 100)} as a fraction in its simplest form.`, kind: "frac", ans: [p, q], hint: "Write it over 100, then simplify.", w: [`~${F(n, 100)} = ${F(p, q)}~`, `**${F(p, q)}**`] }; },
+      () => { const d = pick([2, 4, 5, 20, 25, 50]), n = coprime(d), m = 100 / d; return { q: `Write ~${F(n, d)}~ as a decimal.`, kind: "num", ans: n / d, hint: `Make an equivalent fraction over ${d === 2 || d === 5 ? "10 or 100" : "100"}.`, w: [`~${F(n, d)} = ${F(n * m, 100)}~`, `**${dec(n / d)}**`] }; }
+    ],
+    M264: [
+      () => { let p; do p = ri(1, 99); while (gcd(p, 100) > 1); return { q: `Write ${p}% as a fraction.`, kind: "frac", ans: [p, 100], hint: "Per cent means out of 100.", w: [`**${F(p, 100)}**`] }; },
+      () => { const n = ri(1, 99); return { q: `Write ~${F(n, 100)}~ as a percentage.`, kind: "num", ans: n, unit: "%", hint: "Out of 100 is the same as per cent.", w: [`**${n}%**`] }; },
+      () => { let p; do p = ri(2, 98); while (gcd(p, 100) === 1); const [a, b] = simp(p, 100); return { q: `Write ${p}% as a fraction in its simplest form.`, kind: "frac", ans: [a, b], hint: "Write it over 100, then simplify.", w: [`~${F(p, 100)} = ${F(a, b)}~`, `**${F(a, b)}**`] }; },
+      () => { const d = pick([10, 50]), n = coprime(d), m = 100 / d; return { q: `Write ~${F(n, d)}~ as a percentage.`, kind: "num", ans: n * m, unit: "%", hint: `Multiply the top and bottom by ${m} to get a fraction out of 100.`, w: [`~${F(n, d)} = ${F(n * m, 100)}~`, `**${n * m}%**`] }; },
+      () => { const d = pick([5, 20, 25]), n = coprime(d), m = 100 / d; return { q: `Write ~${F(n, d)}~ as a percentage.`, kind: "num", ans: n * m, unit: "%", hint: `Multiply the top and bottom by ${m} to get a fraction out of 100.`, w: [`~${F(n, d)} = ${F(n * m, 100)}~`, `**${n * m}%**`] }; },
+      () => { const v = pick([ri(1, 99) / 100, ri(1, 9) / 10, ri(101, 250) / 100]); return { q: `Write ${dec(v)} as a percentage.`, kind: "num", ans: r6(v * 100), unit: "%", hint: "Multiply by 100.", w: [`~${dec(v)} × 100 = ${dec(v * 100)}~`, `**${dec(v * 100)}%**`] }; },
+      () => { const p = pick([ri(1, 99), ri(1, 9) * 10, ri(101, 200)]); return { q: `Write ${p}% as a decimal.`, kind: "num", ans: p / 100, hint: "Divide by 100.", w: [`~${p} ÷ 100 = ${dec(p / 100)}~`, `**${dec(p / 100)}**`] }; },
+      () => { const d = pick([2, 4, 5, 10, 20, 25]), n = coprime(d), [a, b] = [n, d], v = n / d; return { q: `Write ~${F(a, b)}~ as a decimal and as a percentage.`, kind: "multi", parts: [{ label: "Decimal", ans: v }, { label: "Percentage", ans: r6(v * 100), unit: "%" }], hint: "Find an equivalent fraction out of 100 first.", w: [`~${F(a, b)} = ${F(v * 100, 100)}~`, `**${dec(v)} and ${dec(v * 100)}%**`] }; }
+    ],
+    M553: [
+      () => { const ps = distinctV(5, () => { const p = ri(1, 99); return [p + "%", p]; }); return fdpOrder(ps, "Compare the numbers in front of the % signs."); },
+      () => { const ds = distinctV(5, () => { const v = pick([ri(1, 9) / 10, ri(1, 99) / 100, ri(1, 999) / 1000]); return [dec(v), v]; }); return fdpOrder(ds, "Compare the tenths first, then the hundredths. Adding zeros at the end can help."); },
+      () => { const fs = distinctV(4, () => { const d = pick([2, 4, 5, 10, 20, 25, 50]), n = coprime(d); return [F(n, d), n / d]; }); return fdpOrder(fs, "Write each one as a fraction out of 100."); },
+      () => { const its = distinctV(3, (_, i) => { const n = ri(5, 95); return i === 0 ? [F(n, 100), n / 100] : i === 1 ? [dec(n / 100), n / 100] : [n + "%", n / 100]; }); return fdpOrder(its, "Change them all into decimals (or all into percentages)."); },
+      () => { const its = distinctV(4, (_, i) => { if (i === 0) { const d = pick([4, 5, 20, 25]), n = coprime(d); return [F(n, d), n / d]; } if (i === 1) { const v = ri(1, 99) / 100; return [dec(v), v]; } const p = ri(1, 99); return [p + "%", p / 100]; }); return fdpOrder(its, "Change them all into decimals first."); },
+      () => { const its = distinctV(5, (_, i) => { if (i < 2) { const d = pick([2, 4, 5, 10, 20, 25]), n = coprime(d); return [F(n, d), n / d]; } if (i < 4) { const v = pick([ri(1, 9) / 10, ri(1, 99) / 100]); return [dec(v), v]; } const p = ri(1, 99); return [p + "%", p / 100]; }); return fdpOrder(its, "Change them all into decimals first."); }
+    ],
+    M235: [
+      () => { const n = ri(1, 9), [t] = pick([[`Sam got ${n} out of 10 in a spelling test. What percentage is that?`], [`${n} out of 10 cars in a car park are white. What percentage are white?`]]); return { q: t, kind: "num", ans: n * 10, unit: "%", hint: "Multiply the top and bottom by 10 to make it out of 100.", w: [`~${F(n, 10)} = ${F(n * 10, 100)}~`, `**${n * 10}%**`] }; },
+      () => { const d = pick([20, 25, 50, 200, 400]), n = ri(1, d - 1); if ((n * 100) % d) return window.PRACTICE["y7-fdp-y7"].M235[1](); return { q: `In a ${d > 50 ? "school year" : "club"} of ${d} students, ${n} have a dog. What percentage of the students have a dog?`, kind: "num", ans: n * 100 / d, unit: "%", hint: "Write it as a fraction, then make the denominator 100. Or divide and multiply by 100.", w: [`~${n} ÷ ${d} × 100 = ${n * 100 / d}~`, `**${n * 100 / d}%**`] }; },
+      () => { const d = pick([8, 16, 40, 80]), n = ri(1, d - 1), p = r6(n * 100 / d); if (Number.isInteger(p)) return window.PRACTICE["y7-fdp-y7"].M235[2](); return { q: `Jo saved £${n} out of £${d}. What percentage did Jo save?`, kind: "num", ans: p, unit: "%", hint: "Divide the part by the whole, then multiply by 100.", w: [`~${n} ÷ ${d} × 100 = ${dec(p)}~`, `**${dec(p)}%**`] }; },
+      () => { const d = ri(30, 90), n = ri(5, d - 5), p = Math.round(n * 1000 / d) / 10; if (Number.isInteger(n * 100 / d)) return window.PRACTICE["y7-fdp-y7"].M235[3](); return { q: `${n} out of ${d} people at a concert were children. What percentage were children? Give your answer to 1 decimal place.`, kind: "num", ans: p, dp: 1, unit: "%", hint: "Divide, multiply by 100, then round to 1 decimal place.", w: [`~${n} ÷ ${d} × 100 = ${(n * 100 / d).toFixed(3)}…~`, `**${p.toFixed(1)}%**`] }; },
+      () => { const v = [ri(5, 30), ri(5, 30), ri(5, 30), ri(5, 30)], tot = v.reduce((a, b) => a + b), L = ["Walk", "Bus", "Car", "Bike"], k = ri(0, 3), p = Math.round(v[k] * 1000 / tot) / 10;
+        return { q: `The table shows how some students travel to school. What percentage of the students ${L[k] === "Walk" ? "walk" : "come by " + L[k].toLowerCase()}? Give your answer to 1 decimal place.`, svg: window.D.tbl([["Travel", ...L], ["Students", ...v.map(String)]], "Table of how students travel to school", 70), kind: "num", ans: p, dp: 1, unit: "%", hint: "Find the total number of students first.", w: [`Total: ${tot}`, `~${v[k]} ÷ ${tot} × 100 = ${(v[k] * 100 / tot).toFixed(3)}…~`, `**${p.toFixed(1)}%**`] }; }
+    ]
+  };
+})();
