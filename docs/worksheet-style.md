@@ -42,3 +42,13 @@ Content lives in `content/notes/y<year>-<term>.js`, keyed by Sparx code (`NOTES.
 - `m` = marks, shown as (2) on the right. `parts: [...]` = (a), (b) on their own lines (`cols: 2` for columns).
   `line: "..."` = a list of numbers on its own line (three spaces = a wide gap).
 - PDFs: `pdf/test-<id>-worksheet.pdf` and `-answers.pdf`, made by `node tools/make-pdfs.js`.
+
+## Self-marking practice
+- One file per lesson: `content/practice/<year>-<lesson id>.js` sets `PRACTICE["y7-number-sense"] = { M763: [gen, ...], ... }`.
+  Add it to index.html after `content/practice/helpers.js`.
+- One generator per Sparx learning point, in the Sparx "Example pairs" order. Each call returns a fresh random question:
+  `{ q, line, svg, kind, ans, dp, w, wsvg }`. Kinds: `num` (typed number; `dp` = exact decimal places for rounding;
+  `neg: true` when the answer can be negative), `multi` (several typed parts), `pick` (tap the answer, `pickN` for two),
+  `order` (tap the numbers in order). `w` is the worked solution shown when the answer is wrong; the last line is the answer in `**bold**`.
+- Shows as "Practice" on the lesson page (all topics, with a topic picker) and as a Practice tab on each topic page.
+- Check every generator with a script that runs it a few thousand times (answers valid, no undefined/NaN, worked answer matches).
