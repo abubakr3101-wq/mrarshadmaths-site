@@ -32,6 +32,7 @@
       }).join(""), "lvl")).join("");
     const IGP = window.IGCSE_PAPERS || { past: [], topics: [], problem: [] };
     html += drop("IGCSE", h.startsWith("igcse"),
+      (window.IGX ? link("#igcse-practice", "Grade practice", h.startsWith("igcse-practice") ? "#igcse-practice" : here) : "") +
       drop("Past papers", h.startsWith("igcse-past"), igcseByYear(IGP.past).map(([y, ss]) =>
         drop(y, ss.some(s => h === "igcse-past-" + s.id), ss.map(s => link("#igcse-past-" + s.id, s.name.replace(/\s*\d{4}$/, ""), here)).join(""), "term")).join(""), "term") +
       (IGP.topics.length ? link("#igcse-topics", "Topic papers", here) : "") +

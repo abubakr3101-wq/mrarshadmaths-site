@@ -82,8 +82,9 @@ function igcse() {
   return `
     <a class="back" href="#home">&larr; All levels</a>
     <h1>IGCSE</h1>
-    <p class="lede">Past papers, topic papers and problem-solving papers, each with its mark scheme.</p>
+    <p class="lede">Practice questions by grade, plus past papers, topic papers and problem-solving papers, each with its mark scheme.</p>
     <div class="choices">
+      ${window.IGX && Object.keys(window.IGPRAC || {}).length ? choice("#igcse-practice", "Grade practice", "Pick your target grade, 5 to 9") : ""}
       ${choice("#igcse-past", "Past papers", `${igcseYears().length} years`)}
       ${IGP.topics.length ? choice("#igcse-topics", "Topic papers", `${IGP.topics.length} papers`) : soon("Topic papers")}
       ${choice("#igcse-problem", "Problem solving", `${IGP.problem.length} papers`)}
@@ -607,6 +608,7 @@ function render(keepScroll) {
     if (h === "ks3") { html = ks3(); level = "ks3"; }
     else if (/^y[789]$/.test(h)) { html = yearPage(h[1]); level = "ks3"; }
     else if (h === "igcse") { html = igcse(); level = "igcse"; }
+    else if (h.startsWith("igcse-practice") && window.IGX) { html = IGX.page(h); level = "igcse"; }
     else if (h.startsWith("igcse-")) { html = igcsePapers(h) || igcse(); level = "igcse"; }
     else if (h === "ial") { html = ial(); level = "ial"; }
     else if (h.startsWith("ial-") && IAL.find(U => "ial-" + U.id === h)) { html = ialUnit(IAL.find(U => "ial-" + U.id === h)); level = "ial"; }
