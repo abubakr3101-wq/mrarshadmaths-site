@@ -176,7 +176,7 @@
             { ask: `Solve ~${eq}~`, kind: "sols", ans: [Xv, other], show: ors([show(Xv), show(other)]),
               marks: [["M1", `for solving their quadratic, e.g. (x − ${Xv})(x + ${-other}) = 0`]],
               hint: `Find two numbers that multiply to ${show(C)} and add to ${show(B)}.` },
-            { ask: "A length can't be negative. What is the value of x?", kind: "num", ans: Xv, show: `x = ${Xv}`,
+            { ask: "A length can't be negative. What is the value of x?", kind: "num", label: "x =", ans: Xv, show: `x = ${Xv}`,
               marks: [["A1", `for x = ${Xv} (rejecting x = ${show(other)})`]] },
             { ask: "Work out the perimeter of the rectangle.", kind: "num", ans: per, unit: "cm", show: `${per} cm`,
               marks: [["B1", `for ${per} cm (follow through from their x)`]],
@@ -200,13 +200,10 @@
       const sub = `{−(${show(b)}) ± √(${show(b)}² − 4 × ${a} × ${c < 0 ? `(${show(c)})` : c})/2 × ${a}}`;
       return {
         parts: [{ label: "", q: `Solve  ~${quad(a, b, c)} = 0~ Give your solutions correct to 2 decimal places. Show your working clearly.`, steps: [
-          { ask: `Write down the values of a, b and c, then work out ~b² − 4ac~`, kind: "num", neg: true, ans: D, label: "b² − 4ac =", show: String(D),
-            marks: [["M1", `for correct substitution into the quadratic formula, e.g. ${sub.replace(/[{}]/g, "")} (allow one sign error)`]],
-            hint: `a = ${a}, b = ${show(b)}, c = ${show(c)}. Square b first, then subtract 4 × a × c.${c < 0 ? " Take care: subtracting a negative adds." : ""}` },
-          { ask: `Use ~x = {−b ± √(b² − 4ac)/2a}~ to find both solutions, correct to 2 decimal places.`, kind: "sols", dp: 2, ans: [r1, r2], show: ors([d2(r1), d2(r2)]),
-            marks: [["M1", `for (${show(-b)} ± √${D}) ÷ ${2 * a} or one correct solution`], ["A1", `for x = ${d2(r1)} and x = ${d2(r2)}`]],
-            hint: `x = (${show(-b)} + √${D}) ÷ ${2 * a} and x = (${show(-b)} − √${D}) ÷ ${2 * a}. Use brackets on your calculator.`,
-            award: (t, h) => h.solHits({ ans: [r1, r2], dp: 2 }, t[0]) >= 1 ? 1 : 0 }
+          { ask: "Solve.", kind: "sols", dp: 2, ans: [r1, r2], show: ors([d2(r1), d2(r2)]),
+            marks: [["M1", `for correct substitution into the quadratic formula, e.g. ${sub.replace(/[{}]/g, "")} (allow one sign error)`], ["M1", `for (${show(-b)} ± √${D}) ÷ ${2 * a} or one correct solution`], ["A1", `for x = ${d2(r1)} and x = ${d2(r2)}`]],
+            hint: `Use the quadratic formula with a = ${a}, b = ${show(b)}, c = ${show(c)}. Use brackets on your calculator.`,
+            award: (t, h) => h.solHits({ ans: [r1, r2], dp: 2 }, t[0]) >= 1 ? 2 : 0 }
         ] }],
         w: [`a = ${a}, b = ${show(b)}, c = ${show(c)}`, `~b² − 4ac = ${b * b} ${-4 * a * c < 0 ? "−" : "+"} ${Math.abs(4 * a * c)} = ${D}~`, `~x = {${show(-b)} ± √${D}/${2 * a}}~`, `**${ors([d2(r1), d2(r2)])}**`]
       };
@@ -321,7 +318,7 @@
             { ask: `Solve ~${Q}~`, kind: "sols", ans: [a0, other], show: ors([show(a0), show(other)]),
               marks: [["M1", `for solving their quadratic, e.g. (x − ${a0})(x ${sgn(-other)}) = 0`]],
               hint: `Two numbers that multiply to ${show(C)} and add to ${show(B)}.` },
-            { ask: "Which value of x gives a real triangle?", kind: "num", ans: a0, show: `x = ${a0}`,
+            { ask: "Which value of x gives a real triangle?", kind: "num", label: "x =", ans: a0, show: `x = ${a0}`,
               marks: [["A1", `for x = ${a0}`]] },
             { ask: "Work out the area of the triangle.", kind: "num", ans: area, unit: "cm²", show: `${show(area)} cm²`,
               marks: [["B1", `for ${show(area)} cm² (follow through from their x)`]],
@@ -346,13 +343,10 @@
       return {
         parts: [
           { label: "(a)", q: `Write  ~${quad(a, B, C)}~  in the form  ~a(x + b)² + c~  where a, b and c are integers.`, steps: [
-            { ask: `First take out a factor of ${a} from the x² and x terms.`, kind: "csq", form: `${a}(x² + …x) + …`, test: s1test, ans: asc(a, B, C), show: step1,
-              marks: [["M1", `for ${step1}, or for a(x + b)² + c expanded and two coefficients equated`]],
-              hint: `${show(B)}x ÷ ${a} = ${show(2 * p)}x, so write ${a}(x² ${sgn(2 * p)}x) and keep the ${show(C)} outside.` },
             { ask: "Now complete the square inside the bracket and simplify.", kind: "csq", form: "a(x + b)² + c", test: s2test, ans: asc(a, B, C), show: F,
-              marks: [["M1", `for ${a}${brk(p)}² seen`], ["A1", `for ${F}`]],
-              hint: `x² ${sgn(2 * p)}x = ${brk(p)}² − ${p * p}. Multiply the − ${p * p} by ${a} as well.`,
-              award: t => new RegExp(`^${a}\\(x${p < 0 ? "-" : "\\+"}${Math.abs(p)}\\)(\\^2|²)`).test(String(t[0] || "").replace(/[−–]/g, "-").replace(/\s|\*|×/g, "")) ? 1 : 0 }
+              marks: [["M1", `for ${step1}, or for a(x + b)² + c expanded and two coefficients equated`], ["M1", `for ${a}${brk(p)}² seen`], ["A1", `for ${F}`]],
+              hint: `Take out ${a} from the first two terms, then complete the square inside the bracket.`,
+              award: t => new RegExp(`^${a}\\(x${p < 0 ? "-" : "\\+"}${Math.abs(p)}\\)(\\^2|²)`).test(String(t[0] || "").replace(/[−–]/g, "-").replace(/\s|\*|×/g, "")) ? 2 : s1test(t[0] || "") && X.poly(t[0]) && X.propTo(X.poly(t[0]), X.poly(asc(a, B, C))).ok ? 1 : 0 }
           ] },
           { label: "(b)", q: `Hence write down the coordinates of the turning point of the curve  ~y = ${quad(a, B, C)}~`, steps: [{ ask: "Write down the coordinates of the turning point.", kind: "pair", ans: [-p, q], show: `(${show(-p)}, ${show(q)})`,
             marks: [["B1", `for (${show(-p)}, ${show(q)}) (follow through from their b and c)`]],

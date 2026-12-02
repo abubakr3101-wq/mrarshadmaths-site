@@ -198,7 +198,17 @@ window.IGX = (() => {
   function field(f, k, i, x, done) {
     return `<div class="igx-field"><label class="prac-field"><span>${fmt(f.label || "Answer")}</span><span class="prac-box">${f.pre ? `<span class="pre">${fmt(f.pre)}</span>` : ""}<input class="prac-in igx-in${f.wide !== false && f.kind !== "num" ? " wide" : ""}" data-s="${i}" data-k="${k}" type="text" inputmode="${f.kind === "num" && !f.neg ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(x.typed[k] || "")}"${done ? " disabled" : ""}>${f.unit ? `<span class="unit">${fmt(f.unit)}</span>` : ""}</span></label>${done ? "" : keysFor(f, i, k)}</div>`;
   }
-  function stepHtml(st, i) {
+  // Answer boxes are labelled neutrally ("Working: equation", "Final answer"), so the question reads like the exam
+  // and never tells the student the method. Hints come only after two wrong tries, and never at grade 9.
+  const NOUN = { quad: "equation", sols: "solutions", expr: "expression", csq: "expression", pts: "coordinates", pair: "coordinates", num: "value", ineq: "inequality", ors: "inequality" };
+  function boxLabel(st, i, f) {
+    if (f.label) return f.label;
+    const same = S.steps.filter(t => t.part === st.part), last = same[same.length - 1] === st;
+    if (same.length === 1) return "Answer";
+    return last ? "Final answer" : `Working: ${NOUN[f.kind] || "answer"}`;
+  }
+  function stepHtml(st0, i) {
+    const st = S.grade >= 9 ? { ...st0, hint: null } : st0;
     const x = S.st[i], done = x.state !== "ask", n = st.marks.length;
     const head = `<div class="xs-head"><span>Step ${i + 1} of ${S.steps.length}${st.part ? ` &middot; part ${st.part}` : ""}</span><span class="xs-marks">${done ? st.marks.map((m, k) => chip(m[0], k < x.best)).join("") : marksTxt(n)}</span></div>`;
     let fb = "";
@@ -210,9 +220,7 @@ window.IGX = (() => {
     const btns = done ? "" : `<div class="prac-btns"><button class="btn main igx-check">Check</button>${x.tries >= 2 && !x.hint && st.hint ? `<button class="btn igx-hint">Reveal a hint</button>` : ""}${x.hint || (x.tries >= 2 && !st.hint) ? `<button class="btn igx-reveal">Reveal answer</button>` : ""}</div>`;
     return `<div class="xstep ${x.state}${!done && x.tries ? " tried" : ""}" id="xs-${i}">
       ${head}
-      <p class="xs-ask">${fmt(st.ask)}</p>
-      ${st.line ? `<p class="qline">${fmt(st.line)}</p>` : ""}
-      <div class="prac-fields">${fieldsOf(st).map((f, k) => field(f, k, i, x, done)).join("")}</div>
+      <div class="prac-fields">${fieldsOf(st).map((f, k) => field({ ...f, label: boxLabel(st, i, f) }, k, i, x, done)).join("")}</div>
       <div class="prac-fb" aria-live="polite">${fb}</div>
       ${btns}
     </div>`;
