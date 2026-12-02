@@ -219,7 +219,87 @@
     })
   ];
 
+  /* ---------- More styles and contexts ---------- */
+  const K = window.IGK, { part, showPart } = K;
+  const N = {};
+  const svgW = (s, w, h, lab) => `<svg class="dg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}" style="max-width:${Math.min(Math.round(w * 1.6), 560)}px">${s}</svg>`;
+  const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`;
+  const tx = (x, y, t) => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle">${t}</text>`;
+  // Patterns of sticks, triangles or tables: draw the first three.
+  const PAT = [
+    { what: "sticks", item: "Pattern", d: 3, b: 1, lab: "Patterns made from sticks", draw: (n, x0) => { let s = ""; for (let i = 0; i <= n; i++) s += ln(x0 + i * 22, 20, x0 + i * 22, 42); for (let i = 0; i < n; i++) s += ln(x0 + i * 22, 20, x0 + i * 22 + 22, 20) + ln(x0 + i * 22, 42, x0 + i * 22 + 22, 42); return [s, n * 22]; } },
+    { what: "sticks", item: "Pattern", d: 2, b: 1, lab: "Patterns of triangles made from sticks", draw: (n, x0) => { const Bp = k => [x0 + 26 * k, 44], Tp = k => [x0 + 13 + 26 * k, 20], L2 = (p, q) => ln(p[0], p[1], q[0], q[1]); let s = "";
+      for (let k = 0; k < Math.ceil(n / 2); k++) s += L2(Bp(k), Bp(k + 1)); for (let k = 0; k < Math.floor(n / 2); k++) s += L2(Tp(k), Tp(k + 1));
+      for (let i = 0; i <= n; i++) s += i % 2 === 0 ? L2(Bp(i / 2), Tp(i / 2)) : L2(Tp((i - 1) / 2), Bp((i + 1) / 2)); return [s, 13 * (n + 1)]; } },,
+    { what: "chairs", item: "Tables", d: 2, b: 2, lab: "Tables in a row with chairs", draw: (n, x0) => { let s = ""; for (let i = 0; i < n; i++) { const x = x0 + 12 + i * 24; s += `<rect x="${x}" y="22" width="24" height="18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="${x + 12}" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="${x + 12}" cy="48" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/>`; } s += `<circle cx="${x0 + 4}" cy="31" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="${x0 + 20 + n * 24}" cy="31" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/>`; return [s, n * 24 + 26]; } }];
+  N.pattern = () => tryQ(() => {
+    const P = pick(PAT); let s = "", x = 10;
+    for (let n = 1; n <= 3; n++) { const [d, w] = P.draw(n, x); s += d + tx(x + w / 2, 72, P.item === "Tables" ? `${n} table${n > 1 ? "s" : ""}` : `Pattern ${n}`); x += w + 34; }
+    const k = ri(15, 60), K2 = P.d * k + P.b, T = ri(0, 1);
+    const tables = P.item === "Tables";
+    const q = tables ? "Tables are put in a row. Chairs are put around the tables as shown." : `Here are the first three patterns in a sequence of patterns made from sticks.`;
+    const a = part("(a)", tables ? "Find an expression, in terms of n, for the number of chairs around n tables." : "Find an expression, in terms of n, for the number of sticks in Pattern n.", { kind: "expr", ans: asc(`${P.d}n+`, P.b), show: lin(P.d, P.b), t: lin(P.d, P.b) }, [["M1", `for ${P.d}n + k`], ["A1", `for ${lin(P.d, P.b)}`]], tables ? "How many more chairs does each extra table give?" : "How many more sticks does each new pattern need?");
+    const b = T ? part("(b)", tables ? `${K2} people need to sit at the tables. How many tables are needed?` : `Which pattern uses ${K2} sticks?`, K.num(k), [["M1", `for ${lin(P.d, P.b)} = ${K2}`], ["A1", `for ${k}`]], `Solve ${lin(P.d, P.b)} = ${K2}.`)
+      : part("(b)", tables ? `Work out the number of chairs around ${k} tables.` : `Work out the number of sticks in Pattern ${k}.`, K.num(K2), [["B1", `for ${K2}`]], `Put n = ${k} into your expression.`);
+    return { q, svg: svgW(s, x, 80, P.lab), parts: [a, b],
+      w: [`(a) Each new ${tables ? "table adds" : "pattern adds"} ${P.d}. ${tables ? "One table has" : "Pattern 1 has"} ${P.d + P.b}, so **${lin(P.d, P.b)}**`, T ? `(b) ~${lin(P.d, P.b)} = ${K2}~ so ~n = ${k}~ **${k}**` : `(b) ~${P.d} × ${k} + ${P.b} = ${K2}~ **${K2}**`] };
+  });
+  // Is a number a term? Yes or no with a reason.
+  N.isTerm = () => tryQ(() => {
+    const d = ri(3, 9), b = ri(-6, 9), K2 = ri(100, 400), yes = (K2 - b) % d === 0;
+    if (Math.random() < 0.5 && !yes) return null;
+    const lo = Math.floor((K2 - b) / d), lv = d * lo + b, hv = lv + d;
+    return { q: `Here are the first five terms of an arithmetic sequence.`, line: list(n => d * n + b),
+      parts: [{ label: "", q: `Is ${K2} a term of this sequence? Give a reason for your answer.`, steps: [{ ask: "", kind: "word", ans: yes ? ["yes", "y"] : ["no", "n"], t: yes ? "yes" : "no", show: yes ? "Yes" : "No", label: "Yes or no",
+        note: "Then write your reason on paper.", tickMsg: "Your answer is right and ticked below. Now tick the reason mark if you wrote a correct reason.", autoTick: 1,
+        marks: [["B1", yes ? "for Yes" : "for No"], ["B1", yes ? `for a reason, e.g. ${lin(d, b)} = ${K2} gives n = ${(K2 - b) / d}, a whole number` : `for a reason, e.g. ${lin(d, b)} = ${K2} gives n = ${show(Math.round((K2 - b) / d * 100) / 100)}…, not a whole number, or the terms go ${lv}, ${hv}`]],
+        hint: `Find the nth term and set it equal to ${K2}.` }] }],
+      w: [`nth term ~${lin(d, b)}~`, `~${lin(d, b)} = ${K2}~ gives ~n = ${yes ? (K2 - b) / d : `${K2 - b} ÷ ${d}`}~${yes ? "" : ", not a whole number"}`, `**${yes ? "Yes" : "No"}**`] };
+  });
+  // Arithmetic series in context.
+  N.context = () => tryQ(() => {
+    const T = ri(0, 3), who = K.name();
+    if (T === 0) { const a = ri(12, 24), d = ri(1, 3), n = ri(15, 30), tot = S(a, d, n);
+      return { q: `A theatre has ${n} rows of seats. There are ${a} seats in the first row. Each row has ${d} more seat${d > 1 ? "s" : ""} than the row in front of it.`,
+        parts: [part("", "Work out the total number of seats in the theatre.", K.num(tot), [["M1", `for ${n} ÷ 2 × (2 × ${a} + ${n - 1} × ${d})`], ["A1", `for ${tot}`]], "This is an arithmetic series.")],
+        w: [`~a = ${a}, d = ${d}, n = ${n}~`, `~S = {${n}/2}(2 × ${a} + ${n - 1} × ${d}) = ${tot}~`, `**${tot} seats**`] }; }
+    if (T === 1) { const a = ri(2, 10), d = pick([1, 2, 5]), n = ri(10, 30), tot = S(a, d, n);
+      return { q: `${who} saves money each week. In week 1, ${who} saves £${a}. Each week after that, ${who} saves £${d} more than the week before.`,
+        parts: [part("", `Work out the total amount ${who} saves in the first ${n} weeks.`, K.money(tot), [["M1", `for ${n} ÷ 2 × (2 × ${a} + ${n - 1} × ${d})`], ["A1", `for £${tot}`]], "This is an arithmetic series.")],
+        w: [`~a = ${a}, d = ${d}, n = ${n}~`, `~S = {${n}/2}(2 × ${a} + ${n - 1} × ${d}) = ${tot}~`, `**£${tot}**`] }; }
+    if (T === 2) { const a = pick([2, 3, 4]), d = 0.5, n = ri(10, 30), last = a + (n - 1) * d, tot = S(a, d, n);
+      return { q: `${who} is training for a race. On day 1, ${who} runs ${a} km. Each day, ${who} runs 0.5 km further than the day before.`,
+        parts: [part("(a)", `How far does ${who} run on day ${n}?`, K.num(last, { unit: "km" }), [["B1", `for ${show(last)}`]], "Add 0.5 km for each day after day 1."),
+          part("(b)", `Work out the total distance ${who} runs in the first ${n} days.`, K.num(tot, { unit: "km" }), [["M1", `for ${n} ÷ 2 × (${a} + ${show(last)})`], ["A1", `for ${show(tot)}`]], "Add up the series.")],
+        w: [`(a) ~${a} + ${n - 1} × 0.5 = ${show(last)}~ km`, `(b) ~{${n}/2}(${a} + ${show(last)}) = ${show(tot)}~ **${show(tot)} km**`] }; }
+    const n = ri(8, 20), tot = n * (n + 1) / 2, what = pick(["tins", "logs", "boxes"]);
+    return { q: `Some ${what} are stacked in rows. There are ${n} ${what} in the bottom row. Each row has 1 fewer than the row below it. The top row has 1 ${what.slice(0, -1).replace(/e$/, what === "boxes" ? "" : "e")}.`,
+      parts: [part("", `Work out the total number of ${what} in the stack.`, K.num(tot), [["M1", `for 1 + 2 + … + ${n} or ${n} ÷ 2 × (1 + ${n})`], ["A1", `for ${tot}`]], "Add the rows. Pair the first and last rows.")],
+      w: [`~{${n}/2}(1 + ${n}) = ${tot}~`, `**${tot}**`] };
+  });
+  // Quadratic sequence from a table in context.
+  N.quadTable = () => tryQ(() => {
+    const a = pick([1, 1, 2]), b = ri(-2, 4), c = ri(0, 6), f = n => a * n * n + b * n + c;
+    if (f(1) <= 0 || f(2) <= f(1)) return null;
+    const k = ri(8, 20), V = f(k), what = pick(["tiles", "dots", "counters"]);
+    const tbl = `<div class="igx-tablewrap"><table class="igx-table"><tr><th>Pattern number</th>${[1, 2, 3, 4].map(n => `<td>${n}</td>`).join("")}</tr><tr><th>Number of ${what}</th>${[1, 2, 3, 4].map(n => `<td>${f(n)}</td>`).join("")}</tr></table></div>`;
+    return { q: `A sequence of patterns is made from ${what}. The table shows the number of ${what} in the first four patterns.`, svg: tbl,
+      parts: [part("(a)", `Find an expression, in terms of n, for the number of ${what} in pattern n.`, { kind: "expr", ans: asc(`${a}n^2+`, `${b}n+`, c), show: quadN(a, b, c), t: quadN(a, b, c) }, [["M1", `for second difference ${2 * a}, so ${a === 1 ? "" : a}n²`], ["M1", `for subtracting ${a === 1 ? "" : a}n² from the terms`], ["A1", `for ${quadN(a, b, c)}`]]),
+        part("(b)", `Which pattern has ${V} ${what}?`, K.num(k), [["M1", `for ${quadN(a, b, c)} = ${V}`], ["A1", `for ${k}`]])],
+      w: [`(a) Second difference ${2 * a}, so ~${a === 1 ? "" : a}n²~. Subtract: ${[1, 2, 3, 4].map(n => f(n) - a * n * n).join(", ")} → ~${lin(b, c)}~`, `**${quadN(a, b, c)}**`, `(b) ~${quadN(a, b, c)} = ${V}~ gives ~n = ${k}~ **${k}**`] };
+  });
+  // Savings: how many weeks to reach a total (quadratic in n).
+  N.reverse = () => tryQ(() => {
+    const a = ri(2, 12), d = pick([1, 2, 3, 4]), n = ri(10, 30), tot = S(a, d, n), who = K.name();
+    return { q: `${who} saves money each week. In week 1, ${who} saves £${a}. Each week after that, ${who} saves £${d} more than the week before. After n weeks, ${who} has saved a total of £${tot}.`,
+      parts: [part("", "Work out the value of n.", K.num(n), [["M1", `for {n/2}(2 × ${a} + (n − 1) × ${d}) = ${tot}`], ["M1", `for a correct quadratic, e.g. ${quadN(d, 2 * a - d, -2 * tot)} = 0`], ["A1", `for n = ${n}`]], undefined, { label: "n =" })],
+      w: [`~{n/2}(${2 * a} + ${d}(n − 1)) = ${tot}~`, `~${quadN(d, 2 * a - d, -2 * tot)} = 0~`, `Solving gives ~n = ${n}~ (the other solution is negative)`, `**n = ${n}**`] };
+  });
+  const GG = G;
+  const R = { 5: [GG[5][0], GG[5][1], GG[5][2], N.pattern, N.isTerm], 6: [GG[6][0], GG[6][1], GG[6][2], N.isTerm, N.context], 7: [GG[7][0], GG[7][1], GG[7][2], N.context, N.pattern],
+    8: [GG[8][0], GG[8][1], N.quadTable], 9: [GG[9][0], GG[9][1], GG[9][2], N.reverse] };
+
   // Grades from the Maths Genie Edexcel IGCSE list (linear sequences 5, arithmetic series 6-7,
   // quadratic sequences and harder series 8-9) and where each type sits in the 4MA1 Higher papers.
-  window.IGPRAC.sequences = { cat: "algebra", name: "Sequences and series", blurb: "nth terms, arithmetic series and quadratic sequences", grades: G };
+  window.IGPRAC.sequences = { cat: "algebra", name: "Sequences and series", blurb: "nth terms, arithmetic series and quadratic sequences", grades: R };
 })();
