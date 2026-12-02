@@ -338,4 +338,6 @@ NOTES.M525 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8R = { counters, shaded, bars, tri };
 })();

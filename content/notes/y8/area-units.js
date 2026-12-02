@@ -255,4 +255,6 @@ NOTES.M728 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8A = { fig, paraFlat, paraUp, trap, trapDown, trapRight, trapUp };
 })();

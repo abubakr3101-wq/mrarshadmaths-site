@@ -224,4 +224,6 @@ NOTES.M878 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8F = { sfBoxes };
 })();

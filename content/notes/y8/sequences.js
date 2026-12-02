@@ -354,4 +354,6 @@ NOTES.M866 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8Q = { seqRow, patterns, lShape, tShape, cross, block, dots, circ, sq };
 })();

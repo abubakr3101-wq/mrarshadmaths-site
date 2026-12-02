@@ -242,4 +242,6 @@ NOTES.M231 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8C = { circ, semi, quarter };
 })();

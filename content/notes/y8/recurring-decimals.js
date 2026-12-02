@@ -142,4 +142,6 @@ NOTES.M922 = dots({
     ] }
   }
 });
+// Shared with the end of topic tests.
+window.Y8RD = { dots };
 })();

@@ -104,4 +104,6 @@ NOTES.M112 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8M = { onRuler, bus, lorry, boat, map, squared };
 })();

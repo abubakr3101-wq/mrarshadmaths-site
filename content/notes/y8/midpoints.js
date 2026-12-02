@@ -150,4 +150,6 @@ NOTES.M311 = {
     ] }
   }
 };
+// Shared with the end of topic tests.
+window.Y8G = { grid };
 })();

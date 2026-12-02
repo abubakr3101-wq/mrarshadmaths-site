@@ -52,7 +52,7 @@ function triPrism(b, h, L, o, label) {
   let s = prismBody(pts, dx, dy);
   if (o.lb) s += t(x + b / 2, y0 + 16, o.lb, { size: 16 });
   const R = ap === 1;
-  if (o.lh) { if (R) s += t(x + b - 8, y0 - h / 2 + 10, o.lh, { size: 16, a: "end" }); else s += ln(x + ap * b, y0 - h, x + ap * b, y0, { dash: "5 5", w: 1.5 }) + t(x + ap * b + 6, y0 - h / 2 + 10, o.lh, { size: 16, a: "start" }); }
+  if (o.lh) { if (R) s += t(x + b - 8, y0 - h / 2 + 10, o.lh, { size: 16, a: "end" }); else s += ln(x + ap * b, y0 - h, x + ap * b, y0, { dash: "5 5", w: 1.5 }) + t(x + ap * b + 6, y0 - h * (o.lhf || 0.5) + 10, o.lh, { size: 16, a: "start" }); }
   if (R) s += path(`M${x + b - 11},${y0} v-11 h11`, { w: 1.5 });
   if (o.ls) {
     if (R) s += t(x + b / 2 - 10, y0 - h / 2 - 10, o.ls, { size: 16, a: "end" });
@@ -122,7 +122,7 @@ const netCone = (x, y) => { const cx = x + 60, cy = y + 10, R = 80; const p1 = [
 const netsRow = big(svg(660, 190, netTriPrism(10, 8) + t(82, 182, "A", { size: 16, b: true }) + netPyramid(170, 8, 40) + t(230, 182, "B", { size: 16, b: true }) + netCylinder(330, 20) + t(390, 182, "C", { size: 16, b: true }) + netCone(500, 20) + t(560, 182, "D", { size: 16, b: true }), "Four nets. A: three rectangles in a row with a triangle above and below the middle one. B: a square with a triangle on each side. C: a rectangle with a circle above and below. D: a sector of a circle with a small circle below it.", 660));
 const pentPyrNet = (() => { const cx = 150, cy = 140, r = 42; const P = [90, 162, 234, 306, 18].map(a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)]); let s = poly(P, { fill: "#fff" }); P.forEach((p, i) => { const q = P[(i + 1) % 5], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, k = 2.3; s += poly([p, q, [cx + (mx - cx) * k, cy + (my - cy) * k]], { fill: "#fff" }); }); return big(svg(300, 280, s, "A net of a pentagon-based pyramid: a regular pentagon with a triangle on each of its five sides.", 300)); })();
 const hexPrismNet = (() => { const a = 34, L = 70, x0 = 20, y0 = 40; let s = ""; for (let i = 0; i < 6; i++) s += `<rect x="${x0 + i * a}" y="${y0}" width="${a}" height="${L}" fill="#fff" stroke="${INK}" stroke-width="2"/>`; const hex = (cx, cy, up) => poly([0, 60, 120, 180, 240, 300].map(d => [cx + a * Math.cos(d * Math.PI / 180), cy + a * Math.sin(d * Math.PI / 180)]), { fill: "#fff" }); s += hex(x0 + 1.5 * a, y0 - a * 0.866, true) + hex(x0 + 1.5 * a, y0 + L + a * 0.866, false); return big(svg(x0 + 6 * a + 20, y0 + L + 2 * a * 0.866 + 10, s, "A net of a hexagonal prism: six rectangles in a row with a hexagon above and below one of them.", x0 + 6 * a + 20)); })();
-window.Y8S = { cuboid, triPrism, prismBody, cuboidBody, cuboidNet, netBody, solids, big };
+window.Y8S = { cuboid, triPrism, prismBody, cuboidBody, cuboidNet, netBody, cubeNets, solids, big };
 
 NOTES.M767 = {
   notes: [
