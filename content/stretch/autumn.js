@@ -73,7 +73,7 @@ const cheese = big(plot({ xmin: 0, xmax: 5, ymin: 0, ymax: 35, ux: 56, uy: 6.4, 
   P => P.seg(0, 0, 5, 35, { w: 2.5 }), "A straight line through the origin and the point (4, 28): the cost of cheese against its mass."));
 ST["proportion"] = {
   title: title("Proportion"), intro,
-  toolkit: ["Direct proportion: y = kx (double x, double y)", "Inverse proportion: y = {k/x} (double x, halve y)   y ∝ x² means y = kx²"],
+  toolkit: ["Direct proportion: y = kx (double x, double y)", "Inverse proportion: y = {k/x} (double x, halve y)   y proportional to x² means y = kx²"],
   sections: [
     { name: "Section A – Fluency", cols: 2, qs: [
       { q: "5 pens cost £3.40. Find the cost of 8 pens.", a: "£5.44", w: ["1 pen: 3.40 ÷ 5 = £0.68", "0.68 × 8"] },
@@ -186,7 +186,7 @@ ST["similarity-congruence"] = {
       { q: "ABCD is a parallelogram. Prove that triangles ABD and CDB are congruent.", svg: para, a: "Congruent by SSS", w: ["AB = CD (opposite sides of a parallelogram are equal)", "AD = CB (opposite sides of a parallelogram are equal)", "BD is shared by both triangles"] }
     ] },
     { name: "Section D – Working backwards", qs: [
-      { q: "Two similar cones have volumes of 54 cm³ and 250 cm³. The small cone is 6 cm tall. How tall is the large cone?", a: "10 cm", w: ["Volume factor = {250/54} = {125/27}", "Length factor = ∛{125/27} = {5/3}", "6 × {5/3}"] },
+      { q: "Two similar cones have volumes of 54 cm³ and 250 cm³. The small cone is 6 cm tall. How tall is the large cone?", a: "10 cm", w: ["Volume factor = {250/54} = {125/27}", "Length factor = cube root of {125/27} = {5/3}", "6 × {5/3}"] },
       { q: "Two similar shapes have areas of 20 cm² and 45 cm². The larger one has a perimeter of 24 cm. Find the perimeter of the smaller one.", a: "16 cm", w: ["Area factor = 45 ÷ 20 = 2.25", "Length factor = √2.25 = 1.5", "24 ÷ 1.5"] }
     ] },
     { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [

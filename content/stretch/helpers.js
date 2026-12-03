@@ -47,7 +47,9 @@ window.SD = (() => {
     const W = (Math.max(...all.map(p => p[0])) - x0) * k + 2 * pad, H = (y1 - Math.min(...all.map(p => p[1]))) * k + 2 * pad;
     let s = shapes.map(([pts, o]) => body(pts.map(p => [X(p[0]), Y(p[1])]), o || {})).join("");
     if (g.extra) s += g.extra(X, Y);
-    return big(svg(W, H, s, label, g.maxw || Math.min(W, 440)));
+    const out = svg(W, H, s, label, g.maxw || Math.min(W, 440));
+    // Small, narrow diagrams stay their own size (the "big" class stretches a diagram to the column width).
+    return W >= 220 && W >= H * 0.8 ? big(out) : out;
   }
   const shape = (pts, o, label) => fig([[pts, o]], o, label);
 

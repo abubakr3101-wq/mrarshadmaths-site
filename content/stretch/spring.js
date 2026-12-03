@@ -184,7 +184,7 @@ const A3 = rt(35, 12, ["", "x", "12 cm", "35°"], "Right-angled triangle with hy
 const A4 = rt(52, 7 / Math.cos(rad(52)), ["7 cm", "x", "", "52°"], "Right-angled triangle with an angle of 52°, the adjacent side 7 cm and x opposite.", 14);
 const A5 = rt(Math.asin(5 / 11) * 180 / Math.PI, 11, ["", "5 cm", "11 cm", "x"], "Right-angled triangle with hypotenuse 11 cm, the side opposite angle x is 5 cm.", 16);
 const A6 = rt(Math.atan(6 / 8) * 180 / Math.PI, 10, ["8 cm", "6 cm", "", "x"], "Right-angled triangle with sides 8 cm (adjacent to x) and 6 cm (opposite x).", 18);
-const ladder = rt(72, 6, ["", "h", "6 m", "72°"], "A 6 m ladder leaning against a wall at 72° to the ground. h is the height it reaches.", 15);
+const ladder = rt(72, 6, ["", "h", "6 m", "72°"], "A 6 m ladder leaning against a wall at 72° to the ground. h is the height it reaches.", 22);
 const isoT = fig([[[[0, 0], [12, 0], [6, 8]], { sides: ["12 cm", "10 cm", "10 cm"], angles: { 0: "x" } }], [[[6, 8], [6, 0]], { dash: "6 4" }]], { scale: 18, extra: (X, Y) => window.D.rightAngle(X(6), Y(0), [1, 0], [0, -1], 11) + t(X(6) + 12, Y(4), "h", { size: 15, a: "start" }) }, "Isosceles triangle with sides 10 cm, 10 cm and base 12 cm. The height h is drawn.");
 const twoStep = (() => {
   const B = [0, 0], A = [0, 7], D = [7 / Math.tan(rad(50)), 0], C = [7 / Math.tan(rad(30)), 0];
