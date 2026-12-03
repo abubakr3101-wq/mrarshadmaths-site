@@ -1,6 +1,6 @@
 // Year 8 Accelerated, Spring: Stretch and challenge sheets (STRETCH["<topic id>"]).
 // One section per subtopic, in Mr Arshad's order. Worksheet style: docs/worksheet-style.md.
-// Pitched above KS3 (IGCSE grades 6 to 8). Every answer checked by calculation.
+// Pitched at IGCSE grades 6 to 9 (solving equations and algebraic fractions at grades 7 to 9). Every answer checked by calculation.
 window.STRETCH = window.STRETCH || {};
 (() => {
 const ST = window.STRETCH;
@@ -15,133 +15,128 @@ const deg = (o, a) => Math.atan2(o, a) * 180 / Math.PI;
 const SM = "Spot the mistake: explain it, then correct it. ";
 
 // ---------- Solving equations ----------
-// Triangle with angles 50° at A, 60° at B, 70° at C (to scale).
-const angTri = (() => {
-  const B = [0, 0], C = [7, 0], A = [7 * Math.sin(rad(70)) / Math.sin(rad(50)) * Math.cos(rad(60)), 7 * Math.sin(rad(70)) / Math.sin(rad(50)) * Math.sin(rad(60))];
-  return shape([A, B, C], { angles: { 0: "(x + 25)°", 1: "(2x + 10)°", 2: "(3x − 5)°" }, scale: 34, arcR: 22 }, "A triangle with angles (2x + 10)°, (3x − 5)° and (x + 25)°.");
-})();
-const rectE = shape([[0, 0], [8, 0], [8, 4], [0, 4]], { sides: ["", "x + 5", "3x + 1", ""], scale: 30 }, "A rectangle with length 3x + 1 and width x + 5.");
 ST["solving-equations"] = {
   title: title("Solving Equations"), intro,
-  toolkit: ["Do the same to both sides. Expand brackets first, then collect the letter on the side with more of it.", "Fractions: multiply every term by the common denominator to clear them."],
+  toolkit: ["Expand every bracket, collect x on the side with more of it. When you undo a square, give both + and − answers.", "Fractions: multiply every term (on both sides) by the lowest common multiple of the bottoms, keeping each top in a bracket."],
   sections: [
     { name: "Section A – Solving equations in a variety of ways", qs: [
-      { q: "Solve ~5(2x − 3) = 35~", a: "x = 5", w: ["Expand: 10x − 15 = 35", "10x = 50", "Or divide by 5 first: 2x − 3 = 7, 2x = 10"] },
-      { q: "Solve ~7 − 3x = 19~", a: "x = −4", w: ["−3x = 12", "x = 12 ÷ −3"] },
-      { q: "Solve ~3(2x − 1) + 5 = 20~", a: "x = 3", w: ["6x − 3 + 5 = 20", "6x + 2 = 20, so 6x = 18"] },
-      { q: "Solve ~4(x + 3) − 2(x − 1) = 30~", a: "x = 8", w: ["4x + 12 − 2x + 2 = 30", "2x + 14 = 30, so 2x = 16"] },
-      { q: "I think of a number. I subtract 4, multiply by 3, then add 5. The answer is 32. Find my number.", a: "13", w: ["3(n − 4) + 5 = 32", "Undo in reverse: 32 − 5 = 27, 27 ÷ 3 = 9, 9 + 4 = 13"] },
-      { q: "Find the size of each angle in the triangle.", svg: angTri, a: "50°, 60° and 70°", w: ["(x + 25) + (2x + 10) + (3x − 5) = 180", "6x + 30 = 180, so x = 25", "x + 25 = 50, 2x + 10 = 60, 3x − 5 = 70"] },
-      { q: "A rectangle has length ~2x + 3~ cm and width ~x − 1~ cm. Its perimeter is 40 cm. Find its area.", a: "75 cm²", w: ["2(2x + 3) + 2(x − 1) = 40", "6x + 4 = 40, so x = 6", "Length 15 cm, width 5 cm: 15 × 5"] },
-      { q: SM + "Solve ~4(x − 3) = 20~", lines: ["4x − 3 = 20", "4x = 23", "x = 5.75"], a: "x = 8", w: ["The 4 must multiply both terms in the bracket", "4x − 12 = 20, so 4x = 32"] }
+      { q: "Solve ~4(2x − 3) − 3(x − 5) = 28~", a: "x = 5", w: ["8x − 12 − 3x + 15 = 28", "5x + 3 = 28, so 5x = 25"] },
+      { q: "Solve ~7 − 3(2 − 5x) = 46~", a: "x = 3", w: ["7 − 6 + 15x = 46", "1 + 15x = 46, so 15x = 45"] },
+      { q: "Solve ~2(x + 5)² = 98~", a: "x = 2 or x = −12", w: ["(x + 5)² = 49", "x + 5 = 7 or x + 5 = −7"] },
+      { q: "Solve ~5 − 3(x − 4)² = −43~", a: "x = 8 or x = 0", w: ["−3(x − 4)² = −48, so (x − 4)² = 16", "x − 4 = 4 or x − 4 = −4"] },
+      { q: "Solve ~(x + 4)(x − 3) − x(x − 2) = 15~", a: "x = 9", w: ["x² + x − 12 − x² + 2x = 15", "The x² terms cancel: 3x − 12 = 15"] },
+      { q: "Solve ~(2x − 3)² − 4x(x − 1) = 29~", a: "x = −2.5", w: ["4x² − 12x + 9 − 4x² + 4x = 29", "−8x + 9 = 29, so −8x = 20"] },
+      { q: "Solve ~x² − (x − 6)² = 48~", a: "x = 7", w: ["x² − (x² − 12x + 36) = 48", "12x − 36 = 48, so 12x = 84"] },
+      { q: "A rectangle measures (2x + 3) cm by (x − 1) cm. Its area is 12 cm² more than the total area of two squares of side x cm. Find the perimeter of the rectangle.", a: "94 cm", w: ["(2x + 3)(x − 1) = 2x² + 12", "2x² + x − 3 = 2x² + 12, so x = 15", "The rectangle is 33 cm by 14 cm: 2 × (33 + 14)"] },
+      { q: SM + "Solve ~2(x − 3)² = 50~", lines: ["(x − 3)² = 25", "x − 3 = 5", "x = 8"], a: "x = 8 or x = −2", w: ["Square rooting gives two answers, + 5 and − 5", "x − 3 = −5 gives x = −2"] }
     ] },
     { name: "Section B – Unknowns on both sides", qs: [
-      { q: "Solve ~7x − 4 = 3x + 18~", a: "x = 5.5", w: ["Subtract 3x: 4x − 4 = 18", "4x = 22"] },
-      { q: "Solve ~5 − 2x = 3x − 20~", a: "x = 5", w: ["Add 2x: 5 = 5x − 20", "25 = 5x"] },
-      { q: "Solve ~3(x − 2) = 5(x − 6)~", a: "x = 12", w: ["3x − 6 = 5x − 30", "24 = 2x"] },
-      { q: "Solve ~2(3x + 1) = 4x − 8~", a: "x = −5", w: ["6x + 2 = 4x − 8", "2x = −10"] },
-      { q: "I think of a number, multiply it by 4 and subtract 7. I get the same answer if I add 11 to the number and double it. Find my number.", a: "14.5", w: ["4n − 7 = 2(n + 11)", "4n − 7 = 2n + 22", "2n = 29"] },
-      { q: "The sides of an equilateral triangle are ~3x + 2~, ~5x − 6~ and ~2y + 4~. Find x and y.", a: "x = 4, y = 5", w: ["3x + 2 = 5x − 6, so 8 = 2x and x = 4", "Each side is 3 × 4 + 2 = 14", "2y + 4 = 14, so y = 5"] },
-      { q: "The length of this rectangle is twice its width. Find its perimeter.", svg: rectE, a: "84", w: ["3x + 1 = 2(x + 5)", "3x + 1 = 2x + 10, so x = 9", "Length 28, width 14: 2 × (28 + 14)"] },
-      { q: "Phone plan A costs £15 a month plus 5p a minute. Plan B costs £9 a month plus 8p a minute. For how many minutes do they cost the same?", a: "200 minutes", w: ["In pence: 1500 + 5m = 900 + 8m", "600 = 3m"] },
-      { q: "Sam is 3 times as old as Mia. In 10 years, Sam will be twice as old as Mia. How old are they now?", a: "Mia 10, Sam 30", w: ["Mia m, Sam 3m", "3m + 10 = 2(m + 10)", "3m + 10 = 2m + 20, so m = 10"] },
-      { q: SM + "Solve ~5x + 3 = 2x − 9~", lines: ["3x + 3 = −9", "3x = −6", "x = −2"], a: "x = −4", w: ["To remove + 3, subtract 3 from both sides, not add", "3x = −9 − 3 = −12"] }
+      { q: "Solve ~3(4x − 1) − 2(x + 6) = 5(x − 2) + 3(x + 1)~", a: "x = 4", w: ["Left: 12x − 3 − 2x − 12 = 10x − 15", "Right: 5x − 10 + 3x + 3 = 8x − 7", "10x − 15 = 8x − 7, so 2x = 8"] },
+      { q: "Solve ~7 − 2(3 − 4x) = 5(2x + 3) − 3(x − 1)~", a: "x = 17", w: ["Left: 7 − 6 + 8x = 8x + 1", "Right: 10x + 15 − 3x + 3 = 7x + 18", "8x + 1 = 7x + 18"] },
+      { q: "Solve ~(2x + 1)(x − 4) = 2(x − 3)² + 5~", a: "x = 5.4", w: ["2x² − 7x − 4 = 2x² − 12x + 18 + 5", "−7x − 4 = −12x + 23", "5x = 27"] },
+      { q: "Solve ~x(3x − 2) − 5 = 3(x + 1)² − 4x~", a: "x = −2", w: ["3x² − 2x − 5 = 3x² + 6x + 3 − 4x", "−2x − 5 = 2x + 3", "−8 = 4x"] },
+      { q: "Show that the equation ~(x + 5)² − (x + 2)² = 3(2x + 5)~ has no solution.", a: "Shown", w: ["Left: (x² + 10x + 25) − (x² + 4x + 4) = 6x + 21", "Right: 6x + 15", "6x + 21 = 6x + 15 gives 21 = 15, which is impossible, so there is no solution"] },
+      { q: "A father is 31 years older than his son. In 7 years' time he will be twice as old as his son. How old is each now?", a: "Son 24, father 55", w: ["Son s, father s + 31", "s + 38 = 2(s + 7)", "s + 38 = 2s + 14, so s = 24"] },
+      { q: "A rectangle measures (2x + 5) cm by (x − 1) cm. A square has sides (x + 2) cm. Twice the area of the square is 23 cm² more than the area of the rectangle. Find the area of the rectangle.", a: "9 cm²", w: ["2(x + 2)² = (2x + 5)(x − 1) + 23", "2x² + 8x + 8 = 2x² + 3x + 18", "5x = 10, so x = 2. The rectangle is 9 cm by 1 cm"] },
+      { q: "The sides of an isosceles triangle are ~4x − 3~, ~2x + 9~ and ~3x~ cm. The two equal sides are longer than the third side. Find the perimeter.", a: "60 cm", w: ["Try 4x − 3 = 2x + 9: x = 6, sides 21, 21 and 18. The equal sides are longer, so this works", "(4x − 3 = 3x gives x = 3, sides 9, 15, 9: the equal sides are shorter, so reject it)", "21 + 21 + 18"] },
+      { q: SM + "Solve ~3(x − 4) = 5x − (x + 6)~", lines: ["3x − 12 = 5x − x + 6", "3x − 12 = 4x + 6", "x = −18"], a: "x = −6", w: ["The minus in front of the bracket changes both signs: −(x + 6) = −x − 6", "3x − 12 = 4x − 6, so x = −6"] }
     ] },
     { name: "Section C – Equations with fractions", qs: [
-      { q: "Solve ~{x + 4/3} = 7~", a: "x = 17", w: ["x + 4 = 21"] },
-      { q: "Solve ~{20/x − 1} = 4~", a: "x = 6", w: ["20 = 4(x − 1)", "x − 1 = 5"] },
-      { q: "Solve ~{3x − 1/4} = 2x − 3~", a: "x = 2.2", w: ["3x − 1 = 4(2x − 3)", "3x − 1 = 8x − 12", "11 = 5x"] },
-      { q: "Solve ~{2x − 1/5} = {x + 4/3}~", a: "x = 23", w: ["3(2x − 1) = 5(x + 4)", "6x − 3 = 5x + 20"] },
-      { q: "Solve ~{x/3} + {x/5} = 8~", a: "x = 15", w: ["Multiply every term by 15: 5x + 3x = 120", "8x = 120"] },
-      { q: "Solve ~{x + 2/4} − {x − 1/3} = 1~", a: "x = −2", w: ["Multiply by 12: 3(x + 2) − 4(x − 1) = 12", "3x + 6 − 4x + 4 = 12", "−x = 2"] },
-      { q: "The mean of ~x~, ~x + 3~ and ~2x − 1~ is ~x + 4~. Find x.", a: "x = 10", w: ["{4x + 2/3} = x + 4", "4x + 2 = 3x + 12"] },
-      { q: "Solve ~{5/x} + {3/2x} = 1~", a: "x = 6.5", w: ["{10/2x} + {3/2x} = {13/2x} = 1", "2x = 13"] },
-      { q: SM + "Solve ~{x/2} + 3 = 7~", lines: ["Multiply by 2: x + 3 = 14", "x = 11"], a: "x = 8", w: ["Every term must be multiplied by 2, including the 3", "x + 6 = 14"] }
+      { q: "Solve ~{3x + 2/4} − {x − 1/3} = 2~", a: "x = 2.8", w: ["Multiply by 12: 3(3x + 2) − 4(x − 1) = 24", "9x + 6 − 4x + 4 = 24", "5x = 14"] },
+      { q: "Solve ~{2x − 5/3} − {x − 4/6} = {x + 1/4}~", a: "x = 5", w: ["Multiply by 12: 4(2x − 5) − 2(x − 4) = 3(x + 1)", "8x − 20 − 2x + 8 = 3x + 3", "6x − 12 = 3x + 3, so 3x = 15"] },
+      { q: "Solve ~{5x − 1/6} − {2x + 3/4} = {x − 7/2}~", a: "x = 15.5", w: ["Multiply by 12: 2(5x − 1) − 3(2x + 3) = 6(x − 7)", "10x − 2 − 6x − 9 = 6x − 42", "4x − 11 = 6x − 42, so 31 = 2x"] },
+      { q: "Solve ~{5/3x − 2} = {4/2x + 1}~", a: "x = 6.5", w: ["5(2x + 1) = 4(3x − 2)", "10x + 5 = 12x − 8", "13 = 2x"] },
+      { q: "Solve ~{11/x + 2} − 3 = {2/x + 2}~", a: "x = 1", w: ["Multiply every term by (x + 2): 11 − 3(x + 2) = 2", "11 − 3x − 6 = 2", "3 = 3x"] },
+      { q: "Solve ~{x + 3/x − 1} = {x + 5/x + 2}~", a: "x = −11", w: ["(x + 3)(x + 2) = (x + 5)(x − 1)", "x² + 5x + 6 = x² + 4x − 5", "x = −11"] },
+      { q: "Solve ~{x/3} = {8/x − 2}~", a: "x = 6 or x = −4", w: ["x(x − 2) = 24", "x² − 2x − 24 = 0", "(x − 6)(x + 4) = 0"] },
+      { q: "Ella spends ~{1/3}~ of her money on a coat and ~{2/5}~ of what is left on shoes. She has £48 left. How much did she have at the start?", a: "£120", w: ["After the coat: {2/3}x is left", "After the shoes: {3/5} × {2/3}x = {2/5}x is left", "{2/5}x = 48, so x = 120"] },
+      { q: SM + "Solve ~{x + 4/3} − {x − 2/5} = 2~", lines: ["5(x + 4) − 3(x − 2) = 2", "5x + 20 − 3x + 6 = 2", "2x = −24", "x = −12"], a: "x = 2", w: ["They multiplied the left by 15 but not the 2 on the right", "5(x + 4) − 3(x − 2) = 30", "2x + 26 = 30, so 2x = 4"] }
     ] }
   ],
   ext: { qs: [
-    { q: "Solve ~{3/x + 1} = {2/x − 4}~", a: "x = 14", w: ["3(x − 4) = 2(x + 1)", "3x − 12 = 2x + 2"] },
     { q: "Solve ~{x + 1/3} − {2x − 1/4} = {x − 5/6}~", a: "x = 4.25", w: ["Multiply by 12: 4(x + 1) − 3(2x − 1) = 2(x − 5)", "4x + 4 − 6x + 3 = 2x − 10", "−2x + 7 = 2x − 10, so 17 = 4x"] },
-    { q: "The solution of ~3(x + k) = 2x + 11~ is x = 5. Find k.", a: "k = 2", w: ["3(5 + k) = 10 + 11", "15 + 3k = 21"] },
-    { q: "Solve ~2(x + 3)² − 2(x − 1)² = 48~", a: "x = 2", w: ["2(x² + 6x + 9) − 2(x² − 2x + 1) = 48", "The x² terms cancel: 16x + 16 = 48"] }
+    { q: "Show that the equation ~{2x − 1/x + 3} = {2x + 5/x + 6}~ has no solution.", a: "Shown", w: ["(2x − 1)(x + 6) = (2x + 5)(x + 3)", "2x² + 11x − 6 = 2x² + 11x + 15", "−6 = 15 is impossible, so there is no solution"] },
+    { q: "Every value of x is a solution of ~a(x + 3) = 2x + b~. Find a and b.", a: "a = 2, b = 6", w: ["ax + 3a = 2x + b for every x", "The x terms must match: a = 2", "The numbers must match: 3a = b, so b = 6"] },
+    { q: "Solve ~(x + 1)³ − (x − 1)³ = 6x² + 8x~", a: "x = {1/4}", w: ["(x + 1)³ = x³ + 3x² + 3x + 1 and (x − 1)³ = x³ − 3x² + 3x − 1", "Subtract: 6x² + 2", "6x² + 2 = 6x² + 8x, so 2 = 8x"] }
   ] }
 };
 
 // ---------- Algebraic fractions ----------
 ST["algebraic-fractions"] = {
   title: title("Algebraic Fractions"), intro,
-  toolkit: ["Simplify: factorise the top and bottom, then cancel whole brackets (never single terms).", "Add or subtract: common denominator.   Multiply: tops × tops, bottoms × bottoms.   Divide: flip the second fraction, then multiply."],
+  toolkit: ["Simplify: factorise the top and bottom fully, then cancel whole brackets (never single terms).", "Add or subtract: common denominator.   Multiply: factorise, cancel, multiply.   Divide: flip the second fraction, then multiply.   Solve: multiply every term by the common denominator."],
   sections: [
     { name: "Section A – Simplifying", qs: [
-      { q: "Simplify ~{6x²/9x}~", a: "{2x/3}" },
-      { q: "Simplify ~{15x²y/5xy²}~", a: "{3x/y}", w: ["{15/5} = 3, {x²/x} = x, {y/y²} = {1/y}"] },
-      { q: "Simplify ~{12a³b/8ab²}~", a: "{3a²/2b}" },
-      { q: "Simplify ~{(x − 1)(x + 4)/x + 4}~", a: "x − 1", w: ["Cancel the whole bracket (x + 4)"] },
-      { q: "Simplify ~{4x(x + 2)/6x}~", a: "{2(x + 2)/3}", w: ["Cancel x, and {4/6} = {2/3}"] },
-      { q: "Simplify ~{8x(x − 2)²/12x²(x − 2)}~", a: "{2(x − 2)/3x}", w: ["{8/12} = {2/3}", "Cancel one x and one (x − 2)"] },
-      { q: SM + "Simplify ~{x + 6/x + 3}~", lines: ["Cancel the x's: {6/3} = 2"], a: "It cannot be simplified", w: ["You can only cancel factors (things multiplied), not terms that are added", "x + 6 and x + 3 have no common factor"] }
+      { q: "Simplify ~{14a⁴b²/21a²b⁵}~", a: "{2a²/3b³}" },
+      { q: "Simplify ~{(3x²y)³/9x⁴y²}~", a: "3x²y", w: ["(3x²y)³ = 27x⁶y³", "{27x⁶y³/9x⁴y²}"] },
+      { q: "Simplify ~{20x⁵y³z/8x²y³z⁴}~", a: "{5x³/2z³}" },
+      { q: "Simplify ~{(x + 4)(x − 1)²/(x − 1)(x + 4)²}~", a: "{x − 1/x + 4}", w: ["Cancel one (x − 1) and one (x + 4)"] },
+      { q: "Simplify ~{6x²(2x − 3)³/15x(2x − 3)}~", a: "{2x(2x − 3)²/5}", w: ["{6/15} = {2/5}, {x²/x} = x, {(2x − 3)³/2x − 3} = (2x − 3)²"] },
+      { q: "Simplify ~{4x²(x + 2)/(2x(x + 2))²}~", a: "{1/x + 2}", w: ["The bottom is 4x²(x + 2)²", "Cancel 4x² and one (x + 2)"] },
+      { q: "Find the missing expression: ~{?/6x²y} = {3x/2y}~", a: "9x³", w: ["{3x/2y} = {3x × 3x²/2y × 3x²} = {9x³/6x²y}"] },
+      { q: SM + "Simplify ~{6x²/(3x)²}~", lines: ["{6x²/3x²} = 2"], a: "{2/3}", w: ["(3x)² = 9x², not 3x²: the 3 is squared too", "{6x²/9x²} = {2/3}"] }
     ] },
     { name: "Section B – Simplifying when you have to factorise", qs: [
-      { q: "Simplify ~{4x + 8/4}~", a: "x + 2", w: ["{4(x + 2)/4}"] },
-      { q: "Simplify ~{x² + 3x/x}~", a: "x + 3", w: ["{x(x + 3)/x}"] },
-      { q: "Simplify ~{x² − 9/x + 3}~", a: "x − 3", w: ["{(x + 3)(x − 3)/x + 3}"] },
-      { q: "Simplify ~{x² − 2x/x² − 4}~", a: "{x/x + 2}", w: ["{x(x − 2)/(x + 2)(x − 2)}"] },
-      { q: "Simplify ~{x² + 5x + 6/x² − 4}~", a: "{x + 3/x − 2}", w: ["{(x + 2)(x + 3)/(x + 2)(x − 2)}"] },
-      { q: "Simplify ~{x² − x − 6/x² − 9}~", a: "{x + 2/x + 3}", w: ["{(x − 3)(x + 2)/(x + 3)(x − 3)}"] },
-      { q: "Simplify ~{5x − 10/2 − x}~", a: "−5", w: ["2 − x = −(x − 2)", "{5(x − 2)/−(x − 2)}"] },
-      { q: "Simplify ~{2x² + 5x − 3/4x² − 1}~", a: "{x + 3/2x + 1}", w: ["{(2x − 1)(x + 3)/(2x + 1)(2x − 1)}"] },
-      { q: SM + "Simplify ~{x² − 4/x − 2}~", lines: ["{(x − 2)(x − 2)/x − 2}", "= x − 2"], a: "x + 2", w: ["x² − 4 is a difference of two squares: (x + 2)(x − 2)", "{(x + 2)(x − 2)/x − 2} = x + 2"] }
+      { q: "Simplify ~{x² + x − 20/x² − 16}~", a: "{x + 5/x + 4}", w: ["{(x + 5)(x − 4)/(x + 4)(x − 4)}"] },
+      { q: "Simplify ~{x² − 7x + 12/x² − 9}~", a: "{x − 4/x + 3}", w: ["{(x − 3)(x − 4)/(x + 3)(x − 3)}"] },
+      { q: "Simplify ~{2x² + 5x − 3/x² + 7x + 12}~", a: "{2x − 1/x + 4}", w: ["{(2x − 1)(x + 3)/(x + 3)(x + 4)}"] },
+      { q: "Simplify ~{3x² − 10x − 8/9x² − 4}~", a: "{x − 4/3x − 2}", w: ["{(3x + 2)(x − 4)/(3x + 2)(3x − 2)}"] },
+      { q: "Simplify ~{6x² + x − 2/4x² − 1}~", a: "{3x + 2/2x + 1}", w: ["{(2x − 1)(3x + 2)/(2x + 1)(2x − 1)}"] },
+      { q: "Simplify ~{x³ − 4x/x² + x − 6}~", a: "{x(x + 2)/x + 3}", w: ["{x(x + 2)(x − 2)/(x + 3)(x − 2)}"] },
+      { q: "Simplify ~{20 − 5x²/x² − 4x + 4}~", a: "{−5(x + 2)/x − 2}", w: ["20 − 5x² = 5(4 − x²) = −5(x − 2)(x + 2)", "{−5(x − 2)(x + 2)/(x − 2)²}"] },
+      { q: "Show that ~{4x² − 9/2x² − x − 3}~ can be written as ~{2x + a/x + b}~, and find a and b.", a: "a = 3, b = 1", w: ["{(2x + 3)(2x − 3)/(2x − 3)(x + 1)} = {2x + 3/x + 1}"] },
+      { q: SM + "Simplify ~{x² − 5x + 6/x² − 9}~", lines: ["{(x − 2)(x − 3)/(x − 3)(x − 3)}", "= {x − 2/x − 3}"], a: "{x − 2/x + 3}", w: ["x² − 9 is a difference of two squares: (x + 3)(x − 3), not (x − 3)²", "{(x − 2)(x − 3)/(x + 3)(x − 3)}"] }
     ] },
-    { name: "Section C – Writing as a single fraction", qs: [
-      { q: "~{x/3} + {x/4}~", a: "{7x/12}", w: ["{4x/12} + {3x/12}"] },
-      { q: "~{5x/6} − {x/4}~", a: "{7x/12}", w: ["{10x/12} − {3x/12}"] },
-      { q: "~{2/x} + {3/2x}~", a: "{7/2x}", w: ["{4/2x} + {3/2x}"] },
-      { q: "~{3/x} − {2/y}~", a: "{3y − 2x/xy}", w: ["{3y/xy} − {2x/xy}"] },
-      { q: "~{2/x} + {3/x + 1}~", a: "{5x + 2/x(x + 1)}", w: ["{2(x + 1) + 3x/x(x + 1)}"] },
-      { q: "~{3/x² − 1} + {1/x + 1}~", a: "{x + 2/(x + 1)(x − 1)}", w: ["x² − 1 = (x + 1)(x − 1), so that is the common denominator", "{3 + (x − 1)/(x + 1)(x − 1)}"] },
-      { q: "A rectangle has sides ~{x/2}~ cm and ~{x/5}~ cm. Write its perimeter as a single fraction.", a: "{7x/5} cm", w: ["2 × {x/2} + 2 × {x/5} = x + {2x/5}", "{5x + 2x/5}"] },
-      { q: SM + "Write ~{1/x} + {1/y}~ as a single fraction.", lines: ["{1/x} + {1/y} = {2/x + y}"], a: "{x + y/xy}", w: ["You can't add the bottoms. Use the common denominator xy", "{y/xy} + {x/xy}"] }
+    { name: "Section C – Writing as a single fraction", note: "Write each as a single fraction in its simplest form.", qs: [
+      { q: "~{5/x − 3} − {2/x + 4}~", a: "{3x + 26/(x − 3)(x + 4)}", w: ["{5(x + 4) − 2(x − 3)/(x − 3)(x + 4)}", "5x + 20 − 2x + 6"] },
+      { q: "~{2/x + 1} + {3/x − 2}~", a: "{5x − 1/(x + 1)(x − 2)}", w: ["{2(x − 2) + 3(x + 1)/(x + 1)(x − 2)}"] },
+      { q: "~{3/2x − 1} − {1/x + 2}~", a: "{x + 7/(2x − 1)(x + 2)}", w: ["{3(x + 2) − (2x − 1)/(2x − 1)(x + 2)}", "3x + 6 − 2x + 1"] },
+      { q: "~{4/x² − 1} − {2/x + 1}~", a: "{2(3 − x)/(x + 1)(x − 1)}", w: ["Common denominator (x + 1)(x − 1)", "{4 − 2(x − 1)/(x + 1)(x − 1)} = {6 − 2x/(x + 1)(x − 1)}"] },
+      { q: "~{3/x² + 5x + 6} + {2/x² + 4x + 3}~", a: "{5x + 7/(x + 1)(x + 2)(x + 3)}", w: ["(x + 2)(x + 3) and (x + 1)(x + 3)", "3(x + 1) + 2(x + 2) = 5x + 7"] },
+      { q: "Write ~{x/x + 3} − {18/x² − 9}~ in its simplest form.", a: "{x − 6/x − 3}", w: ["{x(x − 3) − 18/(x + 3)(x − 3)} = {x² − 3x − 18/(x + 3)(x − 3)}", "{(x − 6)(x + 3)/(x + 3)(x − 3)}"] },
+      { q: "Show that ~{2x/x² − 4} − {1/x − 2} = {1/x + 2}~", a: "Shown", w: ["{2x − (x + 2)/(x + 2)(x − 2)} = {x − 2/(x + 2)(x − 2)}", "Cancel (x − 2)"] },
+      { q: SM + "Write ~{2/x} + {3/x + 1}~ as a single fraction.", lines: ["{2/x} + {3/x + 1} = {5/2x + 1}"], a: "{5x + 2/x(x + 1)}", w: ["You can't add the bottoms. The common denominator is x(x + 1)", "{2(x + 1) + 3x/x(x + 1)}"] }
     ] },
-    { name: "Section D – Multiplying", qs: [
-      { q: "~{2/x} × {x²/6}~", a: "{x/3}", w: ["{2x²/6x}"] },
-      { q: "~{3a/4b} × {8b²/9a²}~", a: "{2b/3a}", w: ["{24ab²/36a²b}"] },
-      { q: "~{x + 2/5} × {10/(x + 2)²}~", a: "{2/x + 2}", w: ["Cancel one (x + 2), and {10/5} = 2"] },
-      { q: "~{x² − 1/x + 2} × {3x + 6/x − 1}~", a: "3(x + 1)", w: ["{(x + 1)(x − 1)/x + 2} × {3(x + 2)/x − 1}", "Cancel (x − 1) and (x + 2)"] },
-      { q: "~{x² + 3x/x² − 9} × {x − 3/2x}~", a: "{1/2}", w: ["{x(x + 3)/(x + 3)(x − 3)} × {x − 3/2x}", "Everything cancels except {1/2}"] },
-      { q: "~{x² + 5x + 6/x² − x} × {x² − 1/x + 3}~", a: "{(x + 1)(x + 2)/x}", w: ["{(x + 2)(x + 3)/x(x − 1)} × {(x + 1)(x − 1)/x + 3}", "Cancel (x + 3) and (x − 1)"] },
+    { name: "Section D – Multiplying", note: "Simplify fully.", qs: [
+      { q: "~{4x²y/9xy³} × {15y²/8x³}~", a: "{5/6x²}", w: ["{60x²y³/72x⁴y³}"] },
+      { q: "~{x² + 2x − 8/x² − 4} × {x + 2/x² + 4x}~", a: "{1/x}", w: ["{(x + 4)(x − 2)/(x + 2)(x − 2)} × {x + 2/x(x + 4)}"] },
+      { q: "~{5x − 15/x² + x − 12} × {x² − 16/10x}~", a: "{x − 4/2x}", w: ["{5(x − 3)/(x + 4)(x − 3)} × {(x + 4)(x − 4)/10x}"] },
+      { q: "~{x² − 9/2x² + 5x − 3} × {4x² − 1/x² − 3x}~", a: "{2x + 1/x}", w: ["{(x + 3)(x − 3)/(2x − 1)(x + 3)} × {(2x + 1)(2x − 1)/x(x − 3)}"] },
+      { q: "~{2x² − 7x + 3/x² − 9} × {x² + 6x + 9/4x² − 1}~", a: "{x + 3/2x + 1}", w: ["{(2x − 1)(x − 3)/(x + 3)(x − 3)} × {(x + 3)²/(2x + 1)(2x − 1)}"] },
+      { q: "Show that ~{x² − 1/x² + 3x} × {x² − 9/x² − 4x + 3} = {x + 1/x}~", a: "Shown", w: ["{(x + 1)(x − 1)/x(x + 3)} × {(x + 3)(x − 3)/(x − 1)(x − 3)}", "Cancel (x − 1), (x + 3) and (x − 3)"] },
       { q: "A rectangle has sides ~{x + 1/x − 2}~ cm and ~{x² − 4/2x + 2}~ cm. Find its area in its simplest form.", a: "{x + 2/2} cm²", w: ["{x + 1/x − 2} × {(x + 2)(x − 2)/2(x + 1)}", "Cancel (x + 1) and (x − 2)"] },
       { q: SM + "Simplify ~{x + 2/3} × {6/x}~", lines: ["Cancel the x's: {2/3} × 6 = 4"], a: "{2(x + 2)/x}", w: ["The x in x + 2 is added, so it can't be cancelled with the x on the bottom", "{6(x + 2)/3x} = {2(x + 2)/x}"] }
     ] },
-    { name: "Section E – Dividing", qs: [
-      { q: "~{3/x} ÷ {6/x²}~", a: "{x/2}", w: ["{3/x} × {x²/6} = {3x²/6x}"] },
-      { q: "~{4a/5} ÷ {2a²/15}~", a: "{6/a}", w: ["{4a/5} × {15/2a²} = {60a/10a²}"] },
-      { q: "~{x² + x/4} ÷ {x + 1/8}~", a: "2x", w: ["{x(x + 1)/4} × {8/x + 1}", "Cancel (x + 1): {8x/4}"] },
-      { q: "~{x + 3/x − 1} ÷ {2x + 6/x² − 1}~", a: "{x + 1/2}", w: ["{x + 3/x − 1} × {(x + 1)(x − 1)/2(x + 3)}", "Cancel (x + 3) and (x − 1)"] },
-      { q: "~{x² − 4/3x} ÷ {x + 2/6x²}~", a: "2x(x − 2)", w: ["{(x + 2)(x − 2)/3x} × {6x²/x + 2}", "Cancel (x + 2), and {6x²/3x} = 2x"] },
-      { q: "~{x² − 5x + 6/x² − 9} ÷ {x − 2/x + 3}~", a: "1", w: ["{(x − 2)(x − 3)/(x + 3)(x − 3)} × {x + 3/x − 2}", "Everything cancels"] },
+    { name: "Section E – Dividing", note: "Simplify fully.", qs: [
+      { q: "~{8x³/3y} ÷ {4x/9y²}~", a: "6x²y", w: ["{8x³/3y} × {9y²/4x} = {72x³y²/12xy}"] },
+      { q: "~{x² + 5x + 4/x² − 16} ÷ {x + 1/x² − 4x}~", a: "x", w: ["{(x + 1)(x + 4)/(x + 4)(x − 4)} × {x(x − 4)/x + 1}"] },
+      { q: "~{x² + 3x − 10/x² − 25} ÷ {x² − 4/x − 5}~", a: "{1/x + 2}", w: ["{(x + 5)(x − 2)/(x + 5)(x − 5)} × {x − 5/(x + 2)(x − 2)}"] },
+      { q: "~{x² − 6x + 9/x² − 9} ÷ {2x − 6/x² + 3x}~", a: "{x/2}", w: ["{(x − 3)²/(x + 3)(x − 3)} × {x(x + 3)/2(x − 3)}"] },
+      { q: "~{x² − 4/x² + 5x + 6} ÷ {x² − 5x + 6/x² − 9}~", a: "1", w: ["{(x + 2)(x − 2)/(x + 2)(x + 3)} × {(x + 3)(x − 3)/(x − 2)(x − 3)}", "Everything cancels"] },
+      { q: "~{2x² + x − 6/x² − 1} ÷ {4x² − 9/x² + x}~", a: "{x(x + 2)/(x − 1)(2x + 3)}", w: ["{(2x − 3)(x + 2)/(x + 1)(x − 1)} × {x(x + 1)/(2x + 3)(2x − 3)}", "Cancel (2x − 3) and (x + 1)"] },
       { q: "A rectangle has area ~{x² − 1/x}~ cm² and width ~{x − 1/2x}~ cm. Find its length.", a: "2(x + 1) cm", w: ["Length = area ÷ width", "{(x + 1)(x − 1)/x} × {2x/x − 1}"] },
-      { q: SM + "Simplify ~{2/x} ÷ {4/x²}~", lines: ["{2/x} × {4/x²} = {8/x³}"], a: "{x/2}", w: ["To divide, flip the second fraction before multiplying", "{2/x} × {x²/4} = {2x²/4x}"] }
+      { q: SM + "Simplify ~{x² − 1/x} ÷ {x + 1/x²}~", lines: ["{x² − 1/x} × {x + 1/x²}", "= {(x + 1)²(x − 1)/x³}"], a: "x(x − 1)", w: ["They changed ÷ to × but did not flip the second fraction", "{(x + 1)(x − 1)/x} × {x²/x + 1} = x(x − 1)"] }
     ] },
     { name: "Section F – Brackets", note: "Write each as a single fraction in its simplest form.", qs: [
-      { q: "~{x + 1/2} + {x − 3/5}~", a: "{7x − 1/10}", w: ["{5(x + 1) + 2(x − 3)/10}", "{5x + 5 + 2x − 6/10}"] },
-      { q: "~{2x + 1/3} − {x − 2/4}~", a: "{5x + 10/12}", w: ["{4(2x + 1) − 3(x − 2)/12}", "{8x + 4 − 3x + 6/12}"] },
+      { q: "~{2x − 3/4} − {x − 5/6} + {x + 1/3}~", a: "{8x + 5/12}", w: ["{3(2x − 3) − 2(x − 5) + 4(x + 1)/12}", "6x − 9 − 2x + 10 + 4x + 4"] },
       { q: "~{x + 4/3} − {x − 2/5}~", a: "{2x + 26/15}", w: ["{5(x + 4) − 3(x − 2)/15}", "{5x + 20 − 3x + 6/15}"] },
-      { q: "~{3x − 1/4} − {x + 5/6}~", a: "{7x − 13/12}", w: ["{3(3x − 1) − 2(x + 5)/12}", "{9x − 3 − 2x − 10/12}"] },
-      { q: "~{4/x − 2} − {3/x + 1}~", a: "{x + 10/(x − 2)(x + 1)}", w: ["{4(x + 1) − 3(x − 2)/(x − 2)(x + 1)}", "4x + 4 − 3x + 6 = x + 10"] },
-      { q: "~({3/x − 2} − {1/x + 2}) × {x² − 4/4}~", a: "{x + 4/2}", w: ["Bracket first: {3(x + 2) − (x − 2)/(x − 2)(x + 2)} = {2x + 8/(x − 2)(x + 2)}", "x² − 4 = (x − 2)(x + 2), which cancels", "{2(x + 4)/4}"] },
-      { q: "~({1/x} + {1/x + 2}) ÷ {x + 1/x²}~", a: "{2x/x + 2}", w: ["Bracket first: {x + 2 + x/x(x + 2)} = {2(x + 1)/x(x + 2)}", "× {x²/x + 1}: cancel (x + 1) and x"] },
+      { q: "~{3x − 1/x + 2} − {2x − 3/x − 1}~", a: "{x² − 5x + 7/(x + 2)(x − 1)}", w: ["{(3x − 1)(x − 1) − (2x − 3)(x + 2)/(x + 2)(x − 1)}", "(3x² − 4x + 1) − (2x² + x − 6)"] },
+      { q: "~{x + 1/x − 2} − {x − 2/x + 1}~", a: "{3(2x − 1)/(x − 2)(x + 1)}", w: ["{(x + 1)² − (x − 2)²/(x − 2)(x + 1)}", "(x² + 2x + 1) − (x² − 4x + 4) = 6x − 3"] },
+      { q: "~(2 − {3/x + 1}) ÷ {2x − 1/x² − 1}~", a: "x − 1", w: ["Bracket first: {2(x + 1) − 3/x + 1} = {2x − 1/x + 1}", "× {(x + 1)(x − 1)/2x − 1}"] },
+      { q: "~({x/x + 1} + {2/x − 1}) × {x² − 1/x² + x + 2}~", a: "1", w: ["Bracket first: {x(x − 1) + 2(x + 1)/(x + 1)(x − 1)} = {x² + x + 2/(x + 1)(x − 1)}", "Everything cancels"] },
       { q: "Show that ~{x/x − 1} − {1/x + 1} = {x² + 1/x² − 1}~", a: "Shown", w: ["{x(x + 1) − (x − 1)/(x − 1)(x + 1)}", "Top: x² + x − x + 1 = x² + 1", "Bottom: (x − 1)(x + 1) = x² − 1"] },
       { q: SM + "Write ~{x + 3/2} − {x − 1/3}~ as a single fraction.", lines: ["{3(x + 3) − 2(x − 1)/6}", "= {3x + 9 − 2x − 2/6}", "= {x + 7/6}"], a: "{x + 11/6}", w: ["− 2 × − 1 = + 2, not − 2", "{3x + 9 − 2x + 2/6}"] }
     ] },
     { name: "Section G – Solving equations with algebraic fractions", qs: [
-      { q: "Solve ~{x/2} + {x/3} = 10~", a: "x = 12", w: ["{5x/6} = 10", "5x = 60"] },
-      { q: "Solve ~{x + 3/2} − {x − 2/5} = 4~", a: "x = 7", w: ["Multiply by 10: 5(x + 3) − 2(x − 2) = 40", "5x + 15 − 2x + 4 = 40", "3x = 21"] },
-      { q: "Solve ~{4/x} + {2/3x} = 2~", a: "x = {7/3}", w: ["{12/3x} + {2/3x} = {14/3x}", "{14/3x} = 2, so 6x = 14"] },
-      { q: "Solve ~{6/x + 1} = {4/x − 1}~", a: "x = 5", w: ["6(x − 1) = 4(x + 1)", "6x − 6 = 4x + 4"] },
       { q: "Solve ~{6/x} − {6/x + 1} = 1~", a: "x = 2 or x = −3", w: ["Multiply by x(x + 1): 6(x + 1) − 6x = x(x + 1)", "6 = x² + x", "x² + x − 6 = 0, (x + 3)(x − 2) = 0"] },
       { q: "Solve ~{x/x − 3} = {4/x − 4}~", a: "x = 2 or x = 6", w: ["x(x − 4) = 4(x − 3)", "x² − 4x = 4x − 12", "x² − 8x + 12 = 0, (x − 2)(x − 6) = 0"] },
-      { q: "A cyclist rides 24 km uphill at x km/h, then 24 km back downhill at (x + 4) km/h. The whole trip takes 5 hours.", parts: ["Show that ~5x² − 28x − 96 = 0~", "Find the uphill speed."], a: "(b) 8 km/h", w: ["(a) Time = distance ÷ speed: {24/x} + {24/x + 4} = 5", "24(x + 4) + 24x = 5x(x + 4)", "48x + 96 = 5x² + 20x, so 5x² − 28x − 96 = 0", "(b) (5x + 12)(x − 8) = 0", "A speed can't be negative, so x = 8"] },
-      { q: SM + "Solve ~{x/4} + 2 = {x/3}~", lines: ["Multiply by 12: 3x + 2 = 4x", "x = 2"], a: "x = 24", w: ["The 2 must be multiplied by 12 as well", "3x + 24 = 4x"] }
+      { q: "Solve ~{x + 1/x − 1} − {x − 1/x + 1} = {8/3}~", a: "x = 2 or x = −{1/2}", w: ["{(x + 1)² − (x − 1)²/x² − 1} = {4x/x² − 1}", "12x = 8(x² − 1), so 2x² − 3x − 2 = 0", "(2x + 1)(x − 2) = 0"] },
+      { q: "Solve ~{5/x + 1} + {2/x − 3} = 1~. Give your answers to 2 decimal places.", a: "x = 7.70 or x = 1.30", w: ["5(x − 3) + 2(x + 1) = (x + 1)(x − 3)", "7x − 13 = x² − 2x − 3", "x² − 9x + 10 = 0, x = {9 ± √41/2}"] },
+      { q: "Solve ~{3/x − 2} − {2/x + 4} = {1/2}~. Give your answers to 2 decimal places.", a: "x = 6.32 or x = −6.32", w: ["Multiply by 2(x − 2)(x + 4): 6(x + 4) − 4(x − 2) = (x − 2)(x + 4)", "2x + 32 = x² + 2x − 8", "x² = 40, x = ±√40"] },
+      { q: "Show that ~{3/2x − 1} + {1/x + 2} = 1~ can be written as ~2x² − 2x − 7 = 0~. Hence solve it, giving your answers to 2 decimal places.", a: "x = 2.44 or x = −1.44", w: ["3(x + 2) + (2x − 1) = (2x − 1)(x + 2)", "5x + 5 = 2x² + 3x − 2, so 2x² − 2x − 7 = 0", "x = {2 ± √(4 + 56)/4} = {2 ± √60/4}"] },
+      { q: "A number plus its reciprocal equals ~{10/3}~. Find the two possible numbers.", a: "3 or {1/3}", w: ["x + {1/x} = {10/3}", "3x² + 3 = 10x, so 3x² − 10x + 3 = 0", "(3x − 1)(x − 3) = 0"] },
+      { q: "A cyclist rides 24 km uphill at x km/h, then 24 km back downhill at (x + 4) km/h. The whole trip takes 5 hours.", parts: ["Show that ~5x² − 28x − 96 = 0~", "Find the uphill speed."], a: "(b) 8 km/h", w: ["(a) {24/x} + {24/x + 4} = 5", "24(x + 4) + 24x = 5x(x + 4)", "48x + 96 = 5x² + 20x, so 5x² − 28x − 96 = 0", "(b) (5x + 12)(x − 8) = 0", "A speed can't be negative, so x = 8"] },
+      { q: SM + "Solve ~{3/x + 1} + {2/x − 1} = 1~", lines: ["3(x − 1) + 2(x + 1) = 1", "5x − 1 = 1", "x = 0.4"], a: "x = 0 or x = 5", w: ["The 1 on the right must also be multiplied by (x + 1)(x − 1)", "5x − 1 = x² − 1, so x² − 5x = 0", "x(x − 5) = 0"] }
     ] }
   ],
   ext: { qs: [

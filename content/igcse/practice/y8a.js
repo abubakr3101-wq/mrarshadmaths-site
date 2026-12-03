@@ -48,9 +48,9 @@
     },
     // Spring
     "solving-equations": {
-      a: { gens: [["linear", 5, 2]], past: ["linear", [1, 4, 10]] },
-      b: { gens: [["linear", 5, 1], ["linear", 6, 1], ["linear", 6, 2]], past: ["linear", [0, 5, 6, 14]] },
-      c: { gens: [["linear", 5, 0], ["linear", 6, 0]], past: ["linear", [15]] }
+      a: { past: ["linear", [10, 12]] },
+      b: { gens: [["linear", 6, 1], ["linear", 6, 2]], past: ["linear", [14]] },
+      c: { gens: [["linear", 6, 0], ["algfrac", 8, 1]], past: ["linear", [9, 11, 13, 15, 16, 17, 18, 19, 20]] }
     },
     "algebraic-fractions": {
       b: { gens: [["algfrac", 7, 0], ["algfrac", 7, 2], ["algfrac", 8, 0]], past: ["algfrac", [9]] },

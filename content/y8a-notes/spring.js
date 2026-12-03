@@ -10,47 +10,43 @@ const big = s => s.replace('class="dg"', 'class="dg big"');
 const rad = d => d * Math.PI / 180;
 
 /* ======================= SOLVING EQUATIONS ======================= */
-const angTri = shape(triSSS(7, 7 * Math.sin(rad(55)) / Math.sin(rad(100)), 7 * Math.sin(rad(25)) / Math.sin(rad(100))), { angles: { 0: "4x", 1: "x", 2: "2x + 30" }, scale: 30, arcR: 22 },
-  "A triangle with angles x, 4x and 2x + 30, in degrees.");
 N["solving-equations"] = {
   a: [
-    { h: "What solving means" },
-    { p: "Solving an equation means finding the value of the letter that makes both sides equal. Whatever you do to one side, do to the other, so it stays balanced." },
-    { h: "Way 1: balancing" },
-    { ex: { q: "Solve ~5x − 7 = 18~", w: ["Add 7 to both sides: ~5x = 25~", "Divide both sides by 5: **x = 5**"] } },
-    { h: "Way 2: undoing (inverse operations)" },
-    { p: "Think of what happened to x, then undo it in reverse order." },
-    { ex: { q: "Solve ~3x + 4 = 19~", w: ["x was multiplied by 3, then 4 was added", "Undo: 19 − 4 = 15, then 15 ÷ 3 = 5", "**x = 5**"] } },
-    { h: "Brackets: two ways" },
-    { ex: { q: "Solve ~4(2x − 3) = 28~", w: ["Expand first: ~8x − 12 = 28~, ~8x = 40~, **x = 5**", "Or divide by 4 first: ~2x − 3 = 7~, ~2x = 10~, **x = 5**"] } },
-    { h: "Negative x terms" },
-    { ex: { q: "Solve ~7 − 3x = 19~", w: ["Subtract 7: ~−3x = 12~", "Divide by −3: **x = −4**"] } },
+    { h: "Solving in a variety of ways" },
+    { p: "Solving means finding every value of x that makes both sides equal. Whatever you do to one side, do to the other. Choose the quickest way for each equation." },
+    { h: "Way 1: expand and balance" },
+    { ex: { q: "Solve ~5(3x − 2) − 2(4x − 9) = 36~", w: ["Expand: ~15x − 10 − 8x + 18 = 36~", "~7x + 8 = 36~, ~7x = 28~", "**x = 4**"] } },
+    { h: "Way 2: undo in reverse order (inverse operations)" },
+    { p: "Undo whatever happened to x last, first. When you undo a square, there are **two** answers: + and −." },
+    { ex: { q: "Solve ~3(x − 4)² − 7 = 41~", w: ["Add 7: ~3(x − 4)² = 48~", "Divide by 3: ~(x − 4)² = 16~", "Square root: ~x − 4 = 4~ or ~x − 4 = −4~", "**x = 8 or x = 0**"] } },
+    { h: "Way 3: expand and watch the x² terms cancel" },
+    { ex: { q: "Solve ~(2x − 1)(x + 3) − 2x² = 17~", w: ["~2x² + 5x − 3 − 2x² = 17~", "The x² terms cancel: ~5x − 3 = 17~", "**x = 4**"] } },
     { h: "Forming an equation" },
-    { ex: { q: "Find x.", svg: angTri, w: ["Angles in a triangle add up to 180°", "~x + 4x + 2x + 30 = 180~", "~7x + 30 = 180~, ~7x = 150~", "**x = 21.4…°** (or {150/7})"] } },
-    { ex: { q: "Tin A has x buttons. Tin B has 4 times as many as tin A. Tin C has 7 fewer than tin A. There are 137 buttons altogether. How many are in tin C?", w: ["~x + 4x + (x − 7) = 137~", "~6x − 7 = 137~, ~6x = 144~, x = 24", "Tin C: 24 − 7 = **17 buttons**"] } },
-    { tip: "Check by putting your answer back into the **original** equation. Answer the question that was asked: here it was tin C, not x." }
+    { ex: { q: "A rectangle measures (3x − 2) cm by (x + 4) cm. Its area is 32 cm² more than the total area of three squares of side x cm. Find x.", w: ["~(3x − 2)(x + 4) = 3x² + 32~", "~3x² + 10x − 8 = 3x² + 32~", "~10x = 40~, **x = 4**"] } },
+    { tip: "Check by putting your answer back into the **original** equation. If you square root, always give both answers, then reject one only if the question says so." }
   ],
   b: [
     { h: "Unknowns on both sides" },
-    { steps: ["Expand any brackets.", "Move the **smaller** x term to the other side, so the x term left over is positive.", "Solve as normal."] },
-    { ex: { q: "Solve ~7x − 4 = 3x + 18~", w: ["Subtract 3x: ~4x − 4 = 18~", "Add 4: ~4x = 22~", "**x = 5.5**"] } },
-    { ex: { q: "Solve ~3(x − 2) = 5(x − 6)~", w: ["~3x − 6 = 5x − 30~", "Subtract 3x: ~−6 = 2x − 30~", "Add 30: ~24 = 2x~", "**x = 12**"] } },
-    { ex: { q: "Solve ~2 − 5x = 3x − 14~", w: ["Add 5x: ~2 = 8x − 14~", "~16 = 8x~", "**x = 2**"] } },
+    { steps: ["Expand every bracket on both sides, carefully with the signs.", "Collect the x terms on the side with **more** x, and the numbers on the other.", "Solve. If the x terms cancel completely, there is either no solution or every x works."] },
+    { ex: { q: "Solve ~4(3x − 2) − 5(x + 1) = 3(2x − 7) + 2(x + 5)~", w: ["Left: ~12x − 8 − 5x − 5 = 7x − 13~", "Right: ~6x − 21 + 2x + 10 = 8x − 11~", "~7x − 13 = 8x − 11~, so ~−2 = x~", "**x = −2**"] } },
+    { ex: { q: "Solve ~(x + 3)² − (x − 1)² = 4(x + 5)~", w: ["~(x² + 6x + 9) − (x² − 2x + 1) = 4x + 20~", "~8x + 8 = 4x + 20~", "~4x = 12~, **x = 3**"] } },
+    { ex: { q: "Solve ~x(2x + 3) − 7 = 2(x − 1)² + 5x~", w: ["~2x² + 3x − 7 = 2x² − 4x + 2 + 5x~", "The 2x² terms cancel: ~3x − 7 = x + 2~", "~2x = 9~, **x = 4.5**"] } },
     { h: "In context" },
-    { ex: { q: "Gym A charges £13 to join, then £6 per visit. Gym B charges £43 to join, then £4 per visit. After how many visits do they cost the same?", w: ["~13 + 6v = 43 + 4v~", "~2v = 30~", "**15 visits**"] } },
-    { ex: { q: "A square has sides (2x + 1) cm. An equilateral triangle has sides (3x − 2) cm. Their perimeters are equal. Find the side of the square.", w: ["~4(2x + 1) = 3(3x − 2)~", "~8x + 4 = 9x − 6~", "~10 = x~", "Side = 2 × 10 + 1 = **21 cm**"] } },
-    { tip: "When you move a term across, it changes sign: + 3x on one side becomes − 3x when you take it from both sides." }
+    { ex: { q: "Ali is 4 times as old as Sara. In 12 years he will be twice as old as she will be. How old is Ali now?", w: ["Sara s, Ali 4s", "~4s + 12 = 2(s + 12)~", "~4s + 12 = 2s + 24~, ~s = 6~", "Ali is **24**"] } },
+    { ex: { q: "A rectangle measures (x + 7) cm by (x − 2) cm. A square has sides (x + 1) cm. They have the same area. Find the side of the square.", w: ["~(x + 7)(x − 2) = (x + 1)²~", "~x² + 5x − 14 = x² + 2x + 1~", "~3x = 15~, x = 5", "Side = **6 cm**"] } },
+    { tip: "A minus sign in front of a bracket changes every sign inside: ~−(x² − 2x + 1) = −x² + 2x − 1~." }
   ],
   c: [
     { h: "Clear the fractions first" },
-    { p: "Multiply **every term** on both sides by the number on the bottom (or the lowest common multiple of all the bottoms). This is the key idea for algebraic fractions next." },
-    { ex: { q: "Solve ~{x + 4/3} = 7~", w: ["Multiply by 3: ~x + 4 = 21~", "**x = 17**"] } },
-    { ex: { q: "Solve ~{2x − 1/5} = {x + 4/3}~", w: ["Multiply both sides by 15 (or cross-multiply): ~3(2x − 1) = 5(x + 4)~", "~6x − 3 = 5x + 20~", "**x = 23**"] } },
-    { ex: { q: "Solve ~{x/3} + {x/5} = 8~", w: ["Multiply every term by 15: ~5x + 3x = 120~", "~8x = 120~", "**x = 15**"] } },
-    { ex: { q: "Solve ~{x + 2/4} − {x − 1/3} = 1~", w: ["Multiply every term by 12: ~3(x + 2) − 4(x − 1) = 12~", "~3x + 6 − 4x + 4 = 12~", "~−x + 10 = 12~", "**x = −2**"] } },
+    { p: "Multiply **every term** on both sides by the lowest common multiple of the bottoms. Keep each top in a bracket. This is exactly what you will do with algebraic fractions." },
+    { ex: { q: "Solve ~{3x − 1/4} − {2x + 3/6} = {x − 5/3}~", w: ["Multiply every term by 12: ~3(3x − 1) − 2(2x + 3) = 4(x − 5)~", "~9x − 3 − 4x − 6 = 4x − 20~", "~5x − 9 = 4x − 20~", "**x = −11**"] } },
+    { ex: { q: "Solve ~{2x + 1/3} − {x − 2/4} = {x/6} + 2~", w: ["Multiply every term by 12, including the 2: ~4(2x + 1) − 3(x − 2) = 2x + 24~", "~5x + 10 = 2x + 24~, ~3x = 14~", "**x = {14/3}**"] } },
     { h: "When x is on the bottom" },
-    { ex: { q: "Solve ~{20/x − 1} = 4~", w: ["Multiply both sides by (x − 1): ~20 = 4(x − 1)~", "~20 = 4x − 4~, ~24 = 4x~", "**x = 6**"] } },
-    { tip: "Keep the top of each fraction in a **bracket** when you multiply. In ~− 4(x − 1)~ the minus sign changes both signs: −4x **+ 4**." }
+    { ex: { q: "Solve ~{5/2x − 1} = {3/x + 2}~", w: ["Cross-multiply: ~5(x + 2) = 3(2x − 1)~", "~5x + 10 = 6x − 3~", "**x = 13**"] } },
+    { ex: { q: "Solve ~{7/x − 3} − 2 = {3/x − 3}~", w: ["Multiply every term by (x − 3): ~7 − 2(x − 3) = 3~", "~13 − 2x = 3~", "**x = 5**"] } },
+    { h: "When it becomes a quadratic" },
+    { ex: { q: "Solve ~{x/2} = {12/x + 2}~", w: ["Cross-multiply: ~x(x + 2) = 24~", "~x² + 2x − 24 = 0~, ~(x + 6)(x − 4) = 0~", "**x = 4 or x = −6**"] } },
+    { tip: "In ~− 2(2x + 3)~ the minus changes both signs: −4x **− 6**. Always check your answer doesn't make a bottom equal 0." }
   ]
 };
 
@@ -58,68 +54,67 @@ N["solving-equations"] = {
 N["algebraic-fractions"] = {
   a: [
     { h: "Simplifying" },
-    { p: "An algebraic fraction simplifies just like a number fraction: divide the top and bottom by a **common factor**." },
-    { ex: { q: "Simplify ~{6x²/9x}~", w: ["Numbers: 6 and 9 both divide by 3", "Letters: ~{x²/x} = x~", "= **{2x/3}**"] } },
-    { ex: { q: "Simplify ~{10x⁴y/15x²y³}~", w: ["~{10/15} = {2/3}~, ~{x⁴/x²} = x²~, ~{y/y³} = {1/y²}~", "= **{2x²/3y²}**"] } },
+    { p: "Divide the top and the bottom by every **common factor**: numbers, letters (using the index laws) and whole brackets." },
+    { ex: { q: "Simplify ~{12x³y²/18x⁵y}~", w: ["~{12/18} = {2/3}~, ~{x³/x⁵} = {1/x²}~, ~{y²/y} = y~", "= **{2y/3x²}**"] } },
+    { ex: { q: "Simplify ~{(2x²y)³/4x⁴y²}~", w: ["~(2x²y)³ = 8x⁶y³~", "~{8x⁶y³/4x⁴y²}~", "= **2x²y**"] } },
     { h: "Cancelling whole brackets" },
-    { p: "A bracket is one factor. You can cancel a bracket that appears on the top and the bottom." },
-    { ex: { q: "Simplify ~{(x + 3)²/x + 3}~", w: ["~{(x + 3)(x + 3)/(x + 3)}~", "= **x + 3**"] } },
-    { ex: { q: "Simplify ~{5(x − 2)/(x − 2)³}~", w: ["Cancel one (x − 2)", "= **{5/(x − 2)²}**"] } },
-    { tip: "You can only cancel things that are **multiplied**. In ~{x + 6/x + 3}~ nothing cancels: the x's are added, not multiplied." }
+    { p: "A bracket is one factor. Cancel it like a letter, using the index laws on its power." },
+    { ex: { q: "Simplify ~{6x(x + 4)²/9x³(x + 4)}~", w: ["~{6/9} = {2/3}~, ~{x/x³} = {1/x²}~, ~{(x + 4)²/x + 4} = x + 4~", "= **{2(x + 4)/3x²}**"] } },
+    { ex: { q: "Simplify ~{(x − 5)(2x + 1)²/(2x + 1)(x − 5)²}~", w: ["Cancel one (2x + 1) and one (x − 5)", "= **{2x + 1/x − 5}**"] } },
+    { tip: "You can only cancel things that are **multiplied**. In ~{x + 6/x + 3}~ nothing cancels. Watch powers of brackets: ~(3x)² = 9x²~, not 3x²." }
   ],
   b: [
     { h: "Factorise first, then cancel" },
-    { steps: ["Factorise the top and the bottom fully.", "Cancel any bracket (or number) that is on both.", "Write what is left."] },
-    { ex: { q: "Simplify ~{4x + 8/4}~", w: ["~{4(x + 2)/4}~", "= **x + 2**"] } },
-    { ex: { q: "Simplify ~{x² − 9/x + 3}~", w: ["Difference of two squares: ~{(x + 3)(x − 3)/x + 3}~", "= **x − 3**"] } },
-    { ex: { q: "Simplify ~{x² + 5x + 6/x² − 4}~", w: ["~{(x + 2)(x + 3)/(x + 2)(x − 2)}~", "= **{x + 3/x − 2}**"] } },
-    { ex: { q: "Simplify ~{2x² + 5x − 3/4x² − 1}~", w: ["Top: ~(2x − 1)(x + 3)~. Bottom: ~(2x + 1)(2x − 1)~", "= **{x + 3/2x + 1}**"] } },
+    { steps: ["Factorise the top and the bottom fully: common factor, difference of two squares, quadratic (a = 1 or a > 1).", "Cancel any bracket (or number) that is on both.", "Write what is left."] },
+    { ex: { q: "Simplify ~{x² − 2x − 15/x² − 25}~", w: ["~{(x − 5)(x + 3)/(x + 5)(x − 5)}~", "= **{x + 3/x + 5}**"] } },
+    { ex: { q: "Simplify ~{6x² − 5x − 6/9x² − 4}~", w: ["Top: ac = −36, use −9 and 4: ~6x² − 9x + 4x − 6 = (2x − 3)(3x + 2)~", "Bottom: ~(3x + 2)(3x − 2)~", "= **{2x − 3/3x − 2}**"] } },
+    { ex: { q: "Simplify ~{x³ − 9x/x² − 6x + 9}~", w: ["Top: ~x(x² − 9) = x(x + 3)(x − 3)~. Bottom: ~(x − 3)²~", "= **{x(x + 3)/x − 3}**"] } },
     { h: "A bracket the wrong way round" },
-    { ex: { q: "Simplify ~{5x − 10/2 − x}~", w: ["~5x − 10 = 5(x − 2)~ and ~2 − x = −(x − 2)~", "= **−5**"] } },
-    { tip: "Look for all the types of factorising: a common factor, the difference of two squares, and quadratics (with a = 1 and a > 1)." }
+    { ex: { q: "Simplify ~{12 − 3x²/x² + x − 6}~", w: ["~12 − 3x² = 3(4 − x²) = −3(x − 2)(x + 2)~", "Bottom: ~(x + 3)(x − 2)~", "= **{−3(x + 2)/x + 3}**"] } },
+    { tip: "~2 − x = −(x − 2)~. Spotting this lets you cancel brackets that look different." }
   ],
   c: [
-    { h: "Adding and subtracting" },
-    { p: "Just like number fractions, you need a **common denominator**. Multiply each top by what its bottom was multiplied by." },
-    { ex: { q: "Write ~{x/3} + {x/4}~ as a single fraction.", w: ["Common denominator 12", "~{4x/12} + {3x/12}~", "= **{7x/12}**"] } },
-    { ex: { q: "Write ~{2/x} + {3/x + 1}~ as a single fraction.", w: ["Common denominator ~x(x + 1)~", "~{2(x + 1) + 3x/x(x + 1)}~", "= **{5x + 2/x(x + 1)}**"] } },
-    { ex: { q: "Write ~{4/x − 2} − {3/x + 1}~ as a single fraction.", w: ["~{4(x + 1) − 3(x − 2)/(x − 2)(x + 1)}~", "Top: ~4x + 4 − 3x + 6 = x + 10~", "= **{x + 10/(x − 2)(x + 1)}**"] } },
-    { h: "Factorise the bottoms first" },
-    { ex: { q: "Write ~{1/x² − 4} + {2/x + 2}~ as a single fraction.", w: ["~x² − 4 = (x + 2)(x − 2)~, so this is the common denominator", "~{1 + 2(x − 2)/(x + 2)(x − 2)}~", "= **{2x − 3/(x + 2)(x − 2)}**"] } },
-    { tip: "Never add the bottoms: ~{1/x} + {1/y}~ is ~{x + y/xy}~, not ~{2/x + y}~. Check if the final answer can be simplified." }
+    { h: "Writing as a single fraction" },
+    { p: "Find a **common denominator** (factorise the bottoms first), change each fraction, then combine the tops. Simplify at the end if you can." },
+    { ex: { q: "Write ~{3/x + 2} − {2/x − 1}~ as a single fraction.", w: ["~{3(x − 1) − 2(x + 2)/(x + 2)(x − 1)}~", "Top: ~3x − 3 − 2x − 4 = x − 7~", "= **{x − 7/(x + 2)(x − 1)}**"] } },
+    { ex: { q: "Write ~{5/x² − 9} + {2/x + 3}~ as a single fraction.", w: ["~x² − 9 = (x + 3)(x − 3)~ is the common denominator", "~{5 + 2(x − 3)/(x + 3)(x − 3)}~", "= **{2x − 1/(x + 3)(x − 3)}**"] } },
+    { ex: { q: "Write ~{4/x² + 3x + 2} − {3/x² + 4x + 3}~ as a single fraction.", w: ["~(x + 1)(x + 2)~ and ~(x + 1)(x + 3)~: the common denominator is ~(x + 1)(x + 2)(x + 3)~", "Top: ~4(x + 3) − 3(x + 2) = x + 6~", "= **{x + 6/(x + 1)(x + 2)(x + 3)}**"] } },
+    { h: "Simplify at the end" },
+    { ex: { q: "Write ~{x/x − 2} − {8/x² − 4}~ as a single fraction in its simplest form.", w: ["~{x(x + 2) − 8/(x − 2)(x + 2)} = {x² + 2x − 8/(x − 2)(x + 2)}~", "The top factorises: ~(x + 4)(x − 2)~", "= **{x + 4/x + 2}**"] } },
+    { tip: "Never add the bottoms. Use the **lowest** common denominator: don't multiply the bottoms if they share a bracket." }
   ],
   d: [
     { h: "Multiplying" },
-    { p: "Multiply the tops and multiply the bottoms. It is easier to **factorise and cancel first**." },
-    { ex: { q: "Simplify ~{2/x} × {x²/6}~", w: ["~{2x²/6x}~", "= **{x/3}**"] } },
-    { ex: { q: "Simplify ~{x² − 1/x + 2} × {3x + 6/x − 1}~", w: ["~{(x + 1)(x − 1)/x + 2} × {3(x + 2)/x − 1}~", "Cancel (x − 1) and (x + 2)", "= **3(x + 1)**"] } },
-    { ex: { q: "Simplify ~{x² + 5x + 6/2x} × {4x²/x + 3}~", w: ["~{(x + 2)(x + 3)/2x} × {4x²/x + 3}~", "Cancel (x + 3), and ~{4x²/2x} = 2x~", "= **2x(x + 2)**"] } },
-    { tip: "You can cancel a factor on the top of one fraction with the same factor on the bottom of the other." }
+    { p: "Factorise everything first, cancel any factor on a top with the same factor on any bottom, then multiply what is left." },
+    { ex: { q: "Simplify ~{3x² − 12/x² + 5x + 6} × {x² + 3x/6x − 12}~", w: ["~{3(x + 2)(x − 2)/(x + 2)(x + 3)} × {x(x + 3)/6(x − 2)}~", "Cancel (x + 2), (x − 2) and (x + 3): ~{3x/6}~", "= **{x/2}**"] } },
+    { ex: { q: "Simplify ~{x² − x − 12/x² − 16} × {x² + 4x/x² + 6x + 9}~", w: ["~{(x − 4)(x + 3)/(x + 4)(x − 4)} × {x(x + 4)/(x + 3)²}~", "Cancel (x − 4), (x + 4) and one (x + 3)", "= **{x/x + 3}**"] } },
+    { tip: "Don't expand the brackets you are left with: an answer like ~{x + 1/x}~ or ~2x(x + 2)~ is fully simplified." }
   ],
   e: [
     { h: "Dividing" },
     { key: "Keep the first fraction, flip the second, then multiply" },
-    { ex: { q: "Simplify ~{3/x} ÷ {6/x²}~", w: ["~{3/x} × {x²/6} = {3x²/6x}~", "= **{x/2}**"] } },
-    { ex: { q: "Simplify ~{x² + x/4} ÷ {x + 1/8}~", w: ["~{x(x + 1)/4} × {8/x + 1}~", "Cancel (x + 1): ~{8x/4}~", "= **2x**"] } },
-    { ex: { q: "Simplify ~{x² − 16/3x} ÷ {x + 4/6x²}~", w: ["~{(x + 4)(x − 4)/3x} × {6x²/x + 4}~", "Cancel (x + 4), and ~{6x²/3x} = 2x~", "= **2x(x − 4)**"] } },
-    { tip: "Flip the **second** fraction only, and only after you have changed ÷ to ×." }
+    { ex: { q: "Simplify ~{2x² − 18/x² + 2x − 15} ÷ {8x + 24/x² + 5x}~", w: ["Flip: ~{2(x + 3)(x − 3)/(x + 5)(x − 3)} × {x(x + 5)/8(x + 3)}~", "Cancel (x + 3), (x − 3) and (x + 5): ~{2x/8}~", "= **{x/4}**"] } },
+    { ex: { q: "Simplify ~{3x² + 10x − 8/x² − 16} ÷ {6x − 4/x² − 4x}~", w: ["~3x² + 10x − 8 = (3x − 2)(x + 4)~", "~{(3x − 2)(x + 4)/(x + 4)(x − 4)} × {x(x − 4)/2(3x − 2)}~", "= **{x/2}**"] } },
+    { tip: "Flip the **second** fraction only, and only after you have changed ÷ to ×. Factorise after flipping." }
   ],
   f: [
     { h: "Brackets on the top" },
-    { p: "When a fraction has more than one term on top, treat the top as a **bracket**. This matters most when you subtract." },
-    { ex: { q: "Write ~{x + 1/2} + {x − 3/5}~ as a single fraction.", w: ["~{5(x + 1) + 2(x − 3)/10}~", "~{5x + 5 + 2x − 6/10}~", "= **{7x − 1/10}**"] } },
-    { ex: { q: "Write ~{2x + 1/3} − {x − 2/4}~ as a single fraction.", w: ["~{4(2x + 1) − 3(x − 2)/12}~", "~{8x + 4 − 3x + 6/12}~ (− 3 × − 2 = + 6)", "= **{5x + 10/12}** = {5(x + 2)/12}"] } },
+    { p: "When a top has more than one term, put it in a **bracket**. This matters most when you subtract, because the minus changes every sign." },
+    { ex: { q: "Write ~{3x − 1/4} − {x + 5/6} + {x + 2/3}~ as a single fraction.", w: ["~{3(3x − 1) − 2(x + 5) + 4(x + 2)/12}~", "~9x − 3 − 2x − 10 + 4x + 8~", "= **{11x − 5/12}**"] } },
+    { ex: { q: "Write ~{x + 2/x − 3} − {x − 1/x + 3}~ as a single fraction.", w: ["~{(x + 2)(x + 3) − (x − 1)(x − 3)/(x − 3)(x + 3)}~", "~(x² + 5x + 6) − (x² − 4x + 3) = 9x + 3~", "= **{3(3x + 1)/(x − 3)(x + 3)}**"] } },
     { h: "Working out a bracket first" },
-    { ex: { q: "Simplify ~({4/x − 1} − {2/x + 1}) × {x² − 1/2}~", w: ["Bracket first: ~{4(x + 1) − 2(x − 1)/(x − 1)(x + 1)} = {2x + 6/(x − 1)(x + 1)} = {2(x + 3)/(x − 1)(x + 1)}~", "~x² − 1 = (x − 1)(x + 1)~, so everything except (x + 3) cancels", "= **x + 3**"] } },
-    { tip: "Write the bracket in before you expand. The most common mistake is − 3(x − 2) becoming − 3x − 6 instead of − 3x + 6." }
+    { ex: { q: "Simplify ~({1/x − 2} − {1/x + 2}) ÷ {8/x² − 4}~", w: ["Bracket first: ~{(x + 2) − (x − 2)/(x − 2)(x + 2)} = {4/(x − 2)(x + 2)}~", "Flip and multiply: ~{4/(x − 2)(x + 2)} × {(x − 2)(x + 2)/8}~", "= **{1/2}**"] } },
+    { tip: "Expand ~−(x − 1)(x − 3)~ in two steps: first ~(x² − 4x + 3)~, then change every sign." }
   ],
   g: [
     { h: "Solving equations with algebraic fractions" },
-    { steps: ["Multiply every term by the common denominator to clear the fractions.", "Expand and simplify. You may get a quadratic.", "Solve, then check no answer makes a bottom equal to 0."] },
-    { ex: { q: "Solve ~{5/x} + {3/2x} = 1~", w: ["Common denominator 2x: ~{10/2x} + {3/2x} = {13/2x}~", "~{13/2x} = 1~, so ~2x = 13~", "**x = 6.5**"] } },
-    { ex: { q: "Solve ~{3/x + 1} + {2/x − 1} = 1~", w: ["Multiply by ~(x + 1)(x − 1)~: ~3(x − 1) + 2(x + 1) = (x + 1)(x − 1)~", "~5x − 1 = x² − 1~", "~x² − 5x = 0~, ~x(x − 5) = 0~", "**x = 0 or x = 5**"] } },
-    { ex: { q: "Solve ~{x/x + 2} = {3/x − 2}~", w: ["Cross-multiply: ~x(x − 2) = 3(x + 2)~", "~x² − 2x = 3x + 6~", "~x² − 5x − 6 = 0~, ~(x − 6)(x + 1) = 0~", "**x = 6 or x = −1**"] } },
-    { tip: "Multiply **every** term, including the one on its own, e.g. the 1 becomes ~(x + 1)(x − 1)~." }
+    { steps: ["Multiply every term by the common denominator to clear the fractions.", "Expand and rearrange. It is usually a quadratic: make one side 0.", "Factorise, or use the formula. Check no answer makes a bottom equal 0."] },
+    { ex: { q: "Solve ~{3/x + 2} + {4/x − 1} = 1~", w: ["Multiply by ~(x + 2)(x − 1)~: ~3(x − 1) + 4(x + 2) = (x + 2)(x − 1)~", "~7x + 5 = x² + x − 2~", "~x² − 6x − 7 = 0~, ~(x − 7)(x + 1) = 0~", "**x = 7 or x = −1**"] } },
+    { h: "Show that, then solve" },
+    { ex: { q: "Show that ~{2/x − 3} − {1/x + 1} = {1/2}~ can be written as ~x² − 4x − 13 = 0~. Hence solve it, giving answers to 2 decimal places.", w: ["Multiply by ~2(x − 3)(x + 1)~: ~4(x + 1) − 2(x − 3) = (x − 3)(x + 1)~", "~2x + 10 = x² − 2x − 3~, so ~x² − 4x − 13 = 0~", "Formula: ~x = {4 ± √(16 + 52)/2} = {4 ± √68/2}~", "**x = 6.12 or x = −2.12**"] } },
+    { h: "Exam-style problem" },
+    { ex: { q: "A car travels 120 km at x km/h, then another 120 km at (x + 20) km/h. The whole journey takes 5 hours. Find x.", w: ["Time = distance ÷ speed: ~{120/x} + {120/x + 20} = 5~", "~120(x + 20) + 120x = 5x(x + 20)~", "~5x² − 140x − 2400 = 0~, so ~x² − 28x − 480 = 0~", "~(x − 40)(x + 12) = 0~. A speed can't be negative: **x = 40**"] } },
+    { tip: "Multiply **every** term, including the one on its own: the 1 becomes ~(x + 2)(x − 1)~." }
   ]
 };
 
