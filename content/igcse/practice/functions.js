@@ -26,11 +26,11 @@
       const b = ri(1, 6), k = nz(-5, 5), a = ri(2, 7), c = nz(-9, 9), x = nz(-6, 9);
       const fk = k * k - b * k, m = a * x + c;
       return {
-        q: `f(x) = x² − ${b}x      g(x) = ${lin(a, c)}`,
+        q: `f(x) = x² − ${b === 1 ? "" : b}x      g(x) = ${lin(a, c)}`,
         parts: [
           { label: "(a)", q: `Find f(${show(k)})`, steps: [{ ask: "", kind: "num", neg: true, ans: fk, show: show(fk),
             marks: [["M1", `for (${show(k)})² − ${b} × (${show(k)})`], ["A1", `for ${show(fk)}`]],
-            hint: `Put x = ${show(k)} into x² − ${b}x. Use brackets for negative numbers.` }] },
+            hint: `Put x = ${show(k)} into x² − ${b === 1 ? "" : b}x. Use brackets for negative numbers.` }] },
           { label: "(b)", q: `Solve g(x) = ${show(m)}`, steps: [{ ask: "", kind: "num", neg: true, label: "x =", ans: x, show: `x = ${show(x)}`,
             marks: [["M1", `for ${lin(a, c)} = ${show(m)}`], ["A1", `for x = ${show(x)}`]],
             hint: `Write ${lin(a, c)} = ${show(m)} and solve.` }] }
@@ -269,7 +269,71 @@
     })
   ];
 
+  /* ---------- More styles and contexts ---------- */
+  const K = window.IGK, { part } = K;
+  const N = {};
+  // Equation of a line read from its graph.
+  N.lineGraph = () => tryQ(() => {
+    const md = pick([1, 1, 2, 3]), mn = nz(-3, 3), c = ri(-4, 4);
+    if (md > 1 && gcd(Math.abs(mn), md) !== 1) return null;
+    const m = mn / md, ok = [-6, -3, 0, 3, 6].filter(x => Math.abs(m * x + c) <= 8 && Number.isInteger(m * x + c));
+    if (ok.length < 2) return null;
+    const svg = K.plot({ x: [-6, 6, 1, 2], y: [-8, 8, 1, 2], curves: [{ f: x => m * x + c, from: -6, to: 6 }], label: "A straight line on a coordinate grid", w: 360, h: 360 });
+    return { q: "The diagram shows the straight line L.", svg,
+      parts: [part("", "Find an equation of L.", line(mn, md, c, 1), [["M1", `for gradient ${md === 1 ? show(mn) : `${mn < 0 ? "−" : ""}${Math.abs(mn)}/${md}`}`], ["M1", `for y-intercept ${c}`], ["A1", `for ${lineShow(mn, md, c, 1)}`]], "Find where the line crosses the y-axis, and how far it goes up for each step across.")],
+      w: [`Gradient: ~{change in y/change in x} = ${mStr(mn, md) || "1"}~`, `It crosses the y-axis at ~${c}~`, `**${lineShow(mn, md, c, 1)}**`] };
+  });
+  // Real-life straight line: fixed charge plus a rate.
+  N.realLine = () => tryQ(() => {
+    const C = pick([{ what: "A plumber charges a fixed call-out fee plus a cost for each hour worked.", u: "hours", one: "hour", fee: [30, 80], rate: [20, 60], r: 5 },
+      { what: "A taxi company charges a fixed amount plus a cost for each kilometre travelled.", u: "km", one: "kilometre", fee: [2, 6], rate: [1, 3], r: 0.5 },
+      { what: "A gym charges a joining fee plus a cost for each month of membership.", u: "months", one: "month", fee: [20, 60], rate: [15, 40], r: 5 }]);
+    const F = ri(C.fee[0], C.fee[1]), R = Math.round(ri(C.rate[0] / C.r, C.rate[1] / C.r) * C.r * 100) / 100;
+    const h1 = ri(2, 4), h2 = h1 + ri(2, 5), c1 = F + R * h1, c2 = F + R * h2, h3 = h2 + ri(2, 6), c3 = F + R * h3;
+    const m2 = v => "£" + (Number.isInteger(v) ? v : v.toFixed(2));
+    return { q: `${C.what} The cost for ${h1} ${C.u} is ${m2(c1)}. The cost for ${h2} ${C.u} is ${m2(c2)}.`,
+      parts: [{ label: "(a)", q: `Work out the cost for each ${C.one} and the fixed charge.`, steps: [{ ask: "", fields: [{ label: `Cost per ${C.one}`, pre: "£", kind: "num", ans: R }, { label: "Fixed charge", pre: "£", kind: "num", ans: F }], show: `${m2(R)} per ${C.one}, fixed charge ${m2(F)}`,
+          marks: [["M1", `for (${m2(c2)} − ${m2(c1)}) ÷ ${h2 - h1}`], ["A1", `for ${m2(R)}`], ["A1", `for ${m2(F)}`]], hint: "Compare the two costs. The extra cost is for the extra units." }] },
+        part("(b)", `Work out the cost for ${h3} ${C.u}.`, K.money(c3), [["B1", `for ${m2(c3)}`]], "Fixed charge plus the cost for each unit.")],
+      w: [`(a) ~(${show(c2)} − ${show(c1)}) ÷ (${h2} − ${h1}) = ${show(R)}~ per ${C.one}`, `Fixed charge ~${show(c1)} − ${h1} × ${show(R)} = ${show(F)}~`, `**${m2(R)}, ${m2(F)}**`, `(b) ~${show(F)} + ${h3} × ${show(R)} = ${show(c3)}~ **${m2(c3)}**`] };
+  });
+  // Find a constant from a composite.
+  N.findK = () => tryQ(() => {
+    const a = ri(2, 5), k = nz(-9, 9), x = nz(-4, 5), V = a * (a * x + k) + k;
+    const T = ri(0, 1);
+    if (T === 0) return { q: `f(x) = ${a}x + k   where k is a constant.   ff(${x}) = ${V}`,
+      parts: [part("", "Work out the value of k.", K.num(k, { neg: true }), [["M1", `for ff(x) = ${a}(${a}x + k) + k or f(${x}) = ${a * x} + k`], ["M1", `for ${a * a * x} + ${a + 1}k = ${V}`], ["A1", `for k = ${k}`]], undefined, { label: "k =" })],
+      w: [`~ff(x) = ${a}(${a}x + k) + k = ${a * a}x + ${a + 1}k~`, `~${a * a * x} + ${a + 1}k = ${V}~`, `**k = ${k}**`] };
+    const b = nz(-6, 6), c = ri(2, 6), V2 = (c * x + b) * (c * x + b) + k;
+    return { q: `f(x) = ${lin(c, b)}      g(x) = x² + k   where k is a constant.   gf(${x}) = ${V2}`,
+      parts: [part("", "Work out the value of k.", K.num(k, { neg: true }), [["M1", `for f(${x}) = ${c * x + b}`], ["A1", `for k = ${k}`]], undefined, { label: "k =" })],
+      w: [`~f(${x}) = ${c * x + b}~`, `~g(${c * x + b}) = ${(c * x + b) ** 2} + k = ${V2}~`, `**k = ${k}**`] };
+  });
+  // A value of an inverse function.
+  N.invVal = () => tryQ(() => {
+    const a = ri(2, 7), b = nz(-9, 9), d = pick([1, 2, 3, 4]), x = nz(-6, 9);
+    if (d > 1 && (a * x + b) % d !== 0) return null;
+    const y = (a * x + b) / d, fx = d === 1 ? lin(a, b) : `{${lin(a, b)}/${d}}`;
+    return { q: `f(x) = ${fx}`,
+      parts: [part("", `Find the value of f⁻¹(${show(y)})`, K.num(x, { neg: true }), [["M1", `for ${fx} = ${show(y)} or a correct inverse`], ["A1", `for ${x}`]])],
+      w: [`f⁻¹(${show(y)}) is the value of x where ~f(x) = ${show(y)}~`, `~${lin(a, b)} = ${show(y * d)}~ so ~x = ${x}~`, `**${x}**`] };
+  });
+  // Value excluded from the domain.
+  N.domain = () => tryQ(() => {
+    const a = ri(2, 5), b = -ri(1, 9), n = ri(1, 9);
+    const [p, q] = red(-b, a), v = -b / a;
+    const T = ri(0, 1);
+    if (T === 0) return { q: `f(x) = {${n}/${lin(a, b)}}`,
+      parts: [part("", "State which value of x must be excluded from any domain of f.", q === 1 ? K.num(v, { neg: true }) : K.frac(p, q), [["B1", `for ${q === 1 ? show(v) : fr(p, q)}`]], undefined, { label: "x =" })],
+      w: [`The denominator cannot be 0: ~${lin(a, b)} = 0~`, `**x = ${q === 1 ? show(v) : `{${p}/${q}}`}**`] };
+    const c = ri(1, 9);
+    return { q: `g(x) = √(x − ${c})`, parts: [part("", "Write down the smallest value of x in the domain of g.", K.num(c), [["B1", `for ${c}`]])],
+      w: [`The number under the square root cannot be negative: ~x − ${c} ≥ 0~`, `**${c}**`] };
+  });
+  const R = { 5: [G[5][0], G[5][1], G[5][2], N.lineGraph], 6: [G[6][0], G[6][1], G[6][2], N.realLine, N.lineGraph], 7: [G[7][0], G[7][1], G[7][2], N.findK, N.invVal],
+    8: [G[8][0], G[8][1], G[8][2], N.domain, N.findK], 9: [G[9][0], G[9][1], G[9][2]] };
+
   // Grades from the Maths Genie Edexcel IGCSE list (gradient and equation of a line 6, parallel and
   // perpendicular lines 6, functions 8-9, transforming graphs 8-9) and where each type sits in the 4MA1 papers.
-  window.IGPRAC.functions = { cat: "algebra", name: "Straight lines and functions", blurb: "Gradients, equations of lines, composite and inverse functions, transformations", grades: G };
+  window.IGPRAC.functions = { cat: "algebra", name: "Straight lines and functions", blurb: "Gradients, equations of lines, composite and inverse functions, transformations", grades: R };
 })();

@@ -84,3 +84,25 @@
 .igx-table th, .igx-table td { border: 1.5px solid var(--ink); padding: 6px 12px; text-align: center; min-width: 3em; }
 .igx-table th { font-weight: 700; }
 .igx-tablewrap { overflow-x: auto; max-width: 100%; }
+
+/* Past paper questions */
+.igx-src { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.igx-srcb { font: inherit; font-weight: 700; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.igx-srcb[aria-pressed="true"] { background: var(--hi); box-shadow: 3px 3px 0 var(--ink); }
+.igx-srcb .igx-n { font-weight: 400; opacity: 0.75; }
+.igp-src { font-weight: 700; margin: 4px 0 10px; }
+.igp-img { display: block; width: 100%; max-width: 760px; height: auto; background: #fff; border: 1px solid #c9d3e0; border-radius: 6px; }
+.igp-ms { max-width: 100%; }
+.igp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.igp-tip { display: none; font-size: 0.9rem; margin: 4px 0 0; color: #55606e; }
+@media (max-width: 700px) {
+  .igp-scroll .igp-img { width: 600px; max-width: none; }
+  .igp-scroll .igp-ms { width: 860px; }
+  .igp-tip { display: block; }
+}
+.igp-h { margin: 18px 0 8px; }
+.igp-links { margin: 8px 0; font-size: 0.95rem; }
+.igp-score { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 6px; }
+.igp-ms-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.igp-m { font: inherit; font-weight: 700; min-width: 2.2em; height: 2.2em; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.igp-m[aria-pressed="true"] { background: var(--hi); box-shadow: 2px 2px 0 var(--ink); }

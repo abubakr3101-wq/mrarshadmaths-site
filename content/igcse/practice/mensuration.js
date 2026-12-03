@@ -242,5 +242,54 @@
     })
   ];
 
-  window.IGPRAC.mensuration = { cat: "geometry", name: "Area and volume", blurb: "Prisms, cylinders, sectors, cones, spheres and frustums", grades: G };
+  /* ---------- More styles and contexts ---------- */
+  const K = window.IGK, { part } = K;
+  const N = {};
+  // Filling a tank.
+  N.tank = () => tryQ(() => {
+    const T = ri(0, 2), who = K.name();
+    if (T === 0) { const l = ri(4, 12) * 10, w = ri(3, 8) * 10, h = ri(3, 8) * 10, V = l * w * h / 1000, R = pick([2, 4, 5, 6, 8, 10]), t = V / R;
+      if (!Number.isInteger(t * 2)) return null;
+      return { q: `A fish tank is in the shape of a cuboid. The tank is ${l} cm long, ${w} cm wide and ${h} cm high. The tank is empty. Water flows into the tank at a rate of ${R} litres per minute. 1 litre = 1000 cm³`,
+        parts: [part("", "Work out how long it takes to fill the tank completely.", K.num(t, { unit: "minutes" }), [["M1", `for ${l} × ${w} × ${h} = ${l * w * h}`], ["M1", `for ${show(V)} ÷ ${R}`], ["A1", `for ${show(t)}`]], "Find the volume in litres first.")],
+        w: [`~${l} × ${w} × ${h} = ${l * w * h}~ cm³ = ${show(V)} litres`, `~${show(V)} ÷ ${R} = ${show(t)}~`, `**${show(t)} minutes**`] }; }
+    if (T === 1) { const r = ri(15, 40), h = ri(40, 100), V = PI * r * r * h / 1000, A = r1(V);
+      if (!safe(V)) return null;
+      return { q: `A water butt is in the shape of a cylinder. The cylinder has radius ${r} cm and height ${h} cm. 1 litre = 1000 cm³`,
+        parts: [part("", "Work out how many litres of water the water butt holds when it is full. Give your answer correct to 1 decimal place.", num1(A, "litres"), [["M1", `for π × ${r}² × ${h}`], ["M1", "for dividing by 1000"], ["A1", `for ${A.toFixed(1)}`]], "Volume of a cylinder = πr²h.")],
+        w: [`~π × ${r}² × ${h} = ${(PI * r * r * h).toFixed(1)}~ cm³`, `~÷ 1000 = ${V.toFixed(3)}…~`, `**${A.toFixed(1)} litres**`] }; }
+    const l = ri(4, 10) * 10, w = ri(3, 6) * 10, L = ri(10, 40), d = L * 1000 / (l * w), A = r1(d);
+    if (!safe(d) || d > 60) return null;
+    return { q: `${who} pours ${L} litres of water into an empty container in the shape of a cuboid. The base of the container is ${l} cm by ${w} cm. 1 litre = 1000 cm³`,
+      parts: [part("", "Work out the depth of the water. Give your answer correct to 1 decimal place.", num1(A, "cm"), [["M1", `for ${L} × 1000 = ${L * 1000}`], ["M1", `for ${L * 1000} ÷ (${l} × ${w})`], ["A1", `for ${A.toFixed(1)}`]], "Volume = base area × depth.")],
+      w: [`~${L}~ litres = ~${L * 1000}~ cm³`, `~${L * 1000} ÷ ${l * w} = ${d.toFixed(3)}…~`, `**${A.toFixed(1)} cm**`] };
+  });
+  // Painting a wall: area, tins and cost.
+  N.paint = () => tryQ(() => {
+    const L = ri(5, 12), H = pick([2.4, 2.5, 3]), dw = 0.8, dh = 2, c = pick([5, 6, 8, 10]), coats = pick([1, 2]), p = pick([12.5, 15, 18, 22, 24.99]);
+    const area = r1(L * H - dw * dh), need = area * coats, tins = Math.ceil(need / c - 1e-9), cost = Math.round(tins * p * 100) / 100;
+    if (Math.abs(need / c - Math.round(need / c)) < 0.05) return null;
+    const who = K.name();
+    return { q: `${who} is going to paint a wall. The wall is a rectangle ${L} m long and ${H} m high. There is a door in the wall that is ${dw} m wide and ${dh} m high. The door will not be painted. ${who} will give the wall ${coats === 1 ? "one coat" : "two coats"} of paint. One tin of paint covers ${c} m² and costs £${Number.isInteger(p) ? p : p.toFixed(2)}.`,
+      parts: [part("", "Work out the total cost of the paint that is needed.", K.money(cost), [["M1", `for ${L} × ${H} − ${dw} × ${dh} = ${show(area)}`], ["M1", `for ${coats === 2 ? `${show(area)} × 2 = ${show(need)}, ` : ""}${show(need)} ÷ ${c} = ${(need / c).toFixed(2)}…`], ["M1", `for ${tins} tins`], ["A1", `for £${cost.toFixed(2)}`]], "Find the area to paint, then the number of whole tins.")],
+      w: [`Area ~${L} × ${H} − ${dw} × ${dh} = ${show(area)}~ m²${coats === 2 ? `, two coats: ~${show(need)}~ m²` : ""}`, `~${show(need)} ÷ ${c} = ${(need / c).toFixed(2)}…~ so ${tins} tins`, `~${tins} × ${show(p)} = ${cost.toFixed(2)}~`, `**£${cost.toFixed(2)}**`] };
+  });
+  // Mass from volume and density, forwards and backwards.
+  N.mass = () => tryQ(() => {
+    const M = pick([["gold", 19.3], ["silver", 10.5], ["copper", 8.9], ["iron", 7.9], ["aluminium", 2.7]]), T = ri(0, 1);
+    if (T === 0) { const r = ri(2, 6), h = ri(5, 20), V = PI * r * r * h, m = V * M[1], A = r1(m / 1000);
+      if (!safe(m / 1000)) return null;
+      return { q: `A solid ${M[0]} cylinder has radius ${r} cm and height ${h} cm. The density of ${M[0]} is ${M[1]} g/cm³.`,
+        parts: [part("", "Work out the mass of the cylinder in kg. Give your answer correct to 1 decimal place.", num1(A, "kg"), [["M1", `for π × ${r}² × ${h}`], ["M1", `for × ${M[1]}`], ["A1", `for ${A.toFixed(1)}`]], "Mass = density × volume.")],
+        w: [`~V = π × ${r}² × ${h} = ${V.toFixed(2)}~ cm³`, `~${V.toFixed(2)} × ${M[1]} = ${m.toFixed(1)}~ g`, `**${A.toFixed(1)} kg**`] }; }
+    const r = ri(20, 90) / 10, V = 4 / 3 * PI * r ** 3, m = Math.round(V * M[1]);
+    const rr = Math.cbrt(m / M[1] * 3 / (4 * PI)), A = r1(rr);
+    if (!safe(rr)) return null;
+    return { q: `A solid ${M[0]} sphere has a mass of ${m} g. The density of ${M[0]} is ${M[1]} g/cm³. ${FORM.split(", ")[2].replace("volume", "Volume")}`,
+      parts: [part("", "Work out the radius of the sphere. Give your answer correct to 1 decimal place.", num1(A, "cm"), [["M1", `for ${m} ÷ ${M[1]}`], ["M1", `for {4/3}πr³ = ${(m / M[1]).toFixed(2)}`], ["A1", `for ${A.toFixed(1)}`]])],
+      w: [`~V = ${m} ÷ ${M[1]} = ${(m / M[1]).toFixed(2)}~ cm³`, `~r³ = ${(m / M[1]).toFixed(2)} × 3 ÷ 4π = ${(rr ** 3).toFixed(2)}~`, `~r = ${rr.toFixed(3)}…~`, `**${A.toFixed(1)} cm**`] };
+  });
+  // Sector-only questions live on the Arcs and sectors page.
+  const R = { 5: [G[5][0], G[5][1], G[5][2], N.tank], 6: [G[6][2], N.paint, N.mass, N.tank], 7: [G[7][0], G[7][1], N.mass], 8: [G[8][0], G[8][1], G[8][2]], 9: [G[9][0], G[9][2], N.mass] };
+  window.IGPRAC.mensuration = { cat: "geometry", name: "Area and volume", blurb: "Prisms, cylinders, cones, spheres and frustums, with real-life problems", grades: R, raw: G };
 })();

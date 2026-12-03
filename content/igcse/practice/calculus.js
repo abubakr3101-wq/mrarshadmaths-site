@@ -151,5 +151,22 @@
   ];
 
   // Grades from the Maths Genie Edexcel IGCSE list (differentiation 8-9) and where each type sits in the 4MA1 Higher papers.
-  window.IGPRAC.calculus = { cat: "algebra", name: "Differentiation", blurb: "Gradients, turning points, tangents and motion", grades: G };
+  /* ---------- Optimisation in context ---------- */
+  const K = window.IGK;
+  const OP = {};
+  OP.fence = () => K.tryQ(() => {
+    const F = ri(10, 40) * 4, x = F / 4, A = x * (F - 2 * x), who = K.name();
+    return { q: `${who} has ${F} m of fencing. ${who} uses all the fencing to make three sides of a rectangular pen. A long wall is the fourth side. The two sides of the pen at right angles to the wall each have length x metres.`,
+      parts: [K.showPart("(a)", `Show that the area, A m², of the pen is given by  ~A = ${F}x − 2x²~`, [["M1", `for the side parallel to the wall = ${F} − 2x`], ["A1", "for A = x(" + F + " − 2x) leading to the given result"]]),
+        K.part("(b)", "Use calculus to find the maximum area of the pen.", K.num(A, { unit: "m²" }), [["M1", `for {dA/dx} = ${F} − 4x`], ["M1", `for ${F} − 4x = 0 so x = ${x}`], ["A1", `for ${A}`]])],
+      w: [`(a) The side along the wall is ~${F} − 2x~, so ~A = x(${F} − 2x) = ${F}x − 2x²~`, `(b) ~{dA/dx} = ${F} − 4x = 0~ gives ~x = ${x}~`, `~A = ${F} × ${x} − 2 × ${x}² = ${A}~`, `**${A} m²**`] };
+  });
+  OP.box = () => K.tryQ(() => {
+    const L = ri(3, 10) * 6, x = L / 6, V = x * (L - 2 * x) ** 2;
+    return { q: `An open box is made from a square sheet of card with sides ${L} cm. A square of side x cm is cut from each corner. The sides are then folded up. The volume of the box is V cm³, where  ~V = x(${L} − 2x)²~`,
+      parts: [K.part("", "Use calculus to find the maximum volume of the box.", K.num(V, { unit: "cm³" }), [["M1", `for V = ${L * L}x − ${4 * L}x² + 4x³`], ["M1", `for {dV/dx} = ${L * L} − ${8 * L}x + 12x²`], ["M1", `for solving {dV/dx} = 0 to get x = ${x}`], ["A1", `for ${V}`]])],
+      w: [`~V = ${L * L}x − ${4 * L}x² + 4x³~`, `~{dV/dx} = 12x² − ${8 * L}x + ${L * L} = 0~`, `~x = ${x}~ or ~x = ${L / 2}~ (which gives no box)`, `~V = ${x} × ${L - 2 * x}² = ${V}~`, `**${V} cm³**`] };
+  });
+  const R = { 7: G[7], 8: [...G[8], OP.fence], 9: [...G[9], OP.box] };
+  window.IGPRAC.calculus = { cat: "algebra", name: "Differentiation", blurb: "Gradients, turning points, tangents, motion and maximum problems", grades: R };
 })();

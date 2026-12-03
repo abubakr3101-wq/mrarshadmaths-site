@@ -255,7 +255,7 @@
     // A value removed: find it.
     () => tryQ(() => {
       const n = ri(8, 20), m = ri(20, 60) / 2, m2 = m + pick([-1.5, -1, -0.5, 0.5, 1, 1.5]), x = r6(n * m - (n - 1) * m2);
-      if (x <= 0 || !Number.isInteger(x)) return null;
+      if (x < 12 || x > 80 || !Number.isInteger(x)) return null;
       return {
         q: `The mean age of the ${n} members of a club is ${show(m)} years. One member leaves the club. The mean age of the other members is now ${show(m2)} years.`,
         parts: [{ label: "", q: "Work out the age of the member who left.", steps: [{ ask: "", ...num(x), unit: "years",

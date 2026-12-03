@@ -317,18 +317,59 @@ window.IGX = (() => {
   }
 
   function topicPage(id) {
-    const T = IGPRAC[id];
+    const T = IGPRAC[id], PQ = pastList(id), past = PQ.length > 0 && pref.src === "past";
     // A topic may start above grade 5 (proportion starts at 6): use the nearest grade it has.
-    const has = g => (T.grades[g] || []).length > 0;
+    const has = past ? (g => PQ.some(q => q[3] === g)) : (g => (T.grades[g] || []).length > 0);
     const g = has(pref.grade) ? pref.grade : GRADES.filter(has).sort((a, b) => Math.abs(a - pref.grade) - Math.abs(b - pref.grade))[0];
-    if (!S || S.topic !== id || S.grade !== g) newQuestion(id, g);
+    if (past) { if (!PS || PS.topic !== id || PS.grade !== g) newPast(id, g); }
+    else if (!S || S.topic !== id || S.grade !== g) newQuestion(id, g);
+    const tabs = PQ.length ? `<div class="igx-src" role="group" aria-label="Question type"><button class="igx-srcb" data-src="gen" aria-pressed="${!past}">Practice questions</button><button class="igx-srcb" data-src="past" aria-pressed="${past}">Past paper questions <span class="igx-n">${PQ.length}</span></button></div>` : "";
     return `<div class="igx-page" data-topic="${id}">
       <a class="back" href="#igcse-practice">&larr; Grade practice</a>
       <h1>${T.name}</h1>
-      <p class="lede">Pick the grade you are aiming for. Questions are in the style of the Edexcel IGCSE Higher papers.</p>
+      ${tabs}
+      <p class="lede">${past ? "Real questions from Edexcel IGCSE Higher past papers, with their mark schemes. Pick the grade you are aiming for." : "Pick the grade you are aiming for. Questions are in the style of the Edexcel IGCSE Higher papers."}</p>
       <div class="igx-grades" role="group" aria-label="Target grade"><span class="igx-gl">Grade</span>${GRADES.map(x => `<button class="igx-grade" data-g="${x}" aria-pressed="${x === g}"${has(x) ? "" : " disabled"}>${x}</button>`).join("")}</div>
-      <div id="igx-wrap">${card()}</div>
+      <div id="igx-wrap">${past ? pastCard() : card()}</div>
     </div>`;
+  }
+
+  /* ---------- Past paper questions ---------- */
+  // IGPAST (content/igcse/pastq.js): topics[id] = [[paper id, question number, marks, grade, has mark scheme crop], ...].
+  // Images: igcse/pq/<paper>-<n>.webp and <paper>-<n>-ms.webp, cut from the papers in igcse/past.
+  let PS = null;
+  const pastList = id => (window.IGPAST && IGPAST.topics[id]) || [];
+  const MONTH = { jan: "January", jun: "June", nov: "November" };
+  const paperName = pid => { const [y, m, p] = pid.split("-"); return `${MONTH[m] || m} ${y} Paper ${p.toUpperCase()}`; };
+  function newPast(topic, grade) {
+    const list = pastList(topic).filter(q => q[3] === grade), qk = "past:" + topic + ":" + grade;
+    let qu = queues[qk];
+    if (!qu || !qu.left.length) qu = queues[qk] = { left: PR.shuffle(list.map((_, i) => i)) };
+    PS = { topic, grade, item: list[qu.left.pop()], shown: false, got: null };
+  }
+  function pastCard() {
+    const [pid, n, mk, g, ms] = PS.item, name = paperName(pid), base = "igcse/pq/" + pid + "-" + n;
+    const t = tally["past:" + PS.topic] || { got: 0, of: 0 }, picked = PS.shown && PS.got != null;
+    const tg = t.got + (picked ? PS.got : 0), tof = t.of + (picked ? mk : 0);
+    return `<div class="card igx igp" id="igx">
+      <div class="topic-meta"><span class="gr">Grade ${g}</span><span class="count">${marksTxt(mk)}</span></div>
+      <p class="igp-src">${name}, Question ${n}</p>
+      <div class="igp-scroll"><img class="igp-img" src="${base}.webp" alt="Question ${n} from the ${name}"></div><p class="igp-tip">Swipe sideways to see all of it.</p>
+      ${PS.shown ? `<h3 class="igp-h">Mark scheme</h3>
+      ${ms ? `<div class="igp-scroll"><img class="igp-img igp-ms" src="${base}-ms.webp" alt="Mark scheme for question ${n} from the ${name}"></div><p class="igp-tip">Swipe sideways to see all of it.</p>` : ""}
+      <p class="igp-links"><a href="igcse/past/${pid}-ms.pdf" target="_blank" rel="noopener">Full mark scheme</a> &middot; <a href="igcse/past/${pid}-qp.pdf" target="_blank" rel="noopener">Full paper</a></p>
+      <div class="igp-score"><span class="igp-sl">How many marks did you get?</span><span class="igp-ms-btns">${Array.from({ length: mk + 1 }, (_, i) => `<button class="igp-m" data-m="${i}" aria-pressed="${PS.got === i}">${i}</button>`).join("")}</span></div>
+      <div class="prac-btns"><button class="btn main igp-next">Next question &rarr;</button></div>`
+      : `<p class="igx-note">Work it out on paper, then check your answer against the mark scheme.</p>
+      <div class="prac-btns"><button class="btn main igp-show">Show mark scheme</button><button class="btn igp-next">Skip this one</button></div>`}
+    </div>
+    <p class="prac-score">${tg + tof ? `This session: ${tg} out of ${tof} marks` : "Answer as many as you like."}</p>`;
+  }
+  function redrawPast(scroll) {
+    const wrap = document.getElementById("igx-wrap");
+    if (!wrap) return;
+    wrap.innerHTML = pastCard();
+    if (scroll) document.getElementById("igx").scrollIntoView({ block: "start", behavior: "smooth" });
   }
   // Topics are grouped like the specification. A topic file sets cat to one of these.
   const CATS = [["number", "Number"], ["algebra", "Algebra"], ["geometry", "Geometry"], ["stats", "Statistics and probability"]];
@@ -336,7 +377,7 @@ window.IGX = (() => {
   const ORDER = ["fractions", "hcf", "ratio", "percentages", "recurring", "bounds", "standardform", "indices", "surds", "proportion", "measures", "sets",
     "expand", "linear", "simultaneous", "inequalities", "rearrange", "algfrac", "proof", "algebra", "quadratics", "functions", "graphs", "transformgraphs", "kinematics", "sequences", "calculus",
     "angles", "bearings", "pythagoras", "trig", "sinecos", "triarea", "threed", "transformations", "coords", "sectors", "mensuration", "similarity", "congruence", "constructions", "circles", "vectors",
-    "averages", "grouped", "cumfreq", "boxplots", "statistics", "probability", "trees", "conditional"];
+    "averages", "grouped", "cumfreq", "boxplots", "histograms", "probability", "trees", "conditional"];
   const rank = id => { const i = ORDER.indexOf(id); return i < 0 ? 999 : i; };
   const inCat = c => Object.keys(IGPRAC).filter(id => (IGPRAC[id].cat || "number") === c).sort((a, b) => rank(a) - rank(b));
   function listPage() {
@@ -348,7 +389,7 @@ window.IGX = (() => {
   function page(h) {
     if (h === "igcse-practice") return listPage();
     const id = h.replace(/^igcse-practice-/, "");
-    const alias = { number: "percentages" }[id];
+    const alias = { number: "percentages", algebra: "simultaneous", statistics: "averages" }[id];
     return IGPRAC[id] ? topicPage(id) : alias ? topicPage(alias) : listPage();
   }
 
@@ -399,9 +440,22 @@ window.IGX = (() => {
 
   function onClick(e) {
     const pg = e.target.closest(".igx-page");
-    if (!pg || !S) return;
+    if (!pg) return;
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
+    if (b.classList.contains("igx-srcb")) { pref.src = b.dataset.src; ls.set(pref); return render(true); }
+    if (pastList(pg.dataset.topic).length && pref.src === "past") {
+      if (b.classList.contains("igx-grade")) { pref.grade = +b.dataset.g; ls.set(pref); newPast(pg.dataset.topic, pref.grade); return render(true); }
+      if (b.classList.contains("igp-show")) { PS.shown = true; return redrawPast(); }
+      if (b.classList.contains("igp-m")) { PS.got = +b.dataset.m; return redrawPast(); }
+      if (b.classList.contains("igp-next")) {
+        if (PS.shown && PS.got != null) { const t = tally["past:" + PS.topic] || (tally["past:" + PS.topic] = { got: 0, of: 0 }); t.got += PS.got; t.of += PS.item[2]; }
+        newPast(PS.topic, PS.grade);
+        return redrawPast(true);
+      }
+      return;
+    }
+    if (!S) return;
     if (b.classList.contains("igx-pow")) {
       const id = b.dataset.s + ":" + b.dataset.k, on = !powerOn.has(id);
       if (on) powerOn.add(id); else powerOn.delete(id);
