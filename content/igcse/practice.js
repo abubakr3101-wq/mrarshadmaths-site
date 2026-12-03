@@ -92,11 +92,104 @@ window.IGX = (() => {
     return out.length ? out : null;
   }
 
+  /* ---------- Past paper answers (kinds pv, nx, iq, sl, pp, pq) ---------- */
+  // A number typed as a decimal, a fraction or in standard form. Units after it are fine.
+  function readVal(s) {
+    const t = clean(s).replace(/[\s,]/g, "").replace(/^£/, "").replace(/(?<=\d)(%|°|(cm|mm|km|m)(\^?[23])?|kg|g|ml|l|s|secs?|mins?|hours?|h|p|cents?|dollars?)$/i, "");
+    let m = t.match(/^(-?)(\d+)\/(\d+)$/);
+    if (m && +m[3]) return { v: (m[1] ? -1 : 1) * m[2] / m[3], frac: true };
+    m = t.match(/^(-?\d*\.?\d+)[*x]10\^\(?(-?\d+)\)?$/i);
+    if (m) return { v: +m[1] * 10 ** +m[2], sf: 9, dp: Math.max(0, (m[1].split(".")[1] || "").length - +m[2]) };
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
+    return { v: parseFloat(t), dp: (t.split(".")[1] || "").length, sf: t.replace(/^-?[0.]*/, "").replace(".", "").length };
+  }
+  // Right for the wanted number w? t = how far off is allowed. Otherwise it must be exact, or (for a fraction or a
+  // long decimal) a decimal correct to at least 3 significant figures, like the mark schemes accept.
+  function valOk(r, w, t) {
+    if (t) return Math.abs(r.v - w) <= t + 1e-9;
+    if (Math.abs(r.v - w) < 1e-9 * Math.max(1, Math.abs(w))) return true;
+    return !r.frac && r.sf >= 3 && Math.abs(r.v - w) <= 0.5 * 10 ** -r.dp + 1e-12;
+  }
+  // Two expressions are equal: try numbers for the letters.
+  function sameF(s, ans) {
+    const t = clean(s).replace(/\s/g, "");
+    const letters = [...new Set((clean(ans) + t).replace(/sqrt/gi, "").match(/[a-z]/gi) || [])];
+    for (let n = 0; n < 6; n++) {
+      const vars = {}; letters.forEach(L => vars[L] = 1.3 + Math.random() * 4);
+      let A, B;
+      try { A = PRC.evalF(ans, vars); } catch (e) { return { ok: false }; }
+      try { B = PRC.evalF(t, vars); } catch (e) { return { msg: "Check your answer: use letters, numbers, brackets and powers, like 3y^-2" }; }
+      if (!(Math.abs(A - B) < 1e-6 * Math.max(1, Math.abs(A)))) return { ok: false };
+    }
+    return { ok: true };
+  }
+  // Inequalities typed like x > 3, -2 < x ≤ 4 or x < -1 or x > 5 -> [[letter, sign, value], ...].
+  function ineqs(s) {
+    const out = [], flip = { "<": ">", ">": "<", "<=": ">=", ">=": "<=" };
+    for (const piece of clean(s).toLowerCase().replace(/≥|=>/g, ">=").replace(/≤|=</g, "<=").split(/\bor\b|\band\b|,|;/)) {
+      const bits = piece.replace(/\s/g, "").split(/(<=|>=|<|>)/);
+      if (bits.length === 1 && !bits[0]) continue;
+      if (bits.length !== 3 && bits.length !== 5) return null;
+      const V = bits.find((b, i) => i % 2 === 0 && /^[a-z]$/.test(b));
+      if (!V) return null;
+      for (let i = 1; i < bits.length; i += 2) {
+        const L = bits[i - 1], R = bits[i + 1];
+        const r = readVal(L === V ? R : L);
+        if (!r || (L !== V && R !== V)) return null;
+        out.push([V, L === V ? bits[i] : flip[bits[i]], r]);
+      }
+    }
+    return out.length ? out : null;
+  }
+  function pastKind(f, s) {
+    if (f.kind === "pv") {
+      const r = readVal(s), want = [].concat(f.ans);
+      if (!r) return { msg: "Type your answer as a number, for example 4.5 or 3/4" };
+      if (want.some(w => valOk(r, w, f.tol))) return { ok: true };
+      if (f.q && !r.frac && r.sf < 3 && want.some(w => Math.abs(r.v - w) < 0.02 * Math.abs(w) + 1e-9)) return { msg: "Nearly! Give it as a fraction, or as a decimal to 3 significant figures." };
+      return { ok: false };
+    }
+    if (f.kind === "nx") return PRC.parse(clean(f.ans)) ? PRC.mark({ kind: "expr", ans: f.ans }, s) : sameF(s, f.ans);
+    if (f.kind === "iq") {
+      const got = ineqs(s), want = ineqs(f.ans.join(" or "));
+      if (!got) return { msg: "Use inequality signs, like x > 3 or −2 < x ≤ 4 (you can type >= or <=)" };
+      const used = [];
+      const ok = got.length === want.length && want.every(([V, op, r]) => { const k = got.findIndex((g, i) => !used.includes(i) && g[0] === V && g[1] === op && valOk(g[2], r.v)); if (k < 0) return false; used.push(k); return true; });
+      return { ok };
+    }
+    if (f.kind === "sl") {
+      const t = clean(s).toLowerCase().replace(/\b(or|and)\b/g, ",").replace(/[a-z]\s*=/g, ",").replace(/;/g, ",");
+      const got = t.split(",").map(x => x.trim()).filter(Boolean).map(readVal), want = [].concat(f.ans);
+      if (!got.length || got.some(g => !g)) return { msg: "Write the answers like x = 3 or x = −5" };
+      const hit = want.filter(w => got.some(g => valOk(g, w, f.tol))).length;
+      if (got.length < want.length && hit === got.length) return { msg: "Nearly! There is more than one answer. Find the other one too." };
+      return { ok: hit === want.length && got.length === want.length };
+    }
+    if (f.kind === "pp") {
+      const re = /\(\s*([^,()]+?)\s*,\s*([^,()]+?)\s*\)/g, got = [], t = clean(s);
+      let m;
+      while ((m = re.exec(t))) { const x = readVal(m[1]), y = readVal(m[2]); if (!x || !y) return { msg: "Write the coordinates like (1, 2)" }; got.push([x, y]); }
+      if (!got.length) return { msg: "Write the coordinates like (1, 2)" + (f.ans.length > 1 ? " and (3, −4)" : "") };
+      const hit = f.ans.filter(a => got.some(g => valOk(g[0], a[0]) && valOk(g[1], a[1]))).length;
+      if (hit === got.length && hit < f.ans.length) return { msg: "Nearly! There are two points. Find the other one too." };
+      return { ok: hit === f.ans.length && got.length === f.ans.length };
+    }
+    if (f.kind === "pq") {
+      const t = clean(s).replace(/\s/g, "").toLowerCase().replace(/pi/g, "π");
+      const r = t.includes("π") ? readVal(t.replace(/\*?π\*?/, "") || "1") : readVal(t);
+      if (!r) return { msg: "Write it like 12π or 24400π/3" };
+      return { ok: valOk(r, t.includes("π") ? f.ans : f.ans * Math.PI) };
+    }
+    return null;
+  }
+
   function mark(f, raw) {
     let s = String(raw || "").trim();
     // A unit typed after the answer (the box already shows it) is fine: 75π cm² or 12.5 cm.
     if (f.unit) s = s.replace(new RegExp("\\s*" + f.unit.replace(/[²³]/g, m => "[" + m + (m === "²" ? "2" : "3") + "]?").replace(/\//g, "\\/") + "$"), "").trim() || s;
     if (!s) return { msg: "Type your answer in the box first." };
+    const past = pastKind(f, s);
+    if (past) return past;
     if (f.kind === "quad") {
       const E = eqn(s), T = poly(f.ans);
       if (!E) return { msg: "Write it as an equation, like x^2 + 3x − 10 = 0 (type ^2 for squared)." };
@@ -163,6 +256,7 @@ window.IGX = (() => {
       try { v = PRC.evalF(t, {}); want = PRC.evalF(clean(f.ans).replace(/\s/g, ""), {}); } catch (e) { return { msg: "Write it like 4√3 or 2 + 5√3 (use the √ button)." }; }
       if (/\d\.\d/.test(t)) return near(v, want) ? { msg: "Nearly! Give the exact answer, with √, not a decimal." } : { ok: false };
       if (!near(v, want)) return { ok: false };
+      if (f.loose) return { ok: true };
       const roots = [...t.matchAll(/√\(?(\d+)\)?/g)].map(m => +m[1]);
       if (roots.some(n => [...Array(Math.floor(Math.sqrt(n)) + 1).keys()].slice(2).some(d => n % (d * d) === 0) || Number.isInteger(Math.sqrt(n)))) return { msg: "Nearly! Simplify the surd fully, for example √12 = 2√3" };
       if (/\/.*√/.test(t)) return { msg: "Nearly! Rationalise the denominator, so there is no √ on the bottom." };
@@ -237,7 +331,8 @@ window.IGX = (() => {
   }
   const chip = (code, on) => `<span class="mk${on === true ? " on" : on === false ? " off" : ""}">${code}${on === true ? " &#10003;" : on === false ? " &#10007;" : ""}</span>`;
   // Buttons under an answer box for symbols that are hard to find on a phone keyboard.
-  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], formula: ["²", "√", "(", ")", "/", "−"], afrac: ["²", "(", ")", "/", "−"], surd: ["√", "(", ")", "/", "−"], frac: ["/", "−"], pi: ["π", "/"], line: ["y =", "/", "(", ")", "−"], stdf: ["× 10", "pow", "−"], primes: ["×", "pow"], set: [",", "{", "}"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"] };
+  const KEYS = { eqv: ["²", "pow", "(", ")", "−", "="], expr: ["²", "pow", "(", ")", "−"], afrac: ["²", "(", ")", "/", "−"], surd: ["√", "(", ")", "/", "−"], frac: ["/", "−"], pi: ["π", "/"], line: ["y =", "/", "(", ")", "−"], stdf: ["× 10", "pow", "−"], primes: ["×", "pow"], set: [",", "{", "}"], quad: ["²", "pow", "(", ")", "−", "= 0"], csq: ["²", "pow", "(", ")", "−"], sols: ["x =", "or", "−", "/"], ineq: ["<", ">", "≤", "≥", "−"], ors: ["<", ">", "≤", "≥", "or", "−"], pts: ["(", ",", ")", "and", "−"], pair: ["(", ",", ")", "−"],
+    pv: ["/", "−"], nx: ["²", "pow", "(", ")", "/", "−"], iq: ["<", ">", "≤", "≥", "or", "/", "−"], sl: ["x =", "or", "/", "−"], pp: ["(", ",", ")", "and", "/", "−"], pq: ["π", "/"], formula: ["²", "pow", "√", "(", ")", "/", "−"] };
   const ALG = ["expr", "quad", "csq", "eqv", "afrac", "formula", "line"];
   function keysFor(f, i, k) {
     const ks = KEYS[f.kind];
@@ -345,7 +440,55 @@ window.IGX = (() => {
     const list = pastList(topic).filter(q => q[3] === grade), qk = "past:" + topic + ":" + grade;
     let qu = queues[qk];
     if (!qu || !qu.left.length) qu = queues[qk] = { left: PR.shuffle(list.map((_, i) => i)) };
-    PS = { topic, grade, item: list[qu.left.pop()], shown: false, got: null };
+    const item = list[qu.left.pop()], pa = (window.IGPA && IGPA[item[0] + "-" + item[1]]) || null;
+    PS = { topic, grade, item, shown: false, got: null, pa, pt: (pa || []).map(P => ({ typed: [], tries: 0, state: P.self ? "self" : "ask", msg: "" })) };
+  }
+  // Answer boxes for a past paper question (content/igcse/pastans.js, built by tools/past-answers.py).
+  const paField = f => ({ kind: f.k, ans: f.a, tol: f.t, q: f.q, factor: !!f.factor, index: !!f.index, loose: !!f.loose, v: f.v, show: f.s, pre: f.l ? f.l + " =" : "", label: "Answer", wide: f.k !== "pv" && f.k !== "word", form: "a(x + b)² + c" });
+  const plabel = p => !p ? "" : /^[a-f]/.test(p) ? `(${p[0]})${p.length > 1 ? `(${p.slice(1)})` : ""}` : `(${p})`;
+  const paShow = P => P.f.map(f => (f.l ? f.l + " = " : "") + f.s).join(", ");
+  const PALG = ["expr", "nx", "csq", "afrac", "formula", "line"];
+  function pastPart(P, i) {
+    const x = PS.pt[i], head = PS.pa.length > 1 ? `<div class="xs-head"><span>Part ${plabel(P.p)}</span></div>` : "";
+    if (P.self) return `<div class="xstep na">${head}<p class="igx-note">No answer box: check this part with the mark scheme.</p></div>`;
+    const done = x.state !== "ask" || PS.shown;
+    let fb = "";
+    if (x.state === "right") fb = `<div class="fb good"><b>Correct!</b></div>`;
+    else if (x.state === "shown" || (PS.shown && x.state === "ask")) fb = `<div class="fb ${x.state === "shown" ? "bad" : "note"}">The answer is <b class="nw">${fmt(paShow(P))}</b></div>`;
+    else if (x.msg) fb = `<div class="fb note">${fmt(x.msg)}</div>`;
+    else if (x.tries) fb = `<div class="fb bad"><b>Not quite.</b> ${x.tries === 1 ? "Have another go." : "Try again, or reveal the answer."}</div>`;
+    const btn = !done && x.tries >= 2 ? `<div class="prac-btns"><button class="btn igp-reveal" data-p="${i}">Reveal answer</button></div>` : "";
+    return `<div class="xstep ${x.state === "ask" && PS.shown ? "shown" : x.state}${!done && x.tries ? " tried" : ""}" id="xs-${i}">${head}
+      <div class="prac-fields">${P.f.map(paField).map((f, k) => field(f, k, i, x, done)).join("")}</div>
+      <div class="prac-fb" aria-live="polite">${fb}</div>${btn}</div>`;
+  }
+  const pastTyped = i => [...document.querySelectorAll(`#igx .igx-in[data-s="${i}"]`)].map(el => el.value);
+  function keepPast() { PS.pt.forEach((x, i) => { if (x.state === "ask") x.typed = pastTyped(i); }); }
+  function pastDone() {
+    if (PS.pt.some(x => x.state === "ask")) return;
+    PS.shown = true;
+    if (PS.pt.every(x => x.state === "right") && PS.got == null) PS.got = PS.item[2];
+  }
+  function pastCheck() {
+    keepPast();
+    const any = PS.pt.some(x => x.state === "ask" && x.typed.some(v => v.trim()));
+    let first = null;
+    PS.pa.forEach((P, i) => {
+      const x = PS.pt[i];
+      if (x.state !== "ask") return;
+      x.msg = "";
+      if (any && !x.typed.some(v => v.trim())) return;
+      const res = P.f.map(paField).map((f, k) => mark(f, PALG.includes(f.kind) ? String(x.typed[k] || "").replace(/([a-z])([23])(?![\d.])/gi, "$1^$2") : x.typed[k]));
+      const hold = res.find(r => r.msg);
+      if (hold) { x.msg = hold.msg; if (first === null) first = i; return; }
+      x.tries++;
+      if (res.every(r => r.ok)) x.state = "right";
+    });
+    pastDone();
+    redrawPast(PS.shown);
+    const open = first !== null ? first : PS.pt.findIndex(x => x.state === "ask");
+    const inp = open > -1 && document.querySelector(`#igx .igx-in[data-s="${open}"]`);
+    if (inp && !(window.matchMedia && matchMedia("(pointer: coarse)").matches)) inp.focus({ preventScroll: true });
   }
   function pastCard() {
     const [pid, n, mk, g, ms] = PS.item, name = paperName(pid), base = "igcse/pq/" + pid + "-" + n;
@@ -355,12 +498,14 @@ window.IGX = (() => {
       <div class="topic-meta"><span class="gr">Grade ${g}</span><span class="count">${marksTxt(mk)}</span></div>
       <p class="igp-src">${name}, Question ${n}</p>
       <div class="igp-scroll"><img class="igp-img" src="${base}.webp" alt="Question ${n} from the ${name}"></div><p class="igp-tip">Swipe sideways to see all of it.</p>
+      ${PS.pa ? `${PS.shown ? "" : `<p class="igx-note">Work it out on paper, then type your final answer${PS.pa.length > 1 ? "s" : ""} and check ${PS.pa.length > 1 ? "them" : "it"}.</p>`}<div class="igx-steps">${PS.pa.map(pastPart).join("")}</div>` : ""}
       ${PS.shown ? `<h3 class="igp-h">Mark scheme</h3>
       ${ms ? `<div class="igp-scroll"><img class="igp-img igp-ms" src="${base}-ms.webp" alt="Mark scheme for question ${n} from the ${name}"></div><p class="igp-tip">Swipe sideways to see all of it.</p>` : ""}
       <p class="igp-links"><a href="igcse/past/${pid}-ms.pdf" target="_blank" rel="noopener">Full mark scheme</a> &middot; <a href="igcse/past/${pid}-qp.pdf" target="_blank" rel="noopener">Full paper</a></p>
       <div class="igp-score"><span class="igp-sl">How many marks did you get?</span><span class="igp-ms-btns">${Array.from({ length: mk + 1 }, (_, i) => `<button class="igp-m" data-m="${i}" aria-pressed="${PS.got === i}">${i}</button>`).join("")}</span></div>
       <div class="prac-btns"><button class="btn main igp-next">Next question &rarr;</button></div>`
-      : `<p class="igx-note">Work it out on paper, then check your answer against the mark scheme.</p>
+      : PS.pt.some(x => x.state === "ask") ? `<div class="prac-btns"><button class="btn main igp-check">Check</button><button class="btn igp-show">Show mark scheme</button><button class="btn igp-next">Skip this one</button></div>`
+      : `${PS.pa ? "" : `<p class="igx-note">Work it out on paper, then check your answer against the mark scheme.</p>`}
       <div class="prac-btns"><button class="btn main igp-show">Show mark scheme</button><button class="btn igp-next">Skip this one</button></div>`}
     </div>
     <p class="prac-score">${tg + tof ? `This session: ${tg} out of ${tof} marks` : "Answer as many as you like."}</p>`;
@@ -368,8 +513,11 @@ window.IGX = (() => {
   function redrawPast(scroll) {
     const wrap = document.getElementById("igx-wrap");
     if (!wrap) return;
+    powerOn.clear();
     wrap.innerHTML = pastCard();
-    if (scroll) document.getElementById("igx").scrollIntoView({ block: "start", behavior: "smooth" });
+    window.tidyLabels && window.tidyLabels(wrap);
+    if (scroll === "ms") { const h = wrap.querySelector(".igp-h"); if (h) h.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    else if (scroll) document.getElementById("igx").scrollIntoView({ block: "start", behavior: "smooth" });
   }
   // Topics are grouped like the specification. A topic file sets cat to one of these.
   const CATS = [["number", "Number"], ["algebra", "Algebra"], ["geometry", "Geometry"], ["stats", "Statistics and probability"]];
@@ -444,18 +592,6 @@ window.IGX = (() => {
     const b = e.target.closest("button");
     if (!b || b.disabled) return;
     if (b.classList.contains("igx-srcb")) { pref.src = b.dataset.src; ls.set(pref); return render(true); }
-    if (pastList(pg.dataset.topic).length && pref.src === "past") {
-      if (b.classList.contains("igx-grade")) { pref.grade = +b.dataset.g; ls.set(pref); newPast(pg.dataset.topic, pref.grade); return render(true); }
-      if (b.classList.contains("igp-show")) { PS.shown = true; return redrawPast(); }
-      if (b.classList.contains("igp-m")) { PS.got = +b.dataset.m; return redrawPast(); }
-      if (b.classList.contains("igp-next")) {
-        if (PS.shown && PS.got != null) { const t = tally["past:" + PS.topic] || (tally["past:" + PS.topic] = { got: 0, of: 0 }); t.got += PS.got; t.of += PS.item[2]; }
-        newPast(PS.topic, PS.grade);
-        return redrawPast(true);
-      }
-      return;
-    }
-    if (!S) return;
     if (b.classList.contains("igx-pow")) {
       const id = b.dataset.s + ":" + b.dataset.k, on = !powerOn.has(id);
       if (on) powerOn.add(id); else powerOn.delete(id);
@@ -473,6 +609,20 @@ window.IGX = (() => {
       inp.focus({ preventScroll: true }); inp.setSelectionRange(at, at);
       return;
     }
+    if (pastList(pg.dataset.topic).length && pref.src === "past") {
+      if (b.classList.contains("igx-grade")) { pref.grade = +b.dataset.g; ls.set(pref); newPast(pg.dataset.topic, pref.grade); return render(true); }
+      if (b.classList.contains("igp-show")) { if (PS.pa) keepPast(); PS.shown = true; return redrawPast("ms"); }
+      if (b.classList.contains("igp-check")) return pastCheck();
+      if (b.classList.contains("igp-reveal")) { keepPast(); PS.pt[+b.dataset.p].state = "shown"; pastDone(); return redrawPast(PS.shown ? "ms" : false); }
+      if (b.classList.contains("igp-m")) { PS.got = +b.dataset.m; return redrawPast(); }
+      if (b.classList.contains("igp-next")) {
+        if (PS.shown && PS.got != null) { const t = tally["past:" + PS.topic] || (tally["past:" + PS.topic] = { got: 0, of: 0 }); t.got += PS.got; t.of += PS.item[2]; }
+        newPast(PS.topic, PS.grade);
+        return redrawPast(true);
+      }
+      return;
+    }
+    if (!S) return;
     if (b.classList.contains("igx-grade")) { pref.grade = +b.dataset.g; ls.set(pref); newQuestion(S.topic, pref.grade); return render(true); }
     if (b.classList.contains("igx-check")) return check();
     if (b.classList.contains("igx-hint")) { keepTyped(); S.pt[+b.dataset.p].hint = true; return redraw({ s: +b.dataset.p }); }
@@ -492,7 +642,9 @@ window.IGX = (() => {
     if (t) t.textContent = totalTxt();
   }
   function onKey(e) {
-    if (e.key !== "Enter" || !S || !e.target.classList.contains("igx-in")) return;
+    if (e.key !== "Enter" || !e.target.classList.contains("igx-in")) return;
+    if (e.target.closest(".igp")) { e.preventDefault(); if (PS && !PS.shown) pastCheck(); return; }
+    if (!S) return;
     e.preventDefault();
     if (!S.done) check();
   }

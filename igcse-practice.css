@@ -106,3 +106,6 @@
 .igp-ms-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .igp-m { font: inherit; font-weight: 700; min-width: 2.2em; height: 2.2em; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
 .igp-m[aria-pressed="true"] { background: var(--hi); box-shadow: 2px 2px 0 var(--ink); }
+/* Past paper answer boxes */
+.igp .xstep.na { border-style: dashed; border-color: var(--ink-2); }
+.igp .igx-steps { margin-top: 12px; }
