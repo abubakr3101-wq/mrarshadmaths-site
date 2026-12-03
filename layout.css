@@ -40,3 +40,6 @@
   .papers .yr { grid-column: 1 / -1; }
 }
 .tally{vertical-align:middle;display:inline-block}
+
+/* Year 8 Accelerated: lessons opened from it hide the Sparx codes (a different scheme of work). */
+html[data-acc="1"] .sparx, html[data-acc="1"] .codes, html[data-acc="1"] .finder { display: none !important; }

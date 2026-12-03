@@ -275,6 +275,8 @@ function findLesson(h) {
   let ctx = null;
   const m = base.match(/^y([789])-(.+)$/);
   if (m) { const L = YEARS[m[1]].find(x => x.id === m[2]); if (L) ctx = { L, back: "#y" + m[1], backText: "Year " + m[1], key: "wo:" + base }; }
+  // Opened from a Year 8 Accelerated topic: go back there instead of the Sparx year page.
+  if (ctx && accFrom) { const T = Y8A.find(x => "#y8a-" + x.id === accFrom); if (T) { ctx.back = accFrom; ctx.backText = T.title; } }
   if (!ctx) return null;
   ctx.hash = "#" + base;
   ctx.hasNotes = ctx.L.topics.some(t => NOTES[t.code]);
@@ -682,8 +684,19 @@ app.addEventListener("change", e => {
 /* ---------- Routing ---------- */
 let current = null;
 
+// Year 8 Accelerated follows its own scheme of work, so lessons opened from it hide the Sparx codes.
+// accFrom is the accelerated topic the student came from; it ends when they go to any other page that isn't a KS3 lesson.
+let accFrom = (() => { try { return sessionStorage.getItem("wo:acc") || ""; } catch (e) { return ""; } })();
+function setAcc(h) {
+  if (h.startsWith("y8a-")) accFrom = "#" + h.split("/")[0];
+  else if (h === "y8a" || !/^y[789]-/.test(h)) accFrom = "";
+  try { sessionStorage.setItem("wo:acc", accFrom); } catch (e) {}
+  document.documentElement.dataset.acc = accFrom && /^y[789]-/.test(h) ? "1" : "";
+}
+
 function render(keepScroll) {
   const h = location.hash.replace("#", "") || "home";
+  setAcc(h);
   let html, level = null;
   const ctx = findLesson(h);
   if (ctx) {
