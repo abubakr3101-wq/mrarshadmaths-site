@@ -9,7 +9,7 @@ window.Y8A = [
   { term: "Autumn", id: "proportion", title: "Proportion", learn: [[7, "proportion-y7"], [8, "ratio-y8"], [9, "proportion"]], igcse: ["proportion", "ratio"] },
   { term: "Autumn", id: "similarity-congruence", title: "Similarity and congruence", learn: [[9, "similarity"], [9, "congruence"]], igcse: ["similarity", "congruence"] },
   { term: "Autumn", id: "sequences", title: "Sequences", learn: [[8, "term-to-term"], [8, "position-to-term"]], igcse: ["sequences"] },
-  { term: "Autumn", id: "equation-of-a-line", title: "Equation of a line", learn: [[8, "midpoints"], [8, "linear-graphs-y8"], [9, "linear-graphs"]], igcse: ["functions", "coords"] },
+  { term: "Autumn", id: "equation-of-a-line", title: "Equation of a line", learn: [[8, "midpoints"], [8, "linear-graphs-y8"], [9, "linear-graphs"]], igcse: ["lines", "coords"] },
   { term: "Autumn", id: "averages", title: "Averages and range", learn: [[7, "averages-range"], [7, "collecting-data-y7"], [8, "statistical-diagrams"], [9, "grouped-data"]], igcse: ["averages", "grouped"] },
   // Spring
   { term: "Spring", id: "solving-equations", title: "Solving equations", learn: [[8, "solving-equations-y8"], [9, "rearranging-formulae"]], igcse: ["linear", "simultaneous", "rearrange"] },

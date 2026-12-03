@@ -527,7 +527,7 @@ window.IGX = (() => {
     "angles", "bearings", "pythagoras", "trig", "sinecos", "triarea", "threed", "transformations", "coords", "sectors", "mensuration", "similarity", "congruence", "constructions", "circles", "vectors",
     "averages", "grouped", "cumfreq", "boxplots", "histograms", "probability", "trees", "conditional"];
   const rank = id => { const i = ORDER.indexOf(id); return i < 0 ? 999 : i; };
-  const inCat = c => Object.keys(IGPRAC).filter(id => (IGPRAC[id].cat || "number") === c).sort((a, b) => rank(a) - rank(b));
+  const inCat = c => Object.keys(IGPRAC).filter(id => (IGPRAC[id].cat || "number") === c && !IGPRAC[id].hidden).sort((a, b) => rank(a) - rank(b));
   function listPage() {
     return `<a class="back" href="#igcse">&larr; IGCSE</a>
       <h1>Grade practice</h1>
