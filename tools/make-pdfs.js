@@ -52,6 +52,8 @@ async function printPage(page, url, hash, file, extra) {
     (window.IGCSE || []).forEach(L => add(L, `#igcse-${L.id}`));
     // End of topic tests: pdf/test-<lesson>-worksheet.pdf and -answers.pdf
     Object.keys(window.TESTS || {}).forEach(id => list.push({ code: "test-" + id, hash: `#${id}/test` }));
+    // Year 8 Accelerated stretch and challenge sheets: pdf/y8a-<topic>-worksheet.pdf and -answers.pdf
+    Object.keys(window.STRETCH || {}).forEach(id => list.push({ code: "y8a-" + id, hash: `#y8a-${id}`, stretch: true }));
     return list;
   });
   // Which notes file defines each code, so unchanged worksheets are skipped.
@@ -67,6 +69,11 @@ async function printPage(page, url, hash, file, extra) {
   if (fs.existsSync(testsDir)) fs.readdirSync(testsDir).forEach(f => {
     const p = path.join(testsDir, f);
     for (const m of fs.readFileSync(p, "utf8").matchAll(/TESTS\["([\w-]+)"\]/g)) srcFor["test-" + m[1]] = p;
+  });
+  const stretchDir = path.join(root, "content", "stretch");
+  if (fs.existsSync(stretchDir)) fs.readdirSync(stretchDir).forEach(f => {
+    const p = path.join(stretchDir, f);
+    for (const m of fs.readFileSync(p, "utf8").matchAll(/STRETCH\["([\w-]+)"\]/g)) srcFor["y8a-" + m[1]] = p;
   });
   const shared = ["index.html", "app.js", "content/diagrams.js", "content/tidy-labels.js"].map(f => fs.statSync(path.join(root, f)).mtimeMs);
   await page.emulateMedia({ media: "print" });

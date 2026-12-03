@@ -23,13 +23,17 @@
   function draw() {
     const h = location.hash.replace("#", "") || "home";
     const here = "#" + h.split("/")[0];
-    let html = [7, 8, 9].map(y => drop("Year " + y, h.startsWith("y" + y),
+    let html = [7, 8, 9].map(y => drop("Year " + y, h === "y" + y || h.startsWith("y" + y + "-"),
       TERMS.map(term => {
         const ls = YRS[y].filter(L => L.term === term);
         if (!ls.length) return "";
         const open = ls.some(L => here === `#y${y}-${L.id}`);
         return drop(term, open, ls.map(L => link(`#y${y}-${L.id}`, L.title, here)).join(""), "term");
       }).join(""), "lvl")).join("");
+    const Y8A = window.Y8A || [];
+    if (Y8A.length) html += drop("Year 8 Accelerated", h.startsWith("y8a"), link("#y8a", "All topics", here) +
+      TERMS.map(term => drop(term, Y8A.some(T => T.term === term && here === "#y8a-" + T.id),
+        Y8A.filter(T => T.term === term).map(T => link("#y8a-" + T.id, T.title, here)).join(""), "term")).join(""), "lvl");
     const IGP = window.IGCSE_PAPERS || { past: [], topics: [], problem: [] };
     html += drop("IGCSE", h.startsWith("igcse"),
       (window.IGX ? drop("Grade practice", h.startsWith("igcse-practice"), link("#igcse-practice", "All topics", here) +
