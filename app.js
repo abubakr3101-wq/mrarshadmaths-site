@@ -250,6 +250,16 @@ function y8aTopic(h) {
     const L = YEARS[y].find(x => x.id === id);
     return L ? choice(`#y${y}-${id}`, L.title, `Year ${y} notes, worksheets, practice and test`) : "";
   }).join("");
+  // Mr Arshad's subtopics, in his order. Each one links to its own KS3 notes, and to its section of the stretch sheet.
+  const subs = (T.subs || []).map(([name, ...links], i) => {
+    const sec = "ABCDEFGHIJ"[i];
+    const notes = links.map(([y, id, k]) => {
+      const L = YEARS[y].find(x => x.id === id), tp = L && L.topics[k];
+      return tp && NOTES[tp.code] ? choice(`#y${y}-${id}/${k}`, tp.name, `Year ${y} notes: ${L.title}`) : "";
+    }).join("");
+    return `<h3 class="y8a-sub">${sec}. ${name}</h3>
+      <div class="list">${notes || choice(`#y8a-${T.id}/sheet`, `Section ${sec} of the stretch sheet`, "This goes beyond KS3, so there are no notes for it yet. Start with the sheet.")}</div>`;
+  }).join("");
   const IGP = window.IGPRAC || {}, PAST = (window.IGPAST || { topics: {} }).topics;
   const igcse = T.igcse.filter(id => IGP[id]).map(id => {
     const n = (PAST[id] || []).length;
@@ -260,9 +270,9 @@ function y8aTopic(h) {
     <h1>${T.title}</h1>
     <p class="lede">${T.term} term. Work down the page: learn it, stretch yourself, then try real exam questions.</p>
     <h2 class="igx-cat">1. Learn it</h2>
-    ${lessons ? `<div class="list">${lessons}</div>` : `<p class="lede">This goes beyond KS3. Start with the stretch sheet, then the IGCSE practice.</p>`}
+    ${subs || (lessons ? `<div class="list">${lessons}</div>` : `<p class="lede">This goes beyond KS3. Start with the stretch sheet, then the IGCSE practice.</p>`)}
     <h2 class="igx-cat">2. Stretch and challenge</h2>
-    <div class="list">${S ? choice(`#y8a-${T.id}/sheet`, S.title, "A harder worksheet, with full answers") : soon("Stretch and challenge sheet")}</div>
+    <div class="list">${S ? choice(`#y8a-${T.id}/sheet`, S.title, T.subs ? `Sections ${T.subs.map((x, i) => "ABCDEFGHIJ"[i]).join(", ")} follow the list above, then an Extension. Full answers included.` : "A harder worksheet, with full answers") : soon("Stretch and challenge sheet")}</div>
     <h2 class="igx-cat">3. Exam practice (IGCSE)</h2>
     <div class="list">${igcse}</div>`;
 }
