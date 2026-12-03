@@ -246,20 +246,27 @@ function y8aTopic(h) {
       ${sub === "sheet" ? `<a class="btn main" href="#${base}/answers">Check your answers &rarr;</a>` : `<span></span>`}
     </div>`;
   }
+  // Mr Arshad's own notes for one subtopic: #y8a-<topic>/<letter>
+  const NT = (window.Y8ANOTES || {})[T.id] || {}, LET = "abcdefghij";
+  if (sub && NT[sub] && T.subs) {
+    const i = LET.indexOf(sub), n = T.subs.length, has = j => j >= 0 && j < n && NT[LET[j]];
+    const prev = has(i - 1) ? `<a class="btn" href="#${base}/${LET[i - 1]}">&larr; ${LET[i - 1].toUpperCase()}. ${fmt(T.subs[i - 1][0])}</a>` : `<a class="btn" href="#${base}">&larr; ${T.title}</a>`;
+    const next = has(i + 1) ? `<a class="btn main" href="#${base}/${LET[i + 1]}">${LET[i + 1].toUpperCase()}. ${fmt(T.subs[i + 1][0])} &rarr;</a>` : S ? `<a class="btn main" href="#${base}/sheet">Now try the stretch sheet &rarr;</a>` : "";
+    return `
+    <a class="back" href="#${base}">&larr; ${T.title}</a>
+    <div class="topic-meta"><span class="count">Section ${sub.toUpperCase()} of ${"ABCDEFGHIJ"[n - 1]}</span></div>
+    <h1 class="topic-h">${fmt(T.subs[i][0])}</h1>
+    <article class="card notes">${NT[sub].map(block).join("")}</article>
+    <div class="nav">${prev}${next}</div>`;
+  }
   const lessons = T.learn.map(([y, id]) => {
     const L = YEARS[y].find(x => x.id === id);
-    return L ? choice(`#y${y}-${id}`, L.title, `Year ${y} notes, worksheets, practice and test`) : "";
+    return L ? choice(`#y${y}-${id}`, L.title, "Notes, worksheets, practice and test") : "";
   }).join("");
-  // Mr Arshad's subtopics, in his order. Each one links to its own KS3 notes, and to its section of the stretch sheet.
-  const subs = (T.subs || []).map(([name, ...links], i) => {
-    const sec = "ABCDEFGHIJ"[i];
-    const notes = links.map(([y, id, k]) => {
-      const L = YEARS[y].find(x => x.id === id), tp = L && L.topics[k];
-      return tp && NOTES[tp.code] ? choice(`#y${y}-${id}/${k}`, tp.name, `Year ${y} notes: ${L.title}`) : "";
-    }).join("");
-    return `<h3 class="y8a-sub">${sec}. ${name}</h3>
-      <div class="list">${notes || choice(`#y8a-${T.id}/sheet`, `Section ${sec} of the stretch sheet`, "This goes beyond KS3, so there are no notes for it yet. Start with the sheet.")}</div>`;
-  }).join("");
+  // Mr Arshad's subtopics, in his order, each with its own notes (content/y8a-notes). No links to the Year 7-9 notes.
+  const subs = !T.subs ? "" : `<div class="list">${T.subs.map(([name], i) => NT[LET[i]]
+    ? choice(`#y8a-${T.id}/${LET[i]}`, `${"ABCDEFGHIJ"[i]}. ${name}`, "Notes and worked examples")
+    : choice(`#y8a-${T.id}/sheet`, `${"ABCDEFGHIJ"[i]}. ${name}`, `Section ${"ABCDEFGHIJ"[i]} of the stretch sheet`)).join("")}</div>`;
   const IGP = window.IGPRAC || {}, PAST = (window.IGPAST || { topics: {} }).topics;
   // With Mr Arshad's subtopics: one cut-down practice set per subtopic (content/igcse/practice/y8a.js).
   const grRange = G => { const g = Object.keys(G).filter(x => G[x].length).map(Number).sort((a, b) => a - b); return !g.length ? "" : g.length === 1 ? `Grade ${g[0]} practice` : `Grades ${g[0]} to ${g[g.length - 1]} practice`; };
