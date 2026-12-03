@@ -414,11 +414,41 @@
   // harder factorising / formula / algebraic fractions 7, completing the square / quadratic inequalities /
   // quadratic simultaneous equations 8-9) and against where each type sits in the 4MA1 Higher papers.
   const [fac, triple, rectQ] = G[6], [formula, csq1, ineq] = G[7], [simul, fracEq, pyth] = G[8];
+  /* ---------- More styles and contexts (added after the borrowed indexes, so other pages keep theirs) ---------- */
+  const K = window.IGK;
+  const NQ = {};
+  NQ.path = () => K.tryQ(() => {
+    const a = ri(4, 12), b = ri(3, 10), x = ri(1, 3), A = (a + 2 * x) * (b + 2 * x), who = K.name();
+    const c2 = 4, c1 = 2 * (a + b), c0 = a * b - A, g = [c2, c1, Math.abs(c0)].reduce((p, q) => { while (q) [p, q] = [q, p % q]; return p; });
+    const eq = `${quad(c2 / g, c1 / g, c0 / g).replace(/^1x²/, "x²")} = 0`;
+    return { q: `${who}'s garden is a rectangle ${a} m long and ${b} m wide. A path of width x metres is put all the way around the outside of the garden. The total area of the garden and the path is ${A} m².`,
+      parts: [K.showPart("(a)", `Show that  ~${eq}~`, [["M1", `for (${a} + 2x)(${b} + 2x) = ${A}`], ["A1", "for completing the algebra to the given equation"]]),
+        K.part("(b)", "Work out the width of the path.", K.num(x, { unit: "m" }), [["M1", "for solving the quadratic"], ["A1", `for ${x}`]], "Solve the equation from (a). The width must be positive.")],
+      w: [`(a) ~(${a} + 2x)(${b} + 2x) = ${A}~`, `~4x² + ${c1}x + ${a * b} = ${A}~ → ~${eq}~`, `(b) Solving gives ~x = ${x}~ (the other solution is negative)`, `**${x} m**`] };
+  });
+  NQ.ball = () => K.tryQ(() => {
+    const b = ri(8, 25), c = ri(1, 30), t = (b + Math.sqrt(b * b + 20 * c)) / 10, A = Math.round(t * 100) / 100;
+    if (Math.abs(t * 100 % 1 - 0.5) < 0.05) return null;
+    const what = pick(["A ball is thrown upwards from the top of a wall.", "A stone is thrown upwards from a bridge.", "A rocket is launched from a platform."]);
+    return { q: `${what} Its height, h metres, above the ground t seconds later is given by  ~h = ${c} + ${b}t − 5t²~`,
+      parts: [K.part("", "Work out the time it takes to reach the ground. Give your answer correct to 2 decimal places.", { kind: "num", ans: A, dp: 2, t: A.toFixed(2), show: A.toFixed(2) + " seconds", unit: "seconds" }, [["M1", `for ${c} + ${b}t − 5t² = 0`], ["M1", `for correct use of the quadratic formula`], ["A1", `for ${A.toFixed(2)}`]], "At the ground, h = 0.")],
+      w: [`~5t² − ${b}t − ${c} = 0~`, `~t = {${b} ± √(${b * b} + ${20 * c})/10}~`, `~t = ${t.toFixed(4)}…~ (the other value is negative)`, `**${A.toFixed(2)} seconds**`] };
+  });
+  NQ.numbers = () => K.tryQ(() => {
+    const T = ri(0, 1);
+    if (T === 0) { const n = ri(4, 30) * 2, P = n * (n + 2);
+      return { q: `The product of two consecutive positive even numbers is ${P}.`, parts: [K.part("", "Use algebra to find the two numbers. Write down the larger number.", K.num(n + 2), [["M1", `for n(n + 2) = ${P}`], ["M1", `for solving n² + 2n − ${P} = 0`], ["A1", `for ${n} and ${n + 2}`]], "Call the smaller number n.")],
+        w: [`~n(n + 2) = ${P}~`, `~n² + 2n − ${P} = 0~ → ~(n − ${n})(n + ${n + 2}) = 0~`, `The numbers are ${n} and ${n + 2}`, `**${n + 2}**`] }; }
+    const w = ri(3, 15), d = ri(2, 9), A = w * (w + d);
+    return { q: `The length of a rectangular field is ${d} m more than its width. The area of the field is ${A} m².`,
+      parts: [K.part("", "Work out the perimeter of the field.", K.num(2 * (2 * w + d), { unit: "m" }), [["M1", `for x(x + ${d}) = ${A}`], ["M1", `for solving x² + ${d}x − ${A} = 0`], ["A1", `for ${2 * (2 * w + d)}`]], "Call the width x metres.")],
+      w: [`~x(x + ${d}) = ${A}~ → ~x² + ${d}x − ${A} = 0~`, `~(x − ${w})(x + ${w + d}) = 0~ so the width is ${w} m and the length ${w + d} m`, `~2(${w} + ${w + d}) = ${2 * (2 * w + d)}~`, `**${2 * (2 * w + d)} m**`] };
+  });
   const grades = {
     5: G[5],
-    6: [triple, rectQ, pyth],
-    7: [fac, formula, fracEq],
-    8: [csq1, ineq, simul],
+    6: [triple, rectQ, pyth, NQ.path, NQ.numbers],
+    7: [fac, formula, fracEq, NQ.ball, NQ.numbers],
+    8: [csq1, ineq, simul, NQ.path],
     9: G[9]
   };
   window.IGPRAC.quadratics = { cat: "algebra", name: "Quadratics", blurb: "Factorising, the formula, completing the square, inequalities and simultaneous equations", grades };

@@ -44,10 +44,10 @@
       const mult = dep ? 1 - r / 100 : 1 + r / 100, V = P * mult ** n;
       if (!safe(V, 2)) return null;
       const ans = r2(V), interest = !dep && Math.random() < 0.5;
-      const A = interest ? r2(V - P) : ans;
+      const A = interest ? r2(V - P) : ans, NM = window.IGK.name();
       return {
-        q: dep ? `Ravi buys a car for ${m2(P)}. The value of the car depreciates by ${r}% each year.` : `Mia invests ${m2(P)} in a savings account for ${n} years. The account pays ${r}% per annum compound interest.`,
-        parts: [{ label: "", q: dep ? `Work out the value of the car after ${n} years. Give your answer correct to the nearest penny.` : interest ? `Work out the total interest Mia earns in the ${n} years. Give your answer correct to the nearest penny.` : `Work out the value of the investment at the end of ${n} years. Give your answer correct to the nearest penny.`,
+        q: dep ? `${NM} buys a car for ${m2(P)}. The value of the car depreciates by ${r}% each year.` : `${NM} invests ${m2(P)} in a savings account for ${n} years. The account pays ${r}% per annum compound interest.`,
+        parts: [{ label: "", q: dep ? `Work out the value of the car after ${n} years. Give your answer correct to the nearest penny.` : interest ? `Work out the total interest ${NM} earns in the ${n} years. Give your answer correct to the nearest penny.` : `Work out the value of the investment at the end of ${n} years. Give your answer correct to the nearest penny.`,
           steps: [{ ask: "", kind: "num", pre: "£", dp: 2, ans: A, show: pence(A), t: A.toFixed(2),
             marks: [["M1", `for using the multiplier ${show(mult)}`], ["M1", `for ${P} × ${show(mult)}^${n}${interest ? ` − ${P}` : ""}`], ["A1", `for ${pence(A)}`]],
             hint: `Each year the value is multiplied by ${show(mult)}. Do this ${n} times.`,
@@ -60,10 +60,10 @@
       const n = pick([20, 24, 30, 40, 50]), cost = ri(30, 120) * 5, m = ri(Math.floor(n * 0.5), n - 4), p1 = ri(3, 12) * 2.5, p2 = p1 * 0.6;
       const inc = m * p1 + (n - m) * p2, pct = (inc - cost) / cost * 100;
       if (pct < 5 || pct > 90 || !safe(pct, 1)) return null;
-      const A = roundTo(pct, 1);
+      const A = roundTo(pct, 1), who = window.IGK.name(), item = pick(["T-shirts", "mugs", "phone cases", "scarves", "plant pots"]);
       return {
-        q: `Sam buys ${n} T-shirts for a total of ${m2(cost)}. He sells ${m} of the T-shirts for ${m2(p1)} each. He sells the rest at a reduced price of ${m2(p2)} each.`,
-        parts: [{ label: "", q: "Work out Sam's percentage profit. Give your answer correct to 1 decimal place.", steps: [{ ask: "", kind: "num", dp: 1, ans: A, t: A.toFixed(1), unit: "%", show: `${A.toFixed(1)}%`,
+        q: `${who} buys ${n} ${item} for a total of ${m2(cost)}. ${who} sells ${m} of the ${item} for ${m2(p1)} each, and sells the rest at a reduced price of ${m2(p2)} each.`,
+        parts: [{ label: "", q: `Work out ${who}'s percentage profit. Give your answer correct to 1 decimal place.`, steps: [{ ask: "", kind: "num", dp: 1, ans: A, t: A.toFixed(1), unit: "%", show: `${A.toFixed(1)}%`,
           marks: [["M1", `for the total money from sales: ${m} × ${p1.toFixed(2)} + ${n - m} × ${p2.toFixed(2)} (= ${inc.toFixed(2)})`], ["M1", `for (${inc.toFixed(2)} − ${cost}) ÷ ${cost} × 100`], ["A1", `for ${A.toFixed(1)}%`]],
           hint: "Find the total money from sales first. Profit as a percentage is profit ÷ cost × 100.",
           award: t => { const v = typed(t[0]); return v != null && Math.abs(v - inc / cost * 100) < 0.06 ? 1 : 0; } }] }],
@@ -207,8 +207,9 @@
       const P = ri(10, 60) * 100, r = ri(4, 18) / 2, n = ri(3, 8), V = r2(P * (1 + r / 100) ** n);
       const back = ((V / P) ** (1 / n) - 1) * 100;
       if (Math.abs(back - r) > 0.004) return null;
+      const NM = window.IGK.name();
       return {
-        q: `Ella invested ${m2(P)} for ${n} years in an account paying compound interest. At the end of the ${n} years the investment was worth ${m2(V)}.`,
+        q: `${NM} invested ${m2(P)} for ${n} years in an account paying compound interest. At the end of the ${n} years the investment was worth ${m2(V)}.`,
         parts: [{ label: "", q: "Work out the rate of interest per year.", steps: [{ ask: "", kind: "num", ans: r, unit: "%", show: `${show(r)}%`,
           marks: [["M1", `for ${V.toFixed(2)} ÷ ${P} (= ${show(V / P)}…)`], ["M1", `for the ${n === 2 ? "square" : n === 3 ? "cube" : n + "th"} root: ${show(roundTo((V / P) ** (1 / n), 5))}…`], ["A1", `for ${show(r)}%`]],
           hint: `${P} × m^${n} = ${V.toFixed(2)}. Find m, the multiplier.` }] }],
