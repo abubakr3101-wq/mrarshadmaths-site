@@ -261,7 +261,15 @@ function y8aTopic(h) {
       <div class="list">${notes || choice(`#y8a-${T.id}/sheet`, `Section ${sec} of the stretch sheet`, "This goes beyond KS3, so there are no notes for it yet. Start with the sheet.")}</div>`;
   }).join("");
   const IGP = window.IGPRAC || {}, PAST = (window.IGPAST || { topics: {} }).topics;
-  const igcse = T.igcse.filter(id => IGP[id]).map(id => {
+  // With Mr Arshad's subtopics: one cut-down practice set per subtopic (content/igcse/practice/y8a.js).
+  const grRange = G => { const g = Object.keys(G).filter(x => G[x].length).map(Number).sort((a, b) => a - b); return !g.length ? "" : g.length === 1 ? `Grade ${g[0]} practice` : `Grades ${g[0]} to ${g[g.length - 1]} practice`; };
+  const subPrac = (T.subs || []).map(([name], i) => {
+    const id = `y8a-${T.id}-${"abcdefghij"[i]}`, P = IGP[id];
+    if (!P) return "";
+    const n = (PAST[id] || []).length, gr = grRange(P.grades);
+    return choice("#igcse-practice-" + id, `${"ABCDEFGHIJ"[i]}. ${name}`, [gr, n ? `${n} real past paper question${n > 1 ? "s" : ""}` : ""].filter(Boolean).join(", plus "));
+  }).join("");
+  const igcse = subPrac || T.igcse.filter(id => IGP[id]).map(id => {
     const n = (PAST[id] || []).length;
     return choice("#igcse-practice-" + id, IGP[id].name, `Grades 5 to 9${n ? `, plus ${n} real past paper questions` : ""}`);
   }).join("");
