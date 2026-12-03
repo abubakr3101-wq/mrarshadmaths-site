@@ -1,14 +1,18 @@
 // Year 8 Accelerated, Spring: Stretch and challenge sheets (STRETCH["<topic id>"]).
-// Worksheet style: docs/worksheet-style.md. Pitched above KS3 (IGCSE grades 6 to 8). Every answer checked by calculation.
+// One section per subtopic, in Mr Arshad's order. Worksheet style: docs/worksheet-style.md.
+// Pitched above KS3 (IGCSE grades 6 to 8). Every answer checked by calculation.
 window.STRETCH = window.STRETCH || {};
 (() => {
 const ST = window.STRETCH;
-const { svg, t, ln, dot, arc, tbl } = window.D;
+const { svg, t, ln, dot, arc, INK } = window.D;
 const { fig, shape, triSSS, triSAS } = window.SD;
 const big = s => s.replace('class="dg"', 'class="dg big"');
 const intro = "Show your working. The questions get harder as you go.";
+const introDp = "Show your working. Give answers to 1 decimal place unless told otherwise. The questions get harder as you go.";
 const title = s => s + " – Stretch and Challenge";
 const rad = d => d * Math.PI / 180;
+const deg = (o, a) => Math.atan2(o, a) * 180 / Math.PI;
+const SM = "Spot the mistake: explain it, then correct it. ";
 
 // ---------- Solving equations ----------
 // Triangle with angles 50° at A, 60° at B, 70° at C (to scale).
@@ -19,104 +23,138 @@ const angTri = (() => {
 const rectE = shape([[0, 0], [8, 0], [8, 4], [0, 4]], { sides: ["", "x + 5", "3x + 1", ""], scale: 30 }, "A rectangle with length 3x + 1 and width x + 5.");
 ST["solving-equations"] = {
   title: title("Solving Equations"), intro,
-  toolkit: ["Do the same to both sides. Expand brackets first, then get the letter on one side", "Simultaneous equations: make the numbers in front of one letter match, then add or subtract"],
+  toolkit: ["Do the same to both sides. Expand brackets first, then collect the letter on the side with more of it.", "Fractions: multiply every term by the common denominator to clear them."],
   sections: [
-    { name: "Section A – Fluency", cols: 2, qs: [
-      { q: "Solve ~5(2x − 3) = 35~", a: "x = 5", w: ["10x − 15 = 35", "10x = 50"] },
-      { q: "Solve ~7x − 4 = 3x + 18~", a: "x = 5.5", w: ["4x = 22"] },
-      { q: "Solve ~{x + 4/3} = 7~", a: "x = 17", w: ["x + 4 = 21"] },
+    { name: "Section A – Solving equations in a variety of ways", qs: [
+      { q: "Solve ~5(2x − 3) = 35~", a: "x = 5", w: ["Expand: 10x − 15 = 35", "10x = 50", "Or divide by 5 first: 2x − 3 = 7, 2x = 10"] },
+      { q: "Solve ~7 − 3x = 19~", a: "x = −4", w: ["−3x = 12", "x = 12 ÷ −3"] },
+      { q: "Solve ~3(2x − 1) + 5 = 20~", a: "x = 3", w: ["6x − 3 + 5 = 20", "6x + 2 = 20, so 6x = 18"] },
+      { q: "Solve ~4(x + 3) − 2(x − 1) = 30~", a: "x = 8", w: ["4x + 12 − 2x + 2 = 30", "2x + 14 = 30, so 2x = 16"] },
+      { q: "I think of a number. I subtract 4, multiply by 3, then add 5. The answer is 32. Find my number.", a: "13", w: ["3(n − 4) + 5 = 32", "Undo in reverse: 32 − 5 = 27, 27 ÷ 3 = 9, 9 + 4 = 13"] },
+      { q: "Find the size of each angle in the triangle.", svg: angTri, a: "50°, 60° and 70°", w: ["(x + 25) + (2x + 10) + (3x − 5) = 180", "6x + 30 = 180, so x = 25", "x + 25 = 50, 2x + 10 = 60, 3x − 5 = 70"] },
+      { q: "A rectangle has length ~2x + 3~ cm and width ~x − 1~ cm. Its perimeter is 40 cm. Find its area.", a: "75 cm²", w: ["2(2x + 3) + 2(x − 1) = 40", "6x + 4 = 40, so x = 6", "Length 15 cm, width 5 cm: 15 × 5"] },
+      { q: SM + "Solve ~4(x − 3) = 20~", lines: ["4x − 3 = 20", "4x = 23", "x = 5.75"], a: "x = 8", w: ["The 4 must multiply both terms in the bracket", "4x − 12 = 20, so 4x = 32"] }
+    ] },
+    { name: "Section B – Unknowns on both sides", qs: [
+      { q: "Solve ~7x − 4 = 3x + 18~", a: "x = 5.5", w: ["Subtract 3x: 4x − 4 = 18", "4x = 22"] },
+      { q: "Solve ~5 − 2x = 3x − 20~", a: "x = 5", w: ["Add 2x: 5 = 5x − 20", "25 = 5x"] },
       { q: "Solve ~3(x − 2) = 5(x − 6)~", a: "x = 12", w: ["3x − 6 = 5x − 30", "24 = 2x"] },
-      { q: "Solve ~{20/x − 1} = 4~", a: "x = 6", w: ["20 = 4(x − 1)", "x − 1 = 5"] },
-      { q: "Solve ~{2x − 1/5} = {x + 4/3}~", a: "x = 23", w: ["3(2x − 1) = 5(x + 4)", "6x − 3 = 5x + 20"] },
-      { q: "Make r the subject of ~A = πr²~", a: "r = √{A/π}", w: ["r² = {A/π}"] },
-      { q: "Make t the subject of ~v = u + at~", a: "t = {v − u/a}", w: ["v − u = at"] }
-    ] },
-    { name: "Section B – Simultaneous equations", note: "Solve each pair.", table: { head: ["Equation 1", "Equation 2", "x", "y"], rows: [
-      { cells: ["~x + y = 10~", "~x − y = 4~", null, null], ans: [null, null, "7", "3"] },
-      { cells: ["~2x + y = 11~", "~x + y = 7~", null, null], ans: [null, null, "4", "3"] },
-      { cells: ["~3x + 2y = 16~", "~x − 2y = 0~", null, null], ans: [null, null, "4", "2"] },
-      { cells: ["~2x + 3y = 13~", "~2x − y = 1~", null, null], ans: [null, null, "2", "3"] },
-      { cells: ["~3x + 2y = 19~", "~2x − 3y = −9~", null, null], ans: [null, null, "3", "5"] },
-      { cells: ["~5x − 2y = 4~", "~3x + 4y = 18~", null, null], ans: [null, null, "2", "3"] }
-    ] } },
-    { name: "Section C – Problems", qs: [
-      { q: "Find the size of each angle in the triangle.", svg: angTri, a: "60°, 70° and 50°", w: ["(2x + 10) + (3x − 5) + (x + 25) = 180", "6x + 30 = 180, so x = 25"] },
-      { q: "The length of this rectangle is twice its width. Find its perimeter.", svg: rectE, a: "84", w: ["3x + 1 = 2(x + 5)", "3x + 1 = 2x + 10, so x = 9", "Length 28, width 14: 2 × (28 + 14)"] },
-      { q: "2 adult tickets and 3 child tickets cost £36. 1 adult ticket and 4 child tickets cost £33. Find the cost of each ticket.", a: "Adult £9, child £6", w: ["2a + 3c = 36 and a + 4c = 33", "Double the second: 2a + 8c = 66", "Subtract: 5c = 30, so c = 6. Then a = 33 − 24 = 9"] },
+      { q: "Solve ~2(3x + 1) = 4x − 8~", a: "x = −5", w: ["6x + 2 = 4x − 8", "2x = −10"] },
       { q: "I think of a number, multiply it by 4 and subtract 7. I get the same answer if I add 11 to the number and double it. Find my number.", a: "14.5", w: ["4n − 7 = 2(n + 11)", "4n − 7 = 2n + 22", "2n = 29"] },
-      { q: "Sam is 3 times as old as Mia. In 10 years, Sam will be twice as old as Mia. How old are they now?", a: "Mia 10, Sam 30", w: ["Mia m, Sam 3m", "3m + 10 = 2(m + 10)", "3m + 10 = 2m + 20, so m = 10"] }
+      { q: "The sides of an equilateral triangle are ~3x + 2~, ~5x − 6~ and ~2y + 4~. Find x and y.", a: "x = 4, y = 5", w: ["3x + 2 = 5x − 6, so 8 = 2x and x = 4", "Each side is 3 × 4 + 2 = 14", "2y + 4 = 14, so y = 5"] },
+      { q: "The length of this rectangle is twice its width. Find its perimeter.", svg: rectE, a: "84", w: ["3x + 1 = 2(x + 5)", "3x + 1 = 2x + 10, so x = 9", "Length 28, width 14: 2 × (28 + 14)"] },
+      { q: "Phone plan A costs £15 a month plus 5p a minute. Plan B costs £9 a month plus 8p a minute. For how many minutes do they cost the same?", a: "200 minutes", w: ["In pence: 1500 + 5m = 900 + 8m", "600 = 3m"] },
+      { q: "Sam is 3 times as old as Mia. In 10 years, Sam will be twice as old as Mia. How old are they now?", a: "Mia 10, Sam 30", w: ["Mia m, Sam 3m", "3m + 10 = 2(m + 10)", "3m + 10 = 2m + 20, so m = 10"] },
+      { q: SM + "Solve ~5x + 3 = 2x − 9~", lines: ["3x + 3 = −9", "3x = −6", "x = −2"], a: "x = −4", w: ["To remove + 3, subtract 3 from both sides, not add", "3x = −9 − 3 = −12"] }
     ] },
-    { name: "Section D – Working backwards", qs: [
-      { q: "Make x the subject of ~ax + b = cx + d~", a: "x = {d − b/a − c}", w: ["ax − cx = d − b", "x(a − c) = d − b"] },
-      { q: "Make h the subject of ~V = {1/3}πr²h~", a: "h = {3V/πr²}", w: ["3V = πr²h"] },
-      { q: "The solution of ~3(x + k) = 2x + 11~ is x = 5. Find k.", a: "k = 2", w: ["3(5 + k) = 10 + 11", "15 + 3k = 21"] }
-    ] },
-    { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-      { q: "Solve ~4(x − 3) = 20~", lines: ["4x − 3 = 20", "4x = 23", "x = 5.75"], a: "x = 8", w: ["The 4 must multiply both terms in the bracket", "4x − 12 = 20, so 4x = 32"] },
-      { q: "Solve ~5 − 2x = 11~", lines: ["−2x = 6", "x = 3"], a: "x = −3", w: ["6 ÷ −2 = −3: the sign was lost"] },
-      { q: "Solve ~2x + y = 10~ and ~x + y = 7~", lines: ["Add them: 3x = 17", "x = {17/3}"], a: "x = 3, y = 4", w: ["The y terms are the same sign, so subtract, not add", "(2x + y) − (x + y) = 10 − 7, so x = 3"] }
+    { name: "Section C – Equations with fractions", qs: [
+      { q: "Solve ~{x + 4/3} = 7~", a: "x = 17", w: ["x + 4 = 21"] },
+      { q: "Solve ~{20/x − 1} = 4~", a: "x = 6", w: ["20 = 4(x − 1)", "x − 1 = 5"] },
+      { q: "Solve ~{3x − 1/4} = 2x − 3~", a: "x = 2.2", w: ["3x − 1 = 4(2x − 3)", "3x − 1 = 8x − 12", "11 = 5x"] },
+      { q: "Solve ~{2x − 1/5} = {x + 4/3}~", a: "x = 23", w: ["3(2x − 1) = 5(x + 4)", "6x − 3 = 5x + 20"] },
+      { q: "Solve ~{x/3} + {x/5} = 8~", a: "x = 15", w: ["Multiply every term by 15: 5x + 3x = 120", "8x = 120"] },
+      { q: "Solve ~{x + 2/4} − {x − 1/3} = 1~", a: "x = −2", w: ["Multiply by 12: 3(x + 2) − 4(x − 1) = 12", "3x + 6 − 4x + 4 = 12", "−x = 2"] },
+      { q: "The mean of ~x~, ~x + 3~ and ~2x − 1~ is ~x + 4~. Find x.", a: "x = 10", w: ["{4x + 2/3} = x + 4", "4x + 2 = 3x + 12"] },
+      { q: "Solve ~{5/x} + {3/2x} = 1~", a: "x = 6.5", w: ["{10/2x} + {3/2x} = {13/2x} = 1", "2x = 13"] },
+      { q: SM + "Solve ~{x/2} + 3 = 7~", lines: ["Multiply by 2: x + 3 = 14", "x = 11"], a: "x = 8", w: ["Every term must be multiplied by 2, including the 3", "x + 6 = 14"] }
     ] }
   ],
   ext: { qs: [
-    { q: "Make x the subject of ~y = {x + 2/x − 3}~", a: "x = {3y + 2/y − 1}", w: ["y(x − 3) = x + 2", "xy − 3y = x + 2", "xy − x = 3y + 2", "x(y − 1) = 3y + 2"] },
-    { q: "Solve ~2(x + 3)² − 2(x − 1)² = 48~", a: "x = 2", w: ["2(x² + 6x + 9) − 2(x² − 2x + 1) = 48", "The x² terms cancel: 16x + 16 = 48"] },
-    { q: "Solve the simultaneous equations ~y = x + 1~ and ~x² + y² = 25~", a: "x = 3, y = 4 or x = −4, y = −3", w: ["x² + (x + 1)² = 25", "2x² + 2x − 24 = 0, so x² + x − 12 = 0", "(x + 4)(x − 3) = 0"] },
-    { q: "A pen costs p pence and a pencil costs q pence. 3 pens and 5 pencils cost £2.36. 5 pens and 3 pencils cost £2.60. Show that ~p + q = 62~ without finding p or q. Then find p and q.", a: "p = 37, q = 25", w: ["Add: 8p + 8q = 496, so p + q = 62", "Subtract: 2p − 2q = 24, so p − q = 12", "Add these: 2p = 74"] }
+    { q: "Solve ~{3/x + 1} = {2/x − 4}~", a: "x = 14", w: ["3(x − 4) = 2(x + 1)", "3x − 12 = 2x + 2"] },
+    { q: "Solve ~{x + 1/3} − {2x − 1/4} = {x − 5/6}~", a: "x = 4.25", w: ["Multiply by 12: 4(x + 1) − 3(2x − 1) = 2(x − 5)", "4x + 4 − 6x + 3 = 2x − 10", "−2x + 7 = 2x − 10, so 17 = 4x"] },
+    { q: "The solution of ~3(x + k) = 2x + 11~ is x = 5. Find k.", a: "k = 2", w: ["3(5 + k) = 10 + 11", "15 + 3k = 21"] },
+    { q: "Solve ~2(x + 3)² − 2(x − 1)² = 48~", a: "x = 2", w: ["2(x² + 6x + 9) − 2(x² − 2x + 1) = 48", "The x² terms cancel: 16x + 16 = 48"] }
   ] }
 };
 
 // ---------- Algebraic fractions ----------
 ST["algebraic-fractions"] = {
   title: title("Algebraic Fractions"), intro,
-  toolkit: ["Simplify: factorise the top and bottom, then cancel whole brackets (never single terms)", "Add or subtract: use a common denominator   Divide: flip the second fraction, then multiply"],
+  toolkit: ["Simplify: factorise the top and bottom, then cancel whole brackets (never single terms).", "Add or subtract: common denominator.   Multiply: tops × tops, bottoms × bottoms.   Divide: flip the second fraction, then multiply."],
   sections: [
-    { name: "Section A – Fluency", cols: 2, qs: [
+    { name: "Section A – Simplifying", qs: [
       { q: "Simplify ~{6x²/9x}~", a: "{2x/3}" },
+      { q: "Simplify ~{15x²y/5xy²}~", a: "{3x/y}", w: ["{15/5} = 3, {x²/x} = x, {y/y²} = {1/y}"] },
+      { q: "Simplify ~{12a³b/8ab²}~", a: "{3a²/2b}" },
+      { q: "Simplify ~{(x − 1)(x + 4)/x + 4}~", a: "x − 1", w: ["Cancel the whole bracket (x + 4)"] },
+      { q: "Simplify ~{4x(x + 2)/6x}~", a: "{2(x + 2)/3}", w: ["Cancel x, and {4/6} = {2/3}"] },
+      { q: "Simplify ~{8x(x − 2)²/12x²(x − 2)}~", a: "{2(x − 2)/3x}", w: ["{8/12} = {2/3}", "Cancel one x and one (x − 2)"] },
+      { q: SM + "Simplify ~{x + 6/x + 3}~", lines: ["Cancel the x's: {6/3} = 2"], a: "It cannot be simplified", w: ["You can only cancel factors (things multiplied), not terms that are added", "x + 6 and x + 3 have no common factor"] }
+    ] },
+    { name: "Section B – Simplifying when you have to factorise", qs: [
       { q: "Simplify ~{4x + 8/4}~", a: "x + 2", w: ["{4(x + 2)/4}"] },
       { q: "Simplify ~{x² + 3x/x}~", a: "x + 3", w: ["{x(x + 3)/x}"] },
       { q: "Simplify ~{x² − 9/x + 3}~", a: "x − 3", w: ["{(x + 3)(x − 3)/x + 3}"] },
+      { q: "Simplify ~{x² − 2x/x² − 4}~", a: "{x/x + 2}", w: ["{x(x − 2)/(x + 2)(x − 2)}"] },
       { q: "Simplify ~{x² + 5x + 6/x² − 4}~", a: "{x + 3/x − 2}", w: ["{(x + 2)(x + 3)/(x + 2)(x − 2)}"] },
-      { q: "Write as a single fraction: ~{x/3} + {x/4}~", a: "{7x/12}", w: ["{4x/12} + {3x/12}"] },
-      { q: "Simplify ~{2/x} × {x²/6}~", a: "{x/3}", w: ["{2x²/6x}"] },
-      { q: "Simplify ~{3/x} ÷ {6/x²}~", a: "{x/2}", w: ["{3/x} × {x²/6} = {3x²/6x}"] }
+      { q: "Simplify ~{x² − x − 6/x² − 9}~", a: "{x + 2/x + 3}", w: ["{(x − 3)(x + 2)/(x + 3)(x − 3)}"] },
+      { q: "Simplify ~{5x − 10/2 − x}~", a: "−5", w: ["2 − x = −(x − 2)", "{5(x − 2)/−(x − 2)}"] },
+      { q: "Simplify ~{2x² + 5x − 3/4x² − 1}~", a: "{x + 3/2x + 1}", w: ["{(2x − 1)(x + 3)/(2x + 1)(2x − 1)}"] },
+      { q: SM + "Simplify ~{x² − 4/x − 2}~", lines: ["{(x − 2)(x − 2)/x − 2}", "= x − 2"], a: "x + 2", w: ["x² − 4 is a difference of two squares: (x + 2)(x − 2)", "{(x + 2)(x − 2)/x − 2} = x + 2"] }
     ] },
-    { name: "Section B – Factorise, then simplify", table: { head: ["Expression", "Factorised", "Simplified"], rows: [
-      { cells: ["{3x + 12/x + 4}", null, null], ans: [null, "{3(x + 4)/x + 4}", "3"] },
-      { cells: ["{x² − 2x/x² − 4}", null, null], ans: [null, "{x(x − 2)/(x + 2)(x − 2)}", "{x/x + 2}"] },
-      { cells: ["{x² + 7x + 12/x² + 4x}", null, null], ans: [null, "{(x + 3)(x + 4)/x(x + 4)}", "{x + 3/x}"] },
-      { cells: ["{2x² − 8/x + 2}", null, null], ans: [null, "{2(x + 2)(x − 2)/x + 2}", "2(x − 2)"] },
-      { cells: ["{x² − x − 6/x² − 9}", null, null], ans: [null, "{(x − 3)(x + 2)/(x + 3)(x − 3)}", "{x + 2/x + 3}"] },
-      { cells: ["{5x − 10/2 − x}", null, null], ans: [null, "{5(x − 2)/−(x − 2)}", "−5"] }
-    ] } },
-    { name: "Section C – Adding, subtracting, multiplying and dividing", note: "Write each as a single fraction in its simplest form.", cols: 2, qs: [
-      { q: "~{x + 1/2} + {x − 3/5}~", a: "{7x − 1/10}", w: ["{5(x + 1) + 2(x − 3)/10}", "{5x + 5 + 2x − 6/10}"] },
+    { name: "Section C – Writing as a single fraction", qs: [
+      { q: "~{x/3} + {x/4}~", a: "{7x/12}", w: ["{4x/12} + {3x/12}"] },
+      { q: "~{5x/6} − {x/4}~", a: "{7x/12}", w: ["{10x/12} − {3x/12}"] },
+      { q: "~{2/x} + {3/2x}~", a: "{7/2x}", w: ["{4/2x} + {3/2x}"] },
+      { q: "~{3/x} − {2/y}~", a: "{3y − 2x/xy}", w: ["{3y/xy} − {2x/xy}"] },
       { q: "~{2/x} + {3/x + 1}~", a: "{5x + 2/x(x + 1)}", w: ["{2(x + 1) + 3x/x(x + 1)}"] },
-      { q: "~{4/x − 2} − {3/x + 1}~", a: "{x + 10/(x − 2)(x + 1)}", w: ["{4(x + 1) − 3(x − 2)/(x − 2)(x + 1)}", "4x + 4 − 3x + 6 = x + 10"] },
+      { q: "~{3/x² − 1} + {1/x + 1}~", a: "{x + 2/(x + 1)(x − 1)}", w: ["x² − 1 = (x + 1)(x − 1), so that is the common denominator", "{3 + (x − 1)/(x + 1)(x − 1)}"] },
+      { q: "A rectangle has sides ~{x/2}~ cm and ~{x/5}~ cm. Write its perimeter as a single fraction.", a: "{7x/5} cm", w: ["2 × {x/2} + 2 × {x/5} = x + {2x/5}", "{5x + 2x/5}"] },
+      { q: SM + "Write ~{1/x} + {1/y}~ as a single fraction.", lines: ["{1/x} + {1/y} = {2/x + y}"], a: "{x + y/xy}", w: ["You can't add the bottoms. Use the common denominator xy", "{y/xy} + {x/xy}"] }
+    ] },
+    { name: "Section D – Multiplying", qs: [
+      { q: "~{2/x} × {x²/6}~", a: "{x/3}", w: ["{2x²/6x}"] },
+      { q: "~{3a/4b} × {8b²/9a²}~", a: "{2b/3a}", w: ["{24ab²/36a²b}"] },
+      { q: "~{x + 2/5} × {10/(x + 2)²}~", a: "{2/x + 2}", w: ["Cancel one (x + 2), and {10/5} = 2"] },
       { q: "~{x² − 1/x + 2} × {3x + 6/x − 1}~", a: "3(x + 1)", w: ["{(x + 1)(x − 1)/x + 2} × {3(x + 2)/x − 1}", "Cancel (x − 1) and (x + 2)"] },
+      { q: "~{x² + 3x/x² − 9} × {x − 3/2x}~", a: "{1/2}", w: ["{x(x + 3)/(x + 3)(x − 3)} × {x − 3/2x}", "Everything cancels except {1/2}"] },
+      { q: "~{x² + 5x + 6/x² − x} × {x² − 1/x + 3}~", a: "{(x + 1)(x + 2)/x}", w: ["{(x + 2)(x + 3)/x(x − 1)} × {(x + 1)(x − 1)/x + 3}", "Cancel (x + 3) and (x − 1)"] },
+      { q: "A rectangle has sides ~{x + 1/x − 2}~ cm and ~{x² − 4/2x + 2}~ cm. Find its area in its simplest form.", a: "{x + 2/2} cm²", w: ["{x + 1/x − 2} × {(x + 2)(x − 2)/2(x + 1)}", "Cancel (x + 1) and (x − 2)"] },
+      { q: SM + "Simplify ~{x + 2/3} × {6/x}~", lines: ["Cancel the x's: {2/3} × 6 = 4"], a: "{2(x + 2)/x}", w: ["The x in x + 2 is added, so it can't be cancelled with the x on the bottom", "{6(x + 2)/3x} = {2(x + 2)/x}"] }
+    ] },
+    { name: "Section E – Dividing", qs: [
+      { q: "~{3/x} ÷ {6/x²}~", a: "{x/2}", w: ["{3/x} × {x²/6} = {3x²/6x}"] },
+      { q: "~{4a/5} ÷ {2a²/15}~", a: "{6/a}", w: ["{4a/5} × {15/2a²} = {60a/10a²}"] },
       { q: "~{x² + x/4} ÷ {x + 1/8}~", a: "2x", w: ["{x(x + 1)/4} × {8/x + 1}", "Cancel (x + 1): {8x/4}"] },
-      { q: "A rectangle has sides ~{x/2}~ cm and ~{x + 1/3}~ cm. Write its perimeter as a single fraction.", a: "{5x + 2/3} cm", w: ["2 × {x/2} + 2 × {x + 1/3} = x + {2x + 2/3}", "{3x + 2x + 2/3}"] }
+      { q: "~{x + 3/x − 1} ÷ {2x + 6/x² − 1}~", a: "{x + 1/2}", w: ["{x + 3/x − 1} × {(x + 1)(x − 1)/2(x + 3)}", "Cancel (x + 3) and (x − 1)"] },
+      { q: "~{x² − 4/3x} ÷ {x + 2/6x²}~", a: "2x(x − 2)", w: ["{(x + 2)(x − 2)/3x} × {6x²/x + 2}", "Cancel (x + 2), and {6x²/3x} = 2x"] },
+      { q: "~{x² − 5x + 6/x² − 9} ÷ {x − 2/x + 3}~", a: "1", w: ["{(x − 2)(x − 3)/(x + 3)(x − 3)} × {x + 3/x − 2}", "Everything cancels"] },
+      { q: "A rectangle has area ~{x² − 1/x}~ cm² and width ~{x − 1/2x}~ cm. Find its length.", a: "2(x + 1) cm", w: ["Length = area ÷ width", "{(x + 1)(x − 1)/x} × {2x/x − 1}"] },
+      { q: SM + "Simplify ~{2/x} ÷ {4/x²}~", lines: ["{2/x} × {4/x²} = {8/x³}"], a: "{x/2}", w: ["To divide, flip the second fraction before multiplying", "{2/x} × {x²/4} = {2x²/4x}"] }
     ] },
-    { name: "Section D – Solving equations with fractions", qs: [
-      { q: "Solve ~{x/3} + {x/5} = 8~", a: "x = 15", w: ["{5x + 3x/15} = 8", "8x = 120"] },
-      { q: "Solve ~{x + 2/4} − {x − 1/3} = 1~", a: "x = −2", w: ["Multiply by 12: 3(x + 2) − 4(x − 1) = 12", "3x + 6 − 4x + 4 = 12", "−x = 2"] },
-      { q: "Solve ~{5/x} + {3/2x} = 1~", a: "x = 6.5", w: ["{10/2x} + {3/2x} = {13/2x} = 1", "2x = 13"] }
+    { name: "Section F – Brackets", note: "Write each as a single fraction in its simplest form.", qs: [
+      { q: "~{x + 1/2} + {x − 3/5}~", a: "{7x − 1/10}", w: ["{5(x + 1) + 2(x − 3)/10}", "{5x + 5 + 2x − 6/10}"] },
+      { q: "~{2x + 1/3} − {x − 2/4}~", a: "{5x + 10/12}", w: ["{4(2x + 1) − 3(x − 2)/12}", "{8x + 4 − 3x + 6/12}"] },
+      { q: "~{x + 4/3} − {x − 2/5}~", a: "{2x + 26/15}", w: ["{5(x + 4) − 3(x − 2)/15}", "{5x + 20 − 3x + 6/15}"] },
+      { q: "~{3x − 1/4} − {x + 5/6}~", a: "{7x − 13/12}", w: ["{3(3x − 1) − 2(x + 5)/12}", "{9x − 3 − 2x − 10/12}"] },
+      { q: "~{4/x − 2} − {3/x + 1}~", a: "{x + 10/(x − 2)(x + 1)}", w: ["{4(x + 1) − 3(x − 2)/(x − 2)(x + 1)}", "4x + 4 − 3x + 6 = x + 10"] },
+      { q: "~({3/x − 2} − {1/x + 2}) × {x² − 4/4}~", a: "{x + 4/2}", w: ["Bracket first: {3(x + 2) − (x − 2)/(x − 2)(x + 2)} = {2x + 8/(x − 2)(x + 2)}", "x² − 4 = (x − 2)(x + 2), which cancels", "{2(x + 4)/4}"] },
+      { q: "~({1/x} + {1/x + 2}) ÷ {x + 1/x²}~", a: "{2x/x + 2}", w: ["Bracket first: {x + 2 + x/x(x + 2)} = {2(x + 1)/x(x + 2)}", "× {x²/x + 1}: cancel (x + 1) and x"] },
+      { q: "Show that ~{x/x − 1} − {1/x + 1} = {x² + 1/x² − 1}~", a: "Shown", w: ["{x(x + 1) − (x − 1)/(x − 1)(x + 1)}", "Top: x² + x − x + 1 = x² + 1", "Bottom: (x − 1)(x + 1) = x² − 1"] },
+      { q: SM + "Write ~{x + 3/2} − {x − 1/3}~ as a single fraction.", lines: ["{3(x + 3) − 2(x − 1)/6}", "= {3x + 9 − 2x − 2/6}", "= {x + 7/6}"], a: "{x + 11/6}", w: ["− 2 × − 1 = + 2, not − 2", "{3x + 9 − 2x + 2/6}"] }
     ] },
-    { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-      { q: "Simplify ~{x + 6/x + 3}~", lines: ["Cancel the x's: {6/3} = 2"], a: "It cannot be simplified", w: ["You can only cancel factors (things multiplied), not terms that are added", "x + 6 and x + 3 have no common factor"] },
-      { q: "Write ~{1/x} + {1/y}~ as a single fraction.", lines: ["{1/x} + {1/y} = {2/x + y}"], a: "{x + y/xy}", w: ["You can't add the bottoms. Use the common denominator xy", "{y/xy} + {x/xy}"] }
+    { name: "Section G – Solving equations with algebraic fractions", qs: [
+      { q: "Solve ~{x/2} + {x/3} = 10~", a: "x = 12", w: ["{5x/6} = 10", "5x = 60"] },
+      { q: "Solve ~{x + 3/2} − {x − 2/5} = 4~", a: "x = 7", w: ["Multiply by 10: 5(x + 3) − 2(x − 2) = 40", "5x + 15 − 2x + 4 = 40", "3x = 21"] },
+      { q: "Solve ~{4/x} + {2/3x} = 2~", a: "x = {7/3}", w: ["{12/3x} + {2/3x} = {14/3x}", "{14/3x} = 2, so 6x = 14"] },
+      { q: "Solve ~{6/x + 1} = {4/x − 1}~", a: "x = 5", w: ["6(x − 1) = 4(x + 1)", "6x − 6 = 4x + 4"] },
+      { q: "Solve ~{6/x} − {6/x + 1} = 1~", a: "x = 2 or x = −3", w: ["Multiply by x(x + 1): 6(x + 1) − 6x = x(x + 1)", "6 = x² + x", "x² + x − 6 = 0, (x + 3)(x − 2) = 0"] },
+      { q: "Solve ~{x/x − 3} = {4/x − 4}~", a: "x = 2 or x = 6", w: ["x(x − 4) = 4(x − 3)", "x² − 4x = 4x − 12", "x² − 8x + 12 = 0, (x − 2)(x − 6) = 0"] },
+      { q: "A cyclist rides 24 km uphill at x km/h, then 24 km back downhill at (x + 4) km/h. The whole trip takes 5 hours.", parts: ["Show that ~5x² − 28x − 96 = 0~", "Find the uphill speed."], a: "(b) 8 km/h", w: ["(a) Time = distance ÷ speed: {24/x} + {24/x + 4} = 5", "24(x + 4) + 24x = 5x(x + 4)", "48x + 96 = 5x² + 20x, so 5x² − 28x − 96 = 0", "(b) (5x + 12)(x − 8) = 0", "A speed can't be negative, so x = 8"] },
+      { q: SM + "Solve ~{x/4} + 2 = {x/3}~", lines: ["Multiply by 12: 3x + 2 = 4x", "x = 2"], a: "x = 24", w: ["The 2 must be multiplied by 12 as well", "3x + 24 = 4x"] }
     ] }
   ],
   ext: { qs: [
-    { q: "Solve ~{3/x + 1} + {2/x − 1} = 1~", a: "x = 0 or x = 5", w: ["3(x − 1) + 2(x + 1) = (x + 1)(x − 1)", "5x − 1 = x² − 1", "x² − 5x = 0, so x(x − 5) = 0"] },
-    { q: "Simplify ~{2x² + 5x − 3/4x² − 1}~", a: "{x + 3/2x + 1}", w: ["{(2x − 1)(x + 3)/(2x + 1)(2x − 1)}"] },
-    { q: "Show that ~{x/x − 1} − {1/x + 1} = {x² + 1/x² − 1}~", a: "Shown", w: ["{x(x + 1) − (x − 1)/(x − 1)(x + 1)}", "Top: x² + x − x + 1 = x² + 1", "Bottom: (x − 1)(x + 1) = x² − 1"] },
+    { q: "Simplify fully ~{x² − 9/2x² + 5x − 3} ÷ {x² − 6x + 9/4x² − 1}~", a: "{2x + 1/x − 3}", w: ["{(x + 3)(x − 3)/(2x − 1)(x + 3)} × {(2x − 1)(2x + 1)/(x − 3)²}", "Cancel (x + 3), (2x − 1) and one (x − 3)"] },
+    { q: "Solve ~{1/x − 1} − {1/x + 1} = {1/12}~", a: "x = 5 or x = −5", w: ["{(x + 1) − (x − 1)/x² − 1} = {2/x² − 1}", "{2/x² − 1} = {1/12}, so x² − 1 = 24", "x² = 25"] },
+    { q: "~{3x + 7/(x + 1)(x + 3)} = {A/x + 1} + {B/x + 3}~. Find A and B.", a: "A = 2, B = 1", w: ["3x + 7 = A(x + 3) + B(x + 1)", "Put x = −1: 4 = 2A, so A = 2", "Put x = −3: −2 = −2B, so B = 1"] },
     { q: "Show that ~{1/n} − {1/n + 1} = {1/n(n + 1)}~. Hence work out ~{1/1 × 2} + {1/2 × 3} + {1/3 × 4} + … + {1/9 × 10}~", a: "{9/10}", w: ["{n + 1 − n/n(n + 1)} = {1/n(n + 1)}", "So the sum is (1 − {1/2}) + ({1/2} − {1/3}) + … + ({1/9} − {1/10})", "Everything cancels except 1 − {1/10}"] }
   ] }
 };
 
 // ---------- Probability ----------
 const venn = window.Y8V.venn2({ a: "14", ab: "9", b: "17", out: "10" }, ["Apples", "Bananas"], "Venn diagram: 14 like apples only, 9 like both, 17 like bananas only, 10 like neither.");
-// Two-stage tree. first: [[prob, outcome], [prob, outcome]]; the second branches are left blank for students.
+// Two-stage tree. first: [[prob, outcome], [prob, outcome]]; fill: second-branch probabilities, or blank for students.
 function tree(first, outs, label, fill) {
   const x0 = 14, y0 = 120, x1 = 150, x2 = 300; let s = "";
   first.forEach(([p, o], i) => {
@@ -132,60 +170,163 @@ function tree(first, outs, label, fill) {
 }
 const treeQ = tree([["4/10", "G"], ["6/10", "Y"]], ["G", "Y"], "Probability tree. First counter: green 4/10, yellow 6/10. The second set of branches is blank.");
 const treeA = tree([["4/10", "G"], ["6/10", "Y"]], ["G", "Y"], "Completed tree. After green: green 3/9, yellow 6/9. After yellow: green 4/9, yellow 5/9.", [["3/9", "6/9"], ["4/9", "5/9"]]);
+const busTree = tree([["p", "L"], ["", "O"]], ["L", "O"], "Tree for Ben's bus on Monday then Tuesday. L is late, O is on time. Monday: late p, on time blank. After late: late 0.4, on time 0.6. After on time: late 0.2, on time 0.8.", [["0.4", "0.6"], ["0.2", "0.8"]]);
 ST["probability"] = {
   title: title("Probability"), intro,
-  toolkit: ["P(not A) = 1 − P(A)   Independent events: P(A and B) = P(A) × P(B)", "Without replacement, the second probabilities change   P(A given B): only look at the outcomes where B happens"],
+  toolkit: ["P(not A) = 1 − P(A).   Mutually exclusive: P(A or B) = P(A) + P(B).   Independent: P(A and B) = P(A) × P(B)", "Without replacement, the second probabilities change.   Given that: only look at the outcomes where it happens."],
   sections: [
-    { name: "Section A – Fluency", cols: 2, qs: [
+    { name: "Section A – Simple probability", qs: [
       { q: "The probability it rains tomorrow is 0.35. Find the probability it does not rain.", a: "0.65" },
-      { q: "A fair dice is rolled twice. Find the probability of getting two sixes.", a: "{1/36}", w: ["{1/6} × {1/6}"] },
-      { q: "A bag has 3 red and 5 blue counters. Two are taken without replacement. Find P(both red).", a: "{3/28}", w: ["{3/8} × {2/7} = {6/56}"] },
+      { q: "Red, blue and green counters are in a bag in the ratio 2 : 3 : 5. One is taken at random. Find P(blue).", a: "{3/10}", w: ["2 + 3 + 5 = 10 parts, 3 are blue"] },
       { q: "A spinner lands on red, blue, green or yellow. Find x.", line: "Red 0.2   Blue 0.35   Green x   Yellow 2x", a: "x = 0.15", w: ["0.2 + 0.35 + 3x = 1", "3x = 0.45"] },
-      { q: "A biased dice lands on 4 with probability 0.15. It is rolled 200 times. How many 4s do you expect?", a: "30", w: ["0.15 × 200"] },
-      { q: "A and B are mutually exclusive. P(A) = 0.3 and P(B) = 0.45. Find P(A or B).", a: "0.75", w: ["They can't both happen, so add"] }
+      { q: "A bag has 5 red counters and some blue counters. P(red) = ~{1/4}~. How many blue counters are there?", a: "15", w: ["5 is {1/4} of the total, so there are 20 counters", "20 − 5"] },
+      { q: "A drawing pin is dropped 60 times and lands point up 39 times. Estimate the probability it lands point up, then how many times it would land point up in 500 drops.", a: "0.65 and 325", w: ["{39/60} = 0.65", "0.65 × 500"] },
+      { q: "A bag has x red counters and ~2x + 3~ green counters. P(red) = ~{3/10}~. How many counters of each colour are there?", a: "9 red, 21 green", w: ["{x/3x + 3} = {3/10}", "10x = 9x + 9, so x = 9", "2 × 9 + 3 = 21"] },
+      { q: SM + "A biased coin has P(head) = 0.6. It is thrown 50 times. How many tails do you expect?", lines: ["0.6 × 50 = 30"], a: "20", w: ["0.6 is the probability of a head, not a tail", "P(tail) = 0.4, and 0.4 × 50 = 20"] }
     ] },
-    { name: "Section B – Two-way table", note: "120 students chose one sport. Complete the table.", table: { head: ["", "Football", "Tennis", "Swimming", "Total"], rows: [
-      { cells: ["Boys", "34", null, "12", "60"], ans: [null, null, "14", null, null] },
-      { cells: ["Girls", null, "21", null, null], ans: [null, "18", null, "21", "60"] },
-      { cells: ["Total", "52", null, "33", "120"], ans: [null, null, "35", null, null] }
-    ] } },
-    { name: "Section C – Problems", qs: [
-      { q: "Use your table from Section B. A student is chosen at random. Find", parts: ["P(the student chose swimming)", "P(the student is a girl, given that they chose tennis)", "P(the student chose football, given that they are a boy)"], a: "(a) {11/40} (b) {3/5} (c) {17/30}", w: ["(a) {33/120}", "(b) Only look at the 35 tennis players: {21/35}", "(c) Only look at the 60 boys: {34/60}"] },
+    { name: "Section B – Using Venn diagrams", qs: [
       { q: "50 people were asked if they like apples and bananas.", svg: venn, parts: ["Find P(a person likes bananas).", "Find P(a person likes apples, given that they like bananas).", "Find P(a person likes bananas, given that they don't like apples)."], a: "(a) {13/25} (b) {9/26} (c) {17/27}", w: ["(a) 9 + 17 = 26 out of 50", "(b) 9 of the 26 who like bananas", "(c) 17 + 10 = 27 don't like apples; 17 of them like bananas"] },
-      { q: "A bag has 4 green and 6 yellow counters. Ali takes a counter, does not put it back, then takes another.", svg: treeQ, parts: ["Complete the tree diagram.", "Find the probability that both counters are the same colour.", "Find the probability that at least one counter is green."], a: "(b) {7/15} (c) {2/3}", asvg: treeA, w: ["(b) GG: {4/10} × {3/9} = {12/90}. YY: {6/10} × {5/9} = {30/90}", "{12/90} + {30/90} = {42/90}", "(c) 1 − P(YY) = 1 − {30/90} = {60/90}"] },
-      { q: "The probability that Zain is late on any day is 0.1. Find the probability that over two days he is", parts: ["late on neither day", "late on exactly one day"], a: "(a) 0.81 (b) 0.18", w: ["(a) 0.9 × 0.9", "(b) late then on time, or on time then late: 0.1 × 0.9 + 0.9 × 0.1"] }
+      { q: "In a class of 30, 18 study French, 12 study Spanish and 5 study both. Draw a Venn diagram. Find the probability that a student chosen at random studies neither.", a: "{1/6}", w: ["French only 13, both 5, Spanish only 7", "13 + 5 + 7 = 25, so 5 study neither", "{5/30}"] },
+      { q: "ξ = {1, 2, 3, …, 12}. A = multiples of 3. B = even numbers. Draw a Venn diagram. A number is chosen at random from ξ. Find", parts: ["P(A and B)", "P(A or B)", "P(B, given that it is in A)"], a: "(a) {1/6} (b) {2/3} (c) {1/2}", w: ["A only: 3, 9. Both: 6, 12. B only: 2, 4, 8, 10. Neither: 1, 5, 7, 11", "(a) {2/12}", "(b) 2 + 2 + 4 = 8, so {8/12}", "(c) A has 4 numbers, 2 of them even"] },
+      { q: "60 students were asked. 32 play hockey, 25 play netball, x play both and 2x play neither. Find x, then the probability that a student plays exactly one of the sports.", a: "x = 3, {17/20}", w: ["Hockey only 32 − x, netball only 25 − x", "(32 − x) + x + (25 − x) + 2x = 60, so 57 + x = 60", "Exactly one: 29 + 22 = 51, {51/60}"] },
+      { q: SM + "Use the apples and bananas Venn diagram. Find P(a person likes apples).", lines: ["P(apples) = {14/50}"], a: "{23/50}", w: ["14 is apples only. The 9 in the middle also like apples", "14 + 9 = 23"] }
     ] },
-    { name: "Section D – Working backwards", qs: [
+    { name: "Section C – Sample space diagrams", qs: [
+      { q: "Two fair dice are rolled and the scores added. Draw a sample space diagram. Find P(total of 8) and P(total of 10 or more).", a: "{5/36} and {1/6}", w: ["36 outcomes. Total 8: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2)", "10 or more: 3 + 2 + 1 = 6 outcomes, {6/36}"] },
+      { q: "A coin is thrown and a fair dice is rolled. Find P(a head and an even number).", a: "{1/4}", w: ["12 outcomes: H1 … H6, T1 … T6", "H2, H4, H6: {3/12}"] },
+      { q: "A spinner numbered 1 to 4 is spun and a fair dice is rolled. The scores are multiplied. Find P(the product is a multiple of 6).", a: "{1/3}", w: ["24 outcomes", "Spinner 1: 6. Spinner 2: 3, 6. Spinner 3: 2, 4, 6. Spinner 4: 3, 6", "1 + 2 + 3 + 2 = 8, {8/24}"] },
+      { q: "Two fair dice are rolled and the difference between the scores is found. Find P(difference of 0) and P(difference of 2).", a: "{1/6} and {2/9}", w: ["Difference 0: 6 doubles, {6/36}", "Difference 2: (1, 3), (2, 4), (3, 5), (4, 6) and the reverse: {8/36}"] },
+      { q: "Two fair dice are rolled 180 times. How many times would you expect a double?", a: "30", w: ["P(double) = {6/36} = {1/6}", "{1/6} × 180"] },
+      { q: "Two fair dice are rolled. Given that the total is 8, find the probability that one of the dice shows a 6.", a: "{2/5}", w: ["Only look at the 5 outcomes with total 8", "(2, 6) and (6, 2): {2/5}"] },
+      { q: SM + "Two fair dice are rolled and the scores added. Find P(total of 7).", lines: ["The totals are 2 to 12, which is 11 totals", "P(7) = {1/11}"], a: "{1/6}", w: ["The 11 totals are not equally likely", "6 of the 36 outcomes make 7: {6/36}"] }
+    ] },
+    { name: "Section D – The AND and OR rules", qs: [
+      { q: "A and B are mutually exclusive. P(A) = 0.3 and P(B) = 0.45. Find P(A or B).", a: "0.75", w: ["They can't both happen, so add"] },
+      { q: "A fair dice is rolled twice. Find the probability of getting two sixes.", a: "{1/36}", w: ["{1/6} × {1/6}"] },
+      { q: "The probability that Zain is late on any day is 0.1. Find the probability that over two days he is", parts: ["late on neither day", "late on exactly one day"], a: "(a) 0.81 (b) 0.18", w: ["(a) 0.9 × 0.9", "(b) late then on time, or on time then late: 0.1 × 0.9 + 0.9 × 0.1"] },
+      { q: "Three fair coins are thrown. Find P(at least one head).", a: "{7/8}", w: ["P(no heads) = {1/2} × {1/2} × {1/2} = {1/8}", "1 − {1/8}"] },
+      { q: "A spinner lands on red with probability 0.4. It is spun three times. Find P(exactly two reds).", a: "0.288", w: ["RRN, RNR, NRR each have probability 0.4 × 0.4 × 0.6 = 0.096", "3 × 0.096"] },
       { q: "A and B are independent. P(A) = 0.4 and P(B) = 0.5. Find P(A and B) and P(A or B or both).", a: "0.2 and 0.7", w: ["P(A and B) = 0.4 × 0.5 = 0.2", "P(A or B) = 0.4 + 0.5 − 0.2 (don't count 'both' twice)"] },
-      { q: "A biased coin is thrown twice. The probability of two heads is 0.49. Find the probability of a head, then the probability of two tails.", a: "P(head) = 0.7, P(two tails) = 0.09", w: ["p × p = 0.49, so p = 0.7", "P(tail) = 0.3, and 0.3 × 0.3 = 0.09"] }
+      { q: "A biased coin is thrown twice. The probability of two heads is 0.49. Find the probability of a head, then the probability of two tails.", a: "P(head) = 0.7, P(two tails) = 0.09", w: ["p × p = 0.49, so p = 0.7", "P(tail) = 0.3, and 0.3 × 0.3 = 0.09"] },
+      { q: SM + "Two fair dice are rolled. Find P(at least one six).", lines: ["{1/6} + {1/6} = {2/6} = {1/3}"], a: "{11/36}", w: ["The events can both happen, so adding counts double sixes twice", "1 − P(no sixes) = 1 − {5/6} × {5/6} = 1 − {25/36}"] }
     ] },
-    { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-      { q: "A bag has 5 red and 3 blue counters. Two are taken without replacement. Find P(both blue).", lines: ["{3/8} × {3/8} = {9/64}"], a: "{3/28}", w: ["Without replacement there are 2 blue out of 7 left for the second counter", "{3/8} × {2/7} = {6/56}"] },
-      { q: "Two fair dice are rolled. Find P(at least one six).", lines: ["{1/6} + {1/6} = {2/6} = {1/3}"], a: "{11/36}", w: ["Adding counts double sixes twice", "1 − P(no sixes) = 1 − {5/6} × {5/6} = 1 − {25/36}"] }
+    { name: "Section E – Tree diagrams", qs: [
+      { q: "A biased coin has P(head) = 0.6. It is thrown twice. Draw a tree diagram and find P(one head and one tail).", a: "0.48", w: ["HT: 0.6 × 0.4 = 0.24", "TH: 0.4 × 0.6 = 0.24", "0.24 + 0.24"] },
+      { q: "A bag has 5 red and 3 blue counters. A counter is taken, put back, then another is taken. Find P(both the same colour).", a: "{17/32}", w: ["RR: {5/8} × {5/8} = {25/64}", "BB: {3/8} × {3/8} = {9/64}", "{34/64}"] },
+      { q: "A bag has 4 green and 6 yellow counters. Ali takes a counter, does not put it back, then takes another.", svg: treeQ, parts: ["Complete the tree diagram.", "Find the probability that both counters are the same colour.", "Find the probability that at least one counter is green."], a: "(b) {7/15} (c) {2/3}", asvg: treeA, w: ["(b) GG: {4/10} × {3/9} = {12/90}. YY: {6/10} × {5/9} = {30/90}", "{12/90} + {30/90} = {42/90}", "(c) 1 − P(YY) = 1 − {30/90} = {60/90}"] },
+      { q: "The probability of rain is 0.3. If it rains, the probability that Lina is late is 0.4. If it doesn't rain, the probability is 0.1. Draw a tree diagram and find P(Lina is late).", a: "0.19", w: ["Rain and late: 0.3 × 0.4 = 0.12", "No rain and late: 0.7 × 0.1 = 0.07", "0.12 + 0.07"] },
+      { q: "A box has 3 blue, 4 red and 5 green pens. Two pens are taken without replacement. Find the probability that they are different colours.", a: "{47/66}", w: ["Same colour: {3 × 2 + 4 × 3 + 5 × 4/12 × 11} = {38/132}", "Different: 1 − {38/132} = {94/132}"] },
+      { q: SM + "A bag has 5 red and 3 blue counters. Two are taken without replacement. Find P(both blue).", lines: ["{3/8} × {3/8} = {9/64}"], a: "{3/28}", w: ["Without replacement there are 2 blue out of 7 left for the second counter", "{3/8} × {2/7} = {6/56}"] }
+    ] },
+    { name: "Section F – Difficult tree diagrams", qs: [
+      { q: "A bag has n counters. 3 of them are red. Two counters are taken without replacement. The probability that both are red is ~{1/15}~. Show that ~n² − n − 90 = 0~ and find n.", a: "n = 10", w: ["{3/n} × {2/n − 1} = {1/15}", "90 = n(n − 1), so n² − n − 90 = 0", "(n − 10)(n + 9) = 0, and n can't be negative"] },
+      { q: "A bag has 5 blue counters and x red counters. Two are taken without replacement. P(both blue) = ~{2/9}~. Find x, then the probability that the counters are different colours.", a: "x = 5, {5/9}", w: ["{5/x + 5} × {4/x + 4} = {2/9}", "180 = 2(x + 5)(x + 4), so x² + 9x − 70 = 0", "(x + 14)(x − 5) = 0, so x = 5", "Different: 2 × {5/10} × {5/9} = {50/90}"] },
+      { q: "The probability that Ben's bus is late on Monday is p. P(late on Tuesday) = 0.26. Find p.", svg: busTree, a: "p = 0.3", w: ["Late on Tuesday: p × 0.4 + (1 − p) × 0.2 = 0.26", "0.4p + 0.2 − 0.2p = 0.26", "0.2p = 0.06"] },
+      { q: "Use Lina's tree from Section E. Given that Lina is late, find the probability that it rained.", a: "{12/19}", w: ["P(late) = 0.19, P(rain and late) = 0.12", "{0.12/0.19}"] },
+      { q: "Ahmed takes 3 counters without replacement from a bag of 5 red and 4 blue. Find the probability that he gets at least one of each colour.", a: "{5/6}", w: ["P(RRR) = {5/9} × {4/8} × {3/7} = {60/504}", "P(BBB) = {4/9} × {3/8} × {2/7} = {24/504}", "1 − {84/504} = {420/504}"] },
+      { q: SM + "A bag has 4 green and 6 yellow counters. Two are taken without replacement. Given that both counters are the same colour, find the probability that they are both green.", lines: ["P(GG) = {4/10} × {3/9} = {12/90} = {2/15}"], a: "{2/7}", w: ["That is P(GG) out of everything. 'Given' means only look at the same-colour outcomes", "P(same) = {12/90} + {30/90} = {42/90}", "{12/90} ÷ {42/90} = {12/42}"] }
     ] }
   ],
   ext: { qs: [
-    { q: "A bag has n counters. 3 of them are red. Two counters are taken without replacement. The probability that both are red is ~{1/15}~. Show that ~n² − n − 90 = 0~ and find n.", a: "n = 10", w: ["{3/n} × {2/n − 1} = {1/15}", "90 = n(n − 1), so n² − n − 90 = 0", "(n − 10)(n + 9) = 0"] },
-    { q: "The probability of rain is 0.3. If it rains, the probability that Lina is late is 0.4. If it doesn't rain, the probability is 0.1. Find P(Lina is late). Given that she is late, find the probability that it rained.", a: "0.19 and {12/19}", w: ["Rain and late: 0.3 × 0.4 = 0.12", "No rain and late: 0.7 × 0.1 = 0.07", "P(late) = 0.19. P(rain given late) = {0.12/0.19}"] },
-    { q: "A box has 3 blue, 4 red and 5 green pens. Two pens are taken without replacement. Find the probability that they are different colours.", a: "{47/66}", w: ["Same colour: {3 × 2 + 4 × 3 + 5 × 4/12 × 11} = {38/132}", "Different: 1 − {38/132} = {94/132}"] },
-    { q: "Two fair dice are rolled. Given that they show different numbers, find the probability that the total is 7.", a: "{1/5}", w: ["30 of the 36 outcomes have different numbers", "All 6 ways of making 7 have different numbers: {6/30}"] }
+    { q: "A bag has n counters. 3 are blue and the rest are red. Two counters are taken without replacement. The probability that they are the same colour is ~{1/2}~. Find the two possible values of n.", a: "n = 4 or n = 9", w: ["{3 × 2 + (n − 3)(n − 4)/n(n − 1)} = {1/2}", "2(n² − 7n + 18) = n² − n", "n² − 13n + 36 = 0, (n − 4)(n − 9) = 0"] },
+    { q: "P(A) = 0.5, P(B) = 0.4 and P(A or B) = 0.7. Show that A and B are independent.", a: "Shown", w: ["P(A and B) = 0.5 + 0.4 − 0.7 = 0.2", "P(A) × P(B) = 0.5 × 0.4 = 0.2, the same, so they are independent"] },
+    { q: "Two fair dice are rolled. Given that they show different numbers, find the probability that the total is 7.", a: "{1/5}", w: ["30 of the 36 outcomes have different numbers", "All 6 ways of making 7 have different numbers: {6/30}"] },
+    { q: "Two players take turns to roll a fair dice. The first to roll a 6 wins. Find the probability that the player who goes first wins.", a: "{6/11}", w: ["First player wins on turn 1, 3, 5, …: {1/6} + ({5/6})² × {1/6} + ({5/6})⁴ × {1/6} + …", "Each round where nobody wins has probability {25/36}, so P = {1/6} ÷ (1 − {25/36})", "{1/6} × {36/11}"] }
   ] }
 };
 
-// ---------- Pythagoras and right-angled trigonometry ----------
-// Right-angled triangle: angle `a` (degrees) at the left corner, hypotenuse L. lab = [adjacent, opposite, hypotenuse, angle].
-const rt = (a, L, lab, label, scale = 22) => {
+// ---------- Pythagoras ----------
+// Right-angled triangle: angle `a` (degrees) at the left corner, hypotenuse L. lab = [bottom, right side, hypotenuse, angle].
+const rt = (a, L, lab, label, scale) => {
   const w = L * Math.cos(rad(a)), h = L * Math.sin(rad(a));
-  return shape([[0, 0], [w, 0], [w, h]], { sides: [lab[0], lab[1], lab[2]], right: [1], angles: lab[3] ? { 0: lab[3] } : {}, scale, maxw: 300 }, label);
+  return shape([[0, 0], [w, 0], [w, h]], { sides: [lab[0], lab[1], lab[2]], right: [1], angles: lab[3] ? { 0: lab[3] } : {}, scale: scale || 240 / L, maxw: 300 }, label);
 };
-const A1 = rt(Math.atan(12 / 9) * 180 / Math.PI, 15, ["9 cm", "12 cm", "x", ""], "Right-angled triangle with shorter sides 9 cm and 12 cm and hypotenuse x.", 11);
-const A2 = rt(Math.asin(8 / 17) * 180 / Math.PI, 17, ["x", "8 cm", "17 cm", ""], "Right-angled triangle with hypotenuse 17 cm, one side 8 cm and the other side x.", 10);
-const A3 = rt(35, 12, ["", "x", "12 cm", "35°"], "Right-angled triangle with hypotenuse 12 cm, an angle of 35°, and x opposite the angle.", 14);
-const A4 = rt(52, 7 / Math.cos(rad(52)), ["7 cm", "x", "", "52°"], "Right-angled triangle with an angle of 52°, the adjacent side 7 cm and x opposite.", 14);
-const A5 = rt(Math.asin(5 / 11) * 180 / Math.PI, 11, ["", "5 cm", "11 cm", "x"], "Right-angled triangle with hypotenuse 11 cm, the side opposite angle x is 5 cm.", 16);
-const A6 = rt(Math.atan(6 / 8) * 180 / Math.PI, 10, ["8 cm", "6 cm", "", "x"], "Right-angled triangle with sides 8 cm (adjacent to x) and 6 cm (opposite x).", 18);
+const P1 = rt(deg(12, 9), 15, ["9 cm", "12 cm", "x", ""], "Right-angled triangle with shorter sides 9 cm and 12 cm and hypotenuse x.", 11);
+const P2 = rt(deg(8, 15), 17, ["x", "8 cm", "17 cm", ""], "Right-angled triangle with hypotenuse 17 cm, one side 8 cm and the other side x.", 10);
+const isoH = fig([[[[0, 0], [12, 0], [6, 8]], { sides: ["12 cm", "10 cm", "10 cm"] }], [[[6, 8], [6, 0]], { dash: "6 4" }]], { scale: 18, extra: (X, Y) => window.D.rightAngle(X(6), Y(0), [1, 0], [0, -1], 11) + t(X(6) + 12, Y(4), "h", { size: 15, a: "start" }) }, "Isosceles triangle with sides 10 cm, 10 cm and base 12 cm. The height h is drawn from the top to the middle of the base.");
+const quadP = (() => {
+  const A = [0, 5], B = [0, 0], C = [12, 0], D = [12 + 40 / 13, 96 / 13];
+  return fig([[[A, B, C], { right: [1], sides: ["5 cm", "12 cm", ""], verts: ["A", "B", "C"] }], [[A, C, D], { right: [1], sides: ["", "8 cm", "x"] }]], { scale: 17, extra: (X, Y) => t(X(D[0]) + 10, Y(D[1]), "D", { size: 15, b: true, a: "start" }) }, "Two right-angled triangles joined along AC. Triangle ABC has a right angle at B, AB = 5 cm and BC = 12 cm. Triangle ACD has a right angle at C and CD = 8 cm. x is AD.");
+})();
+// Oblique cuboid. l, w, h in units; labels; diag: draw the space diagonal AG and base diagonal AC.
+function cuboid(l, w, h, labs, label, o = {}) {
+  const k = o.k || 22, dx = w * k * 0.6, dy = w * k * 0.45, x0 = 50, y0 = 20 + dy + h * k;
+  const A = [x0, y0], B = [x0 + l * k, y0], C = [B[0] + dx, y0 - dy], D = [x0 + dx, y0 - dy];
+  const up = p => [p[0], p[1] - h * k];
+  const [E, F, G, H] = [A, B, C, D].map(up);
+  let s = ln(...A, ...B) + ln(...B, ...C) + ln(...D, ...A, { dash: "5 4", w: 1.4 }) + ln(...C, ...D, { dash: "5 4", w: 1.4 }) + ln(...D, ...H, { dash: "5 4", w: 1.4 });
+  s += ln(...A, ...E) + ln(...B, ...F) + ln(...C, ...G) + ln(...E, ...F) + ln(...F, ...G) + ln(...G, ...H) + ln(...H, ...E);
+  if (o.diag) s += ln(...A, ...G, { c: INK, w: 2.8 }) + ln(...A, ...C, { c: INK, w: 1.8, dash: "6 4" });
+  s += t((A[0] + B[0]) / 2, y0 + 16, labs[0], { size: 14 }) + t((B[0] + C[0]) / 2 + 14, (B[1] + C[1]) / 2 + 6, labs[1], { size: 14, a: "start" }) + t(A[0] - 8, (A[1] + E[1]) / 2, labs[2], { size: 14, a: "end" });
+  if (o.verts) [["A", A, -4, 16], ["C", C, 10, 0], ["G", G, 10, -6]].forEach(([n, p, ddx, ddy]) => { s += t(p[0] + ddx, p[1] + ddy, n, { size: 14, b: true, a: "start" }); });
+  return big(svg(C[0] + 70, y0 + 30, s, label, 380));
+}
+const cubP = cuboid(8, 5, 4, ["8 cm", "5 cm", "4 cm"], "A cuboid 8 cm long, 5 cm wide and 4 cm high. The diagonal AG goes from a bottom corner to the opposite top corner; AC is the base diagonal.", { diag: true, verts: true, k: 20 });
+ST["pythagoras"] = {
+  title: title("Pythagoras"), intro: introDp,
+  toolkit: ["a² + b² = c², where c is the hypotenuse (the longest side, opposite the right angle).", "Longest side: square, add, square root.   Shorter side: square, subtract, square root."],
+  sections: [
+    { name: "Section A – Finding the longest side", qs: [
+      { q: "Find x.", svg: P1, a: "15 cm", w: ["9² + 12² = 81 + 144 = 225", "√225"] },
+      { q: "The two shorter sides of a right-angled triangle are 5 cm and 7 cm. Find the hypotenuse.", a: "8.6 cm", w: ["5² + 7² = 25 + 49 = 74", "√74 = 8.60…"] },
+      { q: "A rectangle is 12 cm by 7 cm. Find the length of its diagonal.", a: "13.9 cm", w: ["12² + 7² = 144 + 49 = 193", "√193 = 13.89…"] },
+      { q: "Find the distance between the points (−2, 3) and (6, −3).", a: "10 units", w: ["Across 8, down 6", "8² + 6² = 100"] },
+      { q: "A ship sails 12 km north, then 9 km east. How far is it from where it started?", a: "15 km", w: ["12² + 9² = 144 + 81 = 225", "√225"] },
+      { q: "The shorter sides of a right-angled triangle are 4 cm and 6 cm. Find the hypotenuse, giving your answer as a surd in its simplest form.", a: "2√13 cm", w: ["4² + 6² = 16 + 36 = 52", "√52 = √4 × √13"] },
+      { q: "Show that a triangle with sides 20 cm, 21 cm and 29 cm is right-angled.", a: "Shown", w: ["20² + 21² = 400 + 441 = 841", "29² = 841, so Pythagoras works and it is right-angled"] },
+      { q: SM + "The shorter sides of a right-angled triangle are 6 cm and 8 cm. Find the hypotenuse.", lines: ["x² = 6² + 8² = 12 + 16 = 28", "x = 5.29 cm"], a: "10 cm", w: ["6² means 6 × 6 = 36, not 6 × 2", "36 + 64 = 100, √100 = 10"] }
+    ] },
+    { name: "Section B – Finding a shorter side", qs: [
+      { q: "Find x.", svg: P2, a: "15 cm", w: ["17² − 8² = 289 − 64 = 225", "√225"] },
+      { q: "A right-angled triangle has a hypotenuse of 13 cm and one side of 5 cm. Find the other side.", a: "12 cm", w: ["13² − 5² = 169 − 25 = 144"] },
+      { q: "A right-angled triangle has a hypotenuse of 10 cm and one side of 7 cm. Find the other side.", a: "7.1 cm", w: ["10² − 7² = 100 − 49 = 51", "√51 = 7.14…"] },
+      { q: "A 5 m ladder leans against a wall. Its foot is 1.4 m from the wall. How high up the wall does it reach?", a: "4.8 m", w: ["The ladder is the hypotenuse", "5² − 1.4² = 25 − 1.96 = 23.04", "√23.04"] },
+      { q: "Find the height h.", svg: isoH, a: "8 cm", w: ["The height cuts the base in half: 6 cm", "10² − 6² = 100 − 36 = 64"] },
+      { q: "Find the area of an equilateral triangle with sides of 6 cm.", a: "15.6 cm²", w: ["Height: 6² − 3² = 27, h = √27 = 5.196…", "Area = {1/2} × 6 × 5.196… = 15.58…"] },
+      { q: "A rectangle has a diagonal of 25 cm and a width of 7 cm. Find its perimeter.", a: "62 cm", w: ["Length: 25² − 7² = 625 − 49 = 576, √576 = 24", "2 × (24 + 7)"] },
+      { q: SM + "A right-angled triangle has a hypotenuse of 10 cm and one side of 6 cm. Find the other side.", lines: ["x² = 10² + 6² = 136", "x = 11.7 cm"], a: "8 cm", w: ["The hypotenuse is the longest side, so subtract", "10² − 6² = 64"] }
+    ] },
+    { name: "Section C – Different contexts and real-life applications", qs: [
+      { q: "A TV screen is sold as 50 inches: that is the length of its diagonal. The screen is 43.6 inches wide. Find its height.", a: "24.5 inches", w: ["50² − 43.6² = 2500 − 1900.96 = 599.04", "√599.04 = 24.47…"] },
+      { q: "A rectangular field is 80 m by 60 m. How much shorter is it to walk straight across the diagonal than along two sides?", a: "40 m", w: ["Diagonal: √(80² + 60²) = √10000 = 100 m", "Two sides: 80 + 60 = 140 m", "140 − 100"] },
+      { q: "A cone has base radius 5 cm and vertical height 12 cm. Find its slant height.", a: "13 cm", w: ["The radius, height and slant height make a right-angled triangle", "5² + 12² = 169"] },
+      { q: "A circle has radius 10 cm. A chord of length 16 cm is drawn. How far is the chord from the centre?", a: "6 cm", w: ["The line from the centre to the middle of the chord is at right angles to it", "Half the chord is 8 cm, and the radius is the hypotenuse", "10² − 8² = 36"] },
+      { q: "A 6.5 m ladder leans against a wall with its foot 2.5 m from the wall. The foot slips so it is now 3.3 m from the wall. How far does the top slide down?", a: "0.4 m", w: ["Before: √(6.5² − 2.5²) = √36 = 6 m", "After: √(6.5² − 3.3²) = √31.36 = 5.6 m", "6 − 5.6"] },
+      { q: "A circle has centre (0, 0) and passes through (5, 12). Does it pass through (−9, 10)? Show how you decide.", a: "No", w: ["Radius: √(5² + 12²) = √169 = 13", "Distance to (−9, 10): √(81 + 100) = √181 = 13.45…, which is not 13"] },
+      { q: "Find x.", svg: quadP, a: "15.3 cm", w: ["Triangle ABC: AC² = 5² + 12² = 169, so AC = 13 cm", "Triangle ACD: x² = 13² + 8² = 169 + 64 = 233", "√233 = 15.26…"] },
+      { q: SM + "A 4 m ladder leans against a wall. Its foot is 1 m from the wall. How high does it reach?", lines: ["h² = 4² + 1² = 17", "h = 4.12 m"], a: "3.87 m", w: ["The ladder is the hypotenuse, so subtract. It can't reach higher than its own length", "h² = 16 − 1 = 15, √15 = 3.87…"] }
+    ] },
+    { name: "Section D – 3D Pythagoras", qs: [
+      { q: "Find the length of the diagonal AG.", svg: cubP, a: "10.2 cm", w: ["Base diagonal: AC² = 8² + 5² = 89", "AG² = AC² + 4² = 89 + 16 = 105", "√105 = 10.24…"] },
+      { q: "Find the length of the longest pencil that fits in a box 20 cm by 12 cm by 9 cm.", a: "25 cm", w: ["d² = 20² + 12² + 9² = 400 + 144 + 81 = 625"] },
+      { q: "Find the length of the diagonal of a cube with sides of 10 cm.", a: "17.3 cm", w: ["d² = 10² + 10² + 10² = 300", "√300 = 17.32…"] },
+      { q: "A cylinder has radius 4 cm and height 15 cm. Find the length of the longest rod that fits inside it.", a: "17 cm", w: ["The rod goes across the diameter (8 cm) and up", "8² + 15² = 289"] },
+      { q: "A square-based pyramid has base sides of 6 cm. Each sloping edge is 8 cm. Find its vertical height.", a: "6.8 cm", w: ["Half the base diagonal: {1/2}√(6² + 6²) = √18", "h² = 8² − 18 = 46", "√46 = 6.78…"] },
+      { q: "A cuboid is 12 cm long and 4 cm wide. Its diagonal is 13 cm. Find its height.", a: "3 cm", w: ["13² = 12² + 4² + h²", "169 = 160 + h², so h² = 9"] },
+      { q: SM + "Find the diagonal of a cuboid 3 cm by 4 cm by 12 cm.", lines: ["3² + 4² + 12² = 9 + 16 + 24 = 49", "d = 7 cm"], a: "13 cm", w: ["12² = 144, not 24", "9 + 16 + 144 = 169, √169 = 13"] }
+    ] }
+  ],
+  ext: { qs: [
+    { q: "The sides of a right-angled triangle are three consecutive whole numbers. Find them.", a: "3, 4 and 5", w: ["x² + (x + 1)² = (x + 2)²", "2x² + 2x + 1 = x² + 4x + 4", "x² − 2x − 3 = 0, (x − 3)(x + 1) = 0, so x = 3"] },
+    { q: "A regular hexagon has sides of 8 cm. Find its area.", a: "166.3 cm²", w: ["It is made of 6 equilateral triangles with sides 8 cm", "Height of each: √(8² − 4²) = √48 = 6.928…", "Area = 6 × {1/2} × 8 × 6.928… = 166.27…"] },
+    { q: "A room is 5 m long, 4 m wide and 3 m high. A spider crawls across the walls from a bottom corner to the opposite top corner. Find the shortest route.", a: "8.6 m", w: ["Unfold the walls into a flat net", "Routes: √((4 + 3)² + 5²) = √74, √((5 + 3)² + 4²) = √80, √((5 + 4)² + 3²) = √90", "Shortest: √74 = 8.60…"] },
+    { q: "Find the exact distance between (2, −1) and (−4, 3). Give your answer in the form a√b.", a: "2√13", w: ["Across 6, up 4", "√(36 + 16) = √52 = 2√13"] }
+  ] }
+};
+
+// ---------- Right-angled trigonometry ----------
+const T1 = rt(42, 15, ["", "x", "15 cm", "42°"], "Right-angled triangle with hypotenuse 15 cm, an angle of 42°, and x opposite the angle.");
+const T2 = rt(33, 9 / Math.cos(rad(33)), ["9 cm", "x", "", "33°"], "Right-angled triangle with an angle of 33°, the adjacent side 9 cm and x opposite.");
+const T3 = rt(64, 20, ["x", "", "20 cm", "64°"], "Right-angled triangle with hypotenuse 20 cm, an angle of 64°, and x the side next to the angle.");
+const T4 = rt(25, 7 / Math.sin(rad(25)), ["", "7 cm", "x", "25°"], "Right-angled triangle with an angle of 25°, the opposite side 7 cm and hypotenuse x.");
+const T5 = rt(58, 11 / Math.cos(rad(58)), ["11 cm", "", "x", "58°"], "Right-angled triangle with an angle of 58°, the adjacent side 11 cm and hypotenuse x.");
+const T6 = rt(49, 13 / Math.sin(rad(49)), ["x", "13 cm", "", "49°"], "Right-angled triangle with an angle of 49°, the opposite side 13 cm and x the side next to the angle.");
+const B1 = rt(deg(7, Math.sqrt(95)), 12, ["", "7 cm", "12 cm", "x"], "Right-angled triangle with hypotenuse 12 cm; the side opposite angle x is 7 cm.");
+const B2 = rt(deg(9, 5), Math.hypot(9, 5), ["5 cm", "9 cm", "", "x"], "Right-angled triangle; the side next to angle x is 5 cm and the side opposite is 9 cm.");
+const B3 = rt(deg(Math.sqrt(69), 10), 13, ["10 cm", "", "13 cm", "x"], "Right-angled triangle with hypotenuse 13 cm; the side next to angle x is 10 cm.");
+const B4 = rt(30, 9, ["", "4.5 cm", "9 cm", "x"], "Right-angled triangle with hypotenuse 9 cm; the side opposite angle x is 4.5 cm.");
 const ladder = rt(72, 6, ["", "h", "6 m", "72°"], "A 6 m ladder leaning against a wall at 72° to the ground. h is the height it reaches.", 22);
-const isoT = fig([[[[0, 0], [12, 0], [6, 8]], { sides: ["12 cm", "10 cm", "10 cm"], angles: { 0: "x" } }], [[[6, 8], [6, 0]], { dash: "6 4" }]], { scale: 18, extra: (X, Y) => window.D.rightAngle(X(6), Y(0), [1, 0], [0, -1], 11) + t(X(6) + 12, Y(4), "h", { size: 15, a: "start" }) }, "Isosceles triangle with sides 10 cm, 10 cm and base 12 cm. The height h is drawn.");
+const isoT = fig([[[[0, 0], [12, 0], [6, 8]], { sides: ["12 cm", "10 cm", "10 cm"], angles: { 0: "x" } }], [[[6, 8], [6, 0]], { dash: "6 4" }]], { scale: 18, extra: (X, Y) => window.D.rightAngle(X(6), Y(0), [1, 0], [0, -1], 11) }, "Isosceles triangle with sides 10 cm, 10 cm and base 12 cm. x is a base angle. The height is drawn dashed.");
 const twoStep = (() => {
   const B = [0, 0], A = [0, 7], D = [7 / Math.tan(rad(50)), 0], C = [7 / Math.tan(rad(30)), 0];
   return fig([[[A, B, C], { right: [1], sides: ["7 cm", "", ""], angles: { 2: "30°" }, verts: ["A", "B", "C"] }], [[A, B, D], { angles: { 2: "50°" } }]], { scale: 22, extra: (X, Y) => t(X(D[0]), Y(0) + 17, "D", { size: 15, b: true }) }, "Triangle ABC with a right angle at B and AB = 7 cm. D is on BC. Angle ADB = 50° and angle ACB = 30°.");
@@ -200,59 +341,104 @@ const cliff = (() => {
   s += t(X(b1), Y(0) + 16, "A", { size: 15, b: true }) + t(X(b2), Y(0) + 16, "B", { size: 15, b: true });
   return big(svg(X(b2 + 16), Y(0) + 28, s, "A 50 m cliff. From the top, the angles of depression of boats A and B are 35° and 20°.", 380));
 })();
-ST["pythagoras-trig"] = {
-  title: title("Pythagoras and Trigonometry"), intro: "Show your working. Give answers to 1 decimal place unless told otherwise.",
-  toolkit: ["a² + b² = c², where c is the hypotenuse", "sin x = {opposite/hypotenuse}   cos x = {adjacent/hypotenuse}   tan x = {opposite/adjacent}"],
+const cubT = cuboid(10, 6, 5, ["10 cm", "6 cm", "5 cm"], "A cuboid 10 cm long, 6 cm wide and 5 cm high, with the diagonal AG and the base diagonal AC drawn. The angle between AG and the base is at A.", { diag: true, verts: true, k: 18 });
+ST["trigonometry"] = {
+  title: title("Right-angled Trigonometry"), intro: introDp,
+  toolkit: ["sin x = {opposite/hypotenuse}   cos x = {adjacent/hypotenuse}   tan x = {opposite/adjacent}", "Label the sides from the angle first. To find an angle, use sin⁻¹, cos⁻¹ or tan⁻¹."],
   sections: [
-    { name: "Section A – Fluency", note: "Find x.", cols: 2, qs: [
-      { q: "", svg: A1, a: "15 cm", w: ["9² + 12² = 81 + 144 = 225", "√225"] },
-      { q: "", svg: A2, a: "15 cm", w: ["17² − 8² = 289 − 64 = 225"] },
-      { q: "", svg: A3, a: "6.9 cm", w: ["sin 35° = {x/12}", "x = 12 × sin 35° = 6.88…"] },
-      { q: "", svg: A4, a: "9.0 cm", w: ["tan 52° = {x/7}", "x = 7 × tan 52° = 8.95…"] },
-      { q: "", svg: A5, a: "27.0°", w: ["sin x = {5/11}", "x = sin⁻¹({5/11}) = 27.03…"] },
-      { q: "", svg: A6, a: "36.9°", w: ["tan x = {6/8}", "x = tan⁻¹(0.75) = 36.86…"] }
-    ] },
-    { name: "Section B – Complete the triangle", note: "Each row is a right-angled triangle. x is the angle. Give answers to 1 d.p.", table: { head: ["Opposite x", "Adjacent to x", "Hypotenuse", "Angle x"], rows: [
-      { cells: ["3", "4", null, null], ans: [null, null, "5", "36.9°"] },
-      { cells: [null, "10", null, "30°"], ans: ["5.8", null, "11.5", null] },
-      { cells: ["7", null, "25", null], ans: [null, "24", null, "16.3°"] },
-      { cells: [null, null, "20", "45°"], ans: ["14.1", "14.1", null, null] },
-      { cells: ["9", null, null, "60°"], ans: [null, "5.2", "10.4", null] },
-      { cells: [null, "6", "10", null], ans: ["8", null, null, "53.1°"] }
-    ] } },
-    { name: "Section C – Problems", qs: [
+    { name: "Section A – Finding a missing side", note: "Find x.", cols: 2, qs: [
+      { q: "", svg: T1, a: "10.0 cm", w: ["sin 42° = {x/15}", "x = 15 × sin 42° = 10.03…"] },
+      { q: "", svg: T2, a: "5.8 cm", w: ["tan 33° = {x/9}", "x = 9 × tan 33° = 5.84…"] },
+      { q: "", svg: T3, a: "8.8 cm", w: ["cos 64° = {x/20}", "x = 20 × cos 64° = 8.76…"] },
+      { q: "", svg: T4, a: "16.6 cm", w: ["sin 25° = {7/x}", "x = 7 ÷ sin 25° = 16.56…"] },
+      { q: "", svg: T5, a: "20.8 cm", w: ["cos 58° = {11/x}", "x = 11 ÷ cos 58° = 20.75…"] },
+      { q: "", svg: T6, a: "11.3 cm", w: ["tan 49° = {13/x}", "x = 13 ÷ tan 49° = 11.30…"] },
       { q: "A 6 m ladder leans against a wall. It makes an angle of 72° with the ground. How high up the wall does it reach?", svg: ladder, a: "5.7 m", w: ["sin 72° = {h/6}", "h = 6 × sin 72° = 5.70…"] },
-      { q: "From a point 40 m from the base of a tower, the angle of elevation of the top is 28°. Find the height of the tower.", a: "21.3 m", w: ["tan 28° = {h/40}", "h = 40 × tan 28° = 21.26…"] },
-      { q: "Find the height h and the angle x.", svg: isoT, a: "h = 8 cm, x = 53.1°", w: ["The height cuts the base in half: 6 cm", "h² = 10² − 6² = 64", "cos x = {6/10}, x = 53.13…"] },
-      { q: "Find the distance between the points (−2, 3) and (6, −3).", a: "10 units", w: ["Across 8, down 6", "8² + 6² = 100"] },
-      { q: "A ship sails 12 km north, then 9 km east. How far is it from its start, and on what bearing?", a: "15 km on a bearing of 037°", w: ["12² + 9² = 225, √225 = 15", "tan θ = {9/12}, θ = 36.86… (measured clockwise from north)"] }
+      { q: SM + "The hypotenuse is 10 cm. Find the side x opposite an angle of 30°.", lines: ["sin 30° = {x/10}", "x = 10 ÷ sin 30° = 20 cm"], a: "5 cm", w: ["x is on top of the fraction, so multiply, don't divide", "x = 10 × sin 30°. The opposite can't be longer than the hypotenuse"] }
     ] },
-    { name: "Section D – Two steps", qs: [
+    { name: "Section B – Finding a missing angle", note: "Find x.", cols: 2, qs: [
+      { q: "", svg: B1, a: "35.7°", w: ["sin x = {7/12}", "x = sin⁻¹({7/12}) = 35.68…"] },
+      { q: "", svg: B2, a: "61.0°", w: ["tan x = {9/5}", "x = tan⁻¹(1.8) = 60.94…"] },
+      { q: "", svg: B3, a: "39.7°", w: ["cos x = {10/13}", "x = cos⁻¹({10/13}) = 39.71…"] },
+      { q: "", svg: B4, a: "30°", w: ["sin x = {4.5/9} = 0.5", "x = sin⁻¹(0.5)"] },
+      { q: "A ramp rises 1.2 m over a horizontal distance of 8 m. Find the angle it makes with the ground.", a: "8.5°", w: ["tan x = {1.2/8} = 0.15", "x = tan⁻¹(0.15) = 8.53…"] },
+      { q: "", svg: isoT, a: "53.1°", w: ["The height cuts the base in half: 6 cm", "cos x = {6/10}, x = 53.13…"] },
+      { q: "A right-angled triangle has sides 20 cm, 21 cm and 29 cm. Find its smallest angle.", a: "43.6°", w: ["The smallest angle is opposite the shortest side, 20 cm", "tan x = {20/21}, x = 43.60…"] },
+      { q: SM + "The side opposite angle x is 4 cm and the side next to it is 9 cm. Find x.", lines: ["tan x = {9/4}", "x = 66.0°"], a: "24.0°", w: ["tan = opposite ÷ adjacent, so the fraction is upside down", "tan x = {4/9}, x = 23.96…"] }
+    ] },
+    { name: "Section C – Problems and real-life contexts, including angles of elevation and depression", qs: [
+      { q: "From a point 55 m from the foot of a tower, the angle of elevation of the top is 31°. Find the height of the tower.", a: "33.0 m", w: ["tan 31° = {h/55}", "h = 55 × tan 31° = 33.04…"] },
+      { q: "From the top of an 80 m lighthouse, the angle of depression of a boat is 12°. How far is the boat from the foot of the lighthouse?", a: "376.4 m", w: ["The angle of elevation from the boat is also 12°", "tan 12° = {80/d}", "d = 80 ÷ tan 12° = 376.37…"] },
+      { q: "A kite string is 45 m long and makes an angle of 62° with the ground. How high is the kite?", a: "39.7 m", w: ["sin 62° = {h/45}", "h = 45 × sin 62° = 39.73…"] },
+      { q: "A plane takes off and climbs at an angle of 14°. After flying 2.5 km along its path, what is its height in metres?", a: "605 m", w: ["sin 14° = {h/2500}", "h = 2500 × sin 14° = 604.8…"] },
+      { q: "A ship sails 12 km north, then 9 km east. Find its bearing from its starting point.", a: "037°", w: ["tan θ = {9/12}, θ = 36.86…", "Bearings are measured clockwise from north and use three figures"] },
       { q: "Find the length of DC.", svg: twoStep, a: "6.3 cm", w: ["BD = 7 ÷ tan 50° = 5.873…", "BC = 7 ÷ tan 30° = 12.124…", "DC = 12.124… − 5.873… = 6.25…"] },
-      { q: "Without a calculator, use ~sin 30° = {1/2}~ to find the side opposite the 30° angle in a right-angled triangle with hypotenuse 18 cm.", a: "9 cm", w: ["x = 18 × sin 30° = 18 × {1/2}"] }
+      { q: "From the top of a 50 m cliff, the angles of depression of two boats, A and B, are 35° and 20°. Find the distance between the boats.", svg: cliff, a: "66.0 m", w: ["To A: 50 ÷ tan 35° = 71.40…", "To B: 50 ÷ tan 20° = 137.37…", "137.37… − 71.40… = 65.96…"] },
+      { q: "From a window 12 m above the ground, the angle of elevation of the top of a building across the road is 30°. The angle of depression of its foot is 22°. Find the height of the building.", a: "29.1 m", w: ["Distance across: d = 12 ÷ tan 22° = 29.70…", "Above the window: 29.70… × tan 30° = 17.14…", "Height = 12 + 17.14… = 29.14…"] },
+      { q: SM + "From the top of a 50 m cliff, the angle of depression of a boat is 25°. How far is the boat from the foot of the cliff?", lines: ["tan 25° = {d/50}", "d = 50 × tan 25° = 23.3 m"], a: "107.2 m", w: ["The angle of depression is measured down from the horizontal, so the 25° is at the boat, not at the top of the cliff", "tan 25° = {50/d}, d = 50 ÷ tan 25° = 107.2…"] }
     ] },
-    { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-      { q: "A right-angled triangle has a hypotenuse of 10 cm and one side of 6 cm. Find the other side.", lines: ["x² = 10² + 6² = 136", "x = 11.7 cm"], a: "8 cm", w: ["The hypotenuse is the longest side, so subtract", "10² − 6² = 64"] },
-      { q: "The side opposite angle x is 4 cm and the side adjacent to it is 9 cm. Find x.", lines: ["tan x = {9/4}", "x = 66.0°"], a: "24.0°", w: ["tan = opposite ÷ adjacent, so the fraction is upside down", "tan x = {4/9}, x = 23.96…"] }
+    { name: "Section D – 3D trigonometry", qs: [
+      { q: "Find the angle between the diagonal AG and the base of the cuboid.", svg: cubT, a: "23.2°", w: ["Base diagonal: AC = √(10² + 6²) = √136", "tan θ = {5/√136}", "θ = 23.20…"] },
+      { q: "A square-based pyramid has base sides of 8 cm and vertical height 6 cm. Find the angle between", parts: ["a sloping edge and the base", "a sloping face and the base"], a: "(a) 46.7° (b) 56.3°", w: ["(a) Half the base diagonal: {1/2}√(8² + 8²) = √32", "tan θ = {6/√32}, θ = 46.68…", "(b) From the centre to the middle of a base edge is 4 cm", "tan θ = {6/4}, θ = 56.30…"] },
+      { q: "A cone has base radius 5 cm and slant height 13 cm. Find the angle between the slant height and the base.", a: "67.4°", w: ["cos θ = {5/13}", "θ = 67.38…"] },
+      { q: "A is 20 m due south of the foot of a flagpole. The angle of elevation of the top from A is 35°. B is 15 m due west of the foot. Find the angle of elevation of the top from B.", a: "43.0°", w: ["Height = 20 × tan 35° = 14.00…", "tan θ = {14.00…/15}", "θ = 43.03…"] },
+      { q: SM + "A cuboid is 6 cm long, 4 cm wide and 3 cm high. Find the angle between the diagonal AG and the base.", lines: ["tan θ = {3/6}", "θ = 26.6°"], a: "22.6°", w: ["The angle is with the base diagonal AC, not with the 6 cm edge", "AC = √(6² + 4²) = √52", "tan θ = {3/√52}, θ = 22.58…"] }
     ] }
   ],
   ext: { qs: [
-    { q: "A cuboid is 6 cm long, 4 cm wide and 3 cm high. Find the length of the diagonal from a bottom corner to the opposite top corner, and the angle it makes with the base.", a: "7.8 cm and 22.6°", w: ["Base diagonal: √(6² + 4²) = √52", "Space diagonal: √(52 + 3²) = √61 = 7.81…", "tan θ = {3/√52}, θ = 22.58…"] },
-    { q: "Show that a triangle with sides 20 cm, 21 cm and 29 cm is right-angled. Then find its smallest angle.", a: "43.6°", w: ["20² + 21² = 400 + 441 = 841 = 29²", "The smallest angle is opposite 20 cm: tan θ = {20/21}, θ = 43.60…"] },
-    { q: "A regular hexagon has sides of 8 cm. Find its area.", a: "166.3 cm²", w: ["It is made of 6 equilateral triangles with sides 8 cm", "Height of each = 8 × sin 60° = 6.928…", "Area = 6 × {1/2} × 8 × 6.928… = 166.27…"] },
-    { q: "From the top of a 50 m cliff, the angles of depression of two boats, A and B, are 35° and 20°. Find the distance between the boats.", svg: cliff, a: "66.0 m", w: ["The angle of depression equals the angle of elevation from the boat", "To A: 50 ÷ tan 35° = 71.40…", "To B: 50 ÷ tan 20° = 137.37…", "137.37… − 71.40… = 65.96…"] }
+    { q: "A and B are 100 m apart on level ground, in a straight line with the foot of a tower. The angles of elevation of the top of the tower from A and B are 25° and 40°. Find the height of the tower.", a: "105.0 m", w: ["Let the distance from B to the tower be d: h = d tan 40° and h = (d + 100) tan 25°", "So {h/tan 25°} − {h/tan 40°} = 100", "h = 100 ÷ (2.1445… − 1.1917…) = 104.95…"] },
+    { q: "A regular pentagon has sides of 10 cm. Find its area.", a: "172.0 cm²", w: ["Split it into 5 triangles from the centre. Each angle at the centre is 72°", "Split one in half: angle 36° at the centre, half the base 5 cm, so the height = 5 ÷ tan 36° = 6.88…", "Area = 5 × {1/2} × 10 × 6.88… = 172.04…"] },
+    { q: "A 7 m ladder reaches 6.5 m up a wall. Find the angle it makes with the ground. The foot is moved out until the angle is 60°. How far down does the top slide?", a: "68.2° and 0.44 m", w: ["sin θ = {6.5/7}, θ = 68.21…", "New height: 7 × sin 60° = 6.062…", "6.5 − 6.062… = 0.437…"] },
+    { q: "A vertical mast stands at F. P is 30 m from F and Q is 40 m from F, with angle PFQ = 90°. The angle of elevation of the top of the mast from P is 50°. Find the distance PQ and the angle of elevation of the top from Q.", a: "PQ = 50 m, 41.8°", w: ["PQ² = 30² + 40² = 2500", "Height = 30 × tan 50° = 35.75…", "tan θ = {35.75…/40}, θ = 41.79…"] }
   ] }
 };
 
-// ---------- Sine rule and cosine rule ----------
-// Triangle [A, B, C] with labels on edges AB, BC, CA and angles at A, B, C.
+// ---------- Sine rule ----------
+// Triangle [A, B, C] with labels on edges AB, BC, CA and angles at A, B, C. Side a = BC is opposite A.
 const tri = (pts, sides, angles, label, scale = 18) => shape(pts, { sides, angles, scale, maxw: 300 }, label);
-const S1 = tri(triSSS(8, 8 * Math.sin(rad(65)) / Math.sin(rad(40)), 8 * Math.sin(rad(75)) / Math.sin(rad(40))), ["", "8 cm", "x"], { 0: "40°", 1: "65°" }, "Triangle with angles 40° and 65°. The side opposite 40° is 8 cm; x is opposite 65°.");
-const S2 = tri(triSAS(7, 50, 9), ["7 cm", "9 cm", "x"], { 1: "50°" }, "Triangle with sides 7 cm and 9 cm and an angle of 50° between them; x is the third side.", 20);
-const S3 = tri(triSSS(7, 5, 8), ["8 cm", "7 cm", "5 cm"], { 0: "x" }, "Triangle with sides 5 cm, 7 cm and 8 cm. x is the angle opposite the 7 cm side.", 22);
-const S4 = tri(triSAS(6, 35, 10), ["6 cm", "10 cm", ""], { 1: "35°" }, "Triangle with sides 6 cm and 10 cm and an angle of 35° between them.", 18);
-const S5 = tri(triSSS(12, 9, 12 * Math.sin(rad(180 - 70 - 44.81)) / Math.sin(rad(70))), ["", "12 cm", "9 cm"], { 0: "70°", 1: "x" }, "Triangle: 12 cm is opposite the 70° angle, 9 cm is opposite angle x.", 15);
-const S6 = tri(triSAS(5, 110, 8), ["5 cm", "8 cm", "x"], { 1: "110°" }, "Triangle with sides 5 cm and 8 cm and an angle of 110° between them; x is the third side.", 16);
+const sr = (A, B, a) => { const C = 180 - A - B, k = a / Math.sin(rad(A)); return triSSS(a, k * Math.sin(rad(B)), k * Math.sin(rad(C))); };
+const SA1 = tri(sr(48, 70, 9), ["", "9 cm", "x"], { 0: "48°", 1: "70°" }, "Triangle with angles 48° and 70°. The side opposite 48° is 9 cm; x is opposite 70°.", 16);
+const SA2 = tri(sr(35, 105, 14 * Math.sin(rad(35)) / Math.sin(rad(105))), ["", "x", "14 cm"], { 0: "35°", 1: "105°" }, "Triangle with angles 35° and 105°. The side opposite 105° is 14 cm; x is opposite 35°.", 16);
+const SA3 = tri(sr(52, 63, 10 * Math.sin(rad(52)) / Math.sin(rad(63))), ["x", "", "10 cm"], { 0: "52°", 1: "63°" }, "Triangle with angles 52° and 63°. The side opposite 63° is 10 cm; x is opposite the third angle.", 18);
+const SA4 = tri(sr(28, 105, 7), ["", "7 cm", "x"], { 0: "28°", 1: "105°" }, "Triangle with angles 28° and 105°. The side opposite 28° is 7 cm; x is opposite 105°.", 20);
+const SB1 = tri(sr(82, 46.568, 15), ["", "15 cm", "11 cm"], { 0: "82°", 1: "x" }, "Triangle: 15 cm is opposite the 82° angle and 11 cm is opposite angle x.", 14);
+const SB2 = tri(sr(40, 53.464, 8), ["", "8 cm", "10 cm"], { 0: "40°", 1: "x" }, "Triangle: 8 cm is opposite the 40° angle and 10 cm is opposite angle x.", 18);
+const SB3 = tri(sr(118, 32.912, 6.5), ["", "6.5 cm", "4 cm"], { 0: "118°", 1: "x" }, "Triangle: 6.5 cm is opposite the 118° angle and 4 cm is opposite angle x.", 30);
+ST["sine-rule"] = {
+  title: title("Sine Rule"), intro: introDp,
+  toolkit: ["Sides: {a/sin A} = {b/sin B} = {c/sin C}.   Angles: {sin A/a} = {sin B/b} = {sin C/c}", "Side a is opposite angle A. You need a side and its opposite angle as a pair."],
+  sections: [
+    { name: "Section A – Finding a missing side", qs: [
+      { q: "Find x.", svg: SA1, a: "11.4 cm", w: ["{x/sin 70°} = {9/sin 48°}", "x = 9 × sin 70° ÷ sin 48° = 11.38…"] },
+      { q: "Find x.", svg: SA2, a: "8.3 cm", w: ["{x/sin 35°} = {14/sin 105°}", "x = 14 × sin 35° ÷ sin 105° = 8.31…"] },
+      { q: "Find x.", svg: SA3, a: "10.2 cm", w: ["The angle opposite x is 180° − 52° − 63° = 65°", "{x/sin 65°} = {10/sin 63°}", "x = 10 × sin 65° ÷ sin 63° = 10.17…"] },
+      { q: "Find x.", svg: SA4, a: "14.4 cm", w: ["{x/sin 105°} = {7/sin 28°}", "x = 7 × sin 105° ÷ sin 28° = 14.40…"] },
+      { q: "In triangle ABC, angle A = 50°, angle B = 60° and AB = 12 cm. Find BC.", a: "9.8 cm", w: ["Angle C = 70°, and AB is opposite C", "BC is opposite A: {BC/sin 50°} = {12/sin 70°}", "BC = 9.78…"] },
+      { q: "Two coastguards, A and B, are 8 km apart on a straight coast. A ship S is out at sea. Angle SAB = 52° and angle SBA = 71°. Find the distance AS.", a: "9.0 km", w: ["Angle ASB = 180° − 52° − 71° = 57°", "AS is opposite angle B: {AS/sin 71°} = {8/sin 57°}", "AS = 9.01…"] },
+      { q: SM + "Side a = 10 cm is opposite a 30° angle. Find side b, opposite an 80° angle.", lines: ["{b/sin 30°} = {10/sin 80°}", "b = 5.08 cm"], a: "19.7 cm", w: ["Each side must go with its opposite angle", "{b/sin 80°} = {10/sin 30°}, b = 19.69…"] }
+    ] },
+    { name: "Section B – Finding a missing angle", note: "All the angles you find are acute.", qs: [
+      { q: "Find x.", svg: SB1, a: "46.6°", w: ["{sin x/11} = {sin 82°/15}", "sin x = 0.7262…, x = 46.56…"] },
+      { q: "Find x.", svg: SB2, a: "53.5°", w: ["{sin x/10} = {sin 40°/8}", "sin x = 0.8034…, x = 53.46…"] },
+      { q: "Find x.", svg: SB3, a: "32.9°", w: ["{sin x/4} = {sin 118°/6.5}", "sin x = 0.5433…, x = 32.91…"] },
+      { q: "In triangle PQR, PQ = 9 cm, QR = 7 cm and angle P = 41°. Angle R is acute. Find angle R, then angle Q.", a: "R = 57.5°, Q = 81.5°", w: ["PQ is opposite R and QR is opposite P", "{sin R/9} = {sin 41°/7}, sin R = 0.8435…, R = 57.51…", "Q = 180° − 41° − 57.51…° = 81.48…"] },
+      { q: "In triangle ABC, AB = 11 cm, BC = 8 cm and angle C = 72°. Find angle A, then angle B.", a: "A = 43.8°, B = 64.2°", w: ["AB is opposite C and BC is opposite A", "{sin A/8} = {sin 72°/11}, sin A = 0.6916…, A = 43.76…", "B = 180° − 72° − 43.76…° = 64.23…"] },
+      { q: SM + "In a triangle, 12 cm is opposite a 70° angle and 9 cm is opposite angle x. Find x.", lines: ["{sin x/12} = {sin 70°/9}", "sin x = 1.25", "Calculator error, so there is no triangle"], a: "44.8°", w: ["The 12 cm goes with 70°, and 9 cm goes with x", "{sin x/9} = {sin 70°/12}, sin x = 0.7047…, x = 44.81…"] }
+    ] }
+  ],
+  ext: { qs: [
+    { q: "In triangle ABC, AB = 10 cm, BC = 7 cm and angle A = 40°. Find the two possible sizes of angle C.", a: "66.7° or 113.3°", w: ["{sin C/10} = {sin 40°/7}, so sin C = 0.9182…", "C = 66.67… or 180° − 66.67…"] },
+    { q: "B is 25 km due east of A. A ship S is on a bearing of 060° from A and 300° from B. Find the distance AS.", a: "14.4 km", w: ["Angle SAB = 90° − 60° = 30°", "Angle SBA = 300° − 270° = 30°, so angle ASB = 120°", "{AS/sin 30°} = {25/sin 120°}, AS = 14.43…"] },
+    { q: "In triangle ABC, draw the height h from C to AB. Show that ~h = b sin A~ and ~h = a sin B~. Hence prove the sine rule ~{a/sin A} = {b/sin B}~.", a: "Shown", w: ["The height makes two right-angled triangles", "In the left one, CA = b is the hypotenuse: h = b sin A", "In the right one, CB = a is the hypotenuse: h = a sin B", "So b sin A = a sin B. Divide both sides by sin A sin B"] }
+  ] }
+};
+
+// ---------- Cosine rule ----------
+const CA1 = tri(triSAS(6, 35, 10), ["6 cm", "10 cm", "x"], { 1: "35°" }, "Triangle with sides 6 cm and 10 cm and an angle of 35° between them; x is the third side.", 22);
+const CA2 = tri(triSAS(9, 125, 12), ["9 cm", "12 cm", "x"], { 1: "125°" }, "Triangle with sides 9 cm and 12 cm and an angle of 125° between them; x is the third side.", 14);
+const CA3 = tri(triSAS(4.5, 64, 7), ["4.5 cm", "7 cm", "x"], { 1: "64°" }, "Triangle with sides 4.5 cm and 7 cm and an angle of 64° between them; x is the third side.", 28);
+const CB1 = tri(triSSS(11, 9, 6), ["6 cm", "11 cm", "9 cm"], { 0: "x" }, "Triangle with sides 6 cm, 9 cm and 11 cm. x is the angle opposite the 11 cm side.", 22);
+const CB2 = tri(triSSS(4, 6, 7), ["7 cm", "4 cm", "6 cm"], { 0: "x" }, "Triangle with sides 4 cm, 6 cm and 7 cm. x is the angle opposite the 4 cm side.", 40);
 const balloon = (() => {
   const k = 1.15, h = 169.77, Px = 100 + h / Math.tan(rad(50)), X = x => 20 + x * k, Y = y => 16 + (h - y) * k;
   let s = ln(X(-10), Y(0), X(Px + 30), Y(0)) + ln(X(0), Y(0), X(Px), Y(h)) + ln(X(100), Y(0), X(Px), Y(h)) + ln(X(Px), Y(h), X(Px), Y(0), { dash: "6 4", w: 1.5 });
@@ -262,46 +448,49 @@ const balloon = (() => {
   s += t(X(0), Y(0) + 16, "A", { size: 15, b: true }) + t(X(100), Y(0) + 16, "B", { size: 15, b: true }) + t(X(50), Y(0) + 16, "100 m", { size: 14 }) + t(X(Px) + 10, Y(h), "P", { size: 15, b: true, a: "start" });
   return big(svg(X(Px + 34), Y(0) + 28, s, "A and B are 100 m apart on level ground. From A the angle of elevation of balloon P is 35°; from B it is 50°.", 360));
 })();
-ST["sine-cosine"] = {
-  title: title("Sine Rule and Cosine Rule"), intro: "Show your working. Give answers to 1 decimal place unless told otherwise.",
-  toolkit: ["Sine rule: {a/sin A} = {b/sin B}   Cosine rule: a² = b² + c² − 2bc cos A", "Area = {1/2}ab sin C   Side a is opposite angle A"],
+ST["cosine-rule"] = {
+  title: title("Cosine Rule"), intro: introDp,
+  toolkit: ["Side: a² = b² + c² − 2bc cos A.   Angle: cos A = {b² + c² − a²/2bc}", "Right angle? Use Pythagoras or SOH CAH TOA. No right angle: a side with its opposite angle, use the sine rule; otherwise use the cosine rule."],
   sections: [
-    { name: "Section A – Fluency", note: "Find x, or the area.", cols: 2, qs: [
-      { q: "", svg: S1, a: "11.3 cm", w: ["{x/sin 65°} = {8/sin 40°}", "x = 8 × sin 65° ÷ sin 40° = 11.27…"] },
-      { q: "", svg: S2, a: "7.0 cm", w: ["x² = 7² + 9² − 2 × 7 × 9 × cos 50°", "= 130 − 80.98… = 49.00…"] },
-      { q: "", svg: S3, a: "60°", w: ["cos x = {5² + 8² − 7²/2 × 5 × 8}", "= {40/80} = 0.5"] },
-      { q: "Find the area.", svg: S4, a: "17.2 cm²", w: ["{1/2} × 6 × 10 × sin 35° = 17.20…"] },
-      { q: "", svg: S5, a: "44.8°", w: ["{sin x/9} = {sin 70°/12}", "sin x = 0.7047…, x = 44.81…"] },
-      { q: "", svg: S6, a: "10.8 cm", w: ["x² = 25 + 64 − 80 × cos 110°", "= 89 + 27.36… = 116.36…"] }
-    ] },
-    { name: "Section B – Which rule?", note: "Write sine rule, cosine rule, area rule or SOH CAH TOA.", table: { head: ["You know", "You want", "Rule"], rows: [
-      { cells: ["two angles and a side", "another side", null], ans: [null, null, "sine rule"] },
-      { cells: ["all three sides", "an angle", null], ans: [null, null, "cosine rule"] },
-      { cells: ["two sides and the angle between them", "the third side", null], ans: [null, null, "cosine rule"] },
-      { cells: ["two sides and the angle between them", "the area", null], ans: [null, null, "area rule, {1/2}ab sin C"] },
-      { cells: ["two sides and an angle opposite one of them", "another angle", null], ans: [null, null, "sine rule"] },
-      { cells: ["a right angle, a side and an angle", "another side", null], ans: [null, null, "SOH CAH TOA"] }
-    ] } },
-    { name: "Section C – Problems", qs: [
+    { name: "Section A – Finding a missing side", qs: [
+      { q: "Find x.", svg: CA1, a: "6.1 cm", w: ["x² = 6² + 10² − 2 × 6 × 10 × cos 35°", "= 136 − 98.29… = 37.70…", "x = 6.14…"] },
+      { q: "Find x.", svg: CA2, a: "18.7 cm", w: ["x² = 9² + 12² − 2 × 9 × 12 × cos 125°", "cos 125° is negative, so this adds: 225 + 123.89… = 348.89…", "x = 18.67…"] },
+      { q: "Find x.", svg: CA3, a: "6.5 cm", w: ["x² = 4.5² + 7² − 2 × 4.5 × 7 × cos 64°", "= 69.25 − 27.61… = 41.63…", "x = 6.45…"] },
       { q: "A ship sails 12 km on a bearing of 060°, then 9 km on a bearing of 120°. How far is it from its start?", a: "18.2 km", w: ["The angle at the turn is 180° − 60° = 120°", "d² = 12² + 9² − 2 × 12 × 9 × cos 120° = 225 + 108 = 333", "d = 18.24…"] },
-      { q: "A triangular field has sides of 40 m, 55 m and 70 m. Find its largest angle and its area.", a: "93.6° and 1098 m²", w: ["The largest angle is opposite 70 m", "cos θ = {40² + 55² − 70²/2 × 40 × 55} = −0.0625, θ = 93.58…", "Area = {1/2} × 40 × 55 × sin 93.58…° = 1097.8…"] },
-      { q: "A and B are 100 m apart. Find the height of the balloon P.", svg: balloon, a: "169.8 m", w: ["Angle ABP = 180° − 50° = 130°, so angle APB = 15°", "BP = 100 × sin 35° ÷ sin 15° = 221.6…", "Height = BP × sin 50° = 169.76…"] },
-      { q: "A parallelogram has sides of 8 cm and 5 cm, and an angle of 70°. Find its area and the length of its longer diagonal.", a: "37.6 cm² and 10.8 cm", w: ["Area = 8 × 5 × sin 70° = 37.58…", "The longer diagonal is opposite the 110° angle", "d² = 64 + 25 − 80 × cos 110° = 116.36…"] }
+      { q: "A parallelogram has sides of 8 cm and 5 cm, and an angle of 70°. Find the length of its longer diagonal.", a: "10.8 cm", w: ["The longer diagonal is opposite the 110° angle", "d² = 64 + 25 − 80 × cos 110° = 116.36…", "d = 10.78…"] },
+      { q: "Two hikers leave the same point. One walks at 6 km/h on a bearing of 030°, the other at 4 km/h on a bearing of 150°. How far apart are they after 2 hours?", a: "17.4 km", w: ["Distances: 12 km and 8 km. The angle between them is 150° − 30° = 120°", "d² = 144 + 64 − 192 × cos 120° = 208 + 96 = 304", "d = 17.43…"] },
+      { q: SM + "Find x when ~x² = 6² + 9² − 2 × 6 × 9 × cos 40°~", lines: ["x² = 117 − 108 × cos 40°", "= 9 × cos 40° = 6.89", "x = 2.6"], a: "5.9", w: ["They did 117 − 108 first. Multiply by cos 40° before subtracting", "108 × cos 40° = 82.73…", "117 − 82.73… = 34.26…, √34.26… = 5.85…"] }
     ] },
-    { name: "Section D – Working backwards", qs: [
-      { q: "A triangle has sides of 8 cm and 10 cm with an acute angle θ between them. Its area is 30 cm². Find θ.", a: "48.6°", w: ["{1/2} × 8 × 10 × sin θ = 30", "sin θ = 0.75"] },
-      { q: "In triangle ABC, a = 7 cm, b = 5 cm and c = √39 cm. Find angle C exactly.", a: "60°", w: ["39 = 49 + 25 − 70 cos C", "70 cos C = 35, so cos C = 0.5"] }
+    { name: "Section B – Finding a missing angle", qs: [
+      { q: "Find x.", svg: CB1, a: "92.1°", w: ["cos x = {6² + 9² − 11²/2 × 6 × 9}", "= {−4/108} = −0.0370…", "x = 92.12…"] },
+      { q: "Find x.", svg: CB2, a: "34.8°", w: ["cos x = {6² + 7² − 4²/2 × 6 × 7}", "= {69/84} = 0.8214…", "x = 34.77…"] },
+      { q: "A triangular field has sides of 40 m, 55 m and 70 m. Find its largest angle.", a: "93.6°", w: ["The largest angle is opposite the longest side, 70 m", "cos θ = {40² + 55² − 70²/2 × 40 × 55} = −0.0625", "θ = 93.58…"] },
+      { q: "Three towns: AB = 23 km, BC = 31 km and AC = 40 km. Find angle ABC.", a: "94.4°", w: ["Angle B is opposite AC", "cos B = {23² + 31² − 40²/2 × 23 × 31} = {−110/1426}", "B = 94.42…"] },
+      { q: "Show that a triangle with sides 3 cm, 5 cm and 7 cm has an angle of 120°.", a: "Shown", w: ["The largest angle is opposite 7 cm", "cos θ = {9 + 25 − 49/30} = {−15/30} = −0.5", "θ = 120°"] },
+      { q: "In triangle ABC, a = 7 cm, b = 5 cm and c = √39 cm. Find angle C exactly.", a: "60°", w: ["39 = 49 + 25 − 70 cos C", "70 cos C = 35, so cos C = 0.5"] },
+      { q: SM + "A triangle has sides 5 cm, 7 cm and 8 cm. Find the angle x opposite the 8 cm side.", lines: ["cos x = {5² + 8² − 7²/2 × 5 × 8} = 0.5", "x = 60°"], a: "81.8°", w: ["The side opposite x (8 cm) is the one you subtract", "cos x = {5² + 7² − 8²/2 × 5 × 7} = {10/70}", "x = 81.78…"] }
     ] },
-    { name: "Section E – Spot the mistake", note: "Explain the mistake, then write the correct answer.", qs: [
-      { q: "Find x when ~x² = 6² + 9² − 2 × 6 × 9 × cos 40°~", lines: ["x² = 117 − 108 × cos 40°", "= 9 × cos 40° = 6.89", "x = 2.6"], a: "5.9", w: ["They did 117 − 108 first. Multiply by cos 40° before subtracting", "108 × cos 40° = 82.73…", "117 − 82.73… = 34.26…, √34.26… = 5.85…"] },
-      { q: "Side a = 10 cm is opposite a 30° angle. Find side b, opposite an 80° angle.", lines: ["{b/sin 30°} = {10/sin 80°}", "b = 5.08 cm"], a: "19.7 cm", w: ["Each side must go with its opposite angle", "{b/sin 80°} = {10/sin 30°}, b = 19.69…"] }
+    { name: "Section C – Mixed trigonometry: choosing SOH CAH TOA, the sine rule or the cosine rule", note: "Decide the method first. Look for a right angle before anything else.", qs: [
+      { q: "In triangle ABC, angle C = 90°, angle A = 28° and AB = 15 cm. Find BC.", a: "7.0 cm", w: ["There is a right angle, so use SOH CAH TOA", "BC is opposite 28°, AB is the hypotenuse: BC = 15 × sin 28° = 7.04…"] },
+      { q: "In triangle PQR, PQ = 8 cm, QR = 11 cm and angle PQR = 47°. Find PR.", a: "8.1 cm", w: ["No right angle. Two sides and the angle between them: cosine rule", "PR² = 64 + 121 − 176 × cos 47° = 64.96…", "PR = 8.06…"] },
+      { q: "A triangle has angles of 38° and 77°. The side opposite 38° is 6.4 cm. Find the side opposite 77°.", a: "10.1 cm", w: ["No right angle. A side with its opposite angle: sine rule", "{x/sin 77°} = {6.4/sin 38°}, x = 10.12…"] },
+      { q: "A triangle has sides 8 cm, 10 cm and 13 cm. Find its smallest angle.", a: "38.0°", w: ["Three sides, no right angle (8² + 10² ≠ 13²): cosine rule", "The smallest angle is opposite 8 cm", "cos θ = {10² + 13² − 8²/2 × 10 × 13} = {205/260}, θ = 37.95…"] },
+      { q: "A triangle has sides 7 cm, 24 cm and 25 cm. Find the angle opposite the 24 cm side.", a: "73.7°", w: ["Check: 7² + 24² = 49 + 576 = 625 = 25², so it is right-angled", "SOH CAH TOA: sin θ = {24/25}, θ = 73.73…", "(The cosine rule also works, but takes longer)"] },
+      { q: "An isosceles triangle has two sides of 10 cm with an angle of 40° between them. Find the third side in two different ways.", a: "6.8 cm", w: ["Cosine rule: x² = 100 + 100 − 200 × cos 40° = 46.79…, x = 6.84…", "Or split it into two right-angled triangles with angle 20°: x = 2 × 10 × sin 20° = 6.84…"] },
+      { q: "A ship sails 15 km on a bearing of 070°, then 20 km on a bearing of 160°. Find its distance and bearing from its start.", a: "25 km on a bearing of 123°", w: ["160° − 70° = 90°, so the turn is a right angle", "Pythagoras: √(15² + 20²) = 25 km", "tan θ = {20/15}, θ = 53.13…; bearing = 70° + 53.13…° = 123.13…"] },
+      { q: "In triangle ABC, AB = 9 cm, BC = 14 cm and angle ABC = 62°. Find AC, then the perpendicular height from A to BC.", a: "AC = 12.6 cm, height 7.9 cm", w: ["Cosine rule: AC² = 81 + 196 − 252 × cos 62° = 158.69…, AC = 12.59…", "The height makes a right-angled triangle with hypotenuse AB = 9 cm", "h = 9 × sin 62° = 7.94…"] },
+      { q: "In triangle ABC, AB = 7 cm, AC = 10 cm and angle B = 80°. Find angle C, then BC.", a: "C = 43.6°, BC = 8.5 cm", w: ["AC is opposite B and AB is opposite C: sine rule", "{sin C/7} = {sin 80°/10}, C = 43.57…", "A = 180° − 80° − 43.57…° = 56.42…", "{BC/sin 56.42…°} = {10/sin 80°}, BC = 8.45…"] },
+      { q: "ABCD is a quadrilateral. Angle ABC = 90°, AB = 5 cm and BC = 12 cm. Angle ACD = 48° and CD = 9 cm. Find AD.", a: "9.7 cm", w: ["Triangle ABC is right-angled: AC = √(5² + 12²) = 13 cm", "Triangle ACD has two sides and the angle between them: cosine rule", "AD² = 169 + 81 − 234 × cos 48° = 93.42…, AD = 9.66…"] },
+      { q: "A and B are 100 m apart. Find the height of the balloon P.", svg: balloon, a: "169.8 m", w: ["Triangle ABP has no right angle. Angle ABP = 180° − 50° = 130°, so angle APB = 15°", "Sine rule: BP = 100 × sin 35° ÷ sin 15° = 221.6…", "The height makes a right-angled triangle: height = BP × sin 50° = 169.76…"] },
+      { q: "In quadrilateral PQRS, PQ = 9 cm, QR = 6 cm and angle PQR = 100°. RS = 8 cm and angle PRS = 40°. Find PR, then PS.", a: "PR = 11.7 cm, PS = 7.5 cm", w: ["Triangle PQR: cosine rule, PR² = 81 + 36 − 108 × cos 100° = 135.75…, PR = 11.65…", "Triangle PRS: two sides and the angle between them, cosine rule again", "PS² = 135.75… + 64 − 2 × 11.65… × 8 × cos 40° = 56.94…, PS = 7.54…"] },
+      { q: SM + "A triangle has sides of 7 cm and 9 cm with an angle of 50° between them. Find the third side x.", lines: ["x = 9 × sin 50°", "x = 6.9 cm"], a: "7.0 cm", w: ["There is no right angle, so SOH CAH TOA can't be used", "Two sides and the angle between them: cosine rule", "x² = 49 + 81 − 126 × cos 50° = 49.00…, x = 7.00…"] }
     ] }
   ],
   ext: { qs: [
-    { q: "In triangle ABC, AB = 10 cm, BC = 7 cm and angle A = 40°. Find the two possible sizes of angle C.", a: "66.7° or 113.3°", w: ["{sin C/10} = {sin 40°/7}, so sin C = 0.9182…", "C = 66.67… or 180° − 66.67…"] },
-    { q: "Show that a triangle with sides 3 cm, 5 cm and 7 cm has an angle of 120°.", a: "Shown", w: ["The largest angle is opposite 7 cm", "cos θ = {9 + 25 − 49/30} = {−15/30} = −0.5", "θ = 120°"] },
-    { q: "Show that the area of an equilateral triangle with sides of 6 cm is ~9√3~ cm². (~sin 60° = {√3/2}~)", a: "Shown", w: ["{1/2} × 6 × 6 × sin 60°", "= 18 × {√3/2} = 9√3"] },
-    { q: "In quadrilateral PQRS, PQ = 9 cm, QR = 6 cm and angle PQR = 100°. RS = 8 cm and angle PRS = 40°. Find the length of PR, then the area of PQRS.", a: "PR = 11.7 cm, area 56.5 cm²", w: ["PR² = 81 + 36 − 108 × cos 100° = 135.75…, PR = 11.65…", "Triangle PQR: {1/2} × 9 × 6 × sin 100° = 26.58…", "Triangle PRS: {1/2} × 11.65… × 8 × sin 40° = 29.95…", "Total = 56.54…"] }
+    { q: "A triangle has sides x, x + 1 and x + 2. The largest angle is 120°. Find x.", a: "x = 1.5", w: ["(x + 2)² = x² + (x + 1)² − 2x(x + 1) cos 120°", "cos 120° = −0.5: x² + 4x + 4 = x² + x² + 2x + 1 + x² + x", "2x² − x − 3 = 0, (2x − 3)(x + 1) = 0"] },
+    { q: "A regular pentagon has sides of 6 cm. Find the length of one of its diagonals.", a: "9.7 cm", w: ["Each interior angle is 108°", "d² = 36 + 36 − 72 × cos 108° = 94.24…", "d = 9.70…"] },
+    { q: "A ship sails 20 km from port P on a bearing of 050° to Q, then 15 km on a bearing of 150° to R. Find the distance PR and the bearing of R from P.", a: "22.8 km on a bearing of 090°", w: ["Angle PQR = 230° − 150° = 80°", "PR² = 400 + 225 − 600 × cos 80° = 520.81…, PR = 22.82…", "Sine rule: sin QPR = 15 × sin 80° ÷ 22.82…, QPR = 40.33…", "Bearing = 50° + 40.33…° = 090.3…"] },
+    { q: "In triangle ABC, AB = 8 cm, AC = 5 cm and BC = 7 cm. Show that angle A = 60°. Then find the exact perpendicular height from C to AB. (~sin 60° = {√3/2}~)", a: "{5√3/2} cm", w: ["cos A = {64 + 25 − 49/80} = {40/80} = {1/2}, so A = 60°", "h = 5 × sin 60° = 5 × {√3/2}"] }
   ] }
 };
 })();
