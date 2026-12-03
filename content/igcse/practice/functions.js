@@ -336,4 +336,8 @@
   // Grades from the Maths Genie Edexcel IGCSE list (gradient and equation of a line 6, parallel and
   // perpendicular lines 6, functions 8-9, transforming graphs 8-9) and where each type sits in the 4MA1 papers.
   window.IGPRAC.functions = { cat: "algebra", name: "Straight lines and functions", blurb: "Gradients, equations of lines, composite and inverse functions, transformations", grades: R };
+  // Straight lines only (no function notation), for the Year 8 Accelerated "Equation of a line" topic.
+  // hidden: not listed on the IGCSE practice page, which already has the full topic above.
+  window.IGPRAC.lines = { cat: "algebra", hidden: true, name: "Straight lines", blurb: "Gradients, equations of lines, parallel and perpendicular lines",
+    grades: { 5: [G[5][1], G[5][2], N.lineGraph], 6: [G[6][0], G[6][1], G[6][2], N.realLine, N.lineGraph] } };
 })();

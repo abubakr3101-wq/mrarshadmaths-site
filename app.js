@@ -1,5 +1,5 @@
 // Mr. Arshad Maths: page rendering and navigation.
-// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #igcse, #igcse-<lesson>, #igcse-past(-<series>), #igcse-topics, #igcse-problem, #ial, #ial-p1/#ial-p2.
+// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #y8a (Year 8 Accelerated), #y8a-<topic>(/sheet|/answers), #igcse, #igcse-<lesson>, #igcse-past(-<series>), #igcse-topics, #igcse-problem, #ial, #ial-p1/#ial-p2.
 // A lesson shows one topic at a time (Learn), then one question at a time (Practice).
 
 const YEARS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
@@ -8,6 +8,8 @@ const IAL = window.IAL || [];
 const NOTES = window.NOTES || {};
 const TESTS = window.TESTS || {};
 const PRACTICE = window.PRACTICE || {};
+const Y8A = window.Y8A || [];
+const STRETCH = window.STRETCH || {};
 const TERMS = ["Autumn", "Spring", "Summer"];
 const app = document.getElementById("app");
 
@@ -103,7 +105,9 @@ function ks3() {
     <h1>KS3</h1>
     <p class="lede">Pick your year.</p>
     <div class="choices">
-      ${[7, 8, 9].map(n => choice("#y" + n, "Year " + n, `${YEARS[n].length} lessons`)).join("")}
+      ${[7, 8].map(n => choice("#y" + n, "Year " + n, `${YEARS[n].length} lessons`)).join("")}
+      ${Y8A.length ? choice("#y8a", "Year 8 Accelerated", "Top set: stretch and challenge") : ""}
+      ${choice("#y9", "Year 9", `${YEARS[9].length} lessons`)}
     </div>${finderBox()}`;
 }
 
@@ -210,6 +214,85 @@ function runFinder(input) {
     : `<p class="none">We couldn't find ${fmt(q)}. Check the code on your homework.</p>`;
 }
 
+/* ---------- Year 8 Accelerated: the top set curriculum, with links to everything that fits ---------- */
+function y8aPage() {
+  const items = Y8A.filter(T => T.term === y9Term).map(T =>
+    choice("#y8a-" + T.id, T.title, STRETCH[T.id] ? "Lessons, stretch sheet and IGCSE practice" : "Lessons and IGCSE practice")).join("");
+  return `
+    <a class="back" href="#ks3">&larr; KS3</a>
+    <h1>Year 8 Accelerated</h1>
+    <p class="lede">For the top set. Each topic links to the lessons to learn it, a stretch and challenge sheet, and IGCSE exam practice.</p>
+    <div class="tabs" role="tablist" aria-label="Term">
+      ${TERMS.map(t => `<button role="tab" class="term" data-term="${t}" aria-selected="${t === y9Term}" id="term-${t}">${t}</button>`).join("")}
+    </div>
+    <div class="list">${items}</div>`;
+}
+
+function y8aTopic(h) {
+  const [base, sub] = h.split("/"), T = Y8A.find(x => "y8a-" + x.id === base);
+  if (!T) return "";
+  const S = STRETCH[T.id];
+  if (S && (sub === "sheet" || sub === "answers")) {
+    const id = "y8a-" + T.id, kind = sub === "sheet" ? "worksheet" : "answers";
+    const dl = (window.PDFS || []).includes(id) ? `<a class="btn" href="pdf/${id}-${kind}.pdf" download="${S.title.replace(/[{}~*\/:]/g, "")}${sub === "sheet" ? "" : " - Answers"}.pdf">Download PDF</a>` : "";
+    const tabLink = (k, label) => `<a href="#${base}/${k}" aria-current="${sub === k ? "page" : "false"}">${label}</a>`;
+    return `
+    <a class="back" href="#${base}">&larr; ${T.title}</a>
+    <h1 class="topic-h">Stretch and challenge</h1>
+    <div class="steps">${tabLink("sheet", "Worksheet")}${tabLink("answers", "Answers")}</div>
+    <div class="sheet-tools"><button class="btn print">Print</button>${dl}</div>
+    ${paper(sub === "sheet" ? worksheet({ name: S.title }, S) : answerSheet({ name: S.title }, S))}
+    <div class="nav">
+      <a class="btn" href="#${base}">&larr; ${T.title}</a>
+      ${sub === "sheet" ? `<a class="btn main" href="#${base}/answers">Check your answers &rarr;</a>` : `<span></span>`}
+    </div>`;
+  }
+  // Mr Arshad's own notes for one subtopic: #y8a-<topic>/<letter>
+  const NT = (window.Y8ANOTES || {})[T.id] || {}, LET = "abcdefghij";
+  if (sub && NT[sub] && T.subs) {
+    const i = LET.indexOf(sub), n = T.subs.length, has = j => j >= 0 && j < n && NT[LET[j]];
+    const prev = has(i - 1) ? `<a class="btn" href="#${base}/${LET[i - 1]}">&larr; ${LET[i - 1].toUpperCase()}. ${fmt(T.subs[i - 1][0])}</a>` : `<a class="btn" href="#${base}">&larr; ${T.title}</a>`;
+    const next = has(i + 1) ? `<a class="btn main" href="#${base}/${LET[i + 1]}">${LET[i + 1].toUpperCase()}. ${fmt(T.subs[i + 1][0])} &rarr;</a>` : S ? `<a class="btn main" href="#${base}/sheet">Now try the stretch sheet &rarr;</a>` : "";
+    return `
+    <a class="back" href="#${base}">&larr; ${T.title}</a>
+    <div class="topic-meta"><span class="count">Section ${sub.toUpperCase()} of ${"ABCDEFGHIJ"[n - 1]}</span></div>
+    <h1 class="topic-h">${fmt(T.subs[i][0])}</h1>
+    <article class="card notes">${NT[sub].map(block).join("")}</article>
+    <div class="nav">${prev}${next}</div>`;
+  }
+  const lessons = T.learn.map(([y, id]) => {
+    const L = YEARS[y].find(x => x.id === id);
+    return L ? choice(`#y${y}-${id}`, L.title, "Notes, worksheets, practice and test") : "";
+  }).join("");
+  // Mr Arshad's subtopics, in his order, each with its own notes (content/y8a-notes). No links to the Year 7-9 notes.
+  const subs = !T.subs ? "" : `<div class="list">${T.subs.map(([name], i) => NT[LET[i]]
+    ? choice(`#y8a-${T.id}/${LET[i]}`, `${"ABCDEFGHIJ"[i]}. ${name}`, "Notes and worked examples")
+    : choice(`#y8a-${T.id}/sheet`, `${"ABCDEFGHIJ"[i]}. ${name}`, `Section ${"ABCDEFGHIJ"[i]} of the stretch sheet`)).join("")}</div>`;
+  const IGP = window.IGPRAC || {}, PAST = (window.IGPAST || { topics: {} }).topics;
+  // With Mr Arshad's subtopics: one cut-down practice set per subtopic (content/igcse/practice/y8a.js).
+  const grRange = G => { const g = Object.keys(G).filter(x => G[x].length).map(Number).sort((a, b) => a - b); return !g.length ? "" : g.length === 1 ? `Grade ${g[0]} practice` : `Grades ${g[0]} to ${g[g.length - 1]} practice`; };
+  const subPrac = (T.subs || []).map(([name], i) => {
+    const id = `y8a-${T.id}-${"abcdefghij"[i]}`, P = IGP[id];
+    if (!P) return "";
+    const n = (PAST[id] || []).length, gr = grRange(P.grades);
+    return choice("#igcse-practice-" + id, `${"ABCDEFGHIJ"[i]}. ${name}`, [gr, n ? `${n} real past paper question${n > 1 ? "s" : ""}` : ""].filter(Boolean).join(", plus "));
+  }).join("");
+  const igcse = subPrac || T.igcse.filter(id => IGP[id]).map(id => {
+    const n = (PAST[id] || []).length;
+    return choice("#igcse-practice-" + id, IGP[id].name, `Grades 5 to 9${n ? `, plus ${n} real past paper questions` : ""}`);
+  }).join("");
+  return `
+    <a class="back" href="#y8a">&larr; Year 8 Accelerated</a>
+    <h1>${T.title}</h1>
+    <p class="lede">${T.term} term. Work down the page: learn it, stretch yourself, then try real exam questions.</p>
+    <h2 class="igx-cat">1. Learn it</h2>
+    ${subs || (lessons ? `<div class="list">${lessons}</div>` : `<p class="lede">This goes beyond KS3. Start with the stretch sheet, then the IGCSE practice.</p>`)}
+    <h2 class="igx-cat">2. Stretch and challenge</h2>
+    <div class="list">${S ? choice(`#y8a-${T.id}/sheet`, S.title, T.subs ? `Sections ${T.subs.map((x, i) => "ABCDEFGHIJ"[i]).join(", ")} follow the list above, then an Extension. Full answers included.` : "A harder worksheet, with full answers") : soon("Stretch and challenge sheet")}</div>
+    <h2 class="igx-cat">3. Exam practice (IGCSE)</h2>
+    <div class="list">${igcse}</div>`;
+}
+
 /* ---------- Lesson (one step at a time) ---------- */
 let view = { mode: "learn", i: 0 };
 
@@ -218,6 +301,8 @@ function findLesson(h) {
   let ctx = null;
   const m = base.match(/^y([789])-(.+)$/);
   if (m) { const L = YEARS[m[1]].find(x => x.id === m[2]); if (L) ctx = { L, back: "#y" + m[1], backText: "Year " + m[1], key: "wo:" + base }; }
+  // Opened from a Year 8 Accelerated topic: go back there instead of the Sparx year page.
+  if (ctx && accFrom) { const T = Y8A.find(x => "#y8a-" + x.id === accFrom); if (T) { ctx.back = accFrom; ctx.backText = T.title; } }
   if (!ctx) return null;
   ctx.hash = "#" + base;
   ctx.hasNotes = ctx.L.topics.some(t => NOTES[t.code]);
@@ -625,8 +710,19 @@ app.addEventListener("change", e => {
 /* ---------- Routing ---------- */
 let current = null;
 
+// Year 8 Accelerated follows its own scheme of work, so lessons opened from it hide the Sparx codes.
+// accFrom is the accelerated topic the student came from; it ends when they go to any other page that isn't a KS3 lesson.
+let accFrom = (() => { try { return sessionStorage.getItem("wo:acc") || ""; } catch (e) { return ""; } })();
+function setAcc(h) {
+  if (h.startsWith("y8a-")) accFrom = "#" + h.split("/")[0];
+  else if (h === "y8a" || !/^y[789]-/.test(h)) accFrom = "";
+  try { sessionStorage.setItem("wo:acc", accFrom); } catch (e) {}
+  document.documentElement.dataset.acc = accFrom && /^y[789]-/.test(h) ? "1" : "";
+}
+
 function render(keepScroll) {
   const h = location.hash.replace("#", "") || "home";
+  setAcc(h);
   let html, level = null;
   const ctx = findLesson(h);
   if (ctx) {
@@ -636,6 +732,8 @@ function render(keepScroll) {
     current = null;
     if (h === "ks3") { html = ks3(); level = "ks3"; }
     else if (/^y[789]$/.test(h)) { html = yearPage(h[1]); level = "ks3"; }
+    else if (h === "y8a") { html = y8aPage(); level = "ks3"; }
+    else if (h.startsWith("y8a-") && y8aTopic(h)) { html = y8aTopic(h); level = "ks3"; }
     else if (h === "igcse") { html = igcse(); level = "igcse"; }
     else if (h.startsWith("igcse-practice") && window.IGX) { html = IGX.page(h); level = "igcse"; }
     else if (h.startsWith("igcse-")) { html = igcsePapers(h) || igcse(); level = "igcse"; }

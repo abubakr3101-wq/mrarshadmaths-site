@@ -62,3 +62,10 @@ Content lives in `content/notes/y<year>-<term>.js`, keyed by Sparx code (`NOTES.
   `order` (tap the numbers in order). `w` is the worked solution shown when the answer is wrong; the last line is the answer in `**bold**`.
 - Shows as "Practice" on the lesson page (all topics, with a topic picker) and as a Practice tab on each topic page.
 - Check every generator with a script that runs it a few thousand times (answers valid, no undefined/NaN, worked answer matches).
+
+## Year 8 Accelerated (top set)
+- Section map: `content/y8a.js` (`window.Y8A`): term, topic id, title, KS3 lessons to learn from, IGCSE practice topic ids.
+- Stretch and challenge sheets: `content/stretch/<term>.js` as `STRETCH["<topic id>"]`, same format and print style as a worksheet
+  (Toolkit, Sections A–E, Extension). Pitched above KS3 (IGCSE grades 6 to 8). Diagram helpers: `content/stretch/helpers.js` (`window.SD`).
+- PDFs: `pdf/y8a-<topic id>-worksheet.pdf` and `-answers.pdf`, made by `node tools/make-pdfs.js`.
+- This group follows its own scheme of work: no Sparx codes. KS3 lessons opened from an accelerated topic hide them (`html[data-acc]`).

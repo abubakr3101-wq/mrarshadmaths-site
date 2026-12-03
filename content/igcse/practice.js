@@ -412,15 +412,15 @@ window.IGX = (() => {
   }
 
   function topicPage(id) {
-    const T = IGPRAC[id], PQ = pastList(id), past = PQ.length > 0 && pref.src === "past";
+    const T = IGPRAC[id], PQ = pastList(id), noGen = !GRADES.some(x => (T.grades[x] || []).length), past = PQ.length > 0 && (pref.src === "past" || noGen);
     // A topic may start above grade 5 (proportion starts at 6): use the nearest grade it has.
     const has = past ? (g => PQ.some(q => q[3] === g)) : (g => (T.grades[g] || []).length > 0);
     const g = has(pref.grade) ? pref.grade : GRADES.filter(has).sort((a, b) => Math.abs(a - pref.grade) - Math.abs(b - pref.grade))[0];
     if (past) { if (!PS || PS.topic !== id || PS.grade !== g) newPast(id, g); }
     else if (!S || S.topic !== id || S.grade !== g) newQuestion(id, g);
-    const tabs = PQ.length ? `<div class="igx-src" role="group" aria-label="Question type"><button class="igx-srcb" data-src="gen" aria-pressed="${!past}">Practice questions</button><button class="igx-srcb" data-src="past" aria-pressed="${past}">Past paper questions <span class="igx-n">${PQ.length}</span></button></div>` : "";
+    const tabs = PQ.length && !noGen ? `<div class="igx-src" role="group" aria-label="Question type"><button class="igx-srcb" data-src="gen" aria-pressed="${!past}">Practice questions</button><button class="igx-srcb" data-src="past" aria-pressed="${past}">Past paper questions <span class="igx-n">${PQ.length}</span></button></div>` : "";
     return `<div class="igx-page" data-topic="${id}">
-      <a class="back" href="#igcse-practice">&larr; Grade practice</a>
+      <a class="back" href="${T.back || "#igcse-practice"}">&larr; ${T.backText || "Grade practice"}</a>
       <h1>${T.name}</h1>
       ${tabs}
       <p class="lede">${past ? "Real questions from Edexcel IGCSE Higher past papers, with their mark schemes. Pick the grade you are aiming for." : "Pick the grade you are aiming for. Questions are in the style of the Edexcel IGCSE Higher papers."}</p>
@@ -527,7 +527,7 @@ window.IGX = (() => {
     "angles", "bearings", "pythagoras", "trig", "sinecos", "triarea", "threed", "transformations", "coords", "sectors", "mensuration", "similarity", "congruence", "constructions", "circles", "vectors",
     "averages", "grouped", "cumfreq", "boxplots", "histograms", "probability", "trees", "conditional"];
   const rank = id => { const i = ORDER.indexOf(id); return i < 0 ? 999 : i; };
-  const inCat = c => Object.keys(IGPRAC).filter(id => (IGPRAC[id].cat || "number") === c).sort((a, b) => rank(a) - rank(b));
+  const inCat = c => Object.keys(IGPRAC).filter(id => (IGPRAC[id].cat || "number") === c && !IGPRAC[id].hidden).sort((a, b) => rank(a) - rank(b));
   function listPage() {
     return `<a class="back" href="#igcse">&larr; IGCSE</a>
       <h1>Grade practice</h1>
