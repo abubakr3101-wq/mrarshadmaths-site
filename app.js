@@ -105,8 +105,9 @@ function ks3() {
     <h1>KS3</h1>
     <p class="lede">Pick your year.</p>
     <div class="choices">
-      ${[7, 8, 9].map(n => choice("#y" + n, "Year " + n, `${YEARS[n].length} lessons`)).join("")}
+      ${[7, 8].map(n => choice("#y" + n, "Year " + n, `${YEARS[n].length} lessons`)).join("")}
       ${Y8A.length ? choice("#y8a", "Year 8 Accelerated", "Top set: stretch and challenge") : ""}
+      ${choice("#y9", "Year 9", `${YEARS[9].length} lessons`)}
     </div>${finderBox()}`;
 }
 
