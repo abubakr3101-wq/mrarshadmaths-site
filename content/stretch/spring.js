@@ -15,48 +15,58 @@ const deg = (o, a) => Math.atan2(o, a) * 180 / Math.PI;
 const SM = "Spot the mistake: explain it, then correct it. ";
 
 // ---------- Solving equations ----------
+const seTrap = fig([[[[0, 0], [8.5, 0], [7, 4.4], [1, 4.4]], { sides: ["(2x − 0.5) cm", "", "(x + 1.5) cm", ""] }], [[[1, 4.4], [1, 0]], { dash: "6 4" }]], { scale: 24, extra: (X, Y) => window.D.rightAngle(X(1), Y(0), [1, 0], [0, -1], 10) + t(X(1) + 8, Y(2.2), "4.4 cm", { size: 14, a: "start" }) }, "Trapezium. The parallel sides are (x + 1.5) cm on top and (2x − 0.5) cm on the bottom. The perpendicular height is 4.4 cm.");
+const seQuad = shape([[0, 0], [9, 0], [7.6, 5.4], [1.2, 4.2]], { angles: { 0: "1.5x°", 1: "(2x − 15)°", 2: "(x + 22.5)°", 3: "(0.5x + 12.5)°" }, scale: 26, maxw: 320 }, "Quadrilateral with angles 1.5x°, (2x − 15)°, (x + 22.5)° and (0.5x + 12.5)°. Not drawn to scale.");
+const sePy = shape([[0, 0], [3.2, 0], [3.2, 2.4]], { sides: ["x cm", "2.4 cm", "(x + 0.8) cm"], right: [1], scale: 62, maxw: 300 }, "Right-angled triangle. The shorter sides are x cm and 2.4 cm. The hypotenuse is (x + 0.8) cm.");
+const seIso = shape([[0, 0], [10, 0], [5, 4.1]], { angles: { 0: "(3x − 14.5)°", 1: "(0.5x + 30.5)°" }, scale: 26, maxw: 320 }, "Isosceles triangle. The two base angles are (3x − 14.5)° and (0.5x + 30.5)°. Not drawn to scale.");
+const seSim = (() => { const [A, B, C] = triSSS(28, 35, 21), k = 1 / 2.8, o = 40; const P = [A[0] * k + o, A[1] * k], Q = [o, 0], R = [28 * k + o, 0];
+  return fig([[[A, B, C], { sides: ["x + 4", "", "2x + 1"], verts: ["A", "B", "C"] }], [[P, Q, R], { sides: ["7.5", "10", "12.5"], verts: ["P", "Q", "R"] }]], { scale: 7.5 }, "Two similar triangles. Triangle ABC has AB = x + 4 and AC = 2x + 1. Triangle PQR has PQ = 7.5, QR = 10 and PR = 12.5. A matches P, B matches Q and C matches R. Lengths in cm."); })();
 ST["solving-equations"] = {
   title: title("Solving Equations"), intro,
-  toolkit: ["Expand every bracket, collect x on the side with more of it. When you undo a square, give both + and − answers.", "Fractions: multiply every term (on both sides) by the lowest common multiple of the bottoms, keeping each top in a bracket."],
+  toolkit: ["Decimals: work with them directly, or multiply every term by 10 or 100 first. Fractions: multiply every term on both sides by the lowest common multiple of the bottoms, keeping each top in a bracket.", "Geometry and other topics: write the fact you know (angle sum, area, Pythagoras, scale factor, total probability = 1) as an equation, solve it, then answer the question that was asked."],
   sections: [
     { name: "Section A – Multi-step linear equations", qs: [
-      { q: "Solve ~4(2x − 3) − 3(x − 5) = 28~", a: "x = 5", w: ["8x − 12 − 3x + 15 = 28", "5x + 3 = 28, so 5x = 25"] },
-      { q: "Solve ~7 − 3(2 − 5x) = 46~", a: "x = 3", w: ["7 − 6 + 15x = 46", "1 + 15x = 46, so 15x = 45"] },
-      { q: "Solve ~2(x + 5)² = 98~", a: "x = 2 or x = −12", w: ["(x + 5)² = 49", "x + 5 = 7 or x + 5 = −7"] },
-      { q: "Solve ~5 − 3(x − 4)² = −43~", a: "x = 8 or x = 0", w: ["−3(x − 4)² = −48, so (x − 4)² = 16", "x − 4 = 4 or x − 4 = −4"] },
-      { q: "Solve ~(x + 4)(x − 3) − x(x − 2) = 15~", a: "x = 9", w: ["x² + x − 12 − x² + 2x = 15", "The x² terms cancel: 3x − 12 = 15"] },
-      { q: "Solve ~(2x − 3)² − 4x(x − 1) = 29~", a: "x = −2.5", w: ["4x² − 12x + 9 − 4x² + 4x = 29", "−8x + 9 = 29, so −8x = 20"] },
-      { q: "Solve ~x² − (x − 6)² = 48~", a: "x = 7", w: ["x² − (x² − 12x + 36) = 48", "12x − 36 = 48, so 12x = 84"] },
-      { q: "A rectangle measures (2x + 3) cm by (x − 1) cm. Its area is 12 cm² more than the total area of two squares of side x cm. Find the perimeter of the rectangle.", a: "94 cm", w: ["(2x + 3)(x − 1) = 2x² + 12", "2x² + x − 3 = 2x² + 12, so x = 15", "The rectangle is 33 cm by 14 cm: 2 × (33 + 14)"] },
-      { q: SM + "Solve ~2(x − 3)² = 50~", lines: ["(x − 3)² = 25", "x − 3 = 5", "x = 8"], a: "x = 8 or x = −2", w: ["Square rooting gives two answers, + 5 and − 5", "x − 3 = −5 gives x = −2"] }
+      { q: "Solve ~0.4(3x − 5) − 0.25(2x + 8) = 1.6~", a: "x = 8", w: ["1.2x − 2 − 0.5x − 2 = 1.6", "0.7x − 4 = 1.6, so 0.7x = 5.6"] },
+      { q: "Solve ~{2/3}(x − 4) + {3/4}(x + 1) = 8~", a: "x = 7", w: ["Multiply every term by 12: 8(x − 4) + 9(x + 1) = 96", "17x − 23 = 96, so 17x = 119"] },
+      { q: "Solve ~1.5(x + 0.4)² = 2.16~", a: "x = 0.8 or x = −1.6", w: ["(x + 0.4)² = 1.44", "x + 0.4 = 1.2 or x + 0.4 = −1.2"] },
+      { q: "Solve ~{3/4}(2x − 1)² − 5 = 22~", a: "x = 3.5 or x = −2.5", w: ["{3/4}(2x − 1)² = 27, so (2x − 1)² = 36", "2x − 1 = 6 or 2x − 1 = −6"] },
+      { q: "Solve ~(x + 2.5)(x − 1.2) − (x − 0.5)² = 3.65~", a: "x = 3", w: ["x² + 1.3x − 3 − (x² − x + 0.25) = 3.65", "2.3x − 3.25 = 3.65, so 2.3x = 6.9"] },
+      { q: "The area of the trapezium is 31.9 cm². Find the length of the longer parallel side.", svg: seTrap, a: "8.5 cm", w: ["{1/2}(x + 1.5 + 2x − 0.5) × 4.4 = 31.9", "2.2(3x + 1) = 31.9, so 3x + 1 = 14.5", "x = 4.5, so 2x − 0.5 = 8.5"] },
+      { q: "Find the size of the largest angle in the quadrilateral.", svg: seQuad, a: "121°", w: ["Angles in a quadrilateral add to 360°", "1.5x + 2x − 15 + x + 22.5 + 0.5x + 12.5 = 360", "5x + 20 = 360, so x = 68", "Angles: 102°, 121°, 90.5°, 46.5°"] },
+      { q: "Find the perimeter of the triangle.", svg: sePy, a: "9.6 cm", w: ["Pythagoras: x² + 2.4² = (x + 0.8)²", "x² + 5.76 = x² + 1.6x + 0.64", "1.6x = 5.12, so x = 3.2", "3.2 + 2.4 + 4"] },
+      { q: "The mean of the four numbers ~2x − 1.5~, ~x + 4~, ~3.5x~ and ~0.5x + 1~ is 9.625. Find the median of the four numbers.", a: "8.75", w: ["Total = 4 × 9.625 = 38.5", "7x + 3.5 = 38.5, so x = 5", "Numbers: 8.5, 9, 17.5, 3.5. In order: 3.5, 8.5, 9, 17.5", "Median = (8.5 + 9) ÷ 2"] },
+      { q: "A spinner can land on A, B or C. P(A) = 0.2x, P(B) = 0.5x − 0.4 and P(C) = 0.35. The spinner is spun 80 times. How many times would you expect it to land on B?", a: "28", w: ["The probabilities add to 1: 0.2x + 0.5x − 0.4 + 0.35 = 1", "0.7x = 1.05, so x = 1.5", "P(B) = 0.35, and 0.35 × 80 = 28"] },
+      { q: SM + "Solve ~0.3(2x − 5) = 0.6 + 0.2x~", lines: ["0.6x − 5 = 0.6 + 0.2x", "0.4x = 5.6", "x = 14"], a: "x = 5.25", w: ["0.3 multiplies the 5 too: 0.3 × 5 = 1.5", "0.6x − 1.5 = 0.6 + 0.2x", "0.4x = 2.1"] }
     ] },
     { name: "Section B – Equations with unknowns on both sides", qs: [
-      { q: "Solve ~3(4x − 1) − 2(x + 6) = 5(x − 2) + 3(x + 1)~", a: "x = 4", w: ["Left: 12x − 3 − 2x − 12 = 10x − 15", "Right: 5x − 10 + 3x + 3 = 8x − 7", "10x − 15 = 8x − 7, so 2x = 8"] },
-      { q: "Solve ~7 − 2(3 − 4x) = 5(2x + 3) − 3(x − 1)~", a: "x = 17", w: ["Left: 7 − 6 + 8x = 8x + 1", "Right: 10x + 15 − 3x + 3 = 7x + 18", "8x + 1 = 7x + 18"] },
-      { q: "Solve ~(2x + 1)(x − 4) = 2(x − 3)² + 5~", a: "x = 5.4", w: ["2x² − 7x − 4 = 2x² − 12x + 18 + 5", "−7x − 4 = −12x + 23", "5x = 27"] },
-      { q: "Solve ~x(3x − 2) − 5 = 3(x + 1)² − 4x~", a: "x = −2", w: ["3x² − 2x − 5 = 3x² + 6x + 3 − 4x", "−2x − 5 = 2x + 3", "−8 = 4x"] },
-      { q: "Show that the equation ~(x + 5)² − (x + 2)² = 3(2x + 5)~ has no solution.", a: "Shown", w: ["Left: (x² + 10x + 25) − (x² + 4x + 4) = 6x + 21", "Right: 6x + 15", "6x + 21 = 6x + 15 gives 21 = 15, which is impossible, so there is no solution"] },
-      { q: "A father is 31 years older than his son. In 7 years' time he will be twice as old as his son. How old is each now?", a: "Son 24, father 55", w: ["Son s, father s + 31", "s + 38 = 2(s + 7)", "s + 38 = 2s + 14, so s = 24"] },
-      { q: "A rectangle measures (2x + 5) cm by (x − 1) cm. A square has sides (x + 2) cm. Twice the area of the square is 23 cm² more than the area of the rectangle. Find the area of the rectangle.", a: "9 cm²", w: ["2(x + 2)² = (2x + 5)(x − 1) + 23", "2x² + 8x + 8 = 2x² + 3x + 18", "5x = 10, so x = 2. The rectangle is 9 cm by 1 cm"] },
-      { q: "The sides of an isosceles triangle are ~4x − 3~, ~2x + 9~ and ~3x~ cm. The two equal sides are longer than the third side. Find the perimeter.", a: "60 cm", w: ["Try 4x − 3 = 2x + 9: x = 6, sides 21, 21 and 18. The equal sides are longer, so this works", "(4x − 3 = 3x gives x = 3, sides 9, 15, 9: the equal sides are shorter, so reject it)", "21 + 21 + 18"] },
-      { q: SM + "Solve ~3(x − 4) = 5x − (x + 6)~", lines: ["3x − 12 = 5x − x + 6", "3x − 12 = 4x + 6", "x = −18"], a: "x = −6", w: ["The minus in front of the bracket changes both signs: −(x + 6) = −x − 6", "3x − 12 = 4x − 6, so x = −6"] }
+      { q: "Solve ~0.6(5x − 2) − 1.2 = 0.4(3x + 4.5) + 0.75x~", a: "x = 4", w: ["Left: 3x − 1.2 − 1.2 = 3x − 2.4", "Right: 1.2x + 1.8 + 0.75x = 1.95x + 1.8", "1.05x = 4.2"] },
+      { q: "Solve ~{3/4}(2x − 6) − {1/3}(x + 9) = {5/6}(x − 3) + {1/2}~", a: "x = 16.5", w: ["Multiply every term by 12: 9(2x − 6) − 4(x + 9) = 10(x − 3) + 6", "18x − 54 − 4x − 36 = 10x − 30 + 6", "14x − 90 = 10x − 24, so 4x = 66"] },
+      { q: "Solve ~(x + 1.5)² − (x − 2.5)² = 2(3x + 0.5)~", a: "x = 2.5", w: ["(x² + 3x + 2.25) − (x² − 5x + 6.25) = 6x + 1", "8x − 4 = 6x + 1", "2x = 5"] },
+      { q: "The triangle is isosceles and the two marked angles are equal. Find the size of the largest angle.", svg: seIso, a: "101°", w: ["3x − 14.5 = 0.5x + 30.5", "2.5x = 45, so x = 18", "Each base angle is 39.5°", "180 − 2 × 39.5 = 101°, which is larger than 39.5°"] },
+      { q: "A rectangle measures ~(2.5x − 1)~ cm by ~(x + 3.2)~ cm. A square has sides ~(1.5x + 2.4)~ cm. They have the same perimeter. Which has the larger area, and by how much?", a: "The square, by 3.24 cm²", w: ["2(2.5x − 1 + x + 3.2) = 4(1.5x + 2.4)", "7x + 4.4 = 6x + 9.6, so x = 5.2", "Rectangle: 12 × 8.4 = 100.8 cm². Square: 10.2² = 104.04 cm²"] },
+      { q: "One sequence has nth term ~0.75n + 2.5~. Another has nth term ~4n − 13.75~. They have the same value at the same position. Find the position and the value.", a: "5th term, 6.25", w: ["0.75n + 2.5 = 4n − 13.75", "16.25 = 3.25n, so n = 5", "0.75 × 5 + 2.5 = 6.25"] },
+      { q: "Line L passes through (2, 5) and has gradient 1.5. Find where L meets the line ~y = 13 − 0.5x~.", a: "(5.5, 10.25)", w: ["L: y − 5 = 1.5(x − 2), so y = 1.5x + 2", "1.5x + 2 = 13 − 0.5x", "2x = 11, so x = 5.5 and y = 10.25"] },
+      { q: "Bella has £24 more than Amir. Amir gives ~{1/4}~ of his money to Bella. Bella now has 3 times as much as Amir. How much did each have at the start?", a: "Amir £24, Bella £48", w: ["Amir x, Bella x + 24", "x + 24 + {1/4}x = 3 × {3/4}x", "1.25x + 24 = 2.25x, so x = 24"] },
+      { q: "The equation ~0.5(4x − k) = 2(x − 1.5) + 0.25k~ is true for every value of x. Find k.", a: "k = 4", w: ["2x − 0.5k = 2x − 3 + 0.25k", "The x terms already match, so the numbers must match", "−0.5k = −3 + 0.25k, so 0.75k = 3"] },
+      { q: SM + "Solve ~2.5x − 3 = 4 − 1.5(x − 2)~", lines: ["2.5x − 3 = 4 − 1.5x − 3", "2.5x − 3 = 1 − 1.5x", "4x = 4", "x = 1"], a: "x = 2.5", w: ["−1.5 × −2 = + 3, not − 3", "2.5x − 3 = 7 − 1.5x", "4x = 10"] }
     ] },
     { name: "Section C – Equations involving fractions", qs: [
-      { q: "Solve ~{3x + 2/4} − {x − 1/3} = 2~", a: "x = 2.8", w: ["Multiply by 12: 3(3x + 2) − 4(x − 1) = 24", "9x + 6 − 4x + 4 = 24", "5x = 14"] },
-      { q: "Solve ~{2x − 5/3} − {x − 4/6} = {x + 1/4}~", a: "x = 5", w: ["Multiply by 12: 4(2x − 5) − 2(x − 4) = 3(x + 1)", "8x − 20 − 2x + 8 = 3x + 3", "6x − 12 = 3x + 3, so 3x = 15"] },
-      { q: "Solve ~{5x − 1/6} − {2x + 3/4} = {x − 7/2}~", a: "x = 15.5", w: ["Multiply by 12: 2(5x − 1) − 3(2x + 3) = 6(x − 7)", "10x − 2 − 6x − 9 = 6x − 42", "4x − 11 = 6x − 42, so 31 = 2x"] },
-      { q: "Solve ~{5/3x − 2} = {4/2x + 1}~", a: "x = 6.5", w: ["5(2x + 1) = 4(3x − 2)", "10x + 5 = 12x − 8", "13 = 2x"] },
-      { q: "Solve ~{11/x + 2} − 3 = {2/x + 2}~", a: "x = 1", w: ["Multiply every term by (x + 2): 11 − 3(x + 2) = 2", "11 − 3x − 6 = 2", "3 = 3x"] },
-      { q: "Solve ~{x + 3/x − 1} = {x + 5/x + 2}~", a: "x = −11", w: ["(x + 3)(x + 2) = (x + 5)(x − 1)", "x² + 5x + 6 = x² + 4x − 5", "x = −11"] },
-      { q: "Solve ~{x/3} = {8/x − 2}~", a: "x = 6 or x = −4", w: ["x(x − 2) = 24", "x² − 2x − 24 = 0", "(x − 6)(x + 4) = 0"] },
-      { q: "Ella spends ~{1/3}~ of her money on a coat and ~{2/5}~ of what is left on shoes. She has £48 left. How much did she have at the start?", a: "£120", w: ["After the coat: {2/3}x is left", "After the shoes: {3/5} × {2/3}x = {2/5}x is left", "{2/5}x = 48, so x = 120"] },
-      { q: SM + "Solve ~{x + 4/3} − {x − 2/5} = 2~", lines: ["5(x + 4) − 3(x − 2) = 2", "5x + 20 − 3x + 6 = 2", "2x = −24", "x = −12"], a: "x = 2", w: ["They multiplied the left by 15 but not the 2 on the right", "5(x + 4) − 3(x − 2) = 30", "2x + 26 = 30, so 2x = 4"] }
+      { q: "Solve ~{2x − 1/0.4} − {x + 3/0.6} = 10~", a: "x = 5.25", w: ["Multiply every term by 1.2: 3(2x − 1) − 2(x + 3) = 12", "4x − 9 = 12", "4x = 21"] },
+      { q: "Solve ~{3x + 1/4} − {2x − 5/6} = {x + 7/3} − {1/2}~", a: "x = 9", w: ["Multiply every term by 12: 3(3x + 1) − 2(2x − 5) = 4(x + 7) − 6", "9x + 3 − 4x + 10 = 4x + 22", "5x + 13 = 4x + 22"] },
+      { q: "Each exterior angle of a regular polygon with n sides is ~{360/n}~ degrees. Each interior angle is 4 times each exterior angle. Find n.", a: "n = 10", w: ["180 − {360/n} = 4 × {360/n}", "Multiply by n: 180n − 360 = 1440", "180n = 1800"] },
+      { q: "The triangles are similar. Find x, then the length of BC.", svg: seSim, a: "x = 17, BC = 28 cm", w: ["{x + 4/7.5} = {2x + 1/12.5}", "12.5(x + 4) = 7.5(2x + 1)", "12.5x + 50 = 15x + 7.5, so 2.5x = 42.5", "AB = 21, so the scale factor is 21 ÷ 7.5 = 2.8. BC = 10 × 2.8"] },
+      { q: "Solve ~{6/x + 1} − {5/x − 1} = {1/x² − 1}~", a: "x = 12", w: ["x² − 1 = (x + 1)(x − 1), so multiply every term by it", "6(x − 1) − 5(x + 1) = 1", "x − 11 = 1"] },
+      { q: "A bag has x red counters and ~(x + 3)~ blue counters. The probability of taking a red counter is 0.4. Two counters are taken without replacement. Find the probability that both are red.", a: "{1/7}", w: ["{x/2x + 3} = 0.4, so x = 0.8x + 1.2", "0.2x = 1.2, so x = 6: 6 red and 9 blue", "{6/15} × {5/14} = {30/210}"] },
+      { q: "Zain spends ~{1/4}~ of his money on Monday and ~{2/5}~ of what is left on Tuesday. On Wednesday he spends £14. He now has ~{1/3}~ of his original money. How much did he start with?", a: "£120", w: ["After Monday: {3/4}x. Tuesday: {2/5} × {3/4}x = {3/10}x spent, leaving {9/20}x", "{9/20}x − 14 = {1/3}x", "Multiply by 60: 27x − 840 = 20x, so 7x = 840"] },
+      { q: "Kai cycles 30 km at x km/h, then 24 km at ~(x − 3)~ km/h. The whole ride takes 4 hours.", parts: ["Show that ~2x² − 33x + 45 = 0~", "Find x, giving a reason for rejecting one answer.", "Find his average speed for the whole ride."], a: "x = 15; 13.5 km/h", w: ["Time = distance ÷ speed: {30/x} + {24/x − 3} = 4", "30(x − 3) + 24x = 4x(x − 3)", "54x − 90 = 4x² − 12x, so 4x² − 66x + 90 = 0, then divide by 2", "(2x − 3)(x − 15) = 0, so x = 1.5 or 15. Reject 1.5: x − 3 would be negative", "Average speed = 54 ÷ 4"] },
+      { q: SM + "Solve ~{x + 3/4} − {x − 1/6} = 1~", lines: ["3(x + 3) − 2(x − 1) = 12", "3x + 9 − 2x − 2 = 12", "x + 7 = 12", "x = 5"], a: "x = 1", w: ["−2 × −1 = + 2, not − 2", "x + 11 = 12"] }
     ] }
   ],
   ext: { qs: [
-    { q: "Solve ~{x + 1/3} − {2x − 1/4} = {x − 5/6}~", a: "x = 4.25", w: ["Multiply by 12: 4(x + 1) − 3(2x − 1) = 2(x − 5)", "4x + 4 − 6x + 3 = 2x − 10", "−2x + 7 = 2x − 10, so 17 = 4x"] },
-    { q: "Show that the equation ~{2x − 1/x + 3} = {2x + 5/x + 6}~ has no solution.", a: "Shown", w: ["(2x − 1)(x + 6) = (2x + 5)(x + 3)", "2x² + 11x − 6 = 2x² + 11x + 15", "−6 = 15 is impossible, so there is no solution"] },
-    { q: "Every value of x is a solution of ~a(x + 3) = 2x + b~. Find a and b.", a: "a = 2, b = 6", w: ["ax + 3a = 2x + b for every x", "The x terms must match: a = 2", "The numbers must match: 3a = b, so b = 6"] },
+    { q: "P is (1, 2) and Q is (6, 9.5). The point R(x, 0) is the same distance from P as from Q. Find x.", a: "x = 12.125", w: ["Pythagoras: (x − 1)² + 2² = (x − 6)² + 9.5²", "x² − 2x + 5 = x² − 12x + 126.25", "10x = 121.25"] },
+    { q: "A rectangle has width ~(x − 0.5)~ cm and length x cm. Its diagonal is ~(x + 0.5)~ cm. Find the area of the rectangle.", a: "3 cm²", w: ["(x − 0.5)² + x² = (x + 0.5)²", "2x² − x + 0.25 = x² + x + 0.25", "x² − 2x = 0, so x = 2 (x = 0 is impossible)", "1.5 × 2"] },
+    { q: "A linear sequence has first term 2.5. Its 3rd term is ~{3/4}~ of its 7th term. Find the nth term.", a: "0.25n + 2.25", w: ["Common difference d: 2.5 + 2d = {3/4}(2.5 + 6d)", "2.5 + 2d = 1.875 + 4.5d", "0.625 = 2.5d, so d = 0.25", "nth term = 0.25n + 2.25"] },
+    { q: "The equation ~{ax − 1.5/4} − {x + b/6} = 0.5x + 1~ is true for every value of x. Find a and b.", a: "a = {8/3}, b = −8.25", w: ["Multiply by 12: 3ax − 4.5 − 2x − 2b = 6x + 12", "x terms: 3a − 2 = 6, so a = {8/3}", "Numbers: −4.5 − 2b = 12, so b = −8.25"] },
     { q: "Solve ~(x + 1)³ − (x − 1)³ = 6x² + 8x~", a: "x = {1/4}", w: ["(x + 1)³ = x³ + 3x² + 3x + 1 and (x − 1)³ = x³ − 3x² + 3x − 1", "Subtract: 6x² + 2", "6x² + 2 = 6x² + 8x, so 2 = 8x"] }
   ] }
 };

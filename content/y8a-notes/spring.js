@@ -10,43 +10,61 @@ const big = s => s.replace('class="dg"', 'class="dg big"');
 const rad = d => d * Math.PI / 180;
 
 /* ======================= SOLVING EQUATIONS ======================= */
+const seTri = shape([[0, 0], [10, 0], [2.4, 5.2]], { angles: { 0: "(2.5x + 10)°", 1: "(1.5x − 4)°", 2: "(x + 4)°" }, scale: 24, maxw: 300 }, "Triangle with angles (2.5x + 10)°, (1.5x − 4)° and (x + 4)°. Not drawn to scale.");
+const sePyN = shape([[0, 0], [2.4, 0], [2.4, 1.8]], { sides: ["(x − 0.6) cm", "1.8 cm", "x cm"], right: [1], scale: 55, maxw: 240 }, "Right-angled triangle. The shorter sides are (x − 0.6) cm and 1.8 cm. The hypotenuse is x cm.");
 N["solving-equations"] = {
   a: [
     { h: "Choosing a method" },
-    { p: "Solving means finding every value of x that makes both sides equal. Whatever you do to one side, do to the other. Choose the quickest way for each equation." },
-    { h: "Way 1: expand and balance" },
-    { ex: { q: "Solve ~5(3x − 2) − 2(4x − 9) = 36~", w: ["Expand: ~15x − 10 − 8x + 18 = 36~", "~7x + 8 = 36~, ~7x = 28~", "**x = 4**"] } },
-    { h: "Way 2: undo in reverse order (inverse operations)" },
+    { p: "Solving means finding every value of x that makes both sides equal. Whatever you do to one side, do to every term on the other. Choose the quickest route for each equation." },
+    { h: "Decimal coefficients" },
+    { p: "Either work with the decimals directly, or multiply **every term** by 10 or 100 first to clear them." },
+    { ex: { q: "Solve ~0.3(4x − 2) − 0.15(2x + 6) = 2.1~", w: ["Expand: ~1.2x − 0.6 − 0.3x − 0.9 = 2.1~", "~0.9x − 1.5 = 2.1~, ~0.9x = 3.6~", "**x = 4**"] } },
+    { h: "Fraction coefficients" },
+    { ex: { q: "Solve ~{1/2}(3x − 1) − {1/3}(x + 4) = 4~", w: ["Multiply every term by 6, including the 4: ~3(3x − 1) − 2(x + 4) = 24~", "~9x − 3 − 2x − 8 = 24~, ~7x = 35~", "**x = 5**"] } },
+    { h: "Undo in reverse order" },
     { p: "Undo whatever happened to x last, first. When you undo a square, there are **two** answers: + and −." },
-    { ex: { q: "Solve ~3(x − 4)² − 7 = 41~", w: ["Add 7: ~3(x − 4)² = 48~", "Divide by 3: ~(x − 4)² = 16~", "Square root: ~x − 4 = 4~ or ~x − 4 = −4~", "**x = 8 or x = 0**"] } },
-    { h: "Way 3: expand and watch the x² terms cancel" },
+    { ex: { q: "Solve ~2.5(x − 1.2)² = 3.6~", w: ["Divide by 2.5: ~(x − 1.2)² = 1.44~", "Square root: ~x − 1.2 = 1.2~ or ~x − 1.2 = −1.2~", "**x = 2.4 or x = 0**"] } },
+    { h: "When the x² terms cancel" },
     { ex: { q: "Solve ~(2x − 1)(x + 3) − 2x² = 17~", w: ["~2x² + 5x − 3 − 2x² = 17~", "The x² terms cancel: ~5x − 3 = 17~", "**x = 4**"] } },
-    { h: "Forming an equation" },
-    { ex: { q: "A rectangle measures (3x − 2) cm by (x + 4) cm. Its area is 32 cm² more than the total area of three squares of side x cm. Find x.", w: ["~(3x − 2)(x + 4) = 3x² + 32~", "~3x² + 10x − 8 = 3x² + 32~", "~10x = 40~, **x = 4**"] } },
-    { tip: "Check by putting your answer back into the **original** equation. If you square root, always give both answers, then reject one only if the question says so." }
+    { h: "Equations from geometry" },
+    { p: "Write down the fact you know as an equation: angles in a triangle add to 180°, in a quadrilateral to 360°, area formulas, Pythagoras." },
+    { ex: { q: "Find the largest angle in the triangle.", svg: seTri, w: ["~2.5x + 10 + 1.5x − 4 + x + 4 = 180~", "~5x + 10 = 180~, so ~x = 34~", "Angles: 95°, 47°, 38°. Largest is **95°**"] } },
+    { ex: { q: "Find x.", svg: sePyN, w: ["Pythagoras: ~(x − 0.6)² + 1.8² = x²~", "~x² − 1.2x + 0.36 + 3.24 = x²~", "The x² terms cancel: ~3.6 = 1.2x~", "**x = 3** (the sides are 2.4, 1.8 and 3 cm)"] } },
+    { h: "Equations from other topics" },
+    { ex: { q: "The mean of ~x + 2.5~, ~2x~, ~3x − 1~ and ~0.5x~ is 6.875. Find the largest of the four numbers.", w: ["Total = 4 × 6.875 = 27.5", "~6.5x + 1.5 = 27.5~, so ~6.5x = 26~ and ~x = 4~", "Numbers: 6.5, 8, 11, 2. Largest is **11**"] } },
+    { tip: "Check by putting your answer back into the **original** equation. Then answer the question actually asked: an angle, a perimeter or a median, not just x." }
   ],
   b: [
     { h: "Collecting the unknown on one side" },
     { steps: ["Expand every bracket on both sides, carefully with the signs.", "Collect the x terms on the side with **more** x, and the numbers on the other.", "Solve. If the x terms cancel completely, there is either no solution or every x works."] },
-    { ex: { q: "Solve ~4(3x − 2) − 5(x + 1) = 3(2x − 7) + 2(x + 5)~", w: ["Left: ~12x − 8 − 5x − 5 = 7x − 13~", "Right: ~6x − 21 + 2x + 10 = 8x − 11~", "~7x − 13 = 8x − 11~, so ~−2 = x~", "**x = −2**"] } },
+    { ex: { q: "Solve ~0.5(3x + 1.2) − 0.8 = 0.25(4x − 2) + 1.9~", w: ["Left: ~1.5x + 0.6 − 0.8 = 1.5x − 0.2~", "Right: ~x − 0.5 + 1.9 = x + 1.4~", "~0.5x = 1.6~, **x = 3.2**"] } },
     { ex: { q: "Solve ~(x + 3)² − (x − 1)² = 4(x + 5)~", w: ["~(x² + 6x + 9) − (x² − 2x + 1) = 4x + 20~", "~8x + 8 = 4x + 20~", "~4x = 12~, **x = 3**"] } },
-    { ex: { q: "Solve ~x(2x + 3) − 7 = 2(x − 1)² + 5x~", w: ["~2x² + 3x − 7 = 2x² − 4x + 2 + 5x~", "The 2x² terms cancel: ~3x − 7 = x + 2~", "~2x = 9~, **x = 4.5**"] } },
-    { h: "In context" },
+    { h: "Geometry: two expressions that must be equal" },
+    { p: "Equal sides or equal angles in isosceles triangles, opposite sides of a rectangle, equal perimeters or equal areas all give an equation with x on both sides." },
+    { ex: { q: "A rectangle measures (1.5x + 2) cm by (x − 0.5) cm. A square has sides (x + 1.25) cm. They have the same perimeter. Find the side of the square.", w: ["~2(1.5x + 2 + x − 0.5) = 4(x + 1.25)~", "~5x + 3 = 4x + 5~", "~x = 2~, so the side is **3.25 cm**"] } },
+    { h: "Other topics" },
+    { ex: { q: "Where do the lines ~y = 0.4x + 3.1~ and ~y = 1.6x − 1.7~ meet?", w: ["At the meeting point the y values are equal: ~0.4x + 3.1 = 1.6x − 1.7~", "~4.8 = 1.2x~, ~x = 4~", "~y = 0.4 × 4 + 3.1 = 4.7~: **(4, 4.7)**"] } },
     { ex: { q: "Ali is 4 times as old as Sara. In 12 years he will be twice as old as she will be. How old is Ali now?", w: ["Sara s, Ali 4s", "~4s + 12 = 2(s + 12)~", "~4s + 12 = 2s + 24~, ~s = 6~", "Ali is **24**"] } },
-    { ex: { q: "A rectangle measures (x + 7) cm by (x − 2) cm. A square has sides (x + 1) cm. They have the same area. Find the side of the square.", w: ["~(x + 7)(x − 2) = (x + 1)²~", "~x² + 5x − 14 = x² + 2x + 1~", "~3x = 15~, x = 5", "Side = **6 cm**"] } },
-    { tip: "A minus sign in front of a bracket changes every sign inside: ~−(x² − 2x + 1) = −x² + 2x − 1~." }
+    { h: "Every x, or no x" },
+    { ex: { q: "Find k so that ~3(2x − k) = 6x − 4.5~ is true for every value of x.", w: ["~6x − 3k = 6x − 4.5~", "The x terms match, so the numbers must match: ~3k = 4.5~", "**k = 1.5**"] } },
+    { tip: "A minus sign in front of a bracket changes every sign inside: ~−1.5(x − 2) = −1.5x + 3~." }
   ],
   c: [
     { h: "Clear the fractions first" },
-    { p: "Multiply **every term** on both sides by the lowest common multiple of the bottoms. Keep each top in a bracket. This is exactly what you will do with algebraic fractions." },
+    { p: "Multiply **every term** on both sides by the lowest common multiple of the bottoms. Keep each top in a bracket. This is exactly what you do with algebraic fractions." },
     { ex: { q: "Solve ~{3x − 1/4} − {2x + 3/6} = {x − 5/3}~", w: ["Multiply every term by 12: ~3(3x − 1) − 2(2x + 3) = 4(x − 5)~", "~9x − 3 − 4x − 6 = 4x − 20~", "~5x − 9 = 4x − 20~", "**x = −11**"] } },
-    { ex: { q: "Solve ~{2x + 1/3} − {x − 2/4} = {x/6} + 2~", w: ["Multiply every term by 12, including the 2: ~4(2x + 1) − 3(x − 2) = 2x + 24~", "~5x + 10 = 2x + 24~, ~3x = 14~", "**x = {14/3}**"] } },
+    { h: "Decimals on the bottom" },
+    { ex: { q: "Solve ~{x + 2/0.3} − {x − 1/0.5} = 12~", w: ["Multiply every term by 1.5: ~5(x + 2) − 3(x − 1) = 18~", "~2x + 13 = 18~", "**x = 2.5**"] } },
     { h: "When x is on the bottom" },
-    { ex: { q: "Solve ~{5/2x − 1} = {3/x + 2}~", w: ["Cross-multiply: ~5(x + 2) = 3(2x − 1)~", "~5x + 10 = 6x − 3~", "**x = 13**"] } },
     { ex: { q: "Solve ~{7/x − 3} − 2 = {3/x − 3}~", w: ["Multiply every term by (x − 3): ~7 − 2(x − 3) = 3~", "~13 − 2x = 3~", "**x = 5**"] } },
+    { h: "Geometry with fractions" },
+    { ex: { q: "Each exterior angle of a regular n-sided polygon is ~{360/n}~ degrees. Each interior angle is 2.5 times each exterior angle. Find n.", w: ["Interior = 180 − exterior: ~180 − {360/n} = 2.5 × {360/n}~", "Multiply every term by n: ~180n − 360 = 900~", "~180n = 1260~, **n = 7**"] } },
+    { ex: { q: "Triangles ABC and PQR are similar. AB = (x + 1) cm, AC = (2x − 1) cm, PQ = 2.5 cm and PR = 4 cm. Find x.", w: ["Matching sides are in the same ratio: ~{x + 1/2.5} = {2x − 1/4}~", "~4(x + 1) = 2.5(2x − 1)~", "~4x + 4 = 5x − 2.5~, **x = 6.5**"] } },
+    { h: "Probability with fractions" },
+    { ex: { q: "A bag has x red and (2x + 2) blue counters. P(red) = 0.3. Find x.", w: ["~{x/3x + 2} = 0.3~", "~x = 0.9x + 0.6~", "~0.1x = 0.6~, **x = 6**"] } },
     { h: "When it becomes a quadratic" },
     { ex: { q: "Solve ~{x/2} = {12/x + 2}~", w: ["Cross-multiply: ~x(x + 2) = 24~", "~x² + 2x − 24 = 0~, ~(x + 6)(x − 4) = 0~", "**x = 4 or x = −6**"] } },
-    { tip: "In ~− 2(2x + 3)~ the minus changes both signs: −4x **− 6**. Always check your answer doesn't make a bottom equal 0." }
+    { tip: "In ~− 2(2x + 3)~ the minus changes both signs: −4x **− 6**. Always check your answer doesn't make a bottom equal 0, and that lengths come out positive." }
   ]
 };
 
