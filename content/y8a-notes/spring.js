@@ -12,7 +12,7 @@ const rad = d => d * Math.PI / 180;
 /* ======================= SOLVING EQUATIONS ======================= */
 N["solving-equations"] = {
   a: [
-    { h: "Solving in a variety of ways" },
+    { h: "Choosing a method" },
     { p: "Solving means finding every value of x that makes both sides equal. Whatever you do to one side, do to the other. Choose the quickest way for each equation." },
     { h: "Way 1: expand and balance" },
     { ex: { q: "Solve ~5(3x − 2) − 2(4x − 9) = 36~", w: ["Expand: ~15x − 10 − 8x + 18 = 36~", "~7x + 8 = 36~, ~7x = 28~", "**x = 4**"] } },
@@ -26,7 +26,7 @@ N["solving-equations"] = {
     { tip: "Check by putting your answer back into the **original** equation. If you square root, always give both answers, then reject one only if the question says so." }
   ],
   b: [
-    { h: "Unknowns on both sides" },
+    { h: "Collecting the unknown on one side" },
     { steps: ["Expand every bracket on both sides, carefully with the signs.", "Collect the x terms on the side with **more** x, and the numbers on the other.", "Solve. If the x terms cancel completely, there is either no solution or every x works."] },
     { ex: { q: "Solve ~4(3x − 2) − 5(x + 1) = 3(2x − 7) + 2(x + 5)~", w: ["Left: ~12x − 8 − 5x − 5 = 7x − 13~", "Right: ~6x − 21 + 2x + 10 = 8x − 11~", "~7x − 13 = 8x − 11~, so ~−2 = x~", "**x = −2**"] } },
     { ex: { q: "Solve ~(x + 3)² − (x − 1)² = 4(x + 5)~", w: ["~(x² + 6x + 9) − (x² − 2x + 1) = 4x + 20~", "~8x + 8 = 4x + 20~", "~4x = 12~, **x = 3**"] } },
@@ -53,7 +53,7 @@ N["solving-equations"] = {
 /* ======================= ALGEBRAIC FRACTIONS ======================= */
 N["algebraic-fractions"] = {
   a: [
-    { h: "Simplifying" },
+    { h: "Cancelling common factors" },
     { p: "Divide the top and the bottom by every **common factor**: numbers, letters (using the index laws) and whole brackets." },
     { ex: { q: "Simplify ~{12x³y²/18x⁵y}~", w: ["~{12/18} = {2/3}~, ~{x³/x⁵} = {1/x²}~, ~{y²/y} = y~", "= **{2y/3x²}**"] } },
     { ex: { q: "Simplify ~{(2x²y)³/4x⁴y²}~", w: ["~(2x²y)³ = 8x⁶y³~", "~{8x⁶y³/4x⁴y²}~", "= **2x²y**"] } },
@@ -74,7 +74,7 @@ N["algebraic-fractions"] = {
     { tip: "~2 − x = −(x − 2)~. Spotting this lets you cancel brackets that look different." }
   ],
   c: [
-    { h: "Writing as a single fraction" },
+    { h: "Using a common denominator" },
     { p: "Find a **common denominator** (factorise the bottoms first), change each fraction, then combine the tops. Simplify at the end if you can." },
     { ex: { q: "Write ~{3/x + 2} − {2/x − 1}~ as a single fraction.", w: ["~{3(x − 1) − 2(x + 2)/(x + 2)(x − 1)}~", "Top: ~3x − 3 − 2x − 4 = x − 7~", "= **{x − 7/(x + 2)(x − 1)}**"] } },
     { ex: { q: "Write ~{5/x² − 9} + {2/x + 3}~ as a single fraction.", w: ["~x² − 9 = (x + 3)(x − 3)~ is the common denominator", "~{5 + 2(x − 3)/(x + 3)(x − 3)}~", "= **{2x − 1/(x + 3)(x − 3)}**"] } },
@@ -84,14 +84,14 @@ N["algebraic-fractions"] = {
     { tip: "Never add the bottoms. Use the **lowest** common denominator: don't multiply the bottoms if they share a bracket." }
   ],
   d: [
-    { h: "Multiplying" },
+    { h: "Multiplying fractions" },
     { p: "Factorise everything first, cancel any factor on a top with the same factor on any bottom, then multiply what is left." },
     { ex: { q: "Simplify ~{3x² − 12/x² + 5x + 6} × {x² + 3x/6x − 12}~", w: ["~{3(x + 2)(x − 2)/(x + 2)(x + 3)} × {x(x + 3)/6(x − 2)}~", "Cancel (x + 2), (x − 2) and (x + 3): ~{3x/6}~", "= **{x/2}**"] } },
     { ex: { q: "Simplify ~{x² − x − 12/x² − 16} × {x² + 4x/x² + 6x + 9}~", w: ["~{(x − 4)(x + 3)/(x + 4)(x − 4)} × {x(x + 4)/(x + 3)²}~", "Cancel (x − 4), (x + 4) and one (x + 3)", "= **{x/x + 3}**"] } },
     { tip: "Don't expand the brackets you are left with: an answer like ~{x + 1/x}~ or ~2x(x + 2)~ is fully simplified." }
   ],
   e: [
-    { h: "Dividing" },
+    { h: "Dividing fractions" },
     { key: "Keep the first fraction, flip the second, then multiply" },
     { ex: { q: "Simplify ~{2x² − 18/x² + 2x − 15} ÷ {8x + 24/x² + 5x}~", w: ["Flip: ~{2(x + 3)(x − 3)/(x + 5)(x − 3)} × {x(x + 5)/8(x + 3)}~", "Cancel (x + 3), (x − 3) and (x + 5): ~{2x/8}~", "= **{x/4}**"] } },
     { ex: { q: "Simplify ~{3x² + 10x − 8/x² − 16} ÷ {6x − 4/x² − 4x}~", w: ["~3x² + 10x − 8 = (3x − 2)(x + 4)~", "~{(3x − 2)(x + 4)/(x + 4)(x − 4)} × {x(x − 4)/2(3x − 2)}~", "= **{x/2}**"] } },
@@ -107,7 +107,7 @@ N["algebraic-fractions"] = {
     { tip: "Expand ~−(x − 1)(x − 3)~ in two steps: first ~(x² − 4x + 3)~, then change every sign." }
   ],
   g: [
-    { h: "Solving equations with algebraic fractions" },
+    { h: "Clearing the denominators" },
     { steps: ["Multiply every term by the common denominator to clear the fractions.", "Expand and rearrange. It is usually a quadratic: make one side 0.", "Factorise, or use the formula. Check no answer makes a bottom equal 0."] },
     { ex: { q: "Solve ~{3/x + 2} + {4/x − 1} = 1~", w: ["Multiply by ~(x + 2)(x − 1)~: ~3(x − 1) + 4(x + 2) = (x + 2)(x − 1)~", "~7x + 5 = x² + x − 2~", "~x² − 6x − 7 = 0~, ~(x − 7)(x + 1) = 0~", "**x = 7 or x = −1**"] } },
     { h: "Show that, then solve" },
@@ -199,7 +199,7 @@ N.probability = {
     { tip: "Without replacement, take 1 off the bottom **and** take 1 off the top of the colour you just picked." }
   ],
   f: [
-    { h: "Difficult tree diagrams" },
+    { h: "Problem solving with tree diagrams" },
     { p: "The last questions on an IGCSE paper often hide a value. Put a letter on the tree, write the probability as an expression, and form an equation." },
     { h: "Finding an unknown number of items" },
     { ex: { q: "A bag has n sweets. 6 are orange. Two are taken without replacement. P(both orange) = {1/3}. Show that ~n² − n − 90 = 0~ and find n.", w: ["~{6/n} × {5/n − 1} = {1/3}~", "~{30/n(n − 1)} = {1/3}~", "~90 = n(n − 1)~, so ~n² − n − 90 = 0~", "~(n − 10)(n + 9) = 0~, **n = 10**"] } },
@@ -243,7 +243,7 @@ N.pythagoras = {
     { h: "Pythagoras' theorem" },
     { p: "In a right-angled triangle, the longest side is the **hypotenuse**. It is always opposite the right angle." },
     { key: "a² + b² = c²   (c is the hypotenuse)" },
-    { h: "Finding the longest side: add" },
+    { h: "Finding the hypotenuse: add" },
     { steps: ["Square the two shorter sides.", "**Add** them.", "Square root."] },
     { ex: { q: "Find x.", svg: P1, w: ["~x² = 9² + 12² = 81 + 144 = 225~", "~x = √225~ = **15 cm**"] } },
     { ex: { q: "A rectangle is 8.5 cm by 5.6 cm. Find the length of its diagonal.", w: ["~d² = 8.5² + 5.6² = 72.25 + 31.36 = 103.61~", "~d = √103.61 = 10.178…~", "**10.2 cm** (1 d.p.)"] } },
