@@ -45,3 +45,5 @@
 html[data-acc="1"] .sparx, html[data-acc="1"] .codes, html[data-acc="1"] .finder { display: none !important; }
 /* Year 8 Accelerated: subtopic headings on a topic page */
 .y8a-sub { font-size: 1.05rem; margin: 18px 0 8px; }
+/* Side menu: the numeracy game link under the levels */
+@media screen and (min-width: 1000px) { .side-game { margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--line); } .side-game a { font-weight: 700; color: var(--ink); } }

@@ -1,5 +1,5 @@
 // Mr. Arshad Maths: page rendering and navigation.
-// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #y8a (Year 8 Accelerated), #y8a-<topic>(/sheet|/answers), #igcse, #igcse-<lesson>, #igcse-past(-<series>), #igcse-topics, #igcse-problem, #ial, #ial-p1/#ial-p2.
+// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #y8a (Year 8 Accelerated), #y8a-<topic>(/sheet|/answers), #igcse, #igcse-<lesson>, #igcse-past(-<series>), #igcse-topics, #igcse-problem, #ial, #ial-p1/#ial-p2, #numeracy (timed game, numeracy.js).
 // A lesson shows one topic at a time (Learn), then one question at a time (Practice).
 
 const YEARS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
@@ -97,6 +97,7 @@ function home() {
       ${choice("#igcse", "IGCSE", "Years 10 and 11")}
       ${choice("#ial", "IAL", "Years 12 and 13")}
     </div>
+    ${window.NUM ? `<a class="ng-home" href="#numeracy"><span class="ng-ico" aria-hidden="true">&#9201;</span><span>Quick-fire numeracy<small>Beat the clock: 30 seconds or 1 minute</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>` : ""}
     ${window.QOTD ? QOTD.card() : ""}`;
 }
 
@@ -740,9 +741,12 @@ function render(keepScroll) {
     else if (h.startsWith("igcse-")) { html = igcsePapers(h) || igcse(); level = "igcse"; }
     else if (h === "ial") { html = ial(); level = "ial"; }
     else if (h.startsWith("ial-") && IAL.find(U => "ial-" + U.id === h)) { html = ialUnit(IAL.find(U => "ial-" + U.id === h)); level = "ial"; }
+    else if (h === "numeracy" && window.NUM) html = NUM.page();
     else html = home();
   }
+  if (window.NUM) NUM.stop();
   app.innerHTML = html;
+  if (h === "numeracy" && window.NUM) NUM.mount(app);
   document.documentElement.dataset.tidy = "";
   document.fonts.ready.then(() => requestAnimationFrame(() => window.tidyLabels && window.tidyLabels(app)));
   document.querySelectorAll("header nav a").forEach(a => {

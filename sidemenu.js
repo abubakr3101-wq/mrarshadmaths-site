@@ -47,6 +47,7 @@
       (IGP.topics.length ? link("#igcse-topics", "Topic papers", here) : "") +
       link("#igcse-problem", "Problem solving", here), "lvl");
     html += drop("IAL", h.startsWith("ial"), (window.IAL || []).map(U => link("#ial-" + U.id, U.name, here)).join(""), "lvl");
+    if (window.NUM) html += `<div class="side-game">${link("#numeracy", "Quick-fire numeracy", here)}</div>`;
     side.innerHTML = html;
     const cur = side.querySelector('[aria-current="page"]');
     if (cur) cur.scrollIntoView({ block: "nearest" });
