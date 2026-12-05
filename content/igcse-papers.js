@@ -360,6 +360,11 @@ window.IGCSE_PAPERS = {
       "ms": "igcse/topics/differentiation-ms.pdf"
     },
     {
+      "label": "Sequences",
+      "qp": "igcse/topics/sequences-qp.pdf",
+      "ms": "igcse/topics/sequences-ms.pdf"
+    },
+    {
       "label": "Vectors",
       "qp": "igcse/topics/vectors-qp.pdf",
       "ms": "igcse/topics/vectors-ms.pdf"
