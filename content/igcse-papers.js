@@ -355,6 +355,11 @@ window.IGCSE_PAPERS = {
       "ms": "igcse/topics/coordinate-geometry-ms.pdf"
     },
     {
+      "label": "Differentiation",
+      "qp": "igcse/topics/differentiation-qp.pdf",
+      "ms": "igcse/topics/differentiation-ms.pdf"
+    },
+    {
       "label": "Vectors",
       "qp": "igcse/topics/vectors-qp.pdf",
       "ms": "igcse/topics/vectors-ms.pdf"
