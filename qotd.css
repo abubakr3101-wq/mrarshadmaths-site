@@ -1,0 +1,41 @@
+/* Question of the day on the homepage */
+.qd { margin-top: 34px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; padding: 20px 22px 22px; box-shadow: 5px 5px 0 var(--pen-soft); }
+.qd-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
+.qd-top h2 { margin: 0; font-size: 1.45rem; }
+.qd-top h2 span { background: linear-gradient(transparent 55%, var(--hi) 55%); padding: 0 3px; }
+.qd-date { color: var(--ink-2); font-weight: 700; }
+.qd-src { color: var(--ink-2); font-size: 0.92rem; margin-top: 4px; }
+.qd-q { display: flex; gap: 18px 28px; align-items: flex-start; margin-top: 16px; }
+.qd-text { flex: 1; font-size: 1.2rem; line-height: 1.55; }
+.qd-text i { font-family: "Times New Roman", serif; font-size: 1.08em; }
+.qd-fig { flex: none; }
+.qd-fig svg { display: block; max-width: 100%; height: auto; }
+.qd-hints { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.qd-hints li { background: var(--pen-soft); border-radius: 10px; padding: 10px 14px; line-height: 1.5; }
+.qd-hints li b { display: block; font-size: 0.85rem; color: var(--pen); }
+.qd-hints i, .qd-sol i { font-family: "Times New Roman", serif; font-size: 1.08em; }
+.qd-hintrow { display: flex; align-items: center; gap: 12px; margin-top: 14px; min-height: 0; }
+.qd-hintrow:empty { display: none; }
+.qd-left { color: var(--ink-2); font-size: 0.9rem; }
+.qd-ans { display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 2px dashed var(--line); }
+.qd-ans label { font-weight: 700; }
+.qd-box { display: inline-flex; align-items: center; gap: 4px; }
+.qd-box input { font: inherit; font-size: 1.2rem; width: 7.5em; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.qd-box input:disabled { background: var(--good-soft); border-color: var(--good); color: var(--ink); }
+.qd-unit { font-size: 1.5rem; font-weight: 700; margin-left: 6px; }
+.qd-fb { margin-top: 14px; padding: 10px 14px; border-radius: 10px; border: 2px solid; }
+.qd-fb.good { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.qd-fb.good b { font-size: 1.1rem; }
+.qd-fb.bad { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.qd-fb.reveal { background: var(--pen-soft); border-color: var(--pen); color: var(--ink); }
+.qd-link { font: inherit; background: none; border: 0; padding: 0; margin-top: 10px; color: var(--pen); text-decoration: underline; cursor: pointer; }
+.qd-sol { margin-top: 14px; }
+.qd-sol summary { cursor: pointer; font-weight: 700; color: var(--pen); }
+.qd-sol p { margin-top: 10px; line-height: 1.8; padding: 12px 16px; border-left: 3px solid var(--ink); }
+.qd-next { margin-top: 12px; color: var(--ink-2); font-size: 0.92rem; }
+@media (max-width: 640px) {
+  .qd { padding: 16px 16px 18px; }
+  .qd-q { flex-direction: column; align-items: center; }
+  .qd-text { font-size: 1.1rem; align-self: stretch; }
+  .qd-box input { width: 6em; }
+}

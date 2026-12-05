@@ -96,7 +96,8 @@ function home() {
       ${choice("#ks3", "KS3", "Years 7 to 9")}
       ${choice("#igcse", "IGCSE", "Years 10 and 11")}
       ${choice("#ial", "IAL", "Years 12 and 13")}
-    </div>`;
+    </div>
+    ${window.QOTD ? QOTD.card() : ""}`;
 }
 
 function ks3() {
