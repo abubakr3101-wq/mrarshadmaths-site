@@ -350,6 +350,11 @@ window.IGCSE_PAPERS = {
       "ms": "igcse/topics/algebraic-fractions-ms.pdf"
     },
     {
+      "label": "Circle Theorems",
+      "qp": "igcse/topics/circle-theorems-qp.pdf",
+      "ms": "igcse/topics/circle-theorems-ms.pdf"
+    },
+    {
       "label": "Coordinate Geometry",
       "qp": "igcse/topics/coordinate-geometry-qp.pdf",
       "ms": "igcse/topics/coordinate-geometry-ms.pdf"
@@ -360,14 +365,44 @@ window.IGCSE_PAPERS = {
       "ms": "igcse/topics/differentiation-ms.pdf"
     },
     {
+      "label": "Graph Transformations",
+      "qp": "igcse/topics/graph-transformations-qp.pdf",
+      "ms": "igcse/topics/graph-transformations-ms.pdf"
+    },
+    {
+      "label": "Laws of Indices",
+      "qp": "igcse/topics/laws-of-indices-qp.pdf",
+      "ms": "igcse/topics/laws-of-indices-ms.pdf"
+    },
+    {
       "label": "Sequences",
       "qp": "igcse/topics/sequences-qp.pdf",
       "ms": "igcse/topics/sequences-ms.pdf"
     },
     {
+      "label": "Similar Shapes",
+      "qp": "igcse/topics/similar-shapes-qp.pdf",
+      "ms": "igcse/topics/similar-shapes-ms.pdf"
+    },
+    {
+      "label": "Sine and Cosine Rule",
+      "qp": "igcse/topics/sine-and-cosine-rule-qp.pdf",
+      "ms": "igcse/topics/sine-and-cosine-rule-ms.pdf"
+    },
+    {
+      "label": "Surds",
+      "qp": "igcse/topics/surds-qp.pdf",
+      "ms": "igcse/topics/surds-ms.pdf"
+    },
+    {
       "label": "Vectors",
       "qp": "igcse/topics/vectors-qp.pdf",
       "ms": "igcse/topics/vectors-ms.pdf"
+    },
+    {
+      "label": "Volume and Surface Area",
+      "qp": "igcse/topics/volume-and-surface-area-qp.pdf",
+      "ms": "igcse/topics/volume-and-surface-area-ms.pdf"
     }
   ],
   "problem": [
