@@ -35,6 +35,7 @@
       add(U.name + " past papers", "IAL · " + U.code, "#ial-" + U.id, "ial past papers " + U.past.map(p => p.label).join(" "), { tab: "past", rank: 2 });
       U.topics.forEach(T => add(T.name, "IAL · " + U.name + " · Topic paper", "#ial-" + U.id, "ial topic paper", { tab: "topics" }));
     });
+    if (window.NUM) add("Quick-fire numeracy", "Timed game", "#numeracy", "numeracy game quick fire mental maths arithmetic times tables adding subtracting multiplying dividing decimals fractions negatives timer", { rank: 1 });
     return out;
   }
 
