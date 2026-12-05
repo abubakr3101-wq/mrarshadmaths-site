@@ -9,7 +9,10 @@
 .qd-text { flex: 1; font-size: 1.2rem; line-height: 1.55; }
 .qd-text i { font-family: "Times New Roman", serif; font-size: 1.08em; }
 .qd-fig { flex: none; }
-.qd-fig svg { display: block; max-width: 100%; height: auto; }
+.qd-fig { max-width: 100%; }
+.qd-fig img, .qd-fig svg { display: block; max-width: 100%; height: auto; }
+.qd-text, .qd-hints li, .qd-sol p { overflow-wrap: anywhere; }
+.qd-sum { display: inline-block; margin: 6px 0; font-size: 1.1em; white-space: nowrap; }
 .qd-hints { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
 .qd-hints li { background: var(--pen-soft); border-radius: 10px; padding: 10px 14px; line-height: 1.5; }
 .qd-hints li b { display: block; font-size: 0.85rem; color: var(--pen); }
