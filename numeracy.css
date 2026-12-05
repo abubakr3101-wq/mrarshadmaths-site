@@ -93,3 +93,34 @@
   main:has(.ng-play) { padding-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .ng *, .ng-home * { animation: none !important; } }
+
+/* Scoreboard */
+.ng-sbbtn { display: block; margin: 12px auto 0; font-size: 1.05rem; }
+.ng-sb { margin-top: 22px; padding: 16px 18px 14px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); box-shadow: 5px 5px 0 var(--pen-soft); text-align: left; animation: ng-in .3s ease; }
+.ng-sbhead { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.ng-sbhead .ng-h { margin: 0; }
+.ng-sbhead span { color: var(--ink-2); font-weight: 700; font-size: 0.95rem; }
+.ng-tabs { display: flex; gap: 8px; margin: 12px 0 10px; }
+.ng-tabs button { font: inherit; font-weight: 700; font-size: 0.95rem; padding: 5px 14px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.ng-tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.ng-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ng-rows li { display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-radius: 10px; background: var(--pen-soft); animation: ng-in .35s ease both; }
+.ng-rows li.me { background: var(--hi); outline: 2px solid var(--ink); }
+.ng-rank { width: 1.8em; text-align: center; font-weight: 700; font-size: 1.1rem; }
+.ng-who { flex: 1; font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; }
+.ng-who small { font-weight: 400; color: var(--ink-2); letter-spacing: 0; margin-left: 4px; }
+.ng-rows b { font-size: 1.25rem; }
+.ng-empty, .ng-small { color: var(--ink-2); font-size: 0.92rem; }
+.ng-empty { padding: 8px 0; }
+.ng-small { margin-top: 10px; font-size: 0.8rem; }
+.ng-form { margin-top: 24px; padding: 14px 16px; border: 2px dashed var(--ink); border-radius: 14px; background: #fffbe0; text-align: left; }
+.ng-formh { font-weight: 700; font-size: 1.1rem; }
+.ng-fields { display: flex; gap: 10px 14px; align-items: end; flex-wrap: wrap; margin-top: 8px; }
+.ng-fields label { display: grid; gap: 2px; font-weight: 700; font-size: 0.9rem; }
+.ng-fields input { font: inherit; font-size: 1.4rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; width: 3.6em; padding: 6px 10px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); text-align: center; }
+.ng-fields input[name="cls"] { width: 4.6em; }
+.ng-fields input::placeholder { color: #b8c0d4; }
+.ng-fields input:focus { outline: none; box-shadow: 3px 3px 0 var(--hi); }
+.ng-err { color: var(--warn); font-weight: 700; font-size: 0.92rem; margin-top: 6px; }
+.ng-err:empty { display: none; }
+.ng-added { font-weight: 700; color: var(--good); font-size: 1.15rem; animation: ng-pop .5s ease; }

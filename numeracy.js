@@ -163,6 +163,7 @@
         <div class="ng-opts">${LEVELS.map(([id, name, sub]) => `<button type="button" class="ng-opt lv" data-lv="${id}" aria-pressed="${opts.lv === id}"><b>${name}</b><small>${sub}</small>${best(opts.t, id) ? `<small class="ng-best">Best: ${best(opts.t, id)}</small>` : ""}</button>`).join("")}</div>
         <p class="ng-note"${opts.lv === "hard" ? "" : " hidden"}>Type fractions like <b>3/4</b>, in their simplest form. A mixed number can be <b>7/4</b> or <b>1 3/4</b>.</p>
         <button type="button" class="btn main ng-go">Start</button>
+        ${sb.on ? `<button type="button" class="btn ng-sbbtn" aria-expanded="false">&#127942; Scoreboard</button><div class="ng-sb" hidden></div>` : ""}
       </div>`;
   }
 
@@ -190,6 +191,7 @@
     stop();
     const el = root.querySelector(".ng");
     if (!el) return;
+    probe();
     el.addEventListener("click", onSetupClick);
     el.addEventListener("keydown", e => { if (e.key === "Enter" && !e.target.closest("button")) start(); });
   }
@@ -200,6 +202,12 @@
     if (b.dataset.t) { opts.t = +b.dataset.t; remember(); redraw(); }
     else if (b.dataset.lv) { opts.lv = b.dataset.lv; remember(); redraw(); }
     else if (b.classList.contains("ng-go")) start();
+    else if (b.classList.contains("ng-sbbtn")) {
+      const box = b.nextElementSibling, open = box.hidden;
+      box.hidden = !open; b.setAttribute("aria-expanded", String(open));
+      if (open) showBoard(box, opts.t, opts.lv, "week");
+    }
+    else if (b.dataset.tab) showBoard(b.closest(".ng-sb"), opts.t, opts.lv, b.dataset.tab);
   }
   function remember() { saved = load(); saved.t = opts.t; saved.lv = opts.lv; save(saved); }
   function redraw() {
@@ -226,6 +234,7 @@
       input.disabled = false; el.querySelector(".ng-skip").disabled = false;
       if (!touch()) input.focus();
       g.end = performance.now() + opts.t * 1000;
+      g.token = sb.on === false ? Promise.resolve(null) : api("start", { t: opts.t, lv: opts.lv }).then(j => j && j.token).catch(() => null);
       next();
       g.timer = setInterval(clock, 100);
     };
@@ -309,6 +318,7 @@
         <p class="ng-sub">${g.score === 1 ? "question" : "questions"} right &middot; ${lvName}, ${tName}</p>
         <p class="ng-rec${isBest && g.score ? " new" : ""}">${isBest && g.score ? (old ? `New best! Your old best was ${old}.` : "That's your first best score.") : `Your best: ${old}`}</p>
         <div class="ng-btns"><button type="button" class="btn main ng-again">Play again</button><button type="button" class="btn ng-change">Change level</button></div>
+        <div class="ng-sb" hidden></div>
         ${g.missed.length ? `<h2 class="ng-h">Look at these again</h2>
           <ul class="ng-miss">${g.missed.map(m => `<li><span class="ng-sum">${m.q.text} = <b>${showAns(m.q)}</b></span><small>${m.why === "skipped" ? "skipped" : "you first typed " + String(m.why).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</small></li>`).join("")}</ul>` : ""}
       </div>`;
@@ -318,6 +328,79 @@
     const big = root.querySelector(".ng-big"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!calm && g.score > 1) { let v = 0; big.textContent = 0; const step = () => { if (!document.body.contains(big)) return; v++; big.textContent = v; if (v < g.score) setTimeout(step, Math.min(80, 900 / g.score)); }; setTimeout(step, 250); }
     if (!calm && isBest && g.score) confetti(root.querySelector(".ng-end"));
+    endBoard(root.querySelector(".ng-sb"), g, opts.t, opts.lv);
+  }
+
+  /* ---------- Scoreboard (Cloudflare function + database; see functions/api/numeracy) ---------- */
+  // Students give 2-letter initials and their form class only. Hidden if the server side is not set up.
+  const sb = { on: null };
+  const API = "/api/numeracy/";
+  const api = (path, body) => fetch(API + path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {})
+    .then(r => r.json().catch(() => ({})).then(j => { if (r.status === 503 || r.status === 404) sb.on = false; return r.ok ? j : Object.assign({ failed: true }, j); }));
+  const escH = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const me = () => (load().me || {});
+  const tabs = tab => `<div class="ng-tabs" role="tablist">${[["week", "This week"], ["all", "All time"]].map(([k, n]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${tab === k}">${n}</button>`).join("")}</div>`;
+  function list(rows, tab, hi) {
+    if (!rows.length) return `<p class="ng-empty">No scores yet${tab === "week" ? " this week" : ""}. Be the first!</p>`;
+    return `<ol class="ng-rows">${rows.map((r, i) => `<li class="${hi && r.ini === hi.ini && r.cls === hi.cls ? "me" : ""}" style="animation-delay:${i * 50}ms"><span class="ng-rank">${["&#129351;", "&#129352;", "&#129353;"][i] || i + 1}</span><span class="ng-who">${escH(r.ini)} <small>${escH(r.cls)}</small></span><b>${r.score}</b></li>`).join("")}</ol>`;
+  }
+  function showBoard(box, t, lv, tab, data, hi) {
+    const lvName = LEVELS.find(l => l[0] === lv)[1], tName = TIMES.find(x => x[0] === t)[1];
+    const draw = d => {
+      box.innerHTML = `<div class="ng-sbhead"><h2 class="ng-h">Scoreboard</h2><span>${lvName}, ${tName}</span></div>${tabs(tab)}${list(d[tab] || [], tab, hi || me())}<p class="ng-small">Week starts on Monday. Each student shows once, with their best score.</p>`;
+      box._data = d;
+      box.onclick = e => { const b = e.target.closest("[data-tab]"); if (b) { e.stopPropagation(); tab = b.dataset.tab; draw(box._data); } };
+    };
+    if (data) return draw(data);
+    box.innerHTML = `<p class="ng-empty">Loading the scoreboard&hellip;</p>`;
+    api(`scores?t=${t}&lv=${lv}`).then(d => { if (d.failed) { box.innerHTML = `<p class="ng-empty">The scoreboard isn't available right now.</p>`; return; } draw(d); })
+      .catch(() => { box.innerHTML = `<p class="ng-empty">The scoreboard isn't available right now.</p>`; });
+  }
+  async function endBoard(box, g, t, lv) {
+    if (!box || sb.on === false) return;
+    const token = g.score > 0 && g.token ? await g.token : null;
+    if (!document.body.contains(box) || sb.on === false) return;
+    box.hidden = false;
+    const form = document.createElement("form");
+    form.className = "ng-form";
+    const m = me();
+    if (token) {
+      form.innerHTML = `<p class="ng-formh">Put your score on the scoreboard</p>
+        <div class="ng-fields">
+          <label>Initials<input name="ini" maxlength="2" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB" value="${escH(m.ini || "")}"></label>
+          <label>Class<input name="cls" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="8X" value="${escH(m.cls || "")}"></label>
+          <button class="btn main" type="submit">Add my score</button>
+        </div>
+        <p class="ng-err" aria-live="polite"></p>`;
+      box.before(form);
+      ["ini", "cls"].forEach(n => form[n].addEventListener("input", () => {
+        const v = form[n].value.toUpperCase().replace(n === "ini" ? /[^A-Z]/g : /[^A-Z0-9]/g, "");
+        if (v !== form[n].value) form[n].value = v;
+        form.querySelector(".ng-err").textContent = "";
+      }));
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const ini = form.ini.value, cls = form.cls.value, err = form.querySelector(".ng-err");
+        if (!/^[A-Z]{2}$/.test(ini)) { err.textContent = "Initials must be 2 letters, like AB."; form.ini.focus(); return; }
+        if (!/^(7|8|9|10|11|12|13)[A-Z][A-Z0-9]{0,2}$/.test(cls)) { err.textContent = "Class should look like 8X or 10B."; form.cls.focus(); return; }
+        form.querySelector("button").disabled = true;
+        const r = await api("scores", { token, score: g.score, ini, cls }).catch(() => ({ failed: true, error: "Couldn't connect. Try again." }));
+        if (r.failed) { err.textContent = r.error || "Couldn't save. Try again."; form.querySelector("button").disabled = false; if (r.field && form[r.field]) form[r.field].focus(); return; }
+        const s = load(); s.me = { ini, cls }; save(s); saved = s;
+        form.innerHTML = `<p class="ng-added">&#10003; Added to the scoreboard!</p>`;
+        showBoard(box, t, lv, "week", r, { ini, cls });
+      });
+    }
+    showBoard(box, t, lv, "week");
+  }
+  // Find out once whether the scoreboard is switched on, then show its button on the setup page.
+  function probe() {
+    if (sb.on !== null) return;
+    api(`scores?t=30&lv=easy`).then(d => {
+      sb.on = !d.failed;
+      const go = document.querySelector(".ng .ng-go");
+      if (sb.on && go && !document.querySelector(".ng-sbbtn")) go.insertAdjacentHTML("afterend", `<button type="button" class="btn ng-sbbtn" aria-expanded="false">&#127942; Scoreboard</button><div class="ng-sb" hidden></div>`);
+    }).catch(() => { sb.on = false; });
   }
 
   function confetti(box) {
