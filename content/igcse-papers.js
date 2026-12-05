@@ -346,7 +346,7 @@ window.IGCSE_PAPERS = {
   "topics": [
     {
       "label": "Algebraic Fractions",
-      "qp": "igcse/topics/algebraic-fractions-qp.pdf",
+      "qp": "igcse/topics/algebraic-fractions-qp.pdf?v=20261205",
       "ms": "igcse/topics/algebraic-fractions-ms.pdf"
     },
     {
@@ -356,12 +356,12 @@ window.IGCSE_PAPERS = {
     },
     {
       "label": "Coordinate Geometry",
-      "qp": "igcse/topics/coordinate-geometry-qp.pdf",
+      "qp": "igcse/topics/coordinate-geometry-qp.pdf?v=20261205",
       "ms": "igcse/topics/coordinate-geometry-ms.pdf"
     },
     {
       "label": "Differentiation",
-      "qp": "igcse/topics/differentiation-qp.pdf",
+      "qp": "igcse/topics/differentiation-qp.pdf?v=20261205",
       "ms": "igcse/topics/differentiation-ms.pdf"
     },
     {
@@ -376,7 +376,7 @@ window.IGCSE_PAPERS = {
     },
     {
       "label": "Sequences",
-      "qp": "igcse/topics/sequences-qp.pdf",
+      "qp": "igcse/topics/sequences-qp.pdf?v=20261205",
       "ms": "igcse/topics/sequences-ms.pdf"
     },
     {
@@ -396,7 +396,7 @@ window.IGCSE_PAPERS = {
     },
     {
       "label": "Vectors",
-      "qp": "igcse/topics/vectors-qp.pdf",
+      "qp": "igcse/topics/vectors-qp.pdf?v=20261205",
       "ms": "igcse/topics/vectors-ms.pdf"
     },
     {
