@@ -355,6 +355,11 @@ window.IGCSE_PAPERS = {
       "ms": "igcse/topics/circle-theorems-ms.pdf"
     },
     {
+      "label": "Conditional Probability",
+      "qp": "igcse/topics/conditional-probability-qp.pdf",
+      "ms": "igcse/topics/conditional-probability-ms.pdf"
+    },
+    {
       "label": "Coordinate Geometry",
       "qp": "igcse/topics/coordinate-geometry-qp.pdf?v=20261205",
       "ms": "igcse/topics/coordinate-geometry-ms.pdf"
@@ -365,6 +370,16 @@ window.IGCSE_PAPERS = {
       "ms": "igcse/topics/differentiation-ms.pdf"
     },
     {
+      "label": "Direct and Inverse Proportion",
+      "qp": "igcse/topics/direct-and-inverse-proportion-qp.pdf",
+      "ms": "igcse/topics/direct-and-inverse-proportion-ms.pdf"
+    },
+    {
+      "label": "Functions",
+      "qp": "igcse/topics/functions-qp.pdf",
+      "ms": "igcse/topics/functions-ms.pdf"
+    },
+    {
       "label": "Graph Transformations",
       "qp": "igcse/topics/graph-transformations-qp.pdf",
       "ms": "igcse/topics/graph-transformations-ms.pdf"
@@ -373,6 +388,11 @@ window.IGCSE_PAPERS = {
       "label": "Laws of Indices",
       "qp": "igcse/topics/laws-of-indices-qp.pdf",
       "ms": "igcse/topics/laws-of-indices-ms.pdf"
+    },
+    {
+      "label": "Proof",
+      "qp": "igcse/topics/proof-qp.pdf",
+      "ms": "igcse/topics/proof-ms.pdf"
     },
     {
       "label": "Sequences",
