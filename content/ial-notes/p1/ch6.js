@@ -59,7 +59,10 @@ const cos3 = sketch({ x: [-20, 380], y: [-2.6, 2.6], W: 330, H: 190, xl: "θ", x
 const sinShift = sketch({ x: [-110, 380], y: [-1.4, 1.4], W: 340, H: 170, xl: "θ", xt: [[-90, "−90°"], ...deg], yt: [[1, "1"], [-1, "−1"]], curves: [{ f: x => Math.sin(x * R), a: -90, b: 360, c: INK, dash: "6 5" }, { f: x => Math.sin((x + 90) * R), a: -90, b: 360 }] }, "y = sin(θ + 90°) (solid) is y = sin θ (dashed) translated 90 degrees to the left. It is the same as y = cos θ.");
 
 chapter("p1", { n: 6, title: "Trigonometric ratios", secs: [
-{ id: "6.1", title: "The cosine rule", keys: "cosine rule missing side angle triangle", notes: [
+{ id: "6.1", title: "The cosine rule", keys: "cosine rule missing side angle triangle", tries: [
+  { q: "In triangle ~ABC~, ~AB = 9~ cm, ~AC = 6~ cm and angle ~A = 65°~. Find ~BC~ to 3 s.f.", kind: "num", ans: 8.45, tol: 0.005, unit: "cm", hint: "~BC² = 9² + 6² − 2 × 9 × 6 × cos 65°~", w: ["~BC² = 117 − 108 cos 65° = 71.357…~", "~BC = 8.4473…~", "**BC = 8.45 cm**"] },
+  { q: "A triangle has sides 5 cm, 6 cm and 9 cm. Find its largest angle, to 1 d.p.", kind: "num", ans: 109.5, tol: 0.05, unit: "°", hint: "The largest angle is opposite the 9 cm side. ~cos θ = {5² + 6² − 9²/2 × 5 × 6}~", w: ["~cos θ = {25 + 36 − 81/60} = −{1/3}~", "~θ = cos⁻¹(−{1/3})~", "**θ = 109.5°**"] }
+], notes: [
   { svg: labels, cap: "Side ~a~ is opposite angle ~A~, side ~b~ is opposite ~B~, side ~c~ is opposite ~C~." },
   { key: ["To find a side: ~a² = b² + c² − 2bc cos A~", "To find an angle: ~cos A = {b² + c² − a²/2bc}~"] },
   { p: "Use the cosine rule when you know **two sides and the angle between them**, or **all three sides**." },
@@ -68,7 +71,10 @@ chapter("p1", { n: 6, title: "Trigonometric ratios", secs: [
   { tip: "Keep the full value on your calculator until the end. Rounding halfway through can make your final answer wrong." }
 ] },
 
-{ id: "6.2", title: "The sine rule", keys: "sine rule ambiguous case missing side angle", notes: [
+{ id: "6.2", title: "The sine rule", keys: "sine rule ambiguous case missing side angle", tries: [
+  { q: "In triangle ~ABC~, ~A = 35°~, ~B = 80°~ and ~BC = 10~ cm. Find ~AC~ to 3 s.f.", kind: "num", ans: 17.2, tol: 0.05, unit: "cm", hint: "~AC~ is opposite angle ~B~, and ~BC~ is opposite angle ~A~.", w: ["~{AC/sin 80°} = {10/sin 35°}~", "~AC = {10 sin 80°/sin 35°} = 17.169…~", "**AC = 17.2 cm**"] },
+  { q: "In triangle ~ABC~, ~AB = 12~ cm, ~BC = 9~ cm and ~A = 40°~. Find the two possible sizes of angle ~C~, to 1 d.p.", kind: "sols", v: "C", ans: [58.98696953481631, 121.01303046518369], tol: 0.05, show: "C = 59.0° or 121.0°", keys: ["or"], hint: "~sin C = {12 sin 40°/9}~. The second angle is ~180° −~ the first.", w: ["~sin C = 0.85705…~", "~C = 59.0°~ or ~C = 180° − 59.0° = 121.0°~", "~40° + 121.0° < 180°~, so both work"] }
+], notes: [
   { key: ["To find a side: ~{a/sin A} = {b/sin B} = {c/sin C}~", "To find an angle: ~{sin A/a} = {sin B/b} = {sin C/c}~"] },
   { p: "Use the sine rule when you know **a side and the angle opposite it**, plus one more side or angle." },
   { ex: { q: "Find ~x~. Give your answer to 3 s.f.", svg: sinSide, w: ["~x~ is opposite 75°, and 8 cm is opposite 40°.", "~{x/sin 75°} = {8/sin 40°}~", "~x = {8 sin 75°/sin 40°} = 12.021…~", "**x = 12.0 cm** (3 s.f.)"] } },
@@ -79,7 +85,10 @@ chapter("p1", { n: 6, title: "Trigonometric ratios", secs: [
   { tip: "Always check the second angle, ~180° − θ~. Keep it only if the angles of the triangle still add up to less than 180°." }
 ] },
 
-{ id: "6.3", title: "Areas of triangles", keys: "area of triangle half ab sin C", notes: [
+{ id: "6.3", title: "Areas of triangles", keys: "area of triangle half ab sin C", tries: [
+  { q: "Find the area of a triangle with sides 7 cm and 10 cm and an angle of 120° between them. Give your answer to 3 s.f.", kind: "num", ans: 30.3, tol: 0.05, unit: "cm²", hint: "Area ~= {1/2}ab sin C~", w: ["~{1/2} × 7 × 10 × sin 120° = 35 sin 120°~", "~= 30.310…~", "**30.3 cm²**"] },
+  { q: "Triangle ~PQR~ has ~PQ = 6~ cm, ~PR = 10~ cm and area 15 cm². Find the two possible sizes of angle ~P~.", kind: "sols", v: "P", ans: [30, 150], tol: 0.05, show: "P = 30° or 150°", keys: ["or"], hint: "~{1/2} × 6 × 10 × sin P = 15~", w: ["~30 sin P = 15~, so ~sin P = 0.5~", "**P = 30° or 150°**"] }
+], notes: [
   { key: "Area ~= {1/2}ab sin C~" },
   { p: "You need **two sides and the angle between them**." },
   { ex: { q: "Find the area of the triangle.", svg: areaFig, w: ["Area ~= {1/2} × 9 × 6 × sin 40°~", "~= 27 sin 40° = 17.355…~", "**17.4 cm²** (3 s.f.)"] } },
@@ -87,7 +96,9 @@ chapter("p1", { n: 6, title: "Trigonometric ratios", secs: [
   { tip: "The angle must be **between** the two sides you use. Label the triangle first to check." }
 ] },
 
-{ id: "6.4", title: "Solving triangle problems", keys: "triangle problems bearings which rule", notes: [
+{ id: "6.4", title: "Solving triangle problems", keys: "triangle problems bearings which rule", tries: [
+  { q: "A boat sails 8 km from ~A~ to ~B~ on a bearing of 070°, then 6 km from ~B~ to ~C~ on a bearing of 160°. Find the distance ~AC~.", kind: "num", ans: 10, tol: 0.05, unit: "km", hint: "The bearing of ~A~ from ~B~ is 250°, so angle ~ABC = 250° − 160° = 90°~.", w: ["Angle ~ABC = 90°~", "~AC² = 8² + 6² = 100~", "**AC = 10 km**"] }
+], notes: [
   { p: "Choose the rule from what you know and what you want to find." },
   { table: { head: ["You know", "You want", "Use"], rows: [
     ["two sides and the angle between them", "the third side", "cosine rule"],
@@ -102,7 +113,10 @@ chapter("p1", { n: 6, title: "Trigonometric ratios", secs: [
   { tip: "Draw a clear diagram first, with north lines for bearings, and mark every length and angle you know." }
 ] },
 
-{ id: "6.5", title: "Graphs of sine, cosine and tangent", keys: "trig graphs sin cos tan period", notes: [
+{ id: "6.5", title: "Graphs of sine, cosine and tangent", keys: "trig graphs sin cos tan period", tries: [
+  { q: "Write down all the values of ~θ~ between 0° and 360° for which ~cos θ = 0~.", kind: "sols", v: "θ", ans: [90, 270], show: "θ = 90° or 270°", keys: ["or"], hint: "Look at where the graph of ~y = cos θ~ crosses the ~θ~-axis.", w: ["~y = cos θ~ crosses the axis at **90°** and **270°**"] },
+  { q: "What is the period of ~y = tan θ~?", kind: "pick", opts: ["90°", "180°", "360°", "720°"], ans: 1, hint: "How far along the ~θ~-axis before the pattern repeats?", w: ["~tan θ~ repeats every **180°**"] }
+], notes: [
   { p: "The graphs of ~sin θ~, ~cos θ~ and ~tan θ~ are **periodic**: they repeat the same pattern again and again." },
   { svg: sinG, cap: "~y = sin θ~" },
   { list: ["Repeats every 360° (its **period** is 360°).", "Crosses the ~θ~-axis at …, −180°, 0°, 180°, 360°, …", "Maximum 1, minimum −1."] },
@@ -113,7 +127,12 @@ chapter("p1", { n: 6, title: "Trigonometric ratios", secs: [
   { tip: "Learn the shapes by heart. Use the symmetry of the graphs to find other angles with the same sin, cos or tan." }
 ] },
 
-{ id: "6.6", title: "Transforming trigonometric graphs", keys: "transform trig graphs stretch translate period", notes: [
+{ id: "6.6", title: "Transforming trigonometric graphs", keys: "transform trig graphs stretch translate period", tries: [
+  { q: "Answer these without a calculator.", parts: [
+    { label: "The period of ~y = cos 4θ~ (in degrees)", kind: "num", ans: 90, unit: "°" },
+    { label: "Where ~y = sin(θ − 60°)~ crosses the ~θ~-axis, for ~0° ≤ θ ≤ 360°~: ~θ =~", kind: "sols", v: "θ", ans: [60, 240], keys: ["or"] }],
+    hint: "~cos 4θ~: period ~{360°/4}~. ~sin(θ − 60°)~ is ~y = sin θ~ translated 60° to the right.", w: ["Period ~= {360°/4} =~ **90°**", "~sin θ~ crosses at ~0°, 180°, 360°~. Add 60°: **60°, 240°** (420° is too big)"] }
+], notes: [
   { p: "The transformations from Chapter 4 work on trig graphs too." },
   { svg: cos3, cap: "~y = 2cos θ~: a vertical stretch, scale factor 2." },
   { svg: sin2, cap: "~y = sin 2θ~: a horizontal stretch, scale factor ~{1/2}~. Its period is 180°." },

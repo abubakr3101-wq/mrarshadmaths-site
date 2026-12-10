@@ -45,7 +45,13 @@ const fRef = small({ x: [-1, 5], y: [-4, 2], curves: [{ f: x => (x - 2) * (x - 2
 const fRef2 = small({ x: [-5, 1], y: [-2, 4], curves: [{ f: x => -(x + 2) * (x + 2) + 3, a: -4.2, b: 0.2 }], pts: [[-2, 3, "(−2, 3)", -8, -6]] }, "y = f(−x), reflected in the y-axis: maximum point (−2, 3).");
 
 chapter("p1", { n: 4, title: "Graphs and transformations", secs: [
-{ id: "4.1", title: "Cubic graphs", keys: "cubic sketch roots repeated root", notes: [
+{ id: "4.1", title: "Cubic graphs", keys: "cubic sketch roots repeated root", tries: [
+  { q: "For ~y = (x − 1)(x + 2)(x − 4)~:", parts: [
+    { label: "Where does it cross the ~x~-axis? ~x =~", kind: "sols", ans: [1, -2, 4] },
+    { label: "Where does it cross the ~y~-axis? ~y =~", kind: "num", neg: true, ans: 8 }],
+    hint: "Put ~y = 0~ for the ~x~-axis, and ~x = 0~ for the ~y~-axis.", w: ["~x = 1, −2, 4~", "~x = 0~: ~y = (−1)(2)(−4) =~ **8**"] },
+  { q: "The curve ~y = x²(x − 3)~ touches the ~x~-axis and turns back at one point. Where?", kind: "pick", opts: ["x = 0", "x = 3", "at both", "at neither"], ans: 0, hint: "A squared bracket gives a repeated root.", w: ["~x²~ gives a repeated root at **x = 0**: the curve touches there.", "~(x − 3)~ is a single root: it crosses at ~x = 3~."] }
+], notes: [
   { p: "A cubic function has the form ~f(x) = ax³ + bx² + cx + d~, where ~a ≠ 0~." },
   { svg: cubicShapes, cap: "The sign of ~a~ decides which way round the curve goes." },
   { key: "If ~p~ is a root of ~f(x)~, then the graph of ~y = f(x)~ touches or crosses the ~x~-axis at ~(p, 0)~." },
@@ -59,7 +65,9 @@ chapter("p1", { n: 4, title: "Graphs and transformations", secs: [
   { tip: "Take out a common factor first: ~x³ − 4x = x(x + 2)(x − 2)~." }
 ] },
 
-{ id: "4.2", title: "Reciprocal graphs", keys: "reciprocal asymptote k/x", notes: [
+{ id: "4.2", title: "Reciprocal graphs", keys: "reciprocal asymptote k/x", tries: [
+  { q: "Which lines are the asymptotes of ~y = {3/x²}~?", kind: "pick", opts: ["x = 0 and y = 0", "x = 3 and y = 0", "x = 0 and y = 3", "y = 0 only"], ans: 0, hint: "Can ~x~ be 0? Can ~{3/x²}~ ever be 0?", w: ["You can't divide by 0, so the graph never meets ~x = 0~.", "~{3/x²}~ is never 0, so it never meets ~y = 0~.", "**x = 0 and y = 0**"] }
+], notes: [
   { p: "Graphs of ~y = {k/x}~ and ~y = {k/x²}~, where ~k~ is a constant, are called **reciprocal graphs**." },
   { svg: recip, cap: "~y = {k/x}~ with ~k > 0~, with ~k < 0~, and ~y = {k/x²}~ with ~k > 0~." },
   { key: "The graphs of ~y = {k/x}~ and ~y = {k/x²}~ have **asymptotes** at ~x = 0~ and ~y = 0~." },
@@ -67,7 +75,10 @@ chapter("p1", { n: 4, title: "Graphs and transformations", secs: [
   { tip: "~{k/x²}~ is always positive when ~k > 0~, because ~x²~ is positive. Both branches sit above the ~x~-axis." }
 ] },
 
-{ id: "4.3", title: "Points of intersection", keys: "intersection curves sketch solutions", notes: [
+{ id: "4.3", title: "Points of intersection", keys: "intersection curves sketch solutions", tries: [
+  { q: "Find the points where ~y = x³~ meets ~y = 4x~", kind: "pts", ans: [[0, 0], [2, 8], [-2, -8]], hint: "~x³ = 4x~ gives ~x(x² − 4) = 0~. Don't divide by ~x~.", w: ["~x(x + 2)(x − 2) = 0~", "**(0, 0), (2, 8), (−2, −8)**"] },
+  { q: "How many real solutions does ~x(x − 3) = {1/x}~ have? Sketch ~y = x(x − 3)~ and ~y = {1/x}~.", kind: "pick", opts: ["0", "1", "2", "3"], ans: 1, hint: "For ~x < 0~ the parabola is positive and ~{1/x}~ is negative. For ~0 < x < 3~ the parabola is negative.", w: ["For ~x < 0~ and ~0 < x < 3~ the graphs have different signs.", "For ~x > 3~ the parabola rises and crosses ~y = {1/x}~ once.", "**1** real solution"] }
+], notes: [
   { key: "The ~x~-coordinates of the points where ~y = f(x)~ and ~y = g(x)~ meet are the solutions of ~f(x) = g(x)~." },
   { p: "A sketch tells you **how many** solutions there are, even when you cannot solve the equation." },
   { ex: { q: "Sketch ~y = x(x − 1)(x + 2)~ and ~y = 2x~ on the same axes. Find the points where they meet.", svg: inter, w: ["The sketch shows three points of intersection.", "~x(x − 1)(x + 2) = 2x~", "~x(x² + x − 2) − 2x = 0~, so ~x(x² + x − 4) = 0~", "~x = 0~ or ~x = {−1 ± √17/2}~", "Points: **(0, 0)**, **({−1 + √17/2}, −1 + √17)**, **({−1 − √17/2}, −1 − √17)**"] } },
@@ -75,7 +86,13 @@ chapter("p1", { n: 4, title: "Graphs and transformations", secs: [
   { tip: "Don't divide both sides by ~x~: you lose the solution ~x = 0~. Bring everything to one side and factorise." }
 ] },
 
-{ id: "4.4", title: "Translating graphs", keys: "translation vector f(x + a) f(x) + a asymptote", notes: [
+{ id: "4.4", title: "Translating graphs", keys: "translation vector f(x + a) f(x) + a asymptote", tries: [
+  { q: "For ~y = {2/x + 3} − 1~:", parts: [
+    { label: "Vertical asymptote", kind: "eqn", ans: "x = -3" },
+    { label: "Horizontal asymptote", kind: "eqn", ans: "y = -1" },
+    { label: "Crosses the ~y~-axis at ~y =~", kind: "exact", ans: "-1/3" }],
+    hint: "This is ~y = {2/x}~ translated by ~{{−3,−1}}~.", w: ["Asymptotes **x = −3** and **y = −1**", "~x = 0~: ~y = {2/3} − 1 =~ **−{1/3}**"] }
+], notes: [
   { key: ["~y = f(x) + a~ is a translation of ~y = f(x)~ by the vector ~{{0,a}}~", "~y = f(x + a)~ is a translation of ~y = f(x)~ by the vector ~{{−a,0}}~"] },
   { p: "A change **outside** the function moves the graph up or down. A change **inside** moves it left or right, the opposite way to the sign." },
   { svg: trans, cap: "~y = x² + 3~ is translated 3 units up. ~y = (x − 2)²~ is translated 2 units right." },
@@ -84,7 +101,12 @@ chapter("p1", { n: 4, title: "Graphs and transformations", secs: [
   { tip: "~f(x + 3)~ moves the graph 3 units to the **left**, not the right." }
 ] },
 
-{ id: "4.5", title: "Stretching graphs", keys: "stretch scale factor af(x) f(ax) reflection", notes: [
+{ id: "4.5", title: "Stretching graphs", keys: "stretch scale factor af(x) f(ax) reflection", tries: [
+  { q: "~f(x) = x² − 9~", parts: [
+    { label: "Where does ~y = f({1/2}x)~ cross the ~x~-axis? ~x =~", kind: "sols", ans: [6, -6] },
+    { label: "Where does ~y = 2f(x)~ cross the ~y~-axis? ~y =~", kind: "num", neg: true, ans: -18 }],
+    hint: "~f({1/2}x)~ is a horizontal stretch, scale factor 2. ~2f(x)~ is a vertical stretch, scale factor 2.", w: ["~f(x)~ has roots ~±3~. Stretched by 2 horizontally: **x = ±6**", "~f(0) = −9~. Doubled: **y = −18**"] }
+], notes: [
   { key: ["~y = af(x)~ is a stretch of ~y = f(x)~ by scale factor ~a~ in the vertical direction.", "~y = f(ax)~ is a stretch of ~y = f(x)~ by scale factor ~{1/a}~ in the horizontal direction."] },
   { svg: stretch, cap: "~f(x) = x² − 4~ (dashed), ~y = 2f(x)~ and ~y = f({1/2}x)~." },
   { list: ["A vertical stretch keeps the ~x~-intercepts the same. Every ~y~-value is multiplied by ~a~.", "A horizontal stretch keeps the ~y~-intercept the same. Every ~x~-value is divided by ~a~."] },
@@ -94,7 +116,13 @@ chapter("p1", { n: 4, title: "Graphs and transformations", secs: [
   { tip: "Inside the bracket does the **opposite**: ~f(2x)~ halves the ~x~-values, it does not double them." }
 ] },
 
-{ id: "4.6", title: "Transforming functions", keys: "transform sketch point maximum minimum", notes: [
+{ id: "4.6", title: "Transforming functions", keys: "transform sketch point maximum minimum", tries: [
+  { q: "The curve ~y = f(x)~ has a minimum point at ~(−1, 4)~.", parts: [
+    { label: "Minimum point of ~y = f(x + 3)~", kind: "pts", ans: [[-4, 4]] },
+    { label: "Minimum point of ~y = f(−x)~", kind: "pts", ans: [[1, 4]] }],
+    hint: "~f(x + 3)~ moves the graph 3 units left. ~f(−x)~ reflects it in the ~y~-axis.", w: ["~f(x + 3)~: **(−4, 4)**", "~f(−x)~: **(1, 4)**"] },
+  { q: "The point ~P(2, 5)~ lies on ~y = f(x)~. Find the point it moves to on ~y = f(2x) − 3~.", kind: "pts", ans: [[1, 2]], hint: "~f(2x)~ halves the ~x~-coordinate. ~− 3~ moves it down 3.", w: ["~f(2x)~: ~(1, 5)~", "~− 3~: **(1, 2)**"] }
+], notes: [
   { p: "You can apply any of the transformations to a sketch of ~y = f(x)~ even when you don't know its equation. Transform the key points one by one." },
   { table: { head: ["Graph", "Transformation", "Point ~(x, y)~ moves to"], rows: [
     ["~y = f(x) + a~", "translate by ~{{0,a}}~", "~(x, y + a)~"],

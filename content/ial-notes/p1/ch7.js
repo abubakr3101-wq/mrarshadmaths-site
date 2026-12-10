@@ -44,7 +44,10 @@ const segEx = (() => {
 })();
 
 chapter("p1", { n: 7, title: "Radians", secs: [
-{ id: "7.1", title: "Radian measure", keys: "radians degrees convert pi", notes: [
+{ id: "7.1", title: "Radian measure", keys: "radians degrees convert pi", tries: [
+  { q: "Convert 225° to radians, as an exact multiple of ~π~.", kind: "exact", ans: "5π/4", show: "{5π/4}", keys: ["π"], hint: "Multiply by ~{π/180}~.", w: ["~225 × {π/180} = {225π/180}~", "= **{5π/4}**"] },
+  { q: "Convert ~{5π/6}~ radians to degrees.", kind: "num", ans: 150, unit: "°", hint: "Multiply by ~{180/π}~.", w: ["~{5π/6} × {180/π} = {5 × 180/6}~", "= **150°**"] }
+], notes: [
   { p: "Angles can be measured in **radians** as well as degrees." },
   { svg: oneRad, cap: "When the arc is as long as the radius, the angle is 1 radian." },
   { p: "The whole circumference is ~2πr~, so a full turn is ~2π~ radians." },
@@ -58,7 +61,12 @@ chapter("p1", { n: 7, title: "Radians", secs: [
   { tip: "Put your calculator in **radian mode** (R or RAD) for any question with radians. Angles written without a degree sign are in radians." }
 ] },
 
-{ id: "7.2", title: "Arc length", keys: "arc length radians r theta perimeter sector", notes: [
+{ id: "7.2", title: "Arc length", keys: "arc length radians r theta perimeter sector", tries: [
+  { q: "A sector has radius 6 cm and angle 0.9 radians.", parts: [{ label: "Arc length", kind: "num", ans: 5.4, unit: "cm" }, { label: "Perimeter", kind: "num", ans: 17.4, unit: "cm" }],
+    hint: "~l = rθ~. The perimeter is two radii plus the arc.", w: ["~l = 6 × 0.9 =~ **5.4 cm**", "Perimeter ~= 6 + 6 + 5.4 =~ **17.4 cm**"] },
+  { q: "A sector has radius 4 cm and perimeter 14 cm. Find the angle ~θ~ in radians.", kind: "num", ans: 1.5, hint: "~4 + 4 + 4θ = 14~", w: ["~4θ = 6~", "**θ = 1.5** radians"] },
+  { q: "An arc of length 10 cm subtends an angle of ~{π/4}~ at the centre. Find the exact radius.", kind: "exact", ans: "40/π", show: "{40/π} cm", keys: ["π"], hint: "~r × {π/4} = 10~", w: ["~r = 10 ÷ {π/4} = {40/π}~", "**r = {40/π} cm**"] }
+], notes: [
   { svg: secRT },
   { key: "Arc length ~l = rθ~, where ~θ~ is in **radians**" },
   { p: "This comes from ~l = {θ/2π} × 2πr = rθ~. It is much simpler than the degrees formula." },
@@ -68,7 +76,12 @@ chapter("p1", { n: 7, title: "Radians", secs: [
   { tip: "The perimeter of a sector is **two radii plus the arc**. Don't forget the straight edges." }
 ] },
 
-{ id: "7.3", title: "Areas of sectors and segments", keys: "area of sector segment radians", notes: [
+{ id: "7.3", title: "Areas of sectors and segments", keys: "area of sector segment radians", tries: [
+  { q: "Find the area of a sector with radius 6 cm and angle 0.9 radians.", kind: "num", ans: 16.2, unit: "cm²", hint: "~A = {1/2}r²θ~", w: ["~{1/2} × 36 × 0.9~", "= **16.2 cm²**"] },
+  { q: "A circle has radius 4 cm. A chord cuts off a segment with angle ~{π/3}~ at the centre. Find the exact area of the segment.", kind: "exact", ans: "8π/3 - 4√3", show: "{8π/3} − 4√3 cm²", keys: ["π", "√"], hint: "Segment = sector ~−~ triangle ~= {1/2}r²θ − {1/2}r² sin θ~, and ~sin{π/3} = {√3/2}~.", w: ["Sector: ~{1/2} × 16 × {π/3} = {8π/3}~", "Triangle: ~{1/2} × 16 × {√3/2} = 4√3~", "Segment ~=~ **{8π/3} − 4√3 cm²**"] },
+  { q: "A sector has area 48 cm² and arc length 16 cm.", parts: [{ label: "Radius", kind: "num", ans: 6, unit: "cm" }, { label: "Angle in radians", kind: "exact", ans: "8/3" }],
+    hint: "~{1/2}r²θ = {1/2}r(rθ) = {1/2}r × 16~", w: ["~8r = 48~, so **r = 6 cm**", "~6θ = 16~, so **θ = {8/3}** radians"] }
+], notes: [
   { key: ["Area of a sector ~A = {1/2}r²θ~", "Area of a segment ~A = {1/2}r²(θ − sin θ)~"] },
   { p: "~θ~ must be in **radians**. The sector formula comes from ~{θ/2π} × πr²~." },
   { ex: { q: "Find the area of a sector with radius 8 cm and angle 1.2 radians.", w: ["~A = {1/2} × 8² × 1.2~", "= **38.4 cm²**"] } },

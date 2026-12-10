@@ -104,7 +104,17 @@ window.IALD = (() => {
   const grid = (g, draw, alt) => plot({ xmin: g.x0, xmax: g.x1, ymin: g.y0, ymax: g.y1, u: g.u || 26, xstep: g.xs || 1, ystep: g.ys || 1 }, draw, alt).replace('class="dg"', 'class="dg big"');
 
   // Notes for one chapter of a unit.
-  const chapter = (unit, C) => { const L = (window.IALNOTES[unit] = window.IALNOTES[unit] || []); L[C.n - 1] = C; };
+  // A section's tries (Your turn questions) go in one after each worked example, in order; any left over go before the last tip.
+  const chapter = (unit, C) => {
+    C.secs.forEach(S => {
+      if (!S.tries) return;
+      const T = S.tries.slice(), out = [];
+      S.notes.forEach(b => { out.push(b); if (b.ex && T.length) { const x = T.shift(); if (x) out.push({ try: x }); } });
+      if (T.length) { const at = out.length && out[out.length - 1].tip ? out.length - 1 : out.length; out.splice(at, 0, ...T.filter(Boolean).map(x => ({ try: x }))); }
+      S.notes = out;
+    });
+    const L = (window.IALNOTES[unit] = window.IALNOTES[unit] || []); L[C.n - 1] = C;
+  };
 
   return { sketch, tri, grid, chapter, FILL, svg, t, ln, dot, path, poly, arc, sector, pol, rightAngle, INK, PEN };
 })();

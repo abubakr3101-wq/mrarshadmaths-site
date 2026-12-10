@@ -22,7 +22,12 @@ const area = sketch({ x: [-1, 12], y: [-1, 8], W: 340, H: 240,
   "Triangle AOB, where A is where lines l₁ and l₂ meet and B is where l₂ crosses the x-axis.");
 
 chapter("p1", { n: 5, title: "Straight line graphs", secs: [
-{ id: "5.1", title: "y = mx + c", keys: "gradient intercept straight line ax + by + c = 0", notes: [
+{ id: "5.1", title: "y = mx + c", keys: "gradient intercept straight line ax + by + c = 0", tries: [
+  { q: "Find the gradient of the line joining ~(−3, 4)~ and ~(5, −2)~", kind: "exact", ans: "-3/4", hint: "~m = {y₂ − y₁/x₂ − x₁}~", w: ["~m = {−2 − 4/5 − (−3)} = {−6/8}~", "= **−{3/4}**"] },
+  { q: "For the line ~2x − 5y + 10 = 0~:", parts: [{ label: "Gradient", kind: "exact", ans: "2/5" }, { label: "~y~-intercept ~(0, c)~", kind: "pts", ans: [[0, 2]] }],
+    hint: "Rearrange to ~y = mx + c~.", w: ["~5y = 2x + 10~", "~y = {2/5}x + 2~", "Gradient **{2/5}**, ~y~-intercept **(0, 2)**"] },
+  { q: "Write ~y = −{3/4}x + 5~ in the form ~ax + by + c = 0~, where ~a~, ~b~ and ~c~ are integers.", kind: "eqn", form: "abc", ans: "3x + 4y - 20 = 0", hint: "Multiply everything by 4, then bring all the terms to one side.", w: ["~4y = −3x + 20~", "= **3x + 4y − 20 = 0**"] }
+], notes: [
   { key: ["The equation of a straight line can be written ~y = mx + c~, where ~m~ is the **gradient** and ~(0, c)~ is the **~y~-intercept**.", "It can also be written ~ax + by + c = 0~, where ~a~, ~b~ and ~c~ are integers."] },
   { h: "Gradient" },
   { svg: grad, cap: "Gradient = change in ~y~ ÷ change in ~x~" },
@@ -33,7 +38,11 @@ chapter("p1", { n: 5, title: "Straight line graphs", secs: [
   { tip: "To read off the gradient you must have ~y~ on its own. In ~2y = 6x + 1~ the gradient is 3, not 6." }
 ] },
 
-{ id: "5.2", title: "Equations of straight lines", keys: "equation of a line point gradient two points", notes: [
+{ id: "5.2", title: "Equations of straight lines", keys: "equation of a line point gradient two points", tries: [
+  { q: "Find the equation of the line with gradient 4 through ~(−1, 3)~, in the form ~y = mx + c~", kind: "eqn", form: "ymx", ans: "y = 4x + 7", hint: "~y − 3 = 4(x + 1)~", w: ["~y − 3 = 4x + 4~", "**y = 4x + 7**"] },
+  { q: "Find the equation of the line through ~(2, 1)~ and ~(6, −7)~, in the form ~ax + by + c = 0~", kind: "eqn", form: "abc", ans: "2x + y - 5 = 0", hint: "Gradient ~= {−7 − 1/6 − 2} = −2~.", w: ["~y − 1 = −2(x − 2)~", "~y = −2x + 5~", "**2x + y − 5 = 0**"] },
+  { q: "~y = 3x + 6~ meets the ~x~-axis at ~Q~. Find the equation of the line through ~Q~ with gradient ~−{1/2}~.", kind: "eqn", ans: "y = -1/2x - 1", hint: "At ~Q~, ~y = 0~: ~3x + 6 = 0~.", w: ["~Q(−2, 0)~", "~y − 0 = −{1/2}(x + 2)~", "**y = −{1/2}x − 1**"] }
+], notes: [
   { key: "The equation of the line with gradient ~m~ through the point ~(x₁, y₁)~ is ~y − y₁ = m(x − x₁)~" },
   { ex: { q: "Find the equation of the line with gradient ~−3~ through ~(2, 5)~", w: ["~y − 5 = −3(x − 2)~", "~y − 5 = −3x + 6~", "**y = −3x + 11**"] } },
   { h: "Through two points" },
@@ -43,7 +52,11 @@ chapter("p1", { n: 5, title: "Straight line graphs", secs: [
   { tip: "Use brackets when a coordinate is negative: through ~(−1, 4)~ gives ~x − (−1) = x + 1~." }
 ] },
 
-{ id: "5.3", title: "Parallel and perpendicular lines", keys: "parallel perpendicular gradient −1/m", notes: [
+{ id: "5.3", title: "Parallel and perpendicular lines", keys: "parallel perpendicular gradient −1/m", tries: [
+  { q: "Find the equation of the line parallel to ~3x + 2y − 4 = 0~ through ~(2, 5)~", kind: "eqn", ans: "y = -3/2x + 8", hint: "Rearrange to find the gradient: ~y = −{3/2}x + 2~.", w: ["~m = −{3/2}~", "~y − 5 = −{3/2}(x − 2)~", "**y = −{3/2}x + 8**"] },
+  { q: "Find the equation of the line perpendicular to ~y = 5x − 2~ through ~(10, 3)~", kind: "eqn", ans: "y = -1/5x + 5", hint: "The perpendicular gradient is ~−{1/5}~.", w: ["~y − 3 = −{1/5}(x − 10)~", "~y − 3 = −{1/5}x + 2~", "**y = −{1/5}x + 5**"] },
+  { q: "~A(0, 2)~, ~B(3, 4)~ and ~C(1, 7)~ are the corners of a triangle. Which angle is a right angle?", kind: "pick", opts: ["Angle A", "Angle B", "Angle C", "None of them"], ans: 1, hint: "Find the gradients of ~AB~, ~BC~ and ~AC~. Which two multiply to ~−1~?", w: ["~AB~: ~{2/3}~,  ~BC~: ~{3/−2} = −{3/2}~,  ~AC~: ~{5/1} = 5~", "~{2/3} × (−{3/2}) = −1~, so ~AB~ ⟂ ~BC~", "**Angle B**"] }
+], notes: [
   { key: ["Parallel lines have the **same gradient**.", "If a line has gradient ~m~, a line perpendicular to it has gradient ~−{1/m}~."] },
   { svg: perp, cap: "The two gradients multiply to make ~−1~." },
   { p: "So two lines are perpendicular when the product of their gradients is ~−1~." },
@@ -53,7 +66,11 @@ chapter("p1", { n: 5, title: "Straight line graphs", secs: [
   { tip: "To find ~−{1/m}~, flip the fraction and change the sign: ~{2/3}~ becomes ~−{3/2}~." }
 ] },
 
-{ id: "5.4", title: "Length and area", keys: "distance between two points length area triangle", notes: [
+{ id: "5.4", title: "Length and area", keys: "distance between two points length area triangle", tries: [
+  { q: "Find the distance between ~(−2, 5)~ and ~(4, −3)~", kind: "exact", ans: "10", hint: "~d = √((x₂ − x₁)² + (y₂ − y₁)²)~", w: ["~√(6² + (−8)²) = √100~", "= **10**"] },
+  { q: "The distance between ~(1, k)~ and ~(4, 3)~ is 5. Find the possible values of ~k~.", kind: "sols", v: "k", ans: [-1, 7], hint: "~3² + (3 − k)² = 25~", w: ["~(3 − k)² = 16~", "~3 − k = ±4~", "**k = −1** or **k = 7**"] },
+  { q: "~y = 2x~ and ~3x + 2y − 21 = 0~ meet at ~A~. The second line meets the ~x~-axis at ~B~. Find the area of triangle ~AOB~.", kind: "num", ans: 21, hint: "Find ~A~ by substituting ~y = 2x~. Find ~B~ by putting ~y = 0~.", w: ["~3x + 4x = 21~, so ~A(3, 6)~", "~3x = 21~, so ~B(7, 0)~", "Area ~= {1/2} × 7 × 6 =~ **21**"] }
+], notes: [
   { p: "The distance between two points is the hypotenuse of a right-angled triangle, so use Pythagoras' theorem." },
   { key: "The distance ~d~ between ~(x₁, y₁)~ and ~(x₂, y₂)~ is ~d = √((x₂ − x₁)² + (y₂ − y₁)²)~" },
   { ex: { q: "Find the distance between ~A(1, 2)~ and ~B(5, 7)~", svg: dist, w: ["~d = √(4² + 5²) = √41~", "= **√41** (exact)"] } },
