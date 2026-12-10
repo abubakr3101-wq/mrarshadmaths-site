@@ -46,7 +46,12 @@
         drop(y, ss.some(s => h === "igcse-past-" + s.id), ss.map(s => link("#igcse-past-" + s.id, s.name.replace(/\s*\d{4}$/, ""), here)).join(""), "term")).join(""), "term") +
       (IGP.topics.length ? link("#igcse-topics", "Topic papers", here) : "") +
       link("#igcse-problem", "Problem solving", here), "lvl");
-    html += drop("IAL", h.startsWith("ial"), (window.IAL || []).map(U => link("#ial-" + U.id, U.name, here)).join(""), "lvl");
+    // IAL: a unit with notes opens to its papers page and one drop-down per chapter of notes.
+    const IN = window.IALNOTES || {}, full = "#" + h;
+    html += drop("IAL", h.startsWith("ial"), (window.IAL || []).map(U => !(IN[U.id] || []).length ? link("#ial-" + U.id, U.name, here)
+      : drop(U.name, here === "#ial-" + U.id, link("#ial-" + U.id, "Papers", full) +
+        IN[U.id].map(C => drop(C.n + ". " + C.title, C.secs.some(S => full === `#ial-${U.id}/${S.id.replace(".", "-")}`),
+          C.secs.map(S => link(`#ial-${U.id}/${S.id.replace(".", "-")}`, S.id + " " + S.title, full)).join(""), "term")).join(""), "term")).join(""), "lvl");
     if (window.NUM) html += `<div class="side-game">${link("#numeracy", "Quick-fire numeracy", here)}</div>`;
     side.innerHTML = html;
     const cur = side.querySelector('[aria-current="page"]');

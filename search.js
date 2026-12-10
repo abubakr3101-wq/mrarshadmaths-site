@@ -34,6 +34,11 @@
     (window.IAL || []).forEach(U => {
       add(U.name + " past papers", "IAL · " + U.code, "#ial-" + U.id, "ial past papers " + U.past.map(p => p.label).join(" "), { tab: "past", rank: 2 });
       U.topics.forEach(T => add(T.name, "IAL · " + U.name + " · Topic paper", "#ial-" + U.id, "ial topic paper", { tab: "topics" }));
+      // Notes: one result per section, e.g. "Completing the square" in IAL · Pure 1 · Chapter 2.
+      ((window.IALNOTES || {})[U.id] || []).forEach(C => {
+        add(C.title, "IAL · " + U.name + " · Notes", `#ial-${U.id}/${C.secs[0].id.replace(".", "-")}`, "ial notes chapter " + C.n, { rank: 1 });
+        C.secs.forEach(S => add(S.title, `IAL · ${U.name} · Chapter ${C.n} notes`, `#ial-${U.id}/${S.id.replace(".", "-")}`, `ial notes ${S.id} ${C.title} ${S.keys || ""}`));
+      });
     });
     if (window.NUM) add("Quick-fire numeracy", "Timed game", "#numeracy", "numeracy game quick fire mental maths arithmetic times tables adding subtracting multiplying dividing decimals fractions negatives timer", { rank: 1 });
     return out;
