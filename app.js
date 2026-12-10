@@ -1,5 +1,5 @@
 // Mr. Arshad Maths: page rendering and navigation.
-// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #y8a (Year 8 Accelerated), #y8a-<topic>(/sheet|/answers), #igcse, #igcse-<lesson>, #igcse-past(-<series>), #igcse-topics, #igcse-problem, #ial, #ial-p1/#ial-p2, #ial-p1/<chapter>-<section> (notes), #numeracy (timed game, numeracy.js).
+// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #y8a (Year 8 Accelerated), #y8a-<topic>(/sheet|/answers), #igcse, #igcse-<lesson>, #papers (all past papers by subject), #igcse-past(-<series>), #igcse-topics, #igcse-problem, #ial, #ial-p1/#ial-p2 (+ /past, /topics, /notes tabs), #ial-p1/<chapter>-<section> (notes), #numeracy (timed game, numeracy.js).
 // A lesson shows one topic at a time (Learn), then one question at a time (Practice).
 
 const YEARS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
@@ -100,6 +100,7 @@ function home() {
       ${choice("#igcse", "IGCSE", "Years 10 and 11")}
       ${choice("#ial", "IAL", "Years 12 and 13")}
     </div>
+    <a class="pp-home" href="#papers"><span class="pp-ico" aria-hidden="true">${ppIcon}</span><span>Past papers<small>IGCSE and IAL: every exam session, each paper with its mark scheme</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
     ${window.NUM ? `<a class="ng-home" href="#numeracy"><span class="ng-ico" aria-hidden="true">&#9201;</span><span>Quick-fire numeracy<small>Beat the clock: 30 seconds or 1 minute</small></span><span class="arrow" aria-hidden="true">&rarr;</span></a>` : ""}
     ${window.QOTD ? QOTD.card() : ""}`;
 }
@@ -123,34 +124,86 @@ function igcse() {
     <p class="lede">Practice questions by grade, plus past papers, topic papers and problem-solving papers, each with its mark scheme.</p>
     <div class="choices">
       ${window.IGX && Object.keys(window.IGPRAC || {}).length ? choice("#igcse-practice", "Grade practice", "Pick your target grade, 5 to 9") : ""}
-      ${choice("#igcse-past", "Past papers", `${igcseYears().length} years`)}
+      ${choice("#igcse-past", "Past papers", ppSub(ppSubjects()[0]))}
       ${IGP.topics.length ? choice("#igcse-topics", "Topic papers", `${IGP.topics.length} papers`) : soon("Topic papers")}
       ${choice("#igcse-problem", "Problem solving", `${IGP.problem.length} papers`)}
     </div>`;
 }
 
-/* ---------- IGCSE paper folders ---------- */
-// Past paper series grouped by year (newest first); each series is one sitting, e.g. "June 2025".
-const sitting = s => s.name.replace(/\s*\d{4}$/, "");
-function igcseYears() {
-  const years = [];
-  IGP.past.forEach(s => { const y = s.id.slice(0, 4); let g = years.find(x => x[0] === y); if (!g) years.push(g = [y, []]); g[1].push(s); });
-  return years.sort((a, b) => b[0] - a[0]);
+/* ---------- Past papers archive ----------
+   Laid out the way PaperLords lays out its archive: level -> subject cards (name, code, years, paper count)
+   -> a subject page listing every exam session, newest first, each with its papers and mark schemes side by side. */
+const ppIcon = `<svg viewBox="0 0 32 32" width="30" height="30"><path d="M8 3h12l6 6v20H8z" fill="#fff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 3v6h6M12 15h10M12 20h10M12 25h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const MONTH = { jan: "January", may: "May", jun: "June", oct: "October", nov: "November" };
+// Every subject as { lvl, name, code, href, tabHref(tab), sessions: [{ id, name, year, rows: [{ label, qp, ms }] }] }.
+function ppSubjects() {
+  const subs = [{
+    lvl: "igcse", name: "Mathematics A", code: "4MA1", tier: "Higher tier", href: "#igcse-past",
+    sessions: IGP.past.map(s => ({ id: s.id, name: s.name, year: +s.id.slice(0, 4), rows: s.papers }))
+  }];
+  IAL.forEach(U => {
+    const sessions = [];
+    U.past.forEach(P => {
+      const name = P.label.replace(/\s*\(.*\)$/, ""), variant = (P.label.match(/\((Paper \w)\)/) || [])[1];
+      let S = sessions.find(x => x.name === name);
+      if (!S) sessions.push(S = { id: U.id + "-" + name.toLowerCase().replace(/\s+/g, "-"), name, year: P.year, rows: [] });
+      S.rows.push({ label: variant || U.code, qp: P.qp, ms: P.ms });
+    });
+    subs.push({ lvl: "ial", name: U.name, code: U.code, href: "#ial-" + U.id + "/past", sessions, U });
+  });
+  return subs;
 }
+const ppCount = S => S.sessions.reduce((n, s) => n + s.rows.length, 0);
+function ppYears(S) {
+  const ys = S.sessions.filter(s => !/specimen/i.test(s.name)).map(s => s.year);
+  return ys.length ? `${Math.min(...ys)}&ndash;${Math.max(...ys)}` : "";
+}
+const ppSub = S => [ppYears(S), `${S.sessions.length} sessions`, `${ppCount(S)} papers`].filter(Boolean).join(" &middot; ");
+
+// #papers: every subject, grouped by level.
+function papersHub() {
+  const subs = ppSubjects();
+  const group = (lvl, title) => `<h2 class="pp-lvl">${title}</h2>
+    <div class="choices pp-subjects">${subs.filter(S => S.lvl === lvl).map(S => choice(S.href, `${S.name} <span class="pp-code">(${S.code})</span>`, ppSub(S))).join("")}</div>`;
+  return `
+    <a class="back" href="#home">&larr; All levels</a>
+    <h1>Past papers</h1>
+    <p class="lede">Pick your subject to see every exam session. Each paper sits next to its mark scheme.</p>
+    ${group("igcse", "Edexcel International GCSE")}
+    ${group("ial", "Edexcel International A Level")}`;
+}
+
+// Every session of a subject, newest first, under year headings. Each session is one card.
+function ppSessions(S) {
+  const years = [...new Set(S.sessions.map(s => s.year))];
+  return years.map(y => {
+    const ss = S.sessions.filter(s => s.year === y);
+    const spec = ss.every(s => /specimen/i.test(s.name));
+    return `<h2 class="yr">${spec ? "Sample paper" : y}</h2>
+    <div class="sessions">${ss.map(s => `
+      <section class="session" id="s-${s.id}">
+        <h3>${s.name}<small>${s.rows.length} paper${s.rows.length > 1 ? "s" : ""}</small></h3>
+        ${s.rows.map(P => `<div class="srow"><span class="srow-name">${P.label}</span><span class="paper-btns">${pdf(P.qp, "Paper", true)}${pdf(P.ms, "Mark scheme")}</span></div>`).join("")}
+      </section>`).join("")}</div>`;
+  }).join("");
+}
+
+// IGCSE subject page: Past papers / Topic papers / Problem solving tabs (each its own address).
 function igcsePapers(h) {
-  const back = (href, text) => `<a class="back" href="${href}">&larr; ${text}</a>`;
-  const page = (title, rows, b) => `${b}<h1>${title}</h1>
-    <p class="lede">Edexcel 4MA1 Higher. Tap a paper to open it.</p>
-    <div class="papers">${rows.map(P => paperRow(P.label, P)).join("")}</div>`;
-  if (h === "igcse-past") return `${back("#igcse", "IGCSE")}<h1>Past papers</h1>
-    <p class="lede">Edexcel 4MA1 Higher. Pick a year, then a sitting.</p>
-    <div class="folders">${igcseYears().map(([y, ss]) => `<details class="folder"><summary>${y}<small>${ss.map(s => sitting(s)).join(", ")}</small></summary>
-      ${ss.map(s => `<details class="folder sit"><summary>${sitting(s)}<small>${s.papers.length} papers</small></summary>
-        <div class="papers">${s.papers.map(P => paperRow(P.label, P)).join("")}</div></details>`).join("")}</details>`).join("")}</div>`;
-  if (h === "igcse-topics" && IGP.topics.length) return page("Topic papers", IGP.topics, back("#igcse", "IGCSE"));
-  if (h === "igcse-problem") return page("Problem solving", IGP.problem, back("#igcse", "IGCSE"));
-  const s = IGP.past.find(x => "igcse-past-" + x.id === h);
-  return s ? page(s.name, s.papers, back("#igcse-past", "Past papers")) : "";
+  const S = ppSubjects()[0];
+  const tab = h === "igcse-topics" && IGP.topics.length ? "topics" : h === "igcse-problem" ? "problem" : "past";
+  if (tab === "past" && h !== "igcse-past" && !IGP.past.some(x => "igcse-past-" + x.id === h)) return "";
+  const t = (k, href, label) => `<a role="tab" class="ptab" href="${href}" aria-selected="${tab === k}">${label}</a>`;
+  const body = tab === "past" ? ppSessions(S)
+    : `<div class="papers">${(tab === "topics" ? IGP.topics : IGP.problem).map(P => paperRow(P.label, P, tab === "topics" ? "topic" : "")).join("")}</div>`;
+  return `
+    <a class="back" href="#igcse">&larr; IGCSE</a>
+    <h1>Mathematics A <span class="pp-code">(4MA1)</span></h1>
+    <p class="lede">Edexcel International GCSE, Higher tier. ${tab === "past" ? ppSub(S) + "." : "Tap a paper to open it."}</p>
+    <div class="tabs" role="tablist" aria-label="Paper type">
+      ${t("past", "#igcse-past", "Past papers")}${IGP.topics.length ? t("topics", "#igcse-topics", "Topic papers") : ""}${t("problem", "#igcse-problem", "Problem solving")}
+    </div>
+    ${body}`;
 }
 
 function ial() {
@@ -180,18 +233,15 @@ function ialUnit(U) {
       <h2 class="ch">${C.n}. ${fmt(C.title)}</h2>
       <div class="list ch-list">${C.secs.map(S => choice(ialSecHref(U, S), `${S.id} ${fmt(S.title)}`)).join("")}</div>`).join("");
   } else if (tab === "past") {
-    const years = [...new Set(U.past.map(P => P.year))];
-    body = `<div class="papers">${years.map(y => `
-      <h2 class="yr">${y === 2018 ? "Sample paper" : y}</h2>
-      ${U.past.filter(P => P.year === y).map(P => paperRow(P.label.replace(" " + y, ""), P)).join("")}`).join("")}</div>`;
+    body = ppSessions(ppSubjects().find(S => S.U === U));
   } else {
     body = `<div class="papers">${U.topics.map((T, i) => paperRow(`${i + 1}. ${T.name}`, T, "topic")).join("")}</div>`;
   }
-  const t = (k, label) => `<button role="tab" class="ialtab" data-tab="${k}" aria-selected="${tab === k}">${label}</button>`;
+  const t = (k, label) => `<a role="tab" class="ptab" href="#ial-${U.id}/${k}" aria-selected="${tab === k}">${label}</a>`;
   return `
     <a class="back" href="#ial">&larr; IAL</a>
-    <h1>${U.name}</h1>
-    <p class="lede">Edexcel ${U.code}. ${tab === "notes" ? "Notes for every chapter, with worked examples." : "Tap a paper to open it."}</p>
+    <h1>${U.name} <span class="pp-code">(${U.code})</span></h1>
+    <p class="lede">Edexcel International A Level, ${U.code}. ${tab === "notes" ? "Notes for every chapter, with worked examples." : tab === "past" ? ppSub(ppSubjects().find(S => S.U === U)) + "." : "Tap a paper to open it."}</p>
     <div class="tabs" role="tablist" aria-label="Paper type">
       ${CH.length ? t("notes", "Notes") : ""}${t("past", "Past papers")}${t("topics", "Topic papers")}
     </div>
@@ -771,9 +821,11 @@ function render(keepScroll) {
     else if (h === "igcse") { html = igcse(); level = "igcse"; }
     else if (h.startsWith("igcse-practice") && window.IGX) { html = IGX.page(h); level = "igcse"; }
     else if (h.startsWith("igcse-")) { html = igcsePapers(h) || igcse(); level = "igcse"; }
+    else if (h === "papers") html = papersHub();
     else if (h === "ial") { html = ial(); level = "ial"; }
     else if (h.startsWith("ial-") && IAL.find(U => "ial-" + U.id === h.split("/")[0])) {
       const U = IAL.find(x => "ial-" + x.id === h.split("/")[0]), sub = h.split("/")[1];
+      if (["past", "topics", "notes"].includes(sub)) { ialTab = sub; store.set("wo:ialtab", sub); }
       html = (sub && ialNote(U, sub)) || ialUnit(U); level = "ial"; }
     else if (h === "numeracy" && window.NUM) html = NUM.page();
     else html = home();
@@ -787,6 +839,9 @@ function render(keepScroll) {
     if (a.dataset.l === level) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   if (!keepScroll) window.scrollTo(0, 0);
+  // #igcse-past-2025-jun: open the past papers list at that session.
+  const ses = h.startsWith("igcse-past-") && document.getElementById("s-" + h.slice(11));
+  if (ses && !keepScroll) { ses.classList.add("hl"); ses.scrollIntoView({ block: "center" }); }
 }
 
 window.addEventListener("hashchange", () => { view = { mode: "learn", i: pendingTopic ?? 0 }; pendingTopic = null; render(); });

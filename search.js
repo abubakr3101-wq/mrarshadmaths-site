@@ -31,9 +31,10 @@
     PAP.past.forEach(s => add(s.name, "IGCSE · Past papers", "#igcse-past-" + s.id, "igcse past paper " + s.papers.map(p => p.label).join(" "), { rank: 2 }));
     PAP.topics.forEach(p => add(p.label, "IGCSE · Topic papers", "#igcse-topics", "igcse topic paper"));
     if (PAP.problem.length) add("Problem solving papers", "IGCSE", "#igcse-problem", "igcse", { rank: 2 });
+    add("Past papers", "IGCSE and IAL · All subjects", "#papers", "past papers exam papers mark schemes igcse ial 4ma1 wma11 wma12 wst01", { rank: 1 });
     (window.IAL || []).forEach(U => {
-      add(U.name + " past papers", "IAL · " + U.code, "#ial-" + U.id, "ial past papers " + U.past.map(p => p.label).join(" "), { tab: "past", rank: 2 });
-      U.topics.forEach(T => add(T.name, "IAL · " + U.name + " · Topic paper", "#ial-" + U.id, "ial topic paper", { tab: "topics" }));
+      add(U.name + " past papers", "IAL · " + U.code, "#ial-" + U.id + "/past", "ial past papers " + U.code + " " + U.past.map(p => p.label).join(" "), { tab: "past", rank: 2 });
+      U.topics.forEach(T => add(T.name, "IAL · " + U.name + " · Topic paper", "#ial-" + U.id + "/topics", "ial topic paper", { tab: "topics" }));
       // Notes: one result per section, e.g. "Completing the square" in IAL · Pure 1 · Chapter 2.
       ((window.IALNOTES || {})[U.id] || []).forEach(C => {
         add(C.title, "IAL · " + U.name + " · Notes", `#ial-${U.id}/${C.secs[0].id.replace(".", "-")}`, "ial notes chapter " + C.n, { rank: 1 });
