@@ -1,5 +1,5 @@
 // Mr. Arshad Maths: page rendering and navigation.
-// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #y8a (Year 8 Accelerated), #y8a-<topic>(/sheet|/answers), #igcse, #igcse-<lesson>, #igcse-past(-<series>), #igcse-topics, #igcse-problem, #ial, #ial-p1/#ial-p2, #numeracy (timed game, numeracy.js).
+// Pages are hash routes: #home, #ks3, #y7/#y8/#y9, #y7-<lesson>, #y8a (Year 8 Accelerated), #y8a-<topic>(/sheet|/answers), #igcse, #igcse-<lesson>, #igcse-past(-<series>), #igcse-topics, #igcse-problem, #ial, #ial-p1/#ial-p2, #ial-p1/<chapter>-<section> (notes), #numeracy (timed game, numeracy.js).
 // A lesson shows one topic at a time (Learn), then one question at a time (Practice).
 
 const YEARS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
@@ -24,6 +24,8 @@ function fmt(s) {
   s = roots(s);
   // ^{−2/3} -> a power written out in full, e.g. 8^{−2/3}.
   s = s.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
+  // _{h→0} -> a subscript, e.g. lim_{h→0}.
+  s = s.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
   s = s.replace(/\{\{([^{},]+),([^{}]+)\}\}/g, '<span class="vec"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g, '<span class="fr"><span>$1</span><span>$2</span></span>');
   s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
@@ -151,38 +153,66 @@ function igcsePapers(h) {
 }
 
 function ial() {
+  const sub = U => [(IALNOTES[U.id] || []).length ? "Notes" : "", `${U.past.length} past papers`, `${U.topics.length} topic papers`].filter(Boolean).join(" &middot; ");
   return `
     <a class="back" href="#home">&larr; All levels</a>
     <h1>IAL</h1>
-    <p class="lede">Year 12. Past papers and topic papers, each with its mark scheme.</p>
-    <div class="choices">${IAL.map(U => choice("#ial-" + U.id, U.name, `${U.past.length} past papers &middot; ${U.topics.length} topic papers`)).join("")}</div>`;
+    <p class="lede">Year 12. Notes, past papers and topic papers, each with its mark scheme.</p>
+    <div class="choices">${IAL.map(U => choice("#ial-" + U.id, U.name, sub(U))).join("")}</div>`;
 }
 
-/* ---------- IAL unit page: past papers by year, or topic papers ---------- */
-let ialTab = (() => { const t = store.get("wo:ialtab"); return t === "topics" ? "topics" : "past"; })();
+/* ---------- IAL unit page: notes by chapter, past papers by year, or topic papers ---------- */
+// Notes live in content/ial-notes/<unit>/: IALNOTES[unit] = chapters [{ n, title, secs: [{ id: "1.1", title, notes: [blocks] }] }].
+const IALNOTES = window.IALNOTES || {};
+let ialTab = (() => { const t = store.get("wo:ialtab"); return ["topics", "notes"].includes(t) ? t : "past"; })();
 
 const pdf = (href, text, main) => `<a class="btn${main ? " main" : ""}" href="${href}" target="_blank" rel="noopener">${text}</a>`;
 const paperRow = (name, P, cls) => `<div class="paper${cls ? " " + cls : ""}"><span class="paper-name">${name.replace(/ \((Paper \w)\)/, "<small>$1</small>")}</span><span class="paper-btns">${pdf(P.qp, "Paper", true)}${pdf(P.ms, "Mark scheme")}</span></div>`;
+const ialSecHref = (U, S) => `#ial-${U.id}/${S.id.replace(".", "-")}`;
 
 function ialUnit(U) {
+  const CH = IALNOTES[U.id] || [];
+  const tab = ialTab === "notes" && !CH.length ? "past" : ialTab;
   let body;
-  if (ialTab === "past") {
+  if (tab === "notes") {
+    body = CH.map(C => `
+      <h2 class="ch">${C.n}. ${fmt(C.title)}</h2>
+      <div class="list ch-list">${C.secs.map(S => choice(ialSecHref(U, S), `${S.id} ${fmt(S.title)}`)).join("")}</div>`).join("");
+  } else if (tab === "past") {
     const years = [...new Set(U.past.map(P => P.year))];
-    body = years.map(y => `
+    body = `<div class="papers">${years.map(y => `
       <h2 class="yr">${y === 2018 ? "Sample paper" : y}</h2>
-      ${U.past.filter(P => P.year === y).map(P => paperRow(P.label.replace(" " + y, ""), P)).join("")}`).join("");
+      ${U.past.filter(P => P.year === y).map(P => paperRow(P.label.replace(" " + y, ""), P)).join("")}`).join("")}</div>`;
   } else {
-    body = U.topics.map((T, i) => paperRow(`${i + 1}. ${T.name}`, T, "topic")).join("");
+    body = `<div class="papers">${U.topics.map((T, i) => paperRow(`${i + 1}. ${T.name}`, T, "topic")).join("")}</div>`;
   }
+  const t = (k, label) => `<button role="tab" class="ialtab" data-tab="${k}" aria-selected="${tab === k}">${label}</button>`;
   return `
     <a class="back" href="#ial">&larr; IAL</a>
     <h1>${U.name}</h1>
-    <p class="lede">Edexcel ${U.code}. Tap a paper to open it.</p>
+    <p class="lede">Edexcel ${U.code}. ${tab === "notes" ? "Notes for every chapter, with worked examples." : "Tap a paper to open it."}</p>
     <div class="tabs" role="tablist" aria-label="Paper type">
-      <button role="tab" class="ialtab" data-tab="past" aria-selected="${ialTab === "past"}">Past papers</button>
-      <button role="tab" class="ialtab" data-tab="topics" aria-selected="${ialTab === "topics"}">Topic papers</button>
+      ${CH.length ? t("notes", "Notes") : ""}${t("past", "Past papers")}${t("topics", "Topic papers")}
     </div>
-    <div class="papers">${body}</div>`;
+    ${body}`;
+}
+
+// One section of notes: #ial-p1/1-1
+function ialNote(U, sub) {
+  const CH = IALNOTES[U.id] || [], all = [];
+  CH.forEach(C => C.secs.forEach(S => all.push({ C, S })));
+  const i = all.findIndex(x => x.S.id === sub.replace("-", "."));
+  if (i < 0) return "";
+  const { C, S } = all[i], prev = all[i - 1], next = all[i + 1];
+  const T = U.topics[C.n - 1], last = !next || next.C !== C;
+  const btn = (x, cls, arrowL) => `<a class="btn${cls}" href="${ialSecHref(U, x.S)}">${arrowL ? "&larr; " : ""}${x.S.id} ${fmt(x.S.title)}${arrowL ? "" : " &rarr;"}</a>`;
+  return `
+    <a class="back" href="#ial-${U.id}">&larr; ${U.name}</a>
+    <div class="topic-meta"><span class="count">Chapter ${C.n} &middot; ${fmt(C.title)}</span></div>
+    <h1 class="topic-h">${S.id} ${fmt(S.title)}</h1>
+    <article class="card notes">${S.notes.map(block).join("")}</article>
+    ${last && T ? `<div class="list quiz-link">${choice(T.qp, `Topic paper: ${T.name}`, "Real exam questions on this chapter, with a mark scheme").replace('class="choice"', 'class="choice" target="_blank" rel="noopener"')}</div>` : ""}
+    <div class="nav">${prev ? btn(prev, "", true) : `<a class="btn" href="#ial-${U.id}">&larr; ${U.name}</a>`}${next ? btn(next, " main") : ""}</div>`;
 }
 
 /* ---------- Year pages ---------- */
@@ -740,7 +770,9 @@ function render(keepScroll) {
     else if (h.startsWith("igcse-practice") && window.IGX) { html = IGX.page(h); level = "igcse"; }
     else if (h.startsWith("igcse-")) { html = igcsePapers(h) || igcse(); level = "igcse"; }
     else if (h === "ial") { html = ial(); level = "ial"; }
-    else if (h.startsWith("ial-") && IAL.find(U => "ial-" + U.id === h)) { html = ialUnit(IAL.find(U => "ial-" + U.id === h)); level = "ial"; }
+    else if (h.startsWith("ial-") && IAL.find(U => "ial-" + U.id === h.split("/")[0])) {
+      const U = IAL.find(x => "ial-" + x.id === h.split("/")[0]), sub = h.split("/")[1];
+      html = (sub && ialNote(U, sub)) || ialUnit(U); level = "ial"; }
     else if (h === "numeracy" && window.NUM) html = NUM.page();
     else html = home();
   }
