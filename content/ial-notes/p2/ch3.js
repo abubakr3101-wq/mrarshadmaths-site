@@ -16,7 +16,7 @@ const inverse = sketch({ x: [-3, 6], y: [-3, 6], W: 280, H: 280, xt: [[1, "1"]],
 chapter("p2", { n: 3, title: "Exponentials and logarithms", secs: [
 { id: "3.1", title: "Exponential functions", keys: "exponential function graph a to the x growth decay asymptote", tries: [
   { q: "~f(x) = 4ˣ~. Find ~f(−{3/2})~ as an exact fraction.", kind: "exact", ans: "1/8", hint: "~4^{−3/2} = {1/4^{3/2}}~, and ~4^{3/2} = (√4)³~.", w: ["~4^{3/2} = 2³ = 8~", "~4^{−3/2} =~ **{1/8}**"] },
-  { q: "Which of these graphs is **decreasing** for every value of ~x~?", kind: "pick", opts: ["~y = 5ˣ~", "~y = (0.4)ˣ~", "~y = (1.5)ˣ~", "~y = 2⁻ˣ~ and ~y = (0.4)ˣ~"], ans: 3, hint: "~aˣ~ decreases when ~0 < a < 1~. Write ~2⁻ˣ~ as ~(½)ˣ~.", w: ["~2⁻ˣ = (½)ˣ~ and ~0.4 < 1~", "So **both y = 2⁻ˣ and y = (0.4)ˣ** decrease"] }
+  { q: "Which one of these graphs is **decreasing** for every value of ~x~?", kind: "pick", opts: ["~y = 5ˣ~", "~y = (1.5)ˣ~", "~y = 2⁻ˣ~", "~y = 3^{x/2}~"], ans: 2, hint: "~aˣ~ decreases when ~0 < a < 1~. Write each one in the form ~aˣ~.", w: ["~2⁻ˣ = (½)ˣ~ and ~0 < ½ < 1~", "~3^{x/2} = (√3)ˣ~ and ~√3 > 1~, so that one increases", "So **y = 2⁻ˣ** is decreasing"] }
 ], notes: [
   { p: "A function like ~f(x) = aˣ~, where ~a~ is a positive number, is called an **exponential function**. The variable ~x~ is in the power." },
   { svg: expo },
