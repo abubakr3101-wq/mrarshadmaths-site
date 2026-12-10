@@ -17,7 +17,12 @@ const disc = (f, lab) => sketch({ x: [-3, 3], y: [-3, 5], W: 190, H: 160, origin
 const discFigs = `<div class="row-figs">${disc(x => x * x - 2, "b² − 4ac > 0")}${disc(x => x * x, "b² − 4ac = 0")}${disc(x => x * x + 1.5, "b² − 4ac < 0")}</div>`;
 
 chapter("p1", { n: 2, title: "Quadratics", secs: [
-{ id: "2.1", title: "Solving quadratic equations", keys: "solve quadratic factorising formula roots", notes: [
+{ id: "2.1", title: "Solving quadratic equations", keys: "solve quadratic factorising formula roots", tries: [
+  { q: "Solve ~3x² + 5x = 2~", kind: "sols", ans: ["1/3", -2], hint: "Rearrange to ~3x² + 5x − 2 = 0~, then factorise.", w: ["~3x² + 5x − 2 = 0~", "~(3x − 1)(x + 2) = 0~", "**x = {1/3}** or **x = −2**"] },
+  { q: "Solve ~(x + 2)² = 5~, giving exact answers.", kind: "sols", exact: true, ans: ["-2 + √5", "-2 - √5"], show: "x = −2 ± √5", hint: "Square root both sides. Don't forget ~±~.", w: ["~x + 2 = ±√5~", "**x = −2 ± √5**"] },
+  { q: "Solve ~2x² − 6x + 1 = 0~, giving your answers in simplest surd form.", kind: "sols", exact: true, ans: ["(3 + √7)/2", "(3 - √7)/2"], show: "x = {3 ± √7/2}", hint: "~a = 2~, ~b = −6~, ~c = 1~. ~b² − 4ac = 36 − 8 = 28~, and ~√28 = 2√7~.", w: ["~x = {6 ± √28/4} = {6 ± 2√7/4}~", "**x = {3 ± √7/2}**"] },
+  { q: "Solve ~x⁴ − 5x² + 4 = 0~. There are four solutions.", kind: "sols", ans: [1, -1, 2, -2], hint: "Let ~u = x²~: ~u² − 5u + 4 = 0~.", w: ["~(u − 1)(u − 4) = 0~", "~x² = 1~ or ~x² = 4~", "**x = ±1, x = ±2**"] }
+], notes: [
   { p: "A quadratic equation has the form ~ax² + bx + c = 0~, where ~a ≠ 0~. It can have two, one or no real solutions (also called **roots**)." },
   { h: "By factorising" },
   { steps: ["Rearrange so one side is 0.", "Factorise the quadratic.", "Set each bracket equal to 0 and solve."] },
@@ -32,7 +37,12 @@ chapter("p1", { n: 2, title: "Quadratics", secs: [
   { tip: "Never divide both sides by ~x~ to \"cancel\" it. In ~x² = 5x~ you would lose the solution ~x = 0~. Rearrange to ~x(x − 5) = 0~ instead." }
 ] },
 
-{ id: "2.2", title: "Completing the square", keys: "completing the square turning point vertex", notes: [
+{ id: "2.2", title: "Completing the square", keys: "completing the square turning point vertex", tries: [
+  { q: "Write ~x² − 10x + 7~ in the form ~(x + p)² + q~", kind: "fx", ans: "(x - 5)^2 - 18", test: YT.T.square, hint: "Half of ~−10~ is ~−5~. Then subtract ~(−5)² = 25~.", w: ["~(x − 5)² − 25 + 7~", "= **(x − 5)² − 18**"] },
+  { q: "Write ~3x² + 12x − 2~ in the form ~a(x + p)² + q~", kind: "fx", ans: "3(x + 2)^2 - 14", test: YT.T.square, hint: "~3(x² + 4x) − 2~. Complete the square inside the bracket.", w: ["~3[(x + 2)² − 4] − 2~", "~3(x + 2)² − 12 − 2~", "= **3(x + 2)² − 14**"] },
+  { q: "Write ~5 + 6x − x²~ in the form ~p − (x + q)²~", kind: "fx", ans: "14 - (x - 3)^2", test: YT.T.square, hint: "~−(x² − 6x) + 5~, and ~x² − 6x = (x − 3)² − 9~.", w: ["~−[(x − 3)² − 9] + 5~", "= **14 − (x − 3)²**"] },
+  { q: "Solve ~x² + 4x − 3 = 0~ by completing the square. Give exact answers.", kind: "sols", exact: true, ans: ["-2 + √7", "-2 - √7"], show: "x = −2 ± √7", hint: "~x² + 4x − 3 = (x + 2)² − 7~", w: ["~(x + 2)² − 7 = 0~", "~(x + 2)² = 7~", "**x = −2 ± √7**"] }
+], notes: [
   { key: ["~x² + bx = (x + {b/2})² − ({b/2})²~"] },
   { p: "Halve the coefficient of ~x~ to get the number in the bracket, then subtract that number squared." },
   { ex: { q: "Write ~x² + 8x − 3~ in the form ~(x + p)² + q~", w: ["Half of 8 is 4: ~(x + 4)² − 16 − 3~", "= **(x + 4)² − 19**"] } },
@@ -46,7 +56,14 @@ chapter("p1", { n: 2, title: "Quadratics", secs: [
   { tip: "When ~a~ is taken out as a factor, it must also multiply the number you subtract: ~2[(x − 3)² − 9]~ gives ~−18~, not ~−9~." }
 ] },
 
-{ id: "2.3", title: "Functions", keys: "function notation domain range roots f(x)", notes: [
+{ id: "2.3", title: "Functions", keys: "function notation domain range roots f(x)", tries: [
+  { q: "~f(x) = 2x² + x~", parts: [
+    { label: "Find ~f(−3)~", kind: "num", neg: true, ans: 15 },
+    { label: "Solve ~f(x) = 6~", kind: "sols", ans: ["3/2", -2] }],
+    hint: "For the second part: ~2x² + x − 6 = 0~ factorises to ~(2x − 3)(x + 2)~.", w: ["~f(−3) = 2(9) + (−3) =~ **15**", "~2x² + x − 6 = 0~", "~(2x − 3)(x + 2) = 0~", "**x = {3/2}** or **x = −2**"] },
+  { q: "~g(x) = x² − 8x + 20~, ~x ∈ ℝ~. Find the range of ~g~.", kind: "ineq", ans: "g >= 4", show: "g(x) ≥ 4", keys: ["≥", "≤"], hint: "Complete the square: ~x² − 8x + 20 = (x − 4)² + 4~.", w: ["~g(x) = (x − 4)² + 4~", "~(x − 4)² ≥ 0~, so **g(x) ≥ 4**"] },
+  { q: "Find the roots of ~f(x) = x − 5√x + 6~", kind: "sols", ans: [4, 9], hint: "Let ~u = √x~, so ~x = u²~: ~u² − 5u + 6 = 0~.", w: ["~(u − 2)(u − 3) = 0~", "~√x = 2~ or ~√x = 3~", "**x = 4** or **x = 9**"] }
+], notes: [
   { p: "A **function** is a rule that turns each input into exactly one output. We write ~f(x) = x² − 3~ or ~f: x ↦ x² − 3~." },
   { list: ["The set of possible inputs is the **domain**.", "The set of possible outputs is the **range**.", "The **roots** of a function are the values of ~x~ for which ~f(x) = 0~."] },
   { ex: { q: "~f(x) = 3x² − 2x~. Find ~f(−2)~ and solve ~f(x) = 8~.", w: ["~f(−2) = 3(4) − 2(−2) = 12 + 4 =~ **16**", "~3x² − 2x − 8 = 0~", "~(3x + 4)(x − 2) = 0~", "**x = −{4/3}** or **x = 2**"] } },
@@ -58,7 +75,16 @@ chapter("p1", { n: 2, title: "Quadratics", secs: [
   { tip: "~x ∈ ℝ~ means ~x~ can be any real number." }
 ] },
 
-{ id: "2.4", title: "Quadratic graphs", keys: "sketch quadratic graph parabola turning point intercepts", notes: [
+{ id: "2.4", title: "Quadratic graphs", keys: "sketch quadratic graph parabola turning point intercepts", tries: [
+  { q: "For the curve ~y = x² − 6x + 5~:", parts: [
+    { label: "Where does it cross the ~x~-axis? ~x =~", kind: "sols", ans: [1, 5] },
+    { label: "Turning point ~(x, y)~", kind: "pts", ans: [[3, -4]] }],
+    hint: "Factorise to find the roots. Complete the square to find the turning point: ~(x − 3)² − 4~.", w: ["~(x − 1)(x − 5) = 0~: **x = 1** and **x = 5**", "~y = (x − 3)² − 9 + 5 = (x − 3)² − 4~", "Minimum at **(3, −4)**"] },
+  { q: "For the curve ~y = −x² − 2x + 3~:", parts: [
+    { label: "Where does it cross the ~x~-axis? ~x =~", kind: "sols", ans: [-3, 1] },
+    { label: "Maximum point ~(x, y)~", kind: "pts", ans: [[-1, 4]] }],
+    hint: "~−x² − 2x + 3 = −(x² + 2x − 3) = −(x + 3)(x − 1)~", w: ["Roots: **x = −3** and **x = 1**", "~−(x² + 2x) + 3 = −[(x + 1)² − 1] + 3 = 4 − (x + 1)²~", "Maximum at **(−1, 4)**"] }
+], notes: [
   { p: "The graph of ~y = ax² + bx + c~ is a **parabola**." },
   { list: ["If ~a > 0~ it is U-shaped and has a minimum point.", "If ~a < 0~ it is upside down (∩-shaped) and has a maximum point."] },
   { h: "Sketching a quadratic" },
@@ -69,7 +95,11 @@ chapter("p1", { n: 2, title: "Quadratics", secs: [
   { tip: "The turning point is always halfway between the two ~x~-intercepts. Use this to check your answer." }
 ] },
 
-{ id: "2.5", title: "The discriminant", keys: "discriminant b² − 4ac real roots equal roots", notes: [
+{ id: "2.5", title: "The discriminant", keys: "discriminant b² − 4ac real roots equal roots", tries: [
+  { q: "How many real roots does ~3x² − 2x − 5 = 0~ have?", kind: "pick", opts: ["Two", "One", "None"], ans: 0, hint: "Work out ~b² − 4ac~ with ~a = 3~, ~b = −2~, ~c = −5~.", w: ["~b² − 4ac = 4 − 4(3)(−5) = 4 + 60 = 64~", "~64 > 0~, so **two** distinct real roots"] },
+  { q: "~x² − 6x + k = 0~ has equal roots. Find ~k~.", kind: "num", ans: 9, hint: "Equal roots: ~b² − 4ac = 0~.", w: ["~36 − 4k = 0~", "**k = 9**"] },
+  { q: "~x² + 4x + k = 0~ has two distinct real roots. Find the range of values of ~k~.", kind: "ineq", ans: "k < 4", hint: "Two distinct real roots: ~b² − 4ac > 0~.", w: ["~16 − 4k > 0~", "~−4k > −16~", "Divide by −4 and reverse the sign: **k < 4**"] }
+], notes: [
   { p: "In the quadratic formula, ~b² − 4ac~ sits under the square root. It is called the **discriminant**, and its sign tells you how many real roots there are." },
   { svg: discFigs, cap: "Two real roots, one repeated root, no real roots." },
   { key: ["~b² − 4ac > 0~: two distinct real roots", "~b² − 4ac = 0~: one repeated root (the graph touches the ~x~-axis)", "~b² − 4ac < 0~: no real roots"] },

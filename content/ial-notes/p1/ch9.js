@@ -8,7 +8,11 @@ const family = sketch({ x: [-3, 4.4], y: [-3, 8], W: 330, H: 240,
   "Three curves y = x² + 3, y = x² and y = x² − 2. They are translations of each other and all have gradient function 2x.");
 
 chapter("p1", { n: 9, title: "Integration", secs: [
-{ id: "9.1", title: "Integrating xⁿ", keys: "integrate power rule constant of integration reverse of differentiation", notes: [
+{ id: "9.1", title: "Integrating xⁿ", keys: "integrate power rule constant of integration reverse of differentiation", tries: [
+  { q: "~{dy/dx} = x⁷~. Find ~y~.", kind: "fx", c: true, ans: "x^8/8", show: "y = {1/8}x⁸ + c", hint: "Add 1 to the power, divide by the new power, and add ~c~.", w: ["**y = {x⁸/8} + c**"] },
+  { q: "~{dy/dx} = 5x^{3/2}~. Find ~y~.", kind: "fx", c: true, ans: "2x^(5/2)", show: "y = 2x^{5/2} + c", hint: "New power ~{5/2}~. Dividing by ~{5/2}~ is multiplying by ~{2/5}~.", w: ["~y = 5 × {2/5}x^{5/2} + c~", "**y = 2x^{5/2} + c**"] },
+  { q: "~{dy/dx} = 6x⁻³~. Find ~y~.", kind: "fx", c: true, ans: "-3x^(-2)", show: "y = −3x⁻² + c", hint: "New power ~−2~. Divide by ~−2~.", w: ["~y = 6 × {x⁻²/−2} + c~", "**y = −3x⁻² + c**"] }
+], notes: [
   { p: "**Integration** is the reverse of differentiation. If you know ~{dy/dx}~, integrating gets you back to ~y~." },
   { p: "~y = x² + 3~, ~y = x²~ and ~y = x² − 2~ all have ~{dy/dx} = 2x~, because a constant differentiates to 0. So when you integrate you add a **constant of integration**, ~c~." },
   { svg: family },
@@ -20,7 +24,11 @@ chapter("p1", { n: 9, title: "Integration", secs: [
   { tip: "Dividing by a fraction means multiplying by its reciprocal: dividing by ~{3/2}~ is multiplying by ~{2/3}~." }
 ] },
 
-{ id: "9.2", title: "Indefinite integrals", keys: "indefinite integral integral sign dx polynomial", notes: [
+{ id: "9.2", title: "Indefinite integrals", keys: "indefinite integral integral sign dx polynomial", tries: [
+  { q: "Find ~∫ (6x² − 4x + 3) dx~", kind: "fx", c: true, ans: "2x^3 - 2x^2 + 3x", show: "2x³ − 2x² + 3x + c", hint: "Integrate term by term. ~∫ 3 dx = 3x~.", w: ["~{6x³/3} − {4x²/2} + 3x + c~", "= **2x³ − 2x² + 3x + c**"] },
+  { q: "Find ~∫ (x − 1)(x + 4) dx~", kind: "fx", c: true, ans: "x^3/3 + 3x^2/2 - 4x", show: "{1/3}x³ + {3/2}x² − 4x + c", hint: "Multiply out first: ~x² + 3x − 4~.", w: ["~∫ (x² + 3x − 4) dx~", "= **{1/3}x³ + {3/2}x² − 4x + c**"] },
+  { q: "Find ~∫ {2 + x²/√x} dx~", kind: "fx", c: true, ans: "4x^(1/2) + (2/5)x^(5/2)", show: "4√x + {2/5}x^{5/2} + c", hint: "~{2/x^{1/2}} + {x²/x^{1/2}} = 2x^{−1/2} + x^{3/2}~", w: ["~∫ (2x^{−1/2} + x^{3/2}) dx~", "~= 2 × 2x^{1/2} + {2/5}x^{5/2} + c~", "= **4√x + {2/5}x^{5/2} + c**"] }
+], notes: [
   { p: "The symbol ~∫ … dx~ means \"integrate with respect to ~x~\"." },
   { key: ["~∫ xⁿ dx = {xⁿ⁺¹/n + 1} + c~, ~n ≠ −1~", "~∫ (f(x) + g(x)) dx = ∫ f(x) dx + ∫ g(x) dx~"] },
   { p: "This is called an **indefinite integral** because it has a ~+ c~: there are many possible answers." },
@@ -33,7 +41,11 @@ chapter("p1", { n: 9, title: "Integration", secs: [
   { tip: "You cannot integrate a product or a fraction term by term. Multiply out or split it up first." }
 ] },
 
-{ id: "9.3", title: "Finding functions", keys: "find constant of integration point on curve f(x) from f'(x)", notes: [
+{ id: "9.3", title: "Finding functions", keys: "find constant of integration point on curve f(x) from f'(x)", tries: [
+  { q: "~{dy/dx} = 3x² + 2~, and the curve passes through ~(1, 6)~. Find ~y~ in terms of ~x~.", kind: "fx", ans: "x^3 + 2x + 3", show: "y = x³ + 2x + 3", hint: "~y = x³ + 2x + c~. Put in ~x = 1~, ~y = 6~ to find ~c~.", w: ["~6 = 1 + 2 + c~, so ~c = 3~", "**y = x³ + 2x + 3**"] },
+  { q: "~f′(x) = 4x − {12/x²}~ for ~x > 0~, and ~f(2) = 10~. Find ~f(x)~.", kind: "fx", ans: "2x^2 + 12/x - 4", show: "f(x) = 2x² + {12/x} − 4", hint: "~f′(x) = 4x − 12x⁻²~, so ~f(x) = 2x² + 12x⁻¹ + c~.", w: ["~f(2) = 8 + 6 + c = 10~, so ~c = −4~", "**f(x) = 2x² + {12/x} − 4**"] },
+  { q: "A ball is thrown up from a platform. Its height is ~h~ metres after ~t~ seconds, where ~{dh/dt} = 20 − 10t~. When ~t = 0~, ~h = 15~. Find ~h~ in terms of ~t~.", kind: "fx", v: "t", ans: "15 + 20t - 5t^2", show: "h = 15 + 20t − 5t²", hint: "~h = 20t − 5t² + c~. When ~t = 0~, ~h = 15~.", w: ["~c = 15~", "**h = 15 + 20t − 5t²**"] }
+], notes: [
   { p: "If you know the gradient function **and** one point on the curve, you can find the value of ~c~." },
   { steps: ["Integrate to get ~y~ (or ~f(x)~) with ~+ c~.", "Substitute the coordinates of the point you are given.", "Solve to find ~c~.", "Write out the full equation."] },
   { ex: { q: "~{dy/dx} = 6x² − 4x~, and the curve passes through ~(2, 9)~. Find ~y~ in terms of ~x~.", w: ["~y = 2x³ − 2x² + c~", "~9 = 2(8) − 2(4) + c~", "~9 = 8 + c~, so ~c = 1~", "**y = 2x³ − 2x² + 1**"] } },

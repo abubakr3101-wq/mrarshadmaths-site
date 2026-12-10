@@ -208,6 +208,20 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .papers { display: grid; gap: 10px; margin-top: 18px; }
 .papers .yr { font-size: 1.2rem; margin-top: 14px; }
 .papers .yr:first-child { margin-top: 0; }
+/* IAL notes: Your turn questions */
+.yourturn { display: grid; gap: 10px; padding: 14px 16px; border: 2px dashed var(--pen); border-radius: 12px; background: var(--paper); }
+.yourturn > .lbl { color: var(--pen); font-weight: 700; font-size: 0.9rem; }
+.yourturn .exq { margin: 0; font-weight: 700; }
+.yt-fields { display: grid; gap: 12px; }
+.yt-field { display: grid; gap: 6px; font-weight: 700; font-size: 0.95rem; }
+.yt-lbl { font-size: 0.95rem; }
+.yourturn .prac-in.wide { width: 16em; }
+.yourturn .prac-in.ok { border-color: var(--good); background: var(--good-soft); }
+.yourturn .prac-in.bad, .yourturn.tried .prac-in { border-color: var(--warn); }
+.yourturn.wrong .prac-in { background: var(--warn-soft); }
+.yourturn.right .opt[aria-pressed="true"] { background: var(--good); border-color: var(--good); }
+.yourturn.wrong .opt[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); }
+.yourturn .working { margin: 0; }
 .ch { font-size: 1.2rem; margin: 28px 0 0; }
 .ch + .ch-list { margin-top: 10px; }
 .row-figs { width: 100%; display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; }
@@ -578,22 +592,23 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/igcse/practice/sets.js?v=20261221"></script>
 <script src="content/igcse/practice/y8a.js?v=20261231"></script>
 <script src="content/ial.js?v=20261207"></script>
-<script src="content/ial-notes/helpers.js?v=20261250"></script>
-<script src="content/ial-notes/p1/ch1.js?v=20261250"></script>
-<script src="content/ial-notes/p1/ch2.js?v=20261250"></script>
-<script src="content/ial-notes/p1/ch3.js?v=20261250"></script>
-<script src="content/ial-notes/p1/ch4.js?v=20261250"></script>
-<script src="content/ial-notes/p1/ch5.js?v=20261250"></script>
-<script src="content/ial-notes/p1/ch6.js?v=20261250"></script>
-<script src="content/ial-notes/p1/ch7.js?v=20261250"></script>
-<script src="content/ial-notes/p1/ch8.js?v=20261250"></script>
-<script src="content/ial-notes/p1/ch9.js?v=20261250"></script>
+<script src="content/ial-notes/helpers.js?v=20261260"></script>
+<script src="content/ial-notes/yourturn.js?v=20261261"></script>
+<script src="content/ial-notes/p1/ch1.js?v=20261260"></script>
+<script src="content/ial-notes/p1/ch2.js?v=20261260"></script>
+<script src="content/ial-notes/p1/ch3.js?v=20261260"></script>
+<script src="content/ial-notes/p1/ch4.js?v=20261260"></script>
+<script src="content/ial-notes/p1/ch5.js?v=20261260"></script>
+<script src="content/ial-notes/p1/ch6.js?v=20261260"></script>
+<script src="content/ial-notes/p1/ch7.js?v=20261260"></script>
+<script src="content/ial-notes/p1/ch8.js?v=20261260"></script>
+<script src="content/ial-notes/p1/ch9.js?v=20261260"></script>
 <script src="content/pdfs.js?v=20261230"></script>
 <script src="content/tidy-labels.js?v=20261207"></script>
 <script src="content/qotd-bank.js?v=20261236"></script>
 <script src="content/qotd.js?v=20261236"></script>
 <script src="numeracy.js?v=20261241"></script>
-<script src="app.js?v=20261250"></script>
+<script src="app.js?v=20261260"></script>
 <script src="sidemenu.js?v=20261250"></script>
 <script src="search.js?v=20261250"></script>
 
