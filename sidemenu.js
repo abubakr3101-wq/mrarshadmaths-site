@@ -1,4 +1,4 @@
-// Side menu for wide screens, as drop-downs: Year → term → lessons, IGCSE (papers), IAL.
+// Side menu for wide screens, as drop-downs: Year → term → lessons, IGCSE (papers), IAL, Past papers (by subject).
 // Everything starts closed except the path to the page you are on. Hidden on phones by layout.css.
 (function () {
   const YRS = { 7: window.Y7 || [], 8: window.Y8 || [], 9: window.Y9 || [] };
@@ -12,13 +12,6 @@
 
   const link = (href, text, here) => `<a href="${href}"${here === href ? ' aria-current="page"' : ""}>${esc(text)}</a>`;
   const drop = (label, open, inner, cls) => `<details class="${cls}"${open ? " open" : ""}><summary>${esc(label)}</summary><div class="side-sub">${inner}</div></details>`;
-
-  // IGCSE past paper series grouped by year, newest first.
-  const igcseByYear = past => {
-    const years = [];
-    past.forEach(s => { const y = s.id.slice(0, 4); let g = years.find(x => x[0] === y); if (!g) years.push(g = [y, []]); g[1].push(s); });
-    return years.sort((a, b) => b[0] - a[0]);
-  };
 
   function draw() {
     const h = location.hash.replace("#", "") || "home";
@@ -42,8 +35,7 @@
       (window.IGX ? drop("Grade practice", h.startsWith("igcse-practice"), link("#igcse-practice", "All topics", here) +
         IGX.CATS.filter(([c]) => IGX.inCat(c).length).map(([c, name]) => drop(name, IGX.inCat(c).some(id => h === "igcse-practice-" + id),
           IGX.inCat(c).map(id => link("#igcse-practice-" + id, IGPRAC[id].name, here)).join(""), "term")).join(""), "term") : "") +
-      drop("Past papers", h.startsWith("igcse-past"), igcseByYear(IGP.past).map(([y, ss]) =>
-        drop(y, ss.some(s => h === "igcse-past-" + s.id), ss.map(s => link("#igcse-past-" + s.id, s.name.replace(/\s*\d{4}$/, ""), here)).join(""), "term")).join(""), "term") +
+      link("#igcse-past", "Past papers", here.startsWith("#igcse-past") ? "#igcse-past" : "") +
       (IGP.topics.length ? link("#igcse-topics", "Topic papers", here) : "") +
       link("#igcse-problem", "Problem solving", here), "lvl");
     // IAL: a unit with notes opens to its papers page and one drop-down per chapter of notes.
@@ -52,6 +44,10 @@
       : drop(U.name, here === "#ial-" + U.id, link("#ial-" + U.id, "Papers", full) +
         IN[U.id].map(C => drop(C.n + ". " + C.title, C.secs.some(S => full === `#ial-${U.id}/${S.id.replace(".", "-")}`),
           C.secs.map(S => link(`#ial-${U.id}/${S.id.replace(".", "-")}`, S.id + " " + S.title, full)).join(""), "term")).join(""), "term")).join(""), "lvl");
+    // Past papers, by subject (same as the #papers page).
+    const pp = h === "papers";
+    html += drop("Past papers", pp, link("#papers", "All subjects", "#" + h) + link("#igcse-past", "IGCSE Mathematics A", here.startsWith("#igcse-past") ? "#igcse-past" : "") +
+      (window.IAL || []).map(U => link(`#ial-${U.id}/past`, "IAL " + U.name, full)).join(""), "lvl");
     if (window.NUM) html += `<div class="side-game">${link("#numeracy", "Quick-fire numeracy", here)}</div>`;
     side.innerHTML = html;
     const cur = side.querySelector('[aria-current="page"]');
