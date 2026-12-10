@@ -215,7 +215,9 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .yt-fields { display: grid; gap: 12px; }
 .yt-field { display: grid; gap: 6px; font-weight: 700; font-size: 0.95rem; }
 .yt-lbl { font-size: 0.95rem; }
-.yourturn .prac-in.wide { width: 16em; }
+.yourturn .prac-in.wide { width: 16em; max-width: 100%; }
+.notes { grid-template-columns: minmax(0, 1fr); }
+.yourturn .prac-box { max-width: 100%; min-width: 0; }
 .yourturn .prac-in.ok { border-color: var(--good); background: var(--good-soft); }
 .yourturn .prac-in.bad, .yourturn.tried .prac-in { border-color: var(--warn); }
 .yourturn.wrong .prac-in { background: var(--warn-soft); }

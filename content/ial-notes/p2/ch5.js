@@ -72,7 +72,7 @@ chapter("p2", { n: 5, title: "Sequences and series", secs: [
   { table: { rows: [["~Sₙ =~", "~a + ar + ar² + … + arⁿ⁻¹~"], ["~rSₙ =~", "~ar + ar² + … + arⁿ⁻¹ + arⁿ~"], ["~Sₙ − rSₙ =~", "~a − arⁿ~"]] } },
   { p: "So ~Sₙ(1 − r) = a(1 − rⁿ)~. Use the first formula when ~r < 1~ and the second when ~r > 1~, to avoid negatives." },
   { ex: { q: "Find the sum of the first 10 terms of ~3 + 6 + 12 + …~", w: ["~a = 3~, ~r = 2~", "~S₁₀ = {3(2¹⁰ − 1)/2 − 1} = 3 × 1023~", "= **3069**"] } },
-  { ex: { q: "Find the sum of the first 5 terms of ~81 − 27 + 9 − …~", w: ["~a = 81~, ~r = −{1/3}~", "~S₅ = {81(1 − (−{1/3})⁵)/1 + {1/3}} = {81 × {244/243}/{4/3}}~", "= **61**"] } },
+  { ex: { q: "Find the sum of the first 5 terms of ~81 − 27 + 9 − …~", w: ["~a = 81~, ~r = −{1/3}~", "~S₅~ ~= {81(1 − (−{1/3})⁵)/1 + {1/3}}~ ~= {81 × {244/243}/{4/3}}~", "= **61**"] } },
   { ex: { q: "Find the least number of terms of ~1 + 2 + 4 + …~ needed for the sum to be more than one million.", w: ["~Sₙ = 2ⁿ − 1 > 1 000 000~", "~n log 2 > log 1 000 001~", "~n > 19.93…~", "**n = 20**"] } },
   { tip: "When an inequality has ~rⁿ~ with ~0 < r < 1~, dividing by ~log r~ (which is negative) flips the inequality sign." }
 ] },
@@ -98,11 +98,11 @@ chapter("p2", { n: 5, title: "Sequences and series", secs: [
   { q: "Work out ~Σ_{r = 11}^{20} r~", kind: "num", ans: 155, hint: "~11 + 12 + … + 20~: 10 terms.", w: ["~{10/2}(11 + 20)~", "= **155**"] }
 ], notes: [
   { p: "~Σ~ is the Greek capital letter sigma. It means “add up”." },
-  { key: "~Σ_{r = 1}^{n} f(r) = f(1) + f(2) + f(3) + … + f(n)~" },
+  { key: "~Σ_{r = 1}^{n} f(r)~ ~= f(1) + f(2) + f(3) + … + f(n)~" },
   { p: "Write out the first few terms to see if the series is arithmetic or geometric, then use the right formula." },
   { ex: { q: "Work out ~Σ_{r = 1}^{20} (3r + 2)~", w: ["~5 + 8 + 11 + … + 62~: arithmetic, 20 terms", "~{20/2}(5 + 62) = 10 × 67~", "= **670**"] } },
   { ex: { q: "Work out ~Σ_{r = 1}^{8} 2ʳ~", w: ["~2 + 4 + 8 + … + 256~: geometric, ~a = 2~, ~r = 2~, 8 terms", "~{2(2⁸ − 1)/2 − 1} = 2 × 255~", "= **510**"] } },
-  { ex: { q: "Work out ~Σ_{r = 5}^{15} (2r − 1)~", w: ["~Σ_{r = 5}^{15} = Σ_{r = 1}^{15} − Σ_{r = 1}^{4}~", "~Σ_{r = 1}^{15} (2r − 1) = 1 + 3 + … + 29 = 225~", "~Σ_{r = 1}^{4} (2r − 1) = 1 + 3 + 5 + 7 = 16~", "~225 − 16 =~ **209**"] } },
+  { ex: { q: "Work out ~Σ_{r = 5}^{15} (2r − 1)~", w: ["~Σ_{r = 5}^{15} = Σ_{r = 1}^{15} − Σ_{r = 1}^{4}~", "~Σ_{r = 1}^{15} (2r − 1)~ ~= 1 + 3 + … + 29~ ~= 225~", "~Σ_{r = 1}^{4} (2r − 1) = 1 + 3 + 5 + 7 = 16~", "~225 − 16 =~ **209**"] } },
   { tip: "From ~r = 5~ to ~r = 15~ is **11** terms, not 10. Count both ends." }
 ] },
 
@@ -129,7 +129,7 @@ chapter("p2", { n: 5, title: "Sequences and series", secs: [
 ], notes: [
   { p: "Many real situations grow by the same **amount** each time (arithmetic) or by the same **percentage** each time (geometric)." },
   { key: ["Increase by a fixed amount: arithmetic, ~d~ = the amount.", "Increase by ~p%~: geometric, ~r = 1 + {p/100}~. Decrease by ~p%~: ~r = 1 − {p/100}~."] },
-  { ex: { q: "Ali's salary is £20 000 in year 1 and rises by £1500 each year. How much does he earn in total over 10 years?", w: ["Arithmetic: ~a = 20 000~, ~d = 1500~, ~n = 10~", "~S₁₀ = 5(40 000 + 9 × 1500) = 5 × 53 500~", "**£267 500**"] } },
+  { ex: { q: "Ali's salary is £20 000 in year 1 and rises by £1500 each year. How much does he earn in total over 10 years?", w: ["Arithmetic: ~a = 20 000~, ~d = 1500~, ~n = 10~", "~S₁₀~ ~= 5(40 000 + 9 × 1500)~ ~= 5 × 53 500~", "**£267 500**"] } },
   { ex: { q: "A town has 5000 people. The population grows by 4% each year. After how many whole years will it first be over 8000?", w: ["After ~n~ years: ~5000 × 1.04ⁿ~", "~1.04ⁿ > 1.6~", "~n > {log 1.6/log 1.04} = 11.98…~", "After **12 years**"] } },
   { ex: { q: "Maya saves £50 in month 1 and £5 more each month after that. How many months until her total savings first reach £3000?", w: ["~{n/2}(100 + 5(n − 1)) ≥ 3000~", "~5n² + 95n − 6000 ≥ 0~, so ~n² + 19n − 1200 ≥ 0~", "~n ≥ {−19 + √(5161)/2} = 26.4…~", "Check: ~S₂₆ = £2925~, ~S₂₇ = £3105~", "**27 months**"] } },
   { tip: "Be careful which term you need. If the population is 5000 **now**, after ~n~ years it is ~5000 × 1.04ⁿ~, not ~1.04ⁿ⁻¹~." }

@@ -35,9 +35,9 @@ chapter("p2", { n: 1, title: "Algebraic methods", secs: [
   { p: "A **polynomial** is a sum of terms ~axⁿ~ where ~n~ is a whole number, like ~x³ + 4x² − 7x − 10~." },
   { p: "You can divide a polynomial by ~(x ± p)~ using **long division**, just like dividing numbers. The answer is called the **quotient**." },
   { steps: ["Divide the first term by ~x~.", "Multiply the whole of ~(x ± p)~ by this, and subtract.", "Bring down the next term and repeat.", "Stop when nothing is left (or only a number, the remainder)."] },
-  { ex: { q: "Divide ~x³ + 4x² − 7x − 10~ by ~(x + 5)~.", w: ["~x³ ÷ x = x²~:  ~x²(x + 5) = x³ + 5x²~, subtract: ~−x² − 7x~", "~−x² ÷ x = −x~:  ~−x(x + 5) = −x² − 5x~, subtract: ~−2x − 10~", "~−2x ÷ x = −2~:  ~−2(x + 5) = −2x − 10~, subtract: ~0~", "So ~x³ + 4x² − 7x − 10 = (x + 5)(x² − x − 2)~", "Quotient **x² − x − 2**"] } },
+  { ex: { q: "Divide ~x³ + 4x² − 7x − 10~ by ~(x + 5)~.", w: ["~x³ ÷ x = x²~:  ~x²(x + 5) = x³ + 5x²~, subtract: ~−x² − 7x~", "~−x² ÷ x = −x~:  ~−x(x + 5) = −x² − 5x~, subtract: ~−2x − 10~", "~−2x ÷ x = −2~:  ~−2(x + 5) = −2x − 10~, subtract: ~0~", "So ~x³ + 4x² − 7x − 10~ ~= (x + 5)(x² − x − 2)~", "Quotient **x² − x − 2**"] } },
   { ex: { q: "Divide ~2x³ − 13x + 15~ by ~(x + 3)~.", w: ["There is no ~x²~ term: write ~2x³ + 0x² − 13x + 15~", "~2x²(x + 3) = 2x³ + 6x²~, subtract: ~−6x² − 13x~", "~−6x(x + 3) = −6x² − 18x~, subtract: ~5x + 15~", "~5(x + 3) = 5x + 15~, subtract: ~0~", "Quotient **2x² − 6x + 5**"] } },
-  { ex: { q: "Divide ~6x³ + 7x² − 9x + 2~ by ~(2x − 1)~.", w: ["~6x³ ÷ 2x = 3x²~: ~3x²(2x − 1) = 6x³ − 3x²~, subtract: ~10x² − 9x~", "~10x² ÷ 2x = 5x~: ~5x(2x − 1) = 10x² − 5x~, subtract: ~−4x + 2~", "~−4x ÷ 2x = −2~: ~−2(2x − 1) = −4x + 2~, subtract: ~0~", "So ~6x³ + 7x² − 9x + 2 = (2x − 1)(3x² + 5x − 2)~"] } },
+  { ex: { q: "Divide ~6x³ + 7x² − 9x + 2~ by ~(2x − 1)~.", w: ["~6x³ ÷ 2x = 3x²~: ~3x²(2x − 1) = 6x³ − 3x²~, subtract: ~10x² − 9x~", "~10x² ÷ 2x = 5x~: ~5x(2x − 1) = 10x² − 5x~, subtract: ~−4x + 2~", "~−4x ÷ 2x = −2~: ~−2(2x − 1) = −4x + 2~, subtract: ~0~", "So ~6x³ + 7x² − 9x + 2~ ~= (2x − 1)(3x² + 5x − 2)~"] } },
   { tip: "If a power of ~x~ is missing, put it in with a 0, like ~0x²~. Otherwise the columns get mixed up." }
 ] },
 
@@ -52,7 +52,7 @@ chapter("p2", { n: 1, title: "Algebraic methods", secs: [
   { ex: { q: "Show that ~(x − 2)~ is a factor of ~x³ + x² − 4x − 4~.", w: ["~f(2) = 8 + 4 − 8 − 4 = 0~", "So, by the factor theorem, ~(x − 2)~ **is a factor**."] } },
   { h: "Factorising a cubic" },
   { steps: ["Try small values (~±1, ±2, ±3~ …) until ~f(p) = 0~.", "Divide ~f(x)~ by ~(x − p)~ to get a quadratic.", "Factorise the quadratic."] },
-  { ex: { q: "Fully factorise ~2x³ + x² − 13x + 6~.", w: ["~f(1) = 2 + 1 − 13 + 6 = −4~", "~f(2) = 16 + 4 − 26 + 6 = 0~, so ~(x − 2)~ is a factor", "~2x³ + x² − 13x + 6 = (x − 2)(2x² + 5x − 3)~", "= **(x − 2)(2x − 1)(x + 3)**"] } },
+  { ex: { q: "Fully factorise ~2x³ + x² − 13x + 6~.", w: ["~f(1) = 2 + 1 − 13 + 6 = −4~", "~f(2) = 16 + 4 − 26 + 6 = 0~, so ~(x − 2)~ is a factor", "~2x³ + x² − 13x + 6~ ~= (x − 2)(2x² + 5x − 3)~", "= **(x − 2)(2x − 1)(x + 3)**"] } },
   { h: "Finding unknowns" },
   { ex: { q: "~(x − 1)~ and ~(x + 2)~ are factors of ~x³ + ax² + bx − 6~. Find ~a~ and ~b~.", w: ["~f(1) = 0~: ~1 + a + b − 6 = 0~, so ~a + b = 5~", "~f(−2) = 0~: ~−8 + 4a − 2b − 6 = 0~, so ~2a − b = 7~", "Add: ~3a = 12~", "**a = 4**, **b = 1**"] } },
   { tip: "Only try values of ~p~ that divide the constant term. For ~… + 6~ try ~±1, ±2, ±3, ±6~." }
@@ -74,15 +74,15 @@ chapter("p2", { n: 1, title: "Algebraic methods", secs: [
 
 { id: "1.5", title: "Mathematical proof", keys: "proof by deduction identity prove show that", tries: [
   { q: "Prove that ~(n + 5)² − (n + 1)²~ is a multiple of 8 for every integer ~n~.", parts: [{ label: "Expand and simplify ~(n + 5)² − (n + 1)²~", kind: "fx", v: "n", ans: "8n + 24" }, { label: "So it equals ~8 × (…)~. What goes in the bracket?", kind: "fx", v: "n", ans: "n + 3" }],
-    hint: "~(n + 5)² = n² + 10n + 25~ and ~(n + 1)² = n² + 2n + 1~.", w: ["~n² + 10n + 25 − n² − 2n − 1 = 8n + 24~", "~= 8(n + 3)~", "~n + 3~ is an integer, so the expression is a multiple of 8."] },
+    hint: "~(n + 5)² = n² + 10n + 25~ and ~(n + 1)² = n² + 2n + 1~.", w: ["~n² + 10n + 25 − n² − 2n − 1~ ~= 8n + 24~", "~= 8(n + 3)~", "~n + 3~ is an integer, so the expression is a multiple of 8."] },
   { q: "Prove that ~(2x − 1)² + (x + 2)² ≡ 5(x² + 1)~. Expand and simplify the left-hand side.", kind: "fx", ans: "5x^2 + 5", show: "5x² + 5", test: window.YT.T.expanded, hint: "~(2x − 1)² = 4x² − 4x + 1~ and ~(x + 2)² = x² + 4x + 4~.", w: ["LHS ~= 4x² − 4x + 1 + x² + 4x + 4~", "~= 5x² + 5 = 5(x² + 1) =~ RHS"] },
   { q: "Prove that ~x² + 8x + 20 > 0~ for all real ~x~. Write ~x² + 8x + 20~ as ~(x + p)² + q~.", parts: [{ label: "~p =~", kind: "num", ans: 4 }, { label: "~q =~", kind: "num", ans: 4 }],
-    hint: "Halve the 8 to get ~p~. Then ~q = 20 − p²~.", w: ["~x² + 8x + 20 = (x + 4)² − 16 + 20 = (x + 4)² + 4~", "~(x + 4)² ≥ 0~, so ~(x + 4)² + 4 ≥ 4 > 0~"] }
+    hint: "Halve the 8 to get ~p~. Then ~q = 20 − p²~.", w: ["~x² + 8x + 20~ ~= (x + 4)² − 16 + 20~ ~= (x + 4)² + 4~", "~(x + 4)² ≥ 0~, so ~(x + 4)² + 4 ≥ 4 > 0~"] }
 ], notes: [
   { p: "A **proof** is a logical argument that shows a statement is always true." },
   { key: ["**Proof by deduction:** start from known facts or definitions and use logical steps to reach the conclusion.", "In a proof: state what you are assuming, show every step, and make sure each step follows from the one before. Finish with a conclusion."] },
   { p: "Useful facts: an even number is ~2n~, an odd number is ~2n + 1~, consecutive integers are ~n~ and ~n + 1~ (for an integer ~n~)." },
-  { ex: { q: "Prove that the sum of two consecutive odd numbers is a multiple of 4.", w: ["Let the odd numbers be ~2n + 1~ and ~2n + 3~, where ~n~ is an integer.", "~(2n + 1) + (2n + 3) = 4n + 4 = 4(n + 1)~", "~n + 1~ is an integer, so the sum **is a multiple of 4**."] } },
+  { ex: { q: "Prove that the sum of two consecutive odd numbers is a multiple of 4.", w: ["Let the odd numbers be ~2n + 1~ and ~2n + 3~, where ~n~ is an integer.", "~(2n + 1) + (2n + 3)~ ~= 4n + 4~ ~= 4(n + 1)~", "~n + 1~ is an integer, so the sum **is a multiple of 4**."] } },
   { h: "Proving an identity" },
   { p: "The symbol ~≡~ means **identically equal**: true for every value of ~x~. To prove an identity, start with one side and work until you get the other side. Don't start with the whole identity and move things across." },
   { ex: { q: "Prove that ~(x + 3)² − (x − 3)² ≡ 12x~.", w: ["LHS ~= (x² + 6x + 9) − (x² − 6x + 9)~", "~= x² + 6x + 9 − x² + 6x − 9~", "~= 12x =~ RHS, as required."] } },
@@ -98,7 +98,7 @@ chapter("p2", { n: 1, title: "Algebraic methods", secs: [
   { q: "Which is a counter-example to: “if ~x² > 4~ then ~x > 2~”?", kind: "pick", opts: ["~x = 3~", "~x = −3~", "~x = 2~", "~x = 1~"], ans: 1, hint: "You need a value where ~x² > 4~ is true but ~x > 2~ is false.", w: ["~x = −3~: ~x² = 9 > 4~, but ~−3~ is not greater than 2", "So **x = −3** makes the statement false."] }
 ], notes: [
   { key: "**Proof by exhaustion:** split the statement into a small number of cases that cover everything, and prove each case." },
-  { ex: { q: "Prove that ~n² + n~ is even for every integer ~n~.", w: ["Every integer is even or odd.", "~n~ even, ~n = 2k~: ~4k² + 2k = 2(2k² + k)~, even", "~n~ odd, ~n = 2k + 1~: ~(2k + 1)(2k + 2) = 2(2k + 1)(k + 1)~, even", "Both cases give an even number, so ~n² + n~ **is always even**."] } },
+  { ex: { q: "Prove that ~n² + n~ is even for every integer ~n~.", w: ["Every integer is even or odd.", "~n~ even, ~n = 2k~: ~4k² + 2k = 2(2k² + k)~, even", "~n~ odd, ~n = 2k + 1~: ~(2k + 1)(2k + 2)~ ~= 2(2k + 1)(k + 1)~, even", "Both cases give an even number, so ~n² + n~ **is always even**."] } },
   { ex: { q: "Prove that no square number ends in a 7.", w: ["The last digit of ~n²~ only depends on the last digit of ~n~.", "Last digits 0 to 9 give ~n²~ ending in 0, 1, 4, 9, 6, 5, 6, 9, 4, 1", "None of these is 7, so **no square number ends in 7**."] } },
   { h: "Disproof by counter-example" },
   { key: "To show a statement is **not** true, give one **counter-example**: one case where it fails. One is enough." },

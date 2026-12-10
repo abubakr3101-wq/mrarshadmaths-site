@@ -57,7 +57,7 @@ chapter("p2", { n: 2, title: "Coordinate geometry in the (x, y) plane", secs: [
 { id: "2.2", title: "Equation of a circle", keys: "equation of a circle centre radius complete the square diameter", tries: [
   { q: "Write the equation of the circle with centre ~(−2, 5)~ and radius 3.", kind: "eqn", ans: "(x+2)^2 + (y-5)^2 = 9", show: "(x + 2)² + (y − 5)² = 9", hint: "~(x − a)² + (y − b)² = r²~ with ~a = −2~, ~b = 5~.", w: ["~(x − (−2))² + (y − 5)² = 3²~", "**(x + 2)² + (y − 5)² = 9**"] },
   { q: "The circle ~x² + y² − 10x + 6y + 9 = 0~.", parts: [{ label: "Centre", kind: "pts", ans: [[5, -3]] }, { label: "Radius", kind: "exact", ans: "5" }],
-    hint: "~x² − 10x = (x − 5)² − 25~ and ~y² + 6y = (y + 3)² − 9~.", w: ["~(x − 5)² − 25 + (y + 3)² − 9 + 9 = 0~", "~(x − 5)² + (y + 3)² = 25~", "Centre **(5, −3)**, radius **5**"] },
+    hint: "~x² − 10x = (x − 5)² − 25~ and ~y² + 6y = (y + 3)² − 9~.", w: ["~(x − 5)² − 25 + (y + 3)² − 9 + 9~ ~= 0~", "~(x − 5)² + (y + 3)² = 25~", "Centre **(5, −3)**, radius **5**"] },
   { q: "~AB~ is a diameter of a circle, with ~A(−2, 1)~ and ~B(6, 7)~. Find the equation of the circle.", kind: "eqn", ans: "(x-2)^2 + (y-4)^2 = 25", show: "(x − 2)² + (y − 4)² = 25", hint: "The centre is the midpoint of ~AB~. The radius is half of ~AB~.", w: ["Centre ~(2, 4)~", "~AB = √(8² + 6²) = 10~, so ~r = 5~", "**(x − 2)² + (y − 4)² = 25**"] }
 ], notes: [
   { svg: general },
@@ -66,7 +66,7 @@ chapter("p2", { n: 2, title: "Coordinate geometry in the (x, y) plane", secs: [
   { ex: { q: "Write the equation of the circle with centre ~(3, −2)~ and radius 5.", w: ["~(x − 3)² + (y − (−2))² = 5²~", "**(x − 3)² + (y + 2)² = 25**"] } },
   { h: "Finding the centre and radius" },
   { p: "If the equation is multiplied out, complete the square for ~x~ and for ~y~." },
-  { ex: { q: "Find the centre and radius of ~x² + y² + 8x − 2y − 8 = 0~.", w: ["~(x + 4)² − 16 + (y − 1)² − 1 − 8 = 0~", "~(x + 4)² + (y − 1)² = 25~", "Centre **(−4, 1)**, radius **5**"] } },
+  { ex: { q: "Find the centre and radius of ~x² + y² + 8x − 2y − 8 = 0~.", w: ["~(x + 4)² − 16 + (y − 1)² − 1 − 8~ ~= 0~", "~(x + 4)² + (y − 1)² = 25~", "Centre **(−4, 1)**, radius **5**"] } },
   { p: "In general, ~x² + y² + 2fx + 2gy + c = 0~ has centre ~(−f, −g)~ and radius ~√(f² + g² − c)~." },
   { ex: { q: "~A(−1, 2)~ and ~B(7, 8)~ are the ends of a diameter. Find the equation of the circle.", w: ["Centre = midpoint ~= (3, 5)~", "~AB = √(8² + 6²) = 10~, so ~r = 5~", "**(x − 3)² + (y − 5)² = 25**"] } },
   { tip: "The equation has ~r²~, not ~r~. A radius of 3 gives ~= 9~. And ~(x + 2)²~ means the centre's ~x~-coordinate is ~−2~." }
@@ -100,7 +100,7 @@ chapter("p2", { n: 2, title: "Coordinate geometry in the (x, y) plane", secs: [
 
 { id: "2.5", title: "Circles and triangles", keys: "circumcircle circumcentre right angle semicircle triangle", tries: [
   { q: "~A(−1, 3)~, ~B(5, −5)~ and ~C~ make a triangle with a right angle at ~C~. Find the equation of the circle through ~A~, ~B~ and ~C~.", kind: "eqn", ans: "(x-2)^2 + (y+1)^2 = 25", show: "(x − 2)² + (y + 1)² = 25", hint: "A right angle at ~C~ means ~AB~ is a diameter.", w: ["Centre = midpoint of ~AB = (2, −1)~", "~AB = √(6² + 8²) = 10~, so ~r = 5~", "**(x − 2)² + (y + 1)² = 25**"] },
-  { q: "Find the centre of the circle through ~P(0, 3)~, ~Q(6, 3)~ and ~R(7, −4)~.", kind: "pts", ans: [[3, -1]], hint: "The perpendicular bisector of ~PQ~ is ~x = 3~. So the centre is ~(3, k)~ with ~CP = CR~.", w: ["~(3 − 0)² + (k − 3)² = (3 − 7)² + (k + 4)²~", "~9 + k² − 6k + 9 = 16 + k² + 8k + 16~", "~−14k = 14~, so ~k = −1~", "Centre **(3, −1)**"] }
+  { q: "Find the centre of the circle through ~P(0, 3)~, ~Q(6, 3)~ and ~R(7, −4)~.", kind: "pts", ans: [[3, -1]], hint: "The perpendicular bisector of ~PQ~ is ~x = 3~. So the centre is ~(3, k)~ with ~CP = CR~.", w: ["~(3 − 0)² + (k − 3)²~ ~= (3 − 7)² + (k + 4)²~", "~9 + k² − 6k + 9~ ~= 16 + k² + 8k + 16~", "~−14k = 14~, so ~k = −1~", "Centre **(3, −1)**"] }
 ], notes: [
   { key: ["The **circumcircle** of a triangle goes through all three corners. Its centre is the **circumcentre**.", "The circumcentre is where the perpendicular bisectors of the sides meet.", "If a triangle has a right angle, the hypotenuse is a **diameter** of its circumcircle (the angle in a semicircle is 90°)."] },
   { svg: semi },
