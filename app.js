@@ -179,7 +179,7 @@ function ppSessions(S) {
   return years.map(y => {
     const ss = S.sessions.filter(s => s.year === y);
     const spec = ss.every(s => /specimen/i.test(s.name));
-    return `<h2 class="yr">${spec ? "Sample paper" : y}</h2>
+    return `<h2 class="yr" id="y-${S.U ? S.U.id : S.lvl}-${spec ? "spec" : y}">${spec ? "Sample paper" : y}</h2>
     <div class="sessions">${ss.map(s => `
       <section class="session" id="s-${s.id}">
         <h3>${s.name}<small>${s.rows.length} paper${s.rows.length > 1 ? "s" : ""}</small></h3>
@@ -235,7 +235,7 @@ function ialUnit(U) {
   } else if (tab === "past") {
     body = ppSessions(ppSubjects().find(S => S.U === U));
   } else {
-    body = `<div class="papers">${U.topics.map((T, i) => paperRow(`${i + 1}. ${T.name}`, T, "topic")).join("")}</div>`;
+    body = `<div class="papers">${U.topics.map((T, i) => paperRow(`${i + 1}. ${T.name}`, T, "topic").replace('<div class="paper', `<div id="t-${U.id}-${i + 1}" class="paper`)).join("")}</div>`;
   }
   const t = (k, label) => `<a role="tab" class="ptab" href="#ial-${U.id}/${k}" aria-selected="${tab === k}">${label}</a>`;
   return `
@@ -825,7 +825,8 @@ function render(keepScroll) {
     else if (h === "ial") { html = ial(); level = "ial"; }
     else if (h.startsWith("ial-") && IAL.find(U => "ial-" + U.id === h.split("/")[0])) {
       const U = IAL.find(x => "ial-" + x.id === h.split("/")[0]), sub = h.split("/")[1];
-      if (["past", "topics", "notes"].includes(sub)) { ialTab = sub; store.set("wo:ialtab", sub); }
+      const base = (sub || "").split("-")[0];
+      if (["past", "topics", "notes"].includes(base)) { ialTab = base; store.set("wo:ialtab", base); }
       html = (sub && ialNote(U, sub)) || ialUnit(U); level = "ial"; }
     else if (h === "numeracy" && window.NUM) html = NUM.page();
     else html = home();
@@ -842,6 +843,10 @@ function render(keepScroll) {
   // #igcse-past-2025-jun: open the past papers list at that session.
   const ses = h.startsWith("igcse-past-") && document.getElementById("s-" + h.slice(11));
   if (ses && !keepScroll) { ses.classList.add("hl"); ses.scrollIntoView({ block: "center" }); }
+  // From the side menu: #ial-p1/past-2025 opens that year, #ial-p1/topics-3 that topic paper.
+  const im = h.match(/^ial-(\w+)\/(past|topics)-(\w+)$/);
+  const at = im && document.getElementById((im[2] === "past" ? "y-" : "t-") + im[1] + "-" + im[3]);
+  if (at && !keepScroll) { if (im[2] === "topics") at.classList.add("hl"); at.scrollIntoView({ block: im[2] === "past" ? "start" : "center" }); }
 }
 
 window.addEventListener("hashchange", () => { view = { mode: "learn", i: pendingTopic ?? 0 }; pendingTopic = null; render(); });
