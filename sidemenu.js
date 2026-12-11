@@ -38,12 +38,24 @@
       link("#igcse-past", "Past papers", here.startsWith("#igcse-past") ? "#igcse-past" : "") +
       (IGP.topics.length ? link("#igcse-topics", "Topic papers", here) : "") +
       link("#igcse-problem", "Problem solving", here), "lvl");
-    // IAL: a unit with notes opens to its papers page and one drop-down per chapter of notes.
+    // IAL: each unit opens to three drop-downs, Notes (chapters), Past papers (years) and Topic papers.
     const IN = window.IALNOTES || {}, full = "#" + h;
-    html += drop("IAL", h.startsWith("ial"), (window.IAL || []).map(U => !(IN[U.id] || []).length ? link("#ial-" + U.id, U.name, here)
-      : drop(U.name, here === "#ial-" + U.id, link("#ial-" + U.id, "Papers", full) +
-        IN[U.id].map(C => drop(C.n + ". " + C.title, C.secs.some(S => full === `#ial-${U.id}/${S.id.replace(".", "-")}`),
-          C.secs.map(S => link(`#ial-${U.id}/${S.id.replace(".", "-")}`, S.id + " " + S.title, full)).join(""), "term")).join(""), "term")).join(""), "lvl");
+    html += drop("IAL", h.startsWith("ial"), (window.IAL || []).map(U => {
+      const u = "#ial-" + U.id, CH = IN[U.id] || [], sub = h.split("/")[1] || "";
+      const secHref = S => `${u}/${S.id.replace(".", "-")}`;
+      const onCh = C => C.secs.some(S => full === secHref(S));
+      const years = [...new Set(U.past.map(P => P.year))];
+      const spec = y => U.past.filter(P => P.year === y).every(P => /specimen/i.test(P.label));
+      const notes = CH.length ? drop("Notes", sub === "notes" || CH.some(onCh),
+        CH.map(C => link(secHref(C.secs[0]), C.n + ". " + C.title, onCh(C) ? secHref(C.secs[0]) : "")).join(""), "term") : "";
+      const past = drop("Past papers", sub.startsWith("past"), years.map(y => {
+        const k = spec(y) ? "spec" : y;
+        return link(`${u}/past-${k}`, spec(y) ? "Sample paper" : y, full);
+      }).join(""), "term");
+      const topics = U.topics.length ? drop("Topic papers", sub.startsWith("topics"),
+        U.topics.map((T, i) => link(`${u}/topics-${i + 1}`, `${i + 1}. ${T.name}`, full)).join(""), "term") : "";
+      return drop(U.name, h.split("/")[0] === "ial-" + U.id, notes + past + topics, "term");
+    }).join(""), "lvl");
     // Past papers, by subject (same as the #papers page).
     const pp = h === "papers";
     html += drop("Past papers", pp, link("#papers", "All subjects", "#" + h) + link("#igcse-past", "IGCSE Mathematics A", here.startsWith("#igcse-past") ? "#igcse-past" : "") +

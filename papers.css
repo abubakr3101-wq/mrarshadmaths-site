@@ -21,7 +21,7 @@
 .srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px 9px 16px; font-weight: 700; }
 .srow + .srow { border-top: 1px solid var(--line); }
 .srow-name { flex: 1; min-width: 0; }
-.session.hl { box-shadow: 4px 4px 0 var(--hi); }
+.session.hl, .paper.hl { box-shadow: 4px 4px 0 var(--hi); }
 
 @media screen and (min-width: 1000px) {
   .sessions { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
