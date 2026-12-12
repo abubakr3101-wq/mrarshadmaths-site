@@ -210,4 +210,26 @@ NOTES.M661 = {
 };
 // Shared with the end of topic tests.
 window.Y8SA = { rtPrismNet, hexPrism };
+NOTES.M884.t = [
+  ["Find the surface area of a cube with sides of 6 cm.", 216, "Find the area of one face, then × 6.", ["One face: 6 × 6 = 36 cm²", "6 faces: 6 × 36 = 216 cm²"], { u: "cm²" }],
+  ["Find the surface area of this cuboid.", 94, "The faces come in three matching pairs.", ["Front and back: 2 × (5 × 3) = 30", "Top and bottom: 2 × (5 × 4) = 40", "Two sides: 2 × (3 × 4) = 24", "Total: 30 + 40 + 24 = 94 cm²"], { svg: cuboid(150, 90, 120, { lw: "5 cm", lh: "3 cm", ld: "4 cm" }, "A cuboid 5 cm long, 3 cm high and 4 cm deep."), u: "cm²" }],
+  ["Find the surface area of the cuboid made from this net.", 198, "Find the three different rectangles, then double each.", ["2 × (9 × 6) = 108", "2 × (9 × 3) = 54", "2 × (6 × 3) = 36", "Total: 198 cm²"], { svg: cuboidNet(150, 100, 50, [[125, 34, "3 cm"], [125, 110, "9 cm"], [56, 110, "6 cm", "end"]], "The net of a cuboid 9 cm by 6 cm by 3 cm."), u: "cm²" }],
+  ["Find the surface area of this prism.", 264, "2 triangles and 3 rectangles.", ["Two triangles: 2 × ({1/2} × 8 × 6) = 48", "Rectangles: 8 × 9 + 6 × 9 + 10 × 9 = 216", "Total: 264 cm²"], { svg: triPrism(120, 90, 108, { ap: 1, lb: "8 cm", lh: "6 cm", ls: "10 cm", lL: "9 cm" }, "A triangular prism. The ends are right-angled triangles with sides 6 cm, 8 cm and 10 cm. The prism is 9 cm long."), u: "cm²" }],
+  ["Find the surface area of the prism made from this net.", 378, "Two triangles, then the three rectangles.", ["Two triangles: 2 × ({1/2} × 9 × 12) = 108", "Rectangles: 9 × 7.5 + 12 × 7.5 + 15 × 7.5 = 270", "Total: 378 cm²"], { svg: rtPrismNet(90, 120, 150, 75, [[65, 160, "9 cm"], [154, 160, "12 cm"], [289, 160, "15 cm"], [415, 177, "7.5 cm", "start"]], "The net of a triangular prism: rectangles 9 cm, 12 cm and 15 cm wide and 7.5 cm long in a row, with right-angled triangles with legs 9 cm and 12 cm."), u: "cm²" }],
+  ["Find the surface area of this prism.", 416, "The two sloping rectangles are the same size.", ["Two triangles: 2 × ({1/2} × 12 × 8) = 96", "Rectangles: 12 × 10 + 10 × 10 + 10 × 10 = 320", "Total: 416 cm²"], { svg: triPrism(150, 100, 125, { lb: "12 cm", lh: "8 cm", ls: "10 cm", lL: "10 cm" }, "A triangular prism with isosceles triangle ends: base 12 cm, height 8 cm, sloping sides 10 cm. The prism is 10 cm long."), u: "cm²" }]
+];
+NOTES.M884.g = [["Surface area is the total [?area] of all the faces.", "A cuboid has [?6] faces and a triangular prism has [?5]."], null, "List every face."];
+NOTES.M534.t = [
+  ["Find the surface area of a cube with sides of 7 cm.", 294, "6 × side × side.", ["One face: 7 × 7 = 49", "6 × 49 = 294 cm²"], { u: "cm²" }],
+  ["Find the total area of the two end faces of this cuboid.", 16, "One end is 4 cm by 2 cm.", ["One end: 4 × 2 = 8", "Two ends: 16 cm²"], { svg: cuboid(150, 100, 50, { lw: "6 cm", lh: "4 cm", ld: "2 cm" }, "A cuboid 6 cm long, 4 cm high and 2 cm deep."), u: "cm²" }],
+  ["Find the surface area of the same cuboid: 6 cm by 4 cm by 2 cm.", 88, "2 × (l × w) + 2 × (l × h) + 2 × (w × h).", ["2 × (6 × 4) = 48", "2 × (6 × 2) = 24", "2 × (4 × 2) = 16", "Total: 88 cm²"], { u: "cm²" }],
+  ["A cuboid is 10 cm long, 8 cm wide and 12 cm tall. Find its surface area.", 592, "Work out the three different faces and double each.", ["2 × (10 × 8) = 160", "2 × (10 × 12) = 240", "2 × (8 × 12) = 192", "Total: 592 cm²"], { u: "cm²" }]
+];
+NOTES.M534.g = [["Opposite faces of a cuboid are [?equal|the same|identical].", "So the surface area is [?2] × (l × w + l × h + w × h)."], null, "The faces come in pairs."];
+NOTES.M661.t = [
+  ["Find the surface area of this prism.", 132, "Ends: 2 × triangle. Rectangles: perimeter × length.", ["Ends: 2 × ({1/2} × 4 × 3) = 12", "Rectangles: (3 + 4 + 5) × 10 = 120", "Total: 132 cm²"], { svg: triPrism(120, 90, 160, { ap: 1, lb: "4 cm", lh: "3 cm", ls: "5 cm", lL: "10 cm" }, "A triangular prism with right-angled triangle ends with sides 3 cm, 4 cm and 5 cm. Length 10 cm."), u: "cm²" }],
+  ["Find the surface area of this prism.", 690, "Use the perpendicular height for the triangle, and the sloping sides for the perimeter.", ["Ends: 2 × ({1/2} × 16 × 15) = 240", "Rectangles: (16 + 17 + 17) × 9 = 450", "Total: 690 cm²"], { svg: triPrism(150, 140, 85, { lb: "16 cm", lh: "15 cm", ls: "17 cm", lL: "9 cm" }, "A triangular prism with isosceles triangle ends: base 16 cm, height 15 cm, sloping sides 17 cm. Length 9 cm."), u: "cm²" }],
+  ["Find the surface area of this prism.", 323.2, "2 hexagons + 6 rectangles.", ["Ends: 2 × 41.6 = 83.2", "Six rectangles: 6 × (4 × 10) = 240", "Total: 323.2 cm²"], { svg: hexPrism(["41.6 cm²", "4 cm", "10 cm"], "A hexagonal prism. The regular hexagon end has area 41.6 cm² and sides of 4 cm. The prism is 10 cm long."), u: "cm²" }]
+];
+NOTES.M661.g = [["Surface area of a prism = 2 × area of the cross-section + [?perimeter] of the cross-section × length.", "A pentagonal prism has [?5] rectangles."], ["perimeter", "area", "5", "2"]];
 })();

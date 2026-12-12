@@ -134,7 +134,7 @@ NOTES.M241 = {
     { svg: patterns(beads, [2, 3, 4, 5], "Beads joined by sticks: 2 beads and 1 stick, 3 beads and 2 sticks, 4 beads and 3 sticks, then 5 beads and 4 sticks.", { names: ["Pattern 1", "Pattern 2", "Pattern 3", "Pattern 4"] }), cap: "Pattern 4 has 5 beads and 4 sticks." },
     { h: "Geometric patterns" },
     { p: "If the number of objects is **multiplied** each time, the sequence is geometric." },
-    { svg: patterns(block, [1, 3, 9], "Patterns of 1, 3 and 9 circles."), cap: "1, 3, 9: the number of circles is multiplied by 3 each time." },
+    { svg: patterns(block, [1, 3, 9], "Patterns of 1, 3 and 9 circles.", { names: ["Pattern 1", "Pattern 2", "Pattern 3"] }), cap: "1, 3, 9: the number of circles is multiplied by 3 each time." },
     { ex: { q: "How many circles are in Pattern 5?", w: ["1, 3, 9, 27, 81", "**81 circles**"] } },
     { tip: "Look at the pattern, not only the numbers. Check that the same amount is added (or multiplied) every time." }
   ],
@@ -157,7 +157,7 @@ NOTES.M241 = {
       ] } },
       { name: "Section C – Patterns in context", qs: [
         { q: "These squares are made from matchsticks. Draw Pattern 4. How many matchsticks does it use?", svg: patterns(mSquares, [1, 2, 3], "Rows of 1, 2 and 3 squares made from 4, 7 and 10 matchsticks."), a: "13 matchsticks", w: ["4, 7, 10: add 3 each time"] },
-        { q: "The number of circles is multiplied by 4 each time: 1, 4, 16, … How many circles are in Pattern 5?", svg: patterns(block, [1, 4, 16], "Patterns of 1, 4 and 16 circles."), a: "256", w: ["1, 4, 16, 64, 256"] },
+        { q: "The number of circles is multiplied by 4 each time: 1, 4, 16, … How many circles are in Pattern 5?", svg: patterns(block, [1, 4, 16], "Patterns of 1, 4 and 16 circles.", { names: ["Pattern 1", "Pattern 2", "Pattern 3"] }), a: "256", w: ["1, 4, 16, 64, 256"] },
         { q: "These patterns are made from grey and white tiles. How many of each colour are in Pattern 4?", svg: patterns(ringTiles, [1, 2, 3], "Grey tiles in a row surrounded by white tiles: 1 grey and 8 white, 2 grey and 10 white, 3 grey and 12 white."), a: "4 grey, 14 white", w: ["Grey: 1, 2, 3, 4", "White: 8, 10, 12, 14"] }
       ] },
       { name: "Section D – Thinking backwards", qs: [
@@ -356,4 +356,44 @@ NOTES.M866 = {
 };
 // Shared with the end of topic tests.
 window.Y8Q = { seqRow, patterns, lShape, tShape, cross, block, dots, circ, sq };
+const T3 = (a, b, c) => [["1st term", a], ["2nd term", b], ["3rd term", c]];
+NOTES.M381.t = [
+  ["Work out the next term of 6, 13, 20, 27, …", 34, "Find what is added each time.", ["Rule: add 7", "27 + 7 = 34"]],
+  ["Work out the next two terms of 55, 47, 39, 31, …", [["Next term", 23], ["The term after", 15]], "Find what is subtracted each time.", ["Rule: subtract 8", "31 − 8 = 23, 23 − 8 = 15"]],
+  ["The rule is add 9. The sequence is ?, 14, 23, 32. Work out the first term.", 5, "Go backwards: do the opposite of add 9.", ["14 − 9 = 5"]],
+  ["Find the term-to-term rule for 4, 10, 16, 22, …", "add 6|+6|+ 6|plus 6", "Work out 10 − 4.", ["10 − 4 = 6", "Add 6"], { label: "Rule (for example: add 5)" }],
+  ["A sequence starts at 40. The rule is subtract 6. Work out the fifth term.", 16, "Write out the terms one at a time.", ["40, 34, 28, 22, 16", "Fifth term = 16"]],
+  ["Work out the next two terms of 3, 12, 48, …", [["Next term", 192], ["The term after", 768]], "What do you multiply by each time?", ["Rule: multiply by 4", "48 × 4 = 192, 192 × 4 = 768"]],
+  ["Find the term-to-term rule for 729, 243, 81, …", "divide by 3|÷3|÷ 3|divide 3", "Each term is a third of the one before.", ["729 ÷ 3 = 243", "Divide by 3"], { label: "Rule (for example: multiply by 2)" }],
+  ["The rule is multiply by 3, then subtract 2. The sequence starts 2, 4, 10. Work out the next two terms.", [["Next term", 28], ["The term after", 82]], "10 × 3 − 2.", ["10 × 3 − 2 = 28", "28 × 3 − 2 = 82"]]
+];
+NOTES.M381.g = [["If the same number is added each time, the sequence is [?arithmetic].", "If you multiply by the same number each time, the sequence is [?geometric].", "To find a term before, do the [?opposite|inverse] of the rule."], ["arithmetic", "geometric", "opposite"]];
+NOTES.M241.t = [
+  ["How many circles will Pattern 5 have?", 16, "How many circles are added each time?", ["4, 7, 10: add 3 each time", "10, 13, 16", "16 circles"], { svg: patterns(tShape, [1, 2, 3], "T-shaped patterns of 4, 7 and 10 circles."), u: "circles" }],
+  ["The number of circles doubles each time. How many circles are in Pattern 6?", 32, "Keep multiplying by 2.", ["1, 2, 4, 8, 16, 32", "32 circles"], { svg: patterns(block, [1, 2, 4], "Patterns of 1, 2 and 4 circles.", { names: ["Pattern 1", "Pattern 2", "Pattern 3"] }), u: "circles" }]
+];
+NOTES.M241.g = [["Patterns of 5, 8, 11 circles go up by [?3] each time, so Pattern 4 has [?14] circles."], null, "Find the difference between the patterns."];
+NOTES.M166.t = [
+  ["The nth term is 9n. Work out the first three terms.", T3(9, 18, 27), "Substitute n = 1, 2 and 3.", ["9 × 1 = 9, 9 × 2 = 18, 9 × 3 = 27"]],
+  ["The nth term is 4n + 7. Work out the first three terms.", T3(11, 15, 19), "Multiply n by 4, then add 7.", ["4 × 1 + 7 = 11", "4 × 2 + 7 = 15", "4 × 3 + 7 = 19"]],
+  ["The nth term is 8n − 3. Work out the first three terms.", T3(5, 13, 21), "Multiply n by 8, then subtract 3.", ["8 − 3 = 5, 16 − 3 = 13, 24 − 3 = 21"]],
+  ["The nth term is 6n − 11. Work out the 9th term.", 43, "Substitute n = 9.", ["6 × 9 − 11", "= 54 − 11 = 43"]],
+  ["The nth term is n² − 1. Work out the first three terms.", T3(0, 3, 8), "n² means n × n.", ["1² − 1 = 0, 2² − 1 = 3, 3² − 1 = 8"]],
+  ["The nth term is 7n + 5. A term has the value 82. What is its position?", 11, "Solve 7n + 5 = 82.", ["7n + 5 = 82", "7n = 77", "n = 11: the 11th term"], { pre: "n =" }]
+];
+NOTES.M166.g = [["4n means 4 [?×|times] n.", "When n = 3, the term 2n + 1 is [?7]."], ["×", "+", "7", "24"]];
+NOTES.M991.t = [
+  ["Find the nth term of 6, 12, 18, 24, …", { alg: "6n" }, "The difference is 6. Compare with 6n.", ["Difference 6: 6n is 6, 12, 18, 24", "The same, so 6n"]],
+  ["Find the nth term of 8, 11, 14, 17, …", { alg: "3n + 5" }, "The difference is 3. Compare with 3n: 3, 6, 9, 12.", ["Difference 3: 3n is 3, 6, 9, 12", "Each term is 5 more: 3n + 5"]],
+  ["Find the nth term of 1, 6, 11, 16, …", { alg: "5n − 4" }, "The difference is 5. Compare with 5n: 5, 10, 15, 20.", ["Difference 5: 5n is 5, 10, 15, 20", "Each term is 4 less: 5n − 4"]],
+  ["Find the nth term of −7, −3, 1, 5, …", { alg: "4n − 11" }, "The difference is 4. Compare with 4n: 4, 8, 12, 16.", ["Difference 4: 4n is 4, 8, 12, 16", "4 − 11 = −7, so each term is 11 less: 4n − 11"]],
+  ["By first finding the nth term, work out the 15th term of 7, 16, 25, 34, …", 133, "The difference is 9, so compare with 9n.", ["9n is 9, 18, 27, 36", "nth term: 9n − 2", "15th term: 9 × 15 − 2 = 133"]]
+];
+NOTES.M991.g = [["For 2, 5, 8, 11, … the difference is [?3], so compare with 3n: 3, 6, 9, 12.", "Each term is 1 less, so the nth term is [?3n − 1|3n-1]."], null, "The difference goes in front of n."];
+NOTES.M866.t = [
+  ["A pattern of tiles has the rule: number of tiles = 5n − 2. How many tiles are in Pattern 12?", 58, "Substitute n = 12.", ["5 × 12 − 2 = 58"], { u: "tiles" }],
+  ["Find the rule for the number of tiles in Pattern n.", { alg: "2n + 2" }, "4, 6, 8: compare with 2n.", ["4, 6, 8: difference 2, so compare with 2n: 2, 4, 6", "Each is 2 more: 2n + 2"], { svg: patterns(k => tiles(2, k + 1), [1, 2, 3], "Tiles in 2 rows: 4, 6, then 8 tiles."), pre: "Tiles =" }],
+  ["By first finding the rule, work out how many circles are in Pattern 20.", 41, "3, 5, 7: the difference is 2.", ["Difference 2: 2n is 2, 4, 6, so the rule is 2n + 1", "2 × 20 + 1 = 41 circles"], { svg: patterns(lShape, [1, 2, 3], "L-shaped patterns of 3, 5 and 7 circles."), u: "circles" }]
+];
+NOTES.M866.g = [["For a far-away pattern, find the [?rule|nth term] first, then [?substitute] the pattern number."], ["rule", "substitute", "add"]];
 })();

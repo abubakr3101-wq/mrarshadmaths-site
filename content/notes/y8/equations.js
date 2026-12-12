@@ -354,4 +354,51 @@ NOTES.M957 = {
 };
 // Shared with the end of topic tests.
 window.Y8E = { shape, machine, lineAngles, rect4 };
+
+// ---------- Your turn and Fill in the gaps ----------
+const X = v => ({ pre: v + " =" });
+NOTES.M401.t = [
+  ["Solve ~{x + 3/5} = 6~", 27, "Multiply both sides by 5 first.", ["x + 3 = 30", "x = 27"], X("x")],
+  ["Solve ~{x − 4/2} = 9~", 22, "Multiply both sides by 2 first.", ["x − 4 = 18", "x = 22"], X("x")],
+  ["Solve ~4 = {w + 15/3}~", -3, "Multiply both sides by 3.", ["12 = w + 15", "w = −3"], X("w")],
+  ["Solve ~3 = {18 − t/4}~", 6, "Multiply both sides by 4, then add t.", ["12 = 18 − t", "12 + t = 18", "t = 6"], X("t")],
+  ["Solve ~{x + 2/3} + 5 = 9~", 10, "Subtract 5 first.", ["{x + 2/3} = 4", "x + 2 = 12", "x = 10"], X("x")],
+  ["Solve ~{2h + 1/4} = 6~, giving your answer as a decimal.", 11.5, "× 4, − 1, ÷ 2.", ["2h + 1 = 24", "2h = 23", "h = 11.5"], X("h")]
+];
+NOTES.M401.g = [["To solve {x/3} = 5, [?multiply] both sides by 3.", "If {x + 1/2} = 4, then x + 1 = [?8]."], ["multiply", "divide", "8", "2"]];
+NOTES.M902.t = [
+  ["Solve 3(y + 4) = 27 by expanding the bracket.", 5, "3y + 12 = 27.", ["3y + 12 = 27", "3y = 15", "y = 5"], X("y")],
+  ["Solve 6(x − 2) = 42 by dividing first.", 9, "Divide both sides by 6.", ["x − 2 = 7", "x = 9"], X("x")],
+  ["Solve 4(2a − 3) = 20.", 4, "Expand: 8a − 12 = 20.", ["8a − 12 = 20", "8a = 32", "a = 4"], X("a")],
+  ["Solve 53 = 5(2t + 3), giving your answer as a decimal.", 3.8, "Expand: 53 = 10t + 15.", ["38 = 10t", "t = 3.8"], X("t")],
+  ["Solve 3(x + 5) + 2x = 0.", -3, "Expand, then collect the x terms.", ["3x + 15 + 2x = 0", "5x + 15 = 0", "5x = −15", "x = −3"], X("x")]
+];
+NOTES.M902.g = [["5(x + 2) = 5x + [?10]", "To solve 2(x + 1) = 8, you can [?divide] both sides by 2 first."], ["10", "divide", "multiply"]];
+NOTES.M554.t = [
+  ["Solve 24 − 5p = 3p.", 3, "Add 5p to both sides.", ["24 = 8p", "p = 3"], X("p")],
+  ["Solve 18 + 3c = 9c.", 3, "Subtract 3c from both sides.", ["18 = 6c", "c = 3"], X("c")],
+  ["Solve 7n = 3n − 20.", -5, "Subtract 3n from both sides.", ["4n = −20", "n = −5"], X("n")],
+  ["Solve 2y + 9 = 5y − 6.", 5, "Subtract 2y, then add 6.", ["9 = 3y − 6", "15 = 3y", "y = 5"], X("y")],
+  ["Solve 13 − 2x = 25 − 6x.", 3, "Add 6x to both sides.", ["13 + 4x = 25", "4x = 12", "x = 3"], X("x")]
+];
+NOTES.M554.g = [["To solve 5x = 2x + 9, first [?subtract] 2x from both sides.", "Then 3x = 9, so x = [?3]."], ["subtract", "add", "3"]];
+NOTES.M387.t = [
+  ["Solve ~{30/k} = 6~", 5, "Multiply both sides by k.", ["30 = 6k", "k = 5"], X("k")],
+  ["Solve ~{43/2x} = 5~, giving your answer as a decimal.", 4.3, "Multiply both sides by 2x.", ["43 = 10x", "x = 4.3"], X("x")],
+  ["Solve ~{27/h} − 3 = 7~, giving your answer as a decimal.", 2.7, "Add 3 first.", ["{27/h} = 10", "27 = 10h", "h = 2.7"], X("h")],
+  ["Solve ~14 = {40/4x} + 9~", 2, "Subtract 9 first.", ["5 = {40/4x}", "20x = 40", "x = 2"], X("x")]
+];
+NOTES.M387.g = [["To solve {12/x} = 3, multiply both sides by [?x].", "Then 12 = 3x, so x = [?4]."], ["x", "3", "4"]];
+NOTES.M957.t = [
+  ["Kim had x sweets. She ate 9 and has 14 left. Find x.", 23, "x − 9 = 14.", ["x − 9 = 14", "x = 23"], X("x")],
+  ["I think of a number, multiply it by 4 and add 5. The answer is 33. Find my number.", 7, "4x + 5 = 33.", ["4x = 28", "x = 7"]],
+  ["A taxi costs £3 plus £2 per mile. A journey cost £27. How many miles was it?", 12, "3 + 2m = 27.", ["2m = 24", "m = 12 miles"], { u: "miles" }],
+  ["A triangle has sides x + 5, 3x and x − 1 cm. Its perimeter is 34 cm. Find x.", 6, "Add the sides and set equal to 34.", ["5x + 4 = 34", "5x = 30", "x = 6"], X("x")],
+  ["Sam is y years old. His brother is 9. His mum is four times Sam's age. Their ages add up to 59. How old is Sam?", 10, "y + 9 + 4y = 59.", ["5y + 9 = 59", "5y = 50", "y = 10"], { u: "years old" }],
+  ["A rectangle is 5 cm by (x + 3) cm. Its area is 45 cm². Find x.", 6, "5(x + 3) = 45.", ["x + 3 = 9", "x = 6"], X("x")],
+  ["A function machine subtracts 3, then divides by 4. The output is 5. Find the input.", 23, "{x − 3/4} = 5.", ["x − 3 = 20", "x = 23"]],
+  ["Two angles on a straight line are 3x + 15 and 2x + 15. Find the larger angle.", 105, "They add to 180°.", ["5x + 30 = 180", "x = 30", "3 × 30 + 15 = 105° and 2 × 30 + 15 = 75°", "105°"], { u: "°" }],
+  ["A rectangle has opposite sides 4x − 5 and x + 10. Find x.", 5, "Opposite sides are equal.", ["4x − 5 = x + 10", "3x = 15", "x = 5"], X("x")]
+];
+NOTES.M957.g = [["\"I think of a number and double it\" is written as [?2x|2n].", "Always answer the [?question] asked: if it asks for an angle, substitute x back in."], ["2x", "x + 2", "question"]];
 })();

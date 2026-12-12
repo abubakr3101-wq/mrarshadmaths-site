@@ -154,4 +154,31 @@ NOTES.M678 = {
     ] }
   }
 };
+const SF = { keys: ["pow"], label: "Your answer (like 3.2 × 10⁴: type x for ×)", strict: "Nearly! That is the right value, but write it in standard form: a number from 1 to less than 10, × a power of 10." };
+const ORD = (vals, o = {}) => vals.map((v, i) => [["Smallest", "2nd", "3rd", "Largest"][i], v, { keys: ["pow"], ...o }]);
+NOTES.M719.t = [
+  ["Write 5.7 × 10³ as an ordinary number.", 5700, "10³ = 1000.", ["5.7 × 1000", "= 5700"]],
+  ["Write 3.08 × 10⁵ as an ordinary number.", 308000, "Move the digits 5 places.", ["Move the digits 5 places", "= 308 000"]],
+  ["Write 64 000 in standard form.", "6.4 × 10⁴", "A = 6.4. How many places do the digits move?", ["A = 6.4", "6.4 to 64 000: the digits move 4 places", "6.4 × 10⁴"], SF],
+  ["Write 9 000 000 in standard form.", "9 × 10⁶", "A = 9. Count the places.", ["A = 9", "9 × 10⁶"], SF],
+  ["Write 70 400 in standard form.", "7.04 × 10⁴", "Keep the zero between 7 and 4: A = 7.04.", ["A = 7.04", "7.04 × 10⁴"], SF],
+  ["Write 6.003 × 10⁴ as an ordinary number.", 60030, "Move the digits 4 places.", ["60 030"]],
+  ["Light travels about 300 000 km in one second. Write this in standard form.", "3 × 10⁵", "A = 3.", ["A = 3, the digits move 5 places", "3 × 10⁵ km"], { ...SF, u: "km" }],
+  ["Write 47 × 10⁶ in standard form.", "4.7 × 10⁷", "47 = 4.7 × 10.", ["47 = 4.7 × 10", "4.7 × 10 × 10⁶", "= 4.7 × 10⁷"], SF],
+  ["Write 0.9 × 10⁵ in standard form.", "9 × 10⁴", "0.9 = 9 ÷ 10.", ["0.9 = 9 ÷ 10", "= 9 × 10⁴"], SF],
+  ["Write in order, smallest first: ~2.6 × 10⁴~, ~31 000~, ~8.5 × 10³~, ~2.65 × 10⁴~", ORD([8500, 26000, 26500, 31000]), "Write them all in the same form first.", ["31 000 = 3.1 × 10⁴", "8.5 × 10³, 2.6 × 10⁴, 2.65 × 10⁴, 31 000"]]
+];
+NOTES.M719.g = [["In standard form, A × 10ⁿ, A must be at least [?1] and less than [?10].", "So 52 000 = [?5.2] × 10⁴."], null, "A has one digit before the decimal point."];
+NOTES.M678.t = [
+  ["Write 0.007 in standard form.", "7 × 10⁻³", "A = 7. The power is negative for small numbers.", ["A = 7, the digits move 3 places", "7 × 10⁻³"], SF],
+  ["Write 0.00045 in standard form.", "4.5 × 10⁻⁴", "A = 4.5.", ["A = 4.5, the digits move 4 places", "4.5 × 10⁻⁴"], SF],
+  ["Write 0.0308 in standard form.", "3.08 × 10⁻²", "A = 3.08.", ["A = 3.08, the digits move 2 places", "3.08 × 10⁻²"], SF],
+  ["Write 6 × 10⁻⁵ as an ordinary number.", 0.00006, "Move the digits 5 places to the right.", ["0.00006"]],
+  ["Write 9.3 × 10⁻² as an ordinary number.", 0.093, "Move the digits 2 places.", ["0.093"]],
+  ["Write 1.72 × 10⁻⁴ as an ordinary number.", 0.000172, "Move the digits 4 places.", ["0.000172"]],
+  ["A virus is 0.00000018 m wide. Write this in standard form.", "1.8 × 10⁻⁷", "A = 1.8.", ["A = 1.8, the digits move 7 places", "1.8 × 10⁻⁷ m"], { ...SF, u: "m" }],
+  ["A speck of dust has a mass of 5.2 × 10⁻³ g. Write this as an ordinary number.", 0.0052, "Move the digits 3 places.", ["0.0052 g"], { u: "g" }],
+  ["Write in order, smallest first: ~6.2 × 10⁻⁴~, ~0.003~, ~5.8 × 10⁻³~, ~6 × 10⁻⁴~", ORD([0.0006, 0.00062, 0.003, 0.0058]), "Write them all in the same form first.", ["0.003 = 3 × 10⁻³", "6 × 10⁻⁴, 6.2 × 10⁻⁴, 0.003, 5.8 × 10⁻³"]]
+];
+NOTES.M678.g = [["Small numbers have a [?negative] power of 10.", "0.0006 = 6 × 10[?⁻⁴|^-4|-4]"], ["negative", "positive", "⁻⁴"]];
 })();

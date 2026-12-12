@@ -244,4 +244,30 @@ NOTES.M231 = {
 };
 // Shared with the end of topic tests.
 window.Y8C = { circ, semi, quarter };
+const PI = { keys: ["π"], label: "Your answer (use the π button)" };
+NOTES.M595.t = [
+  ["A circle has radius 11 cm. What is its diameter?", 22, "The diameter is twice the radius.", ["2 × 11 = 22 cm"], { u: "cm" }],
+  ["A circle has diameter 15 cm. What is its radius?", 7.5, "Halve the diameter.", ["15 ÷ 2 = 7.5 cm"], { u: "cm" }]
+];
+NOTES.M595.g = [["A [?chord] is a straight line joining two points on the circumference.", "A [?tangent] touches the circle at one point.", "The [?diameter] is a chord that goes through the centre."], ["chord", "tangent", "diameter", "radius"]];
+NOTES.M169.t = [
+  ["Find the circumference of this circle. Give your answer to 1 decimal place.", 31.4, "C = π × diameter.", ["C = π × 10", "= 31.415...", "= 31.4 cm"], { svg: circ([{ dia: 0, lab: "10 cm" }], "A circle with diameter 10 cm.", { r: 70 }), u: "cm" }],
+  ["A circle has radius 4 cm. Find its circumference to 1 decimal place.", 25.1, "C = 2 × π × radius.", ["C = 2 × π × 4", "= 25.132...", "= 25.1 cm"], { u: "cm" }],
+  ["A circle has radius 2.3 cm. Find its circumference to 2 decimal places.", 14.45, "C = 2 × π × 2.3.", ["C = 2 × π × 2.3", "= 14.451...", "= 14.45 cm"], { u: "cm" }],
+  ["A circle has diameter 7 cm. Find its circumference in terms of π.", "7π", "C = π × d. Leave π in your answer.", ["C = π × 7", "= 7π cm"], { ...PI, u: "cm" }],
+  ["A circle has radius 8 cm. Find its circumference in terms of π.", "16π", "C = 2 × π × r.", ["C = 2 × π × 8", "= 16π cm"], { ...PI, u: "cm" }],
+  ["A circle has circumference 40 cm. Find its diameter and its radius, to 1 decimal place.", [["Diameter", 12.7, { u: "cm" }], ["Radius", 6.4, { u: "cm" }]], "d = C ÷ π.", ["d = 40 ÷ π = 12.732...", "Diameter = 12.7 cm", "Radius = 12.732... ÷ 2 = 6.4 cm"]],
+  ["A circular table has diameter 1.2 m. Ribbon goes all the way round the edge. How long is the ribbon, to 1 decimal place?", 3.8, "C = π × 1.2.", ["C = π × 1.2", "= 3.769...", "= 3.8 m"], { u: "m" }]
+];
+NOTES.M169.g = [["Circumference = π × [?diameter].", "The circumference is about [?3] times the diameter."], null, "π is about 3.14."];
+NOTES.M231.t = [
+  ["Find the area of this circle to 1 decimal place.", 28.3, "A = π × r².", ["A = π × 3²", "= π × 9 = 28.274...", "= 28.3 cm²"], { svg: circ([{ rad: 20, lab: "3 cm", side: 14 }], "A circle with radius 3 cm.", { r: 70 }), u: "cm²" }],
+  ["A circle has diameter 12 cm. Find its area to 1 decimal place.", 113.1, "Halve the diameter to find the radius first.", ["Radius = 12 ÷ 2 = 6 cm", "A = π × 6² = 113.097...", "= 113.1 cm²"], { u: "cm²" }],
+  ["Find the area of this semicircle to 1 decimal place.", 39.3, "The radius is half of 10 cm.", ["Radius = 5 cm", "Whole circle: π × 5² = 78.539...", "Half: 78.539... ÷ 2 = 39.3 cm²"], { svg: semi("10 cm", "A semicircle with diameter 10 cm."), u: "cm²" }],
+  ["A circle has radius 5 cm. Find its area in terms of π.", "25π", "A = π × 5².", ["A = π × 5²", "= 25π cm²"], { ...PI, u: "cm²" }],
+  ["A circle has diameter 14 cm. Find its area in terms of π.", "49π", "The radius is 7 cm.", ["Radius = 7 cm", "A = π × 7² = 49π cm²"], { ...PI, u: "cm²" }],
+  ["A circle has area 80 cm². Find its radius to 2 decimal places.", 5.05, "r² = 80 ÷ π.", ["r² = 80 ÷ π = 25.464...", "r = √25.464... = 5.05 cm"], { u: "cm" }],
+  ["A circle has area 150 cm². Find its diameter to 1 decimal place.", 13.8, "Find r first, then double it.", ["r² = 150 ÷ π = 47.746...", "r = √47.746... = 6.909...", "d = 2 × 6.909... = 13.8 cm"], { u: "cm" }]
+];
+NOTES.M231.g = [["Area of a circle = π × [?radius]².", "If you are given the diameter, [?halve|divide by 2] it first."], ["radius", "diameter", "halve", "double"]];
 })();

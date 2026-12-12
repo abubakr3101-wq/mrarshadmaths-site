@@ -173,4 +173,17 @@ NOTES.M290 = {
 };
 // Shared with the end of topic tests.
 window.Y8T = { TG, plain, move, FLAG, flagAt, rot90, mirX };
+const TR = (a, h, b, v) => [`${a} ${h} and ${b} ${v}`, `${a} ${h}, ${b} ${v}`, `${a} ${h} ${b} ${v}`, `${h} ${a} and ${v} ${b}`, `${h} ${a}, ${v} ${b}`, `${h} ${a} ${v} ${b}`].join("|");
+const TRL = "Translation (like 3 left and 2 up)";
+NOTES.M139.t = [
+  ["Describe the translation that maps A onto B.", TR(5, "left", 3, "up"), "Follow one corner: (6, 1) moves to (1, 4).", ["(6, 1) to (1, 4): x goes down by 5, y goes up by 3", "5 left and 3 up"], { svg: TG({ x0: -1, x1: 8, y0: -1, y1: 7 }, [{ p: [[6, 1], [7, 1], [7, 3], [6, 3]], l: "A" }, { p: [[1, 4], [2, 4], [2, 6], [1, 6]], l: "B", f2: true }], [], "Rectangle A with corners (6, 1), (7, 1), (7, 3), (6, 3) and rectangle B with corners (1, 4), (2, 4), (2, 6), (1, 6)."), label: TRL }],
+  ["A triangle has corners (2, 1), (5, 1) and (2, 3). Translate it 3 left and 2 up. Write the new corners.", { kind: "pts", ans: [[-1, 3], [2, 3], [-1, 5]], label: "Corners (like (1, 2), (3, 2), (1, 4))" }, "Take 3 from each x-coordinate and add 2 to each y-coordinate.", ["(2, 1) → (−1, 3)", "(5, 1) → (2, 3)", "(2, 3) → (−1, 5)"]],
+  ["Describe the translation that maps P onto Q.", TR(1, "right", 2, "up"), "Don't count the gap. Follow one corner: (1, 1) moves to (2, 3).", ["(1, 1) to (2, 3)", "1 right and 2 up"], { svg: TG({ x0: -1, x1: 7, y0: -1, y1: 7 }, [{ p: [[1, 1], [4, 1], [4, 4], [1, 4]], l: "P", at: [1.6, 1.6] }, { p: [[2, 3], [5, 3], [5, 6], [2, 6]], l: "Q", f2: true, at: [4.4, 5.4] }], [], "Square P from (1, 1) to (4, 4) and square Q from (2, 3) to (5, 6). They overlap."), label: TRL }],
+  ["A shape is translated 4 left and 2 up. The image has a corner at (1, 5). Where was this corner before?", { kind: "pts", ans: [[5, 3]], label: "Point (like (1, 4))" }, "Undo it: 4 right and 2 down.", ["Undo it: 4 right and 2 down", "(5, 3)"]]
+];
+NOTES.M139.g = [["In a translation the shape is not rotated or reflected: it keeps the same [?size] and faces the same [?way|direction]."], ["size", "way", "colour"]];
+NOTES.M290.t = [
+  ["Describe the transformation that maps P onto Q.", [["Transformation", { pick: ["Reflection", "Rotation", "Translation"], i: 0 }], ["Mirror line", { kind: "eqn", ans: "y = 1", keys: [], label: "Mirror line (like x = 2)" }]], "Find the line halfway between P and Q.", ["Each corner is the same distance from y = 1", "A reflection in the line y = 1"], { svg: TG({ x0: -1, x1: 6, y0: -4, y1: 5, u: 24 }, [{ p: [[1, 2], [4, 2], [1, 4]], l: "P", at: [1.8, 2.6] }, { p: [[1, 0], [4, 0], [1, -2]], l: "Q", f2: true, at: [1.8, -0.6] }], [], "Triangle P with corners (1, 2), (4, 2), (1, 4) and triangle Q with corners (1, 0), (4, 0), (1, −2).") }]
+];
+NOTES.M290.g = [["To describe a reflection, give the equation of the [?mirror line|mirror]."], null, "For example: reflection in the line x = 3."];
 })();

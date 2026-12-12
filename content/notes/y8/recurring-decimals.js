@@ -144,4 +144,24 @@ NOTES.M922 = dots({
 });
 // Shared with the end of topic tests.
 window.Y8RD = { dots };
+const RD = { keys: ["dot"], label: "Your answer (use the dot button after a digit)" };
+const D6 = s => s.split("").join(" ") + "|" + s + "|" + s.split("").join(", ");
+NOTES.M701.t = [
+  ["Write 0.777777... using dot notation.", "0.7̇", "Only the 7 repeats: put a dot over it.", ["Only the 7 repeats", "0.7̇"], RD],
+  ["Write 0.454545... using dot notation.", "0.4̇5̇", "The block 45 repeats: a dot over each digit.", ["The block 45 repeats", "0.4̇5̇"], RD],
+  ["Write 0.855555... and 2.316666... using dot notation.", [["0.855555...", "0.85̇", RD], ["2.316666...", "2.316̇", RD]], "Only the last digit repeats in each.", ["Only the 5 repeats: 0.85̇", "Only the 6 repeats: 2.316̇"]],
+  ["Write the first six decimal places of 0.841̇.", D6("841111"), "Only the 1 repeats.", ["0.841111...", "8 4 1 1 1 1"], { label: "Digits (like 1 2 3 3 3 3)" }],
+  ["Write the first seven decimal places of 0.3̇52̇.", D6("3523523"), "The block 352 repeats.", ["0.3̇52̇ = 0.352352352...", "3 5 2 3 5 2 3"], { label: "Digits (like 1 2 3 1 2 3 1)" }],
+  ["Round 0.3̇6̇ to 3 decimal places.", "0.364", "Write it out: 0.3636...", ["0.3636...", "The 4th decimal place is 6, so round up", "0.364"]]
+];
+NOTES.M701.g = [["In 0.5̇, the digit 5 [?repeats|recurs] for ever.", "0.1̇2̇ means 0.121212..., and 0.12̇ means [?0.12222...|0.1222...|0.12222|0.1222]"], null, "The dot shows which digits repeat."];
+NOTES.M922.t = [
+  ["Write ~{2/3}~ as a recurring decimal.", "0.6̇", "20 ÷ 3 = 6 remainder 2.", ["20 ÷ 3 = 6 remainder 2", "The remainder 2 keeps coming back, so 6 keeps repeating", "0.6̇"], RD],
+  ["Write ~{7/9}~ as a recurring decimal.", "0.7̇", "{1/9} = 0.1̇.", ["{1/9} = 0.1̇, so {7/9} = 7 × 0.1̇", "0.7̇"], RD],
+  ["Write ~{5/11}~ as a recurring decimal.", "0.4̇5̇", "50 ÷ 11 = 4 remainder 6.", ["50 ÷ 11 = 4 remainder 6", "60 ÷ 11 = 5 remainder 5", "Remainder 5 again: the block 45 repeats", "0.4̇5̇"], RD],
+  ["Write ~{5/6}~ as a recurring decimal.", "0.83̇", "50 ÷ 6 = 8 remainder 2.", ["50 ÷ 6 = 8 remainder 2", "20 ÷ 6 = 3 remainder 2", "Remainder 2 again: only the 3 repeats", "0.83̇"], RD],
+  ["Write ~{12/66}~ as a recurring decimal.", "0.1̇8̇", "Simplify first: {12/66} = {2/11}.", ["{12/66} = {2/11}", "20 ÷ 11 = 1 r 9", "90 ÷ 11 = 8 r 2", "Remainder 2 again: the block 18 repeats", "0.1̇8̇"], RD],
+  ["Write ~{13/12}~ as a recurring decimal.", "1.083̇", "{13/12} = 1{1/12}.", ["{13/12} = 1{1/12}", "10 ÷ 12 = 0 r 10", "100 ÷ 12 = 8 r 4", "40 ÷ 12 = 3 r 4", "{1/12} = 0.083̇, so {13/12} = 1.083̇"], RD]
+];
+NOTES.M922.g = [["{1/3} = 0.333..., so it is written with a [?dot] over the 3.", "To change a fraction to a decimal, [?divide] the top by the bottom."], null, "Learn: {1/3} = 0.3̇, {2/3} = 0.6̇."];
 })();

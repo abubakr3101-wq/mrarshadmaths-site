@@ -226,4 +226,28 @@ NOTES.M544 = {
 };
 // Shared with the end of topic tests.
 window.Y8LG = { G, blank };
+const E = (a, o = {}) => ({ kind: "eqn", ans: a, keys: [], label: "Equation (like y = 2x + 1)", ...o });
+const YS = (xs, ys) => xs.map((x, i) => [`y when x = ${x}`, ys[i]]);
+NOTES.M797.t = [
+  ["Write the equation of the line through (3, −2), (3, 1) and (3, 5).", E("x = 3"), "Which coordinate is the same for every point?", ["The x-coordinates are all 3", "x = 3"]],
+  ["Where do the lines x = −3 and y = 2 cross?", { kind: "pts", ans: [[-3, 2]], label: "Point (like (1, 4))" }, "The point is on both lines.", ["x-coordinate −3 and y-coordinate 2", "(−3, 2)"]],
+  ["Write the equation of the line through (−2, −2), (1, 1) and (3, 3).", E("y = x"), "Compare each x-coordinate with its y-coordinate.", ["Each y-coordinate is the same as the x-coordinate", "y = x"]]
+];
+NOTES.M797.g = [["The line x = 2 is [?vertical].", "The line y = 2 is [?horizontal].", "The x-axis is the line [?y = 0|y=0]."], ["vertical", "horizontal", "y = 0", "x = 0"]];
+NOTES.M932.t = [
+  ["Complete the table of values to draw y = x + 4 for x from −2 to 2.", YS(["−2", "−1", "0", "1", "2"], [2, 3, 4, 5, 6]), "Add 4 to each x value.", ["−2 + 4 = 2, −1 + 4 = 3, 0 + 4 = 4, 1 + 4 = 5, 2 + 4 = 6"]],
+  ["Complete the table of values to draw y = 4x for x from −1 to 2.", YS(["−1", "0", "1", "2"], [-4, 0, 4, 8]), "Multiply each x value by 4.", ["4 × −1 = −4, 4 × 0 = 0, 4 × 1 = 4, 4 × 2 = 8"]],
+  ["Make a table of values for y = 3x + 2.", YS(["−1", "0", "1", "2"], [-1, 2, 5, 8]), "Multiply by 3, then add 2.", ["When x = −1: 3 × −1 + 2 = −1", "When x = 0: 2, x = 1: 5, x = 2: 8"]],
+  ["Make a table of values for y = 3x − 4.", YS(["0", "1", "2", "3"], [-4, -1, 2, 5]), "Multiply by 3, then subtract 4.", ["When x = 1: 3 × 1 − 4 = −1", "x = 0: −4, x = 2: 2, x = 3: 5"]],
+  ["Make a table of values for y = −3x + 1.", YS(["−1", "0", "1", "2"], [4, 1, -2, -5]), "−3 × −1 = +3.", ["When x = −1: −3 × −1 + 1 = 3 + 1 = 4", "x = 0: 1, x = 1: −2, x = 2: −5"]]
+];
+NOTES.M932.g = [["To draw a straight-line graph, make a [?table] of values, plot the points and join them with a [?ruler|straight line]."], ["table", "ruler", "curve"]];
+NOTES.M544.t = [
+  ["Find the equation of this line.", E("y = x − 2"), "How far up for 1 across? Where does it cross the y-axis?", ["Gradient: 1", "y-intercept: −2", "y = x − 2"], { svg: G([[1, -2, "", 0]], { pts: [[0, -2, "(0, −2)", 8, 14]], x0: -3, x1: 5, y0: -4, y1: 4, label: "A line with gradient 1 crossing the y-axis at (0, −2)." }) }],
+  ["A line goes through (0, 0) and (3, 12). Find its equation.", E("y = 4x"), "Gradient = up ÷ across.", ["Up 12, across 3: gradient = 12 ÷ 3 = 4", "It goes through the origin, so c = 0", "y = 4x"]],
+  ["Find the equation of this line.", E("y = 2x + 3"), "From (0, 3) to (1, 5): up 2, across 1.", ["Gradient: 2 ÷ 1 = 2", "y-intercept: 3", "y = 2x + 3"], { svg: G([[2, 3]], { pts: [[0, 3, "(0, 3)", -8, -12], [1, 5, "(1, 5)", 10, 4]], x0: -3, x1: 3, y0: -4, y1: 8, label: "A line through (0, 3) and (1, 5)." }) }],
+  ["A line goes through (0, −1) and (2, 5). Find its equation.", E("y = 3x − 1"), "Up 6, across 2.", ["Up 6, across 2: gradient = 6 ÷ 2 = 3", "y-intercept: −1", "y = 3x − 1"]],
+  ["Find the equation of this line.", E("y = −3x + 4"), "The line slopes down, so the gradient is negative.", ["Down 3, across 1: gradient = −3", "y-intercept: 4", "y = −3x + 4"], { svg: G([[-3, 4]], { pts: [[0, 4, "(0, 4)", 8, -10], [1, 1, "(1, 1)", 8, -8]], x0: -2, x1: 4, y0: -3, y1: 8, label: "A line sloping down through (0, 4) and (1, 1)." }) }]
+];
+NOTES.M544.g = [["In y = 5x + 2, the gradient is [?5] and the y-intercept is [?2].", "A line that slopes down has a [?negative] gradient."], ["5", "2", "negative", "positive"]];
 })();

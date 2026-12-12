@@ -75,4 +75,15 @@ NOTES.M365 = {
     ] }
   }
 };
+const HL = (h, l) => [["HCF", h], ["LCM", l]];
+NOTES.M365.t = [
+  ["Find the HCF of 14 and 35.", 7, "Write each number as a product of primes.", ["14 = 2 × 7", "35 = 5 × 7", "They share 7, so HCF = 7"]],
+  ["Find the LCM of 14 and 35.", 70, "Use the shared 7 once, and the leftover 2 and 5.", ["14 = 2 × 7, 35 = 5 × 7", "LCM = 7 × 2 × 5 = 70"]],
+  ["A = 2 × 3 × 5 and B = 3 × 5 × 7. Find the HCF and the LCM of A and B.", HL(15, 210), "They share 3 and 5.", ["Shared: 3 and 5, so HCF = 3 × 5 = 15", "LCM = 3 × 5 × 2 × 7 = 210"]],
+  ["Find the HCF and LCM of 18 and 30.", HL(6, 90), "18 = 2 × 3 × 3 and 30 = 2 × 3 × 5.", ["HCF = overlap: 2 × 3 = 6", "LCM = everything: 3 × 2 × 3 × 5 = 90"]],
+  ["Find the HCF and LCM of 28 and 42.", HL(14, 84), "28 = 2 × 2 × 7 and 42 = 2 × 3 × 7.", ["They share 2 × 7, so HCF = 14", "LCM = 2 × 2 × 3 × 7 = 84"]],
+  ["Find the HCF and LCM of 40 and 60.", HL(20, 120), "40 = 2 × 2 × 2 × 5 and 60 = 2 × 2 × 3 × 5.", ["Shared: 2, 2, 5, so HCF = 20", "LCM = 2 × 2 × 2 × 3 × 5 = 120"]],
+  ["A = 2² × 3³ × 5 and B = 2³ × 3 × 7. Find the HCF and LCM.", [["HCF", 12, { keys: ["pow"] }], ["LCM", 7560, { keys: ["pow"] }]], "HCF: the lowest power of each shared prime. LCM: the highest power of every prime.", ["HCF = 2² × 3 = 12", "LCM = 2³ × 3³ × 5 × 7 = 7560"]]
+];
+NOTES.M365.g = [["The HCF is the product of the primes in the [?overlap] of the Venn diagram.", "The LCM is the product of [?every|all the] primes in the Venn diagram."], ["overlap", "every", "outside"]];
 })();

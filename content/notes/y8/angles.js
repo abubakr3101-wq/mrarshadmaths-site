@@ -551,4 +551,42 @@ NOTES.M653 = {
 };
 // Shared with the end of topic tests.
 window.Y8AN = { mark, angPoly, arrowMark, quad, quadR, dart, triLine, triPoint, triVert, quadLine, triQuad, par, para, trap, kite, regPts };
+const DG = { u: "°" };
+NOTES.M679.t = [
+  ["Find the size of angle x.", 70, "Angles in a quadrilateral add up to 360°.", ["75 + 95 + 120 = 290", "x = 360 − 290 = 70°"], { svg: quad(["75°", "95°", "x", "120°"], "A quadrilateral with angles 75°, 95°, 120° and x."), ...DG }],
+  ["Find the size of angle x.", 85, "The square corner is 90°.", ["90 + 65 + 120 = 275", "x = 360 − 275 = 85°"], { svg: quadR(["R", "65°", "x", "120°"], "A quadrilateral with a right angle, and angles 65°, 120° and x."), ...DG }],
+  ["Find the size of the reflex angle x.", 250, "Add the other three angles and take from 360°.", ["25 + 40 + 45 = 110", "x = 360 − 110 = 250°"], { svg: dart(["25°", "x", "40°", "45°"], "An arrowhead-shaped quadrilateral with angles 25°, 40°, 45° and a reflex angle x."), ...DG }]
+];
+NOTES.M679.g = [["The angles in a quadrilateral add up to [?360]°.", "A [?reflex] angle is bigger than 180°."], ["360", "180", "reflex", "obtuse"]];
+NOTES.M319.t = [
+  ["Find x.", 55, "Find the inside angle at the right corner first.", ["Inside angle: 180 − 120 = 60° (angles on a straight line)", "x = 180 − 65 − 60 = 55° (angles in a triangle)"], { svg: triLine("65°", "120°", "x", "A triangle on a straight line. The angle at the left corner is 65°. The angle outside the triangle on the line at the right corner is 120°. The top angle is x."), ...DG }],
+  ["Find x.", 60, "Find the top angle of the triangle first: angles around a point.", ["Top angle: 360 − 160 − 130 = 70° (angles around a point)", "x = 180 − 50 − 70 = 60° (angles in a triangle)"], { svg: triPoint("50°", "x", "160°", "130°", "A triangle with a line going up from its top corner. The angles at the top corner, outside the triangle, are 160° and 130°. The bottom left angle is 50°. The bottom right angle is x."), ...DG }],
+  ["Find x.", 60, "The top angle of the triangle is vertically opposite the 52° angle.", ["Top angle: 52° (vertically opposite)", "x = 180 − 68 − 52 = 60° (angles in a triangle)"], { svg: triVert("52°", "68°", "x", "Two lines cross above a triangle. The angle between them above the crossing point is 52°. The bottom left angle of the triangle is 68°. The bottom right angle is x."), ...DG }],
+  ["Find x.", 95, "Find the inside angle next to the 110° first.", ["Inside angle: 180 − 110 = 70° (angles on a straight line)", "x = 360 − 105 − 90 − 70 = 95° (angles in a quadrilateral)"], { svg: quadLine("105°", "110°", "x", "90°", "A quadrilateral on a straight line. Angles 105° and 90° inside, an angle of 110° outside on the line, and the angle x."), ...DG }],
+  ["Find x.", 80, "Find angle ABE, then angle EBC.", ["Angle ABE = 180 − 55 − 45 = 80° (angles in a triangle)", "Angle EBC = 180 − 80 = 100° (angles on a straight line)", "x = 360 − 100 − 80 − 100 = 80° (angles in a quadrilateral)"], { svg: triQuad("55°", "45°", "80°", "100°", "x", "Triangle ABE and quadrilateral BCDE. A, B and C are on a straight line. Angle A is 55°, angle AEB is 45°, angle C is 80°, angle D is 100°. Angle BED is x."), ...DG }]
+];
+NOTES.M319.g = [["Angles on a straight line add up to [?180]°.", "Angles around a point add up to [?360]°.", "Vertically opposite angles are [?equal]."], ["180", "360", "equal"]];
+NOTES.M606.t = [
+  ["Find x.", 72, "The angles are in the same position at each crossing.", ["x = 72° (corresponding angles are equal)"], { svg: par([null, "72°", null, null, null, "x", null, null], "Parallel lines with angle 72° top right at the top crossing and angle x top right at the bottom crossing."), ...DG }],
+  ["Find x.", 58, "The angles make a Z shape.", ["x = 58° (alternate angles are equal)"], { svg: par([null, null, "x", null, null, "58°", null, null], "Parallel lines with angle x bottom left at the top crossing and angle 58° top right at the bottom crossing."), ...DG }],
+  ["Find x. Give reasons.", 115, "Use vertically opposite angles first.", ["d = 115° (vertically opposite angles are equal)", "x = 115° (corresponding angles are equal)"], { svg: par(["115°", null, null, null, null, null, null, "x"], "Parallel lines with angle 115° top left at the top crossing and angle x bottom right at the bottom crossing."), ...DG }],
+  ["Find x. Give reasons.", 105, "Find y first.", ["y = 180 − 75 = 105° (angles on a straight line)", "x = 105° (alternate angles are equal)"], { svg: par([null, "75°", null, "y", "x", null, null, null], "Parallel lines with angle 75° top right and angle y bottom right at the top crossing, and angle x top left at the bottom crossing."), ...DG }],
+  ["Find x.", 116, "The angles are between the parallel lines, on the same side: co-interior.", ["x = 180 − 64 = 116° (co-interior angles add up to 180°)"], { svg: par([null, null, null, "64°", null, "x", null, null], "Parallel lines with angle 64° bottom right at the top crossing and angle x top right at the bottom crossing."), ...DG }]
+];
+NOTES.M606.g = [["Corresponding angles are [?equal].", "Alternate angles are [?equal].", "Co-interior angles add up to [?180]°."], ["equal", "180", "360"]];
+NOTES.M393.t = [
+  ["Find x, y and z.", [["x", 115, DG], ["y", 65, DG], ["z", 115, DG]], "Angles next to each other add up to 180°. Opposite angles are equal.", ["x = 180 − 65 = 115° (co-interior angles add up to 180°)", "y = 65° (opposite angles of a parallelogram are equal)", "z = 115°"], { svg: para(["65°", "x", "y", "z"], "A parallelogram with one angle 65° and the other angles x, y and z.") }],
+  ["Find x and y.", [["x", 55, DG], ["y", 122, DG]], "Each top angle pairs with the bottom angle below it.", ["x = 180 − 125 = 55° (co-interior angles)", "y = 180 − 58 = 122° (co-interior angles)"], { svg: trap(["58°", "125°", "x", "y"], "A trapezium with parallel top and bottom. Bottom angles 58° and 125°. Top angles x and y.") }],
+  ["Find angle ABC.", 95, "Angle ABC = angle ADC.", ["Angle ABC = angle ADC (the kite's equal angles)", "2 × ABC = 360 − 110 − 60 = 190", "Angle ABC = 95°"], { svg: kite(["110°", "x", "60°", ""], "Kite ABCD with AB = AD and CB = CD. Angle BAD is 110°, angle BCD is 60°, angle ABC is x."), ...DG }]
+];
+NOTES.M393.g = [["In a parallelogram, [?opposite] angles are equal.", "In a kite, there is one pair of [?equal] opposite angles."], ["opposite", "equal", "next to each other"]];
+NOTES.M653.t = [
+  ["Find the sum of the interior angles of an octagon.", 1080, "n = 8.", ["(8 − 2) × 180", "= 6 × 180 = 1080°"], DG],
+  ["Find x.", 115, "First find the sum of the angles in a hexagon.", ["Sum: (6 − 2) × 180 = 720°", "135 + 100 + 140 + 110 + 120 = 605", "x = 720 − 605 = 115°"], { svg: angPoly(HEX, ["135°", "100°", "140°", "110°", "120°", "x"], "A hexagon with angles 135°, 100°, 140°, 110°, 120° and x.", { W: 380, H: 265 }), ...DG }],
+  ["Find the size of each interior angle of a regular decagon.", 144, "Find the sum, then divide by 10.", ["Sum: (10 − 2) × 180 = 1440°", "1440 ÷ 10 = 144°"], DG],
+  ["An irregular polygon has an interior angle of 143°. Find the exterior angle at that corner.", 37, "Interior + exterior = 180°.", ["180 − 143 = 37°"], DG],
+  ["Find the size of each exterior angle of a regular hexagon.", 60, "Exterior angles add up to 360°.", ["360 ÷ 6 = 60°"], DG],
+  ["Each exterior angle of a regular polygon is 30°. How many sides does it have?", 12, "360 ÷ exterior angle.", ["360 ÷ 30 = 12 sides"], { u: "sides" }]
+];
+NOTES.M653.g = [["The interior angles of a polygon with n sides add up to ([?n − 2|n-2]) × 180°.", "The exterior angles of any polygon add up to [?360]°."], null, "A triangle has n = 3: (3 − 2) × 180 = 180°."];
 })();

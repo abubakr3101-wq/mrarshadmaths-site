@@ -151,4 +151,29 @@ NOTES.M905 = {
 };
 // Shared with the end of topic tests.
 window.Y8PC = Object.assign(window.Y8PC || {}, { tenths });
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M437.t = [
+  ["Work out:", [["a) 1% of 700", 7], ["b) 1% of 6000", 60]], "1%: divide by 100.", ["700 ÷ 100 = **7**", "6000 ÷ 100 = **60**"]],
+  ["Work out:", [["a) 10% of 380", 38], ["b) 10% of 9000", 900]], "10%: divide by 10.", ["380 ÷ 10 = **38**", "9000 ÷ 10 = **900**"]],
+  ["Work out:", [["a) 50% of 86", 43], ["b) 25% of 68", 17]], "50% is a half. 25% is a quarter.", ["86 ÷ 2 = **43**", "68 ÷ 4 = **17**"]],
+  ["Work out 7% of 400.", 28, "Find 1% first.", ["1% = 4", "7% = 7 × 4 = 28"]],
+  ["Work out 40% of 160.", 64, "Find 10% first.", ["10% = 16", "40% = 4 × 16 = 64"]],
+  ["Work out 5% of 240.", 12, "5% is half of 10%.", ["10% = 24", "5% = 12"]],
+  ["Work out 12% of 3100.", 372, "12% = 10% + 1% + 1%.", ["10% = 310 and 1% = 31", "310 + 31 + 31 = 372"]],
+  ["Work out 15% of 46.", 6.9, "10% + 5%.", ["10% = 4.6 and 5% = 2.3", "4.6 + 2.3 = 6.9"]],
+  ["Work out 45% of 800.", 360, "40% + 5%.", ["10% = 80, so 40% = 320", "5% = 40", "320 + 40 = 360"]],
+  ["A shop sells T-shirts for £6 each. 43% of the price is profit. How much profit is made on one T-shirt?", 2.58, "1% of £6 = 6p.", ["1% = 6p", "43 × 6p = 258p = £2.58"], { pre: "£" }]
+];
+NOTES.M437.g = [["To find 10% of an amount, divide by [?10].", "5% is [?half] of 10%.", "25% of 40 = [?10]"], ["10", "100", "half", "double", "10"]];
+NOTES.M905.t = [
+  ["Work out:", [["a) 34% of 600", 204], ["b) 34% of 85", 28.9]], "34% = 0.34.", ["0.34 × 600 = **204**", "0.34 × 85 = **28.9**"]],
+  ["Work out 6% of 43.", 2.58, "6% = 0.06, not 0.6.", ["0.06 × 43 = 2.58"]],
+  ["Work out 145% of 62.", 89.9, "145% = 1.45.", ["1.45 × 62 = 89.9"]],
+  ["Work out:", [["a) 3.5% of 240", 8.4], ["b) 0.4% of 65", 0.26]], "3.5% = 0.035. 0.4% = 0.004.", ["0.035 × 240 = **8.4**", "0.004 × 65 = **0.26**"]],
+  ["Leo took 80 penalties and scored 65% of them. How many did he score?", 52, "0.65 × 80.", ["0.65 × 80 = 52"]],
+  ["A tree is 4.2 m tall. After a year it is 115% of its original height. How tall is it now?", 4.83, "1.15 × 4.2.", ["1.15 × 4.2 = 4.83 m"], { u: "m" }],
+  ["A bike costs €360 before tax. A tax of 12.5% is added.", [["a) The tax (€)", 45], ["b) The total cost (€)", 405]], "0.125 × 360.", ["a) 0.125 × 360 = **€45**", "b) 360 + 45 = **€405**"]]
+];
+NOTES.M905.g = [["To find 17% of a number on a calculator, multiply by [?0.17].", "9% as a decimal is [?0.09]."], ["0.17", "1.7", "0.09", "0.9"]];
 })();

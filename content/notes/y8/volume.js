@@ -229,4 +229,31 @@ NOTES.M465 = {
 };
 // Shared with the end of topic tests.
 window.Y8VOL = { P, standPrism, trapPrism, paraPrism, lPrism, cuboidDiag };
+NOTES.M765.t = [
+  ["Find the volume of this cuboid.", 42, "length × width × height.", ["7 × 2 × 3 = 42 cm³"], { svg: cuboid(175, 75, 50, { lw: "7 cm", lh: "3 cm", ld: "2 cm" }, "A cuboid 7 cm long, 3 cm high and 2 cm deep."), u: "cm³" }],
+  ["Find the volume of this cuboid.", 84, "Standing up, it is still length × width × height.", ["3 × 7 × 4 = 84 cm³"], { svg: cuboid(75, 175, 100, { lw: "3 cm", lh: "7 cm", ld: "4 cm" }, "A tall cuboid 3 cm wide, 7 cm tall and 4 cm deep."), u: "cm³" }],
+  ["Find the volume of this cuboid.", 240, "The diagonal is not an edge, so you don't need it.", ["8 × 6 × 5 = 240 cm³"], { svg: cuboidDiag(160, 120, 40, { lw: "8 cm", lh: "6 cm", ld: "5 cm" }, "10 cm", "A cuboid 8 cm by 6 cm by 5 cm. The diagonal of the front face, 10 cm, is also marked."), u: "cm³" }],
+  ["Find the volume of a cube with sides of 6 cm.", 216, "6 × 6 × 6.", ["6 × 6 × 6 = 6³ = 216 cm³"], { u: "cm³" }],
+  ["A cuboid has a volume of 360 cm³. It is 12 cm long and 5 cm wide. Find its height.", 6, "12 × 5 × h = 360.", ["12 × 5 × h = 360", "60h = 360", "h = 6 cm"], { u: "cm" }]
+];
+NOTES.M765.g = [["Volume of a cuboid = length × width × [?height].", "Volume is measured in [?cubic] units, like cm³."], ["height", "cubic", "square"]];
+NOTES.M722.t = [
+  ["A prism has a cross-section with area 18 cm² and length 7 cm. Find its volume.", 126, "Area of cross-section × length.", ["18 × 7 = 126 cm³"], { u: "cm³" }],
+  ["Find the volume of this prism.", 192, "Find the area of the triangle first.", ["Cross-section: {1/2} × 8 × 6 = 24 cm²", "Volume: 24 × 8 = 192 cm³"], { svg: triPrism(160, 120, 120, { ap: 1, lb: "8 cm", lh: "6 cm", ls: "10 cm", lL: "8 cm" }, "A triangular prism with right-angled triangle ends of sides 6 cm, 8 cm and 10 cm. Length 8 cm."), u: "cm³" }],
+  ["Find the volume of this prism.", 132, "The length of the prism is its height here.", ["Cross-section: {1/2} × 6 × 4 = 12 cm²", "Volume: 12 × 11 = 132 cm³"], { svg: standPrism([[80, 86, "6 cm"], [128, 48, "4 cm", "start"], [176, 140, "11 cm", "start"]], "A triangular prism standing on its end. The triangle has base 6 cm and height 4 cm. The prism is 11 cm tall."), u: "cm³" }],
+  ["A prism has an L-shaped cross-section: a 9 cm by 7 cm rectangle with a 5 cm by 3 cm rectangle cut from one corner. The prism is 8 cm long. Find its volume.", 384, "Area of the L = big rectangle − missing rectangle.", ["Cross-section: 9 × 7 − 5 × 3 = 48 cm²", "Volume: 48 × 8 = 384 cm³"], { u: "cm³" }],
+  ["Find the volume of this prism.", 320, "The cross-section is a parallelogram: base × height.", ["Cross-section: 8 × 4 = 32 cm²", "Volume: 32 × 10 = 320 cm³"], { svg: paraPrism("8 cm", "4 cm", "10 cm", "A prism with a parallelogram cross-section of base 8 cm and height 4 cm. Length 10 cm."), u: "cm³" }],
+  ["Find the volume of this prism.", 224, "The cross-section is a trapezium.", ["Cross-section: {1/2} × (5 + 9) × 4 = 28 cm²", "Volume: 28 × 8 = 224 cm³"], { svg: trapPrism("5 cm", "9 cm", "4 cm", "8 cm", "A prism with a trapezium cross-section. Parallel sides 5 cm and 9 cm, height 4 cm. Length 8 cm."), u: "cm³" }]
+];
+NOTES.M722.g = [["Volume of a prism = area of the [?cross-section|cross section] × length."], null, "Find the area of the end face first."];
+NOTES.M465.t = [
+  ["Convert 7 cm³ into mm³.", 7000, "1 cm³ = 1000 mm³.", ["7 × 1000 = 7000 mm³"], { u: "mm³" }],
+  ["Convert 3600 mm³ into cm³.", 3.6, "Divide by 1000.", ["3600 ÷ 1000 = 3.6 cm³"], { u: "cm³" }],
+  ["Convert 1.8 m³ into cm³.", 1800000, "1 m³ = 1 000 000 cm³.", ["1.8 × 1 000 000 = 1 800 000 cm³"], { u: "cm³" }],
+  ["Convert 270 000 cm³ into m³.", 0.27, "Divide by 1 000 000.", ["270 000 ÷ 1 000 000 = 0.27 m³"], { u: "m³" }],
+  ["Work out 1.4 m³ + 350 000 cm³. Give your answer in m³.", 1.75, "Change 350 000 cm³ into m³ first.", ["350 000 cm³ = 0.35 m³", "1.4 + 0.35 = 1.75 m³"], { u: "m³" }],
+  ["A tank is 60 cm long, 50 cm wide and 30 cm tall. Find its volume in m³.", 0.09, "Find the volume in cm³, then ÷ 1 000 000.", ["60 × 50 × 30 = 90 000 cm³", "90 000 ÷ 1 000 000 = 0.09 m³"], { u: "m³" }],
+  ["Convert 5 km³ into m³.", 5000000000, "1 km³ = 1000 × 1000 × 1000 m³.", ["5 × 1 000 000 000 = 5 000 000 000 m³"], { u: "m³" }]
+];
+NOTES.M465.g = [["1 cm = 10 mm, so 1 cm³ = [?1000] mm³.", "1 m = 100 cm, so 1 m³ = [?1000000|1 000 000] cm³."], null, "Cube the length conversion."];
 })();

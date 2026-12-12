@@ -149,4 +149,29 @@ NOTES.M619 = {
     ] }
   }
 };
+const MX = "Your answer (type a mixed number like 2 1/3)";
+NOTES.M645.t = [
+  ["Work out ~{1/4} + {3/8}~.", "5/8", "Change {1/4} into eighths.", ["{1/4} = {2/8}", "{2/8} + {3/8} = {5/8}"]],
+  ["Work out ~{11/15} − {2/5}~.", "1/3", "Change {2/5} into fifteenths. Then simplify.", ["{2/5} = {6/15}", "{11/15} − {6/15} = {5/15} = {1/3}"]],
+  ["Work out ~{2/9} + {5/12}~.", "23/36", "The lowest common multiple of 9 and 12 is 36.", ["{8/36} + {15/36} = {23/36}"]],
+  ["Work out ~{7/8} − {5/6}~.", "1/24", "Common denominator 24.", ["{21/24} − {20/24} = {1/24}"]],
+  ["Work out ~{2/3} − {1/4} + {5/12}~.", "5/6", "Common denominator 12.", ["{8/12} − {3/12} + {5/12} = {10/12}", "= {5/6}"]],
+  ["Work out ~{3/5} × {2/7}~.", "6/35", "Multiply the tops and multiply the bottoms.", ["{3 × 2/5 × 7} = {6/35}"]],
+  ["Work out ~{21/10} × {5/14}~. Give your answer in its simplest form.", "3/4", "Cancel 21 and 14 by 7, and 5 and 10 by 5.", ["{3/2} × {1/2}", "= {3/4}"]],
+  ["Work out ~{4/5} ÷ {3/7}~. Give your answer as a mixed number.", "1 13/15", "Flip the second fraction and multiply.", ["{4/5} × {7/3} = {28/15}", "= 1{13/15}"], { label: MX }],
+  ["Work out ~{3/10} ÷ {9/20}~.", "2/3", "{3/10} × {20/9}, then cancel.", ["{3/10} × {20/9}", "Cancel 3 and 9 by 3, and 20 and 10 by 10", "{1/1} × {2/3} = {2/3}"]],
+  ["Each bottle holds ~{3/8}~ of a litre. How many bottles can be filled from ~{9/2}~ litres?", 12, "How many {3/8} in {9/2}? Divide.", ["{9/2} ÷ {3/8} = {9/2} × {8/3}", "= {72/6} = 12 bottles"], { u: "bottles" }]
+];
+NOTES.M645.g = [["To add or subtract fractions you need a common [?denominator].", "To divide by a fraction, multiply by its [?reciprocal]: flip it upside down."], ["denominator", "numerator", "reciprocal"]];
+NOTES.M619.t = [
+  ["Work out ~1{1/4} + 2{2/3}~.", "3 11/12", "Add the wholes, then the fractions.", ["Wholes: 1 + 2 = 3", "Fractions: {3/12} + {8/12} = {11/12}", "3{11/12}"], { label: MX }],
+  ["Work out ~3{4/5} + 1{1/2}~.", "5 3/10", "The fractions add to more than 1.", ["Wholes: 3 + 1 = 4", "Fractions: {8/10} + {5/10} = {13/10} = 1{3/10}", "4 + 1{3/10} = 5{3/10}"], { label: MX }],
+  ["Work out ~6{5/6} − 3{1/4}~.", "3 7/12", "The first fraction is bigger, so subtract the parts.", ["Wholes: 6 − 3 = 3", "Fractions: {10/12} − {3/12} = {7/12}", "3{7/12}"], { label: MX }],
+  ["Work out ~5{1/5} − 2{2/3}~.", "2 8/15", "Change to improper fractions first.", ["{26/5} − {8/3}", "{78/15} − {40/15} = {38/15}", "= 2{8/15}"], { label: MX }],
+  ["Work out ~{6/7} × 2{1/3}~.", 2, "2{1/3} = {7/3}. Then cancel.", ["{6/7} × {7/3}", "Cancel the 7s, and 6 and 3 by 3", "{2/1} × {1/1} = 2"]],
+  ["Work out ~2{1/2} × 1{3/5}~.", 4, "Change both to improper fractions.", ["{5/2} × {8/5}", "Cancel the 5s, and 8 and 2 by 2", "{1/1} × {4/1} = 4"]],
+  ["Work out ~3{3/4} ÷ {5/8}~.", 6, "3{3/4} = {15/4}.", ["{15/4} ÷ {5/8} = {15/4} × {8/5}", "Cancel: {3/1} × {2/1} = 6"]],
+  ["Work out ~2{2/5} ÷ 1{1/2}~.", "1 3/5", "Change both to improper fractions.", ["{12/5} ÷ {3/2} = {12/5} × {2/3}", "{4/5} × {2/1} = {8/5}", "= 1{3/5}"], { label: MX }]
+];
+NOTES.M619.g = [["To multiply or divide mixed numbers, first change them to [?improper] fractions.", "2{1/3} as an improper fraction is [?7/3]."], ["improper", "proper", "7/3", "5/3"]];
 })();

@@ -66,7 +66,7 @@ window.YT = (() => {
 
   /* ---------- Marking one part ---------- */
   // x^1/2 and x^-1/2 typed without brackets: also try reading the fraction as the power; 1/2x as 1/(2x).
-  const alt = s => norm(s).replace(/\^(-?\d+)\/(\d+)/g, "^($1/$2)").replace(/(^|[^\d.^])(\d+)\/(\d+)([a-z])/g, "$1$2/($3$4)");
+  const alt = s => norm(s).replace(/\^(-?\d+)\/(\d+)/g, "^($1/$2)").replace(/(^|[^\d.^])(\d+)\/(\d+)([a-z])/g, "$1$2/($3$4)").replace(/\/(\d+[a-z]+|[a-z]{2,})/g, "/($1)");
   function mark(P, raw) {
     const r = mark1(P, raw);
     if (r.ok || r.msg && !/^Check|^Type a|^Type your/.test(r.msg)) return r;
@@ -81,16 +81,17 @@ window.YT = (() => {
     const form = () => P.test ? P.test(norm(s), s) : null;
     if (k === "pick") return s === String(P.ans) ? { ok: true } : { ok: false };
     if (k === "word") {
-      const w = x => String(x).toLowerCase().replace(/[−–—]/g, "-").replace(/[×x*]/g, "×").replace(/[.!]$/, "").replace(/\s*([,:<>=+×÷/()-])\s*/g, "$1").replace(/\s+/g, " ").trim();
+      const w = x => String(x).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => "^" + [...m].map(c => SUPC[c]).join("")).replace(/\^\((-?\d+)\)/g, "^$1").toLowerCase().replace(/[−–—]/g, "-").replace(/[×x*]/g, "×").replace(/[.!]$/, "").replace(/\s*([,:<>=+×÷/()-])\s*/g, "$1").replace(/\s+/g, " ").trim();
       const A = [].concat(P.ans);
       if (P.prod) { const L = x => String(x).replace(/\^2/g, "²").replace(/\^3/g, "³").split(/[×x*]/).map(t => t.trim()).filter(Boolean).sort().join("×"); return { ok: A.some(a => L(a) === L(s)) }; }
       if (P.set) { const L = x => String(x).split(/,|\band\b|&/).map(w).filter(Boolean).sort().join("|"); return { ok: A.some(a => L(a) === L(s)) }; }
       if (A.some(a => w(a) === w(s))) return { ok: true };
       const v = tryEv(s);
+      if (P.strict) return v != null && A.some(a => { const b = tryEv(String(a)); return b != null && near(v, b); }) ? { msg: P.strict } : { ok: false };
       return { ok: v != null && A.some(a => { const b = tryEv(String(a)); return b != null && near(v, b); }) };
     }
     if (k === "num" || k === "exact") {
-      const t = s.replace(/^[a-zθ]\s*=\s*/i, "").replace(/^[£$]/, "").replace(/(cm²|cm³|mm²|mm|cm|m²|km|kg|g|ml|m|°C|°|rad(ians)?|units?|p)$/i, "").trim();
+      const t = s.replace(/^[a-zθ]\s*=\s*/i, "").replace(/^[£$]/, "").replace(/(square units?|mm³|m³|km²|cm²|cm³|mm²|mm|cm|m²|km|kg|g|ml|m|°C|°|rad(ians)?|units?|p|%)$/i, "").trim().replace(/(\d),(?=\d{3}(\D|$))/g, "$1");
       const v = tryEv(t);
       if (v == null) return { msg: k === "exact" ? "Type a number, like 3√2 or 5/4 (use the √ button for a square root)." : "Type your answer as a number, like 4.5" };
       const a = typeof P.ans === "number" ? P.ans : ev(P.ans);
@@ -224,7 +225,7 @@ window.YT = (() => {
   // Gaps: split each sentence into text and answer boxes once.
   const gapParts = T => T._gp || (T._gp = T.gaps.flatMap(L => [...String(L).matchAll(/\[\?([^\]]+)\]/g)].map(m => ({ kind: "word", ans: m[1].split("|"), gap: true }))));
   const partsOf = T => T.gaps ? gapParts(T) : T.parts || [T];
-  const KEYS = { "²": "²", "√": "√", "π": "π", "±": "±", "≤": "≤", "≥": "≥", "x =": "x = ", "or": " or ", "+ c": " + c", "θ": "θ" };
+  const KEYS = { "²": "²", "√": "√", "π": "π", "±": "±", "≤": "≤", "≥": "≥", "x =": "x = ", "or": " or ", "+ c": " + c", "θ": "θ", "dot": "\u0307" };
   function keysFor(T, P) {
     if (P.kind === "pick") return [];
     let ks = P.keys || T.keys;
@@ -275,7 +276,7 @@ window.YT = (() => {
       const ks = keysFor(T, P), on = X.pow[j];
       const keys = done || !ks.length ? "" : `<div class="igx-keys yt-keys">${ks.map(t => t === "pow"
         ? `<button type="button" class="igx-key yt-pow" data-yt="${id}" data-k="${j}" aria-pressed="${!!on}" title="Type a power">${on ? "&darr; back down" : "&#9633;<sup>n</sup>"}</button>`
-        : `<button type="button" class="igx-key yt-key" data-yt="${id}" data-k="${j}" data-ins="${esc(KEYS[t] || t)}">${t === "²" ? "&#9633;²" : esc(t)}</button>`).join("")}</div>`;
+        : `<button type="button" class="igx-key yt-key" data-yt="${id}" data-k="${j}" data-ins="${esc(KEYS[t] || t)}">${t === "²" ? "&#9633;²" : t === "dot" ? "&#9633;&#775; dot" : esc(t)}</button>`).join("")}</div>`;
       return `<label class="yt-field"><span class="yt-lbl">${fmt(P.label || "Your answer")}</span><span class="prac-box">${P.pre ? `<span class="pre">${fmt(P.pre)}</span>` : ""}<input class="prac-in yt-in${cls}${P.kind === "num" ? "" : " wide"}" data-yt="${id}" data-k="${j}" type="text" inputmode="${P.kind === "num" && !P.neg && !(typeof P.ans === "number" && P.ans < 0) ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(X.typed[j] || "")}"${done ? " disabled" : ""}>${P.unit ? `<span class="unit">${fmt(P.unit)}</span>` : ""}</span>${keys}</label>`;
     };
     const answer = T.show || Ps.map(P => (Ps.length > 1 ? (P.label ? P.label.replace(/:$/, "") + ": " : "") : "") + display(P)).join(";  ");
