@@ -222,4 +222,6 @@ NOTES.U245 = {
 };
 // Shared with the end of topic tests.
 window.Y9K = { angBis, perpBis, perpFrom, perpAt };
+NOTES.U787.g = [["An angle bisector cuts an angle into two [?equal] parts.", "Every point on it is the same [?distance] from both arms of the angle.", "To construct it you need a ruler and a pair of [?compasses]."], ["equal", "distance", "compasses", "protractor"]];
+NOTES.U245.g = [["A perpendicular bisector cuts a line in half at [?right|90°] angles.", "Every point on it is the same distance from [?both ends|A and B]."], null, "Open the compasses more than half the length of AB."];
 })();

@@ -150,4 +150,24 @@ NOTES.U256 = {
 };
 // Shared with the end of topic tests.
 window.Y9SR = { route };
+NOTES.U151.t = [
+  ["A train travels 270 km in 3 hours. Work out its average speed.", 90, "Speed = distance ÷ time.", ["270 ÷ 3 = 90 km/h"], { u: "km/h" }],
+  ["A van travels at 55 mph for 3 hours. How far does it go?", 165, "Distance = speed × time.", ["55 × 3 = 165 miles"], { u: "miles" }],
+  ["A runner travels 360 m at 6 m/s. How long does it take?", 60, "Time = distance ÷ speed.", ["360 ÷ 6 = 60 seconds"], { u: "seconds" }],
+  ["A car travels 207 km in 2 hours 30 minutes. Work out its average speed.", 82.8, "30 minutes = 0.5 hours.", ["Time = 2.5 hours", "207 ÷ 2.5 = 82.8 km/h"], { u: "km/h" }],
+  ["A bus leaves at 09:50. It travels 105 km at 70 km/h. What time does it arrive?", "11:20|11.20|1120|11:20am|11:20 am", "Time = 105 ÷ 70 hours.", ["105 ÷ 70 = 1.5 hours = 1 hour 30 minutes", "09:50 + 1 hour 30 minutes = 11:20"], { label: "Time (like 14:05)" }],
+  ["Jen drives at 60 mph for 1 hour 30 minutes, then at 40 mph for 15 minutes. How far does she drive altogether?", 100, "15 minutes = 0.25 hours.", ["First part: 60 × 1.5 = 90 miles", "Second part: 40 × 0.25 = 10 miles", "Total = 100 miles"], { u: "miles" }],
+  ["Leo swims 400 m in 6 minutes 40 seconds. Work out his speed in m/s.", 1, "6 minutes 40 seconds = 400 seconds.", ["6 × 60 + 40 = 400 seconds", "400 ÷ 400 = 1 m/s"], { u: "m/s" }],
+  ["Change 72 km/h into m/s.", 20, "72 km = 72 000 m and 1 hour = 3600 s.", ["72 000 ÷ 3600 = 20 m/s"], { u: "m/s" }]
+];
+NOTES.U151.g = [["Speed = distance ÷ [?time].", "1.5 hours is 1 hour [?30] minutes."], ["time", "30", "50"]];
+NOTES.U256.t = [
+  ["A printer prints 2160 pages in 8 minutes. How many pages does it print per minute?", 270, "Rate = total ÷ time.", ["2160 ÷ 8 = 270 pages per minute"], { u: "pages per minute" }],
+  ["Carpet costs £12.50 per square metre. How much do 7.2 m² cost?", 90, "Cost = rate × amount.", ["12.50 × 7.2 = £90"], { u: "£" }],
+  ["A pool holds 1500 litres. Water flows in at 2.5 litres per second. How long does it take to fill, in minutes?", 10, "Time = total ÷ rate, then change seconds to minutes.", ["1500 ÷ 2.5 = 600 seconds", "= 10 minutes"], { u: "minutes" }],
+  ["Ravi earns £47.60 for 3 hours 30 minutes of work. What is his rate of pay?", 13.6, "30 minutes = 0.5 hours.", ["Time = 3.5 hours", "47.60 ÷ 3.5 = £13.60 per hour"], { u: "£" }],
+  ["A 2400 MB file downloads at 15 MB per second. It starts at 14:58. When does it finish?", "15:00:40|15:00 and 40 seconds|15:00 40|3:00:40", "2400 ÷ 15 seconds.", ["2400 ÷ 15 = 160 seconds = 2 minutes 40 seconds", "14:58 + 2 minutes 40 seconds = 15:00 and 40 seconds"], { label: "Time (like 10:15:30)" }],
+  ["A tap drips at 15 ml per second. Write this rate in litres per hour.", 54, "1 hour = 3600 seconds.", ["15 × 3600 = 54 000 ml per hour", "54 000 ÷ 1000 = 54 litres per hour"], { u: "litres per hour" }]
+];
+NOTES.U256.g = [["\"Per hour\" means [?divide] by the number of hours."], ["divide", "multiply"]];
 })();

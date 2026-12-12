@@ -466,6 +466,8 @@ function afrPart(ans, o) {
 }
 function kPart(a, o = {}) {
   if (a && a.afr) return afrPart(a.afr, o);
+  // { sub: "x", rhs: "y + 9" }: change the subject. The box starts "x =", the right side is checked for any values.
+  if (a && typeof a === "object" && a.sub) { const P = algPart(a.rhs, { label: "Your answer", ...o, pre: a.sub + " =" }); P.test = null; P.keys = /√/.test(a.rhs) ? ["√", "²"] : /[²³]/.test(a.rhs) ? ["²", "pow"] : []; P.v = [...new Set((a.rhs.match(/[a-z]/g) || []))].join("") || "x"; return P; }
   if (a && a.fac) return facPart(a.fac, o);
   if (typeof a === "string" && /^[a-z\d]+[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+$/i.test(a.split("|")[0])) return { kind: "word", ans: a.split("|"), show: a.split("|")[0], keys: ["²", "pow"], ...o };
   if (typeof a === "string" && /^\d+[²³]?( × \d+[²³]?)+$/.test(a.split("|")[0])) return { kind: "word", prod: true, ans: a.split("|"), show: a.split("|")[0], keys: ["²"], ...o };
@@ -483,7 +485,7 @@ function kTry(e) {
   const W = w ? w.slice() : undefined;
   if (W && W.length && !/\*\*/.test(W.join(""))) W[W.length - 1] = "**" + W[W.length - 1] + "**";
   const T = { q, hint, w: W };
-  const U = ({ u, ...r }) => u === "£" ? { pre: "£", ...r } : u ? { unit: u, ...r } : r;
+  const U = ({ u, ...r }) => ["£", "€", "$"].includes(u) ? { pre: u, ...r } : u ? { unit: u, ...r } : r;
   const { u, ...rest } = o;
   if (Array.isArray(a)) T.parts = a.map(([label, x, po]) => kPart(x, U({ label, ...(po || {}) })));
   else return Object.assign(T, kPart(a, U(o)));

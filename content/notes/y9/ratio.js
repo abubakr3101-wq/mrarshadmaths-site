@@ -175,4 +175,26 @@ NOTES.U577 = {
 };
 // Shared with the end of topic tests.
 window.Y9R = { bars, triLab };
+const RT = l => ({ label: `Ratio (like ${l})` });
+NOTES.U687.t = [
+  ["A shelf has 36 books and 60 magazines. Write the ratio of books to magazines in its simplest form.", "3 : 5", "The HCF of 36 and 60 is 12.", ["36 : 60", "÷ 12: 3 : 5"], RT("2 : 3")],
+  ["A zoo has 80 animals. 24 are birds, 32 are mammals and the rest are reptiles. Write birds : mammals : reptiles in its simplest form.", "3 : 4 : 3", "Reptiles = 80 − 24 − 32.", ["Reptiles: 80 − 24 − 32 = 24", "24 : 32 : 24", "÷ 8: 3 : 4 : 3"], RT("2 : 3 : 4")],
+  ["Write the ratio orange : apple : water in its simplest form.", "2 : 5 : 3", "× 10 to remove the decimals, then simplify.", ["0.6 : 1.5 : 0.9", "× 10: 6 : 15 : 9", "÷ 3: 2 : 5 : 3"], { svg: juice, ...RT("2 : 3 : 4") }],
+  ["A cake uses 1.5 kg of flour and 200 g of butter. Write the ratio flour : butter in its simplest form.", "15 : 2", "Change kg to g first.", ["1.5 kg = 1500 g", "1500 : 200", "÷ 100: 15 : 2"], RT("2 : 3")],
+  ["Write 8 : 28 in the form 1 : n.", "1 : 3.5", "Divide both parts by 8.", ["8 ÷ 8 : 28 ÷ 8 = 1 : 3.5"], RT("1 : 4")],
+  ["A café sold 60 teas and 87 coffees. Write teas : coffees in the form 1 : n.", "1 : 1.45", "Divide both parts by 60.", ["60 : 87", "÷ 60: 1 : 1.45"], RT("1 : 4")],
+  ["Write 217 : 36 in the form n : 1. Give n to 2 decimal places.", "6.03 : 1", "Divide both parts by 36.", ["217 ÷ 36 = 6.027…", "6.03 : 1"], RT("2.5 : 1")],
+  ["Write 7 : 16 : 30 in the form 1 : m : n. Give m and n to 2 d.p.", "1 : 2.29 : 4.29", "Divide every part by 7.", ["16 ÷ 7 = 2.285… and 30 ÷ 7 = 4.285…", "1 : 2.29 : 4.29"], RT("1 : 2 : 3")],
+  ["Put the schools in order of the proportion of students to staff, smallest first.", "Q, P, R|QPR|Q P R", "Write each as 1 : n.", ["P: 12 : 210 = 1 : 17.5", "Q: 15 : 240 = 1 : 16", "R: 9 : 171 = 1 : 19", "Q, P, R"], { svg: schools, label: "Order (like P, Q, R)" }]
+];
+NOTES.U687.g = [["To simplify a ratio, divide every part by the [?highest common factor|HCF].", "Before simplifying, make sure both parts are in the same [?units]."], ["highest common factor", "units", "lowest common multiple"]];
+NOTES.U577.t = [
+  ["Cara and Dev share £56 in the ratio 3 : 5. How much do they each get?", [["Cara", 21, { u: "£" }], ["Dev", 35, { u: "£" }]], "There are 8 parts.", ["3 + 5 = 8 parts", "One part = 56 ÷ 8 = £7", "Cara: 3 × 7 = £21. Dev: 5 × 7 = £35"], { svg: bars([["Cara", 3], ["Dev", 5]]) }],
+  ["A box has 60 pens. They are black or blue. There are three times as many black pens as blue pens. How many black pens are there?", 45, "blue : black = 1 : 3.", ["blue : black = 1 : 3, so 4 parts", "One part = 60 ÷ 4 = 15", "Black: 3 × 15 = 45"], { svg: bars([["Blue", 1], ["Black", 3]]), u: "pens" }],
+  ["Squash is made by mixing cordial and water in the ratio 2 : 9. How much water is in 1320 ml of squash?", 1080, "There are 11 parts.", ["2 + 9 = 11 parts", "One part = 1320 ÷ 11 = 120 ml", "Water: 9 × 120 = 1080 ml"], { u: "ml" }],
+  ["A fruit salad is apple, melon and grapes in the ratio 4 : 5 : 3. How much of each do you need for 900 g?", [["Apple", 300, { u: "g" }], ["Melon", 375, { u: "g" }], ["Grapes", 225, { u: "g" }]], "12 parts.", ["4 + 5 + 3 = 12 parts", "One part = 900 ÷ 12 = 75 g", "Apple 300 g, melon 375 g, grapes 225 g"]],
+  ["Dan, Eve and Fin share 120 cards in the ratio 7 : 4 : 1. How many more cards does Dan get than Fin?", 60, "Dan has 6 more parts than Fin.", ["12 parts, so one part = 10", "Dan has 7 − 1 = 6 more parts than Fin", "6 × 10 = 60 more"], { svg: bars([["Dan", 7], ["Eve", 4], ["Fin", 1]]), u: "cards" }],
+  ["Cats : dogs = 3 : 7. There are 21 cats. How many dogs are there?", 49, "3 parts = 21.", ["3 parts = 21, so one part = 7", "Dogs = 7 × 7 = 49"], { svg: bars([["Cats", 3, "21"], ["Dogs", 7, "?"]]), u: "dogs" }]
+];
+NOTES.U577.g = [["To share in a ratio, first add the parts to find the [?total] number of parts.", "Then divide the amount by the total to find [?one] part."], ["total", "one"]];
 })();

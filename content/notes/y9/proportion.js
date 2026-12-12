@@ -225,4 +225,34 @@ NOTES.U610 = {
     ] }
   }
 };
+const GBP = { u: "£" };
+NOTES.U721.t = [
+  ["A recipe for 3 people needs 75 g of rice. How much rice is needed for 12 people?", 300, "12 people is 3 people × 4.", ["12 = 3 × 4", "75 × 4 = 300 g"], { u: "g" }],
+  ["A recipe for 30 cookies needs 240 g of flour. How many cookies can 80 g of flour make?", 10, "80 g is 240 g ÷ 3.", ["80 = 240 ÷ 3", "30 ÷ 3 = 10 cookies"], { u: "cookies" }],
+  ["6 identical notebooks cost £10.50. How much would 4 notebooks cost?", 7, "Find the cost of 1 notebook.", ["1 notebook = 10.50 ÷ 6 = £1.75", "4 notebooks = 4 × 1.75 = £7"], GBP],
+  ["Jo makes flapjacks using 450 g of oats. a) How many flapjacks does she make? b) How much butter does she use?", [["a) Flapjacks", 18], ["b) Butter", 225, { u: "g" }]], "450 g is 300 g × 1.5.", ["a) 450 ÷ 300 = 1.5, so 12 × 1.5 = 18 flapjacks", "b) 150 × 1.5 = 225 g"], { svg: flapjack }],
+  ["5 apples cost 80p at shop A. 7 apples cost £1.19 at shop B. Which shop is better value?", { pick: ["Shop A", "Shop B"], i: 1 }, "Find the cost of 1 apple at each shop.", ["Shop A: 80 ÷ 5 = 16p each", "Shop B: 119 ÷ 7 = 17p each", "Shop A is better value"]],
+  ["Which shop is cheaper for buying 24 bottles of water?", { pick: ["Shop P", "Shop Q"], i: 1 }, "How many packs do you need at each shop?", ["Shop P: 24 ÷ 6 = 4 packs, 4 × 2.70 = £10.80", "Shop Q: 24 ÷ 8 = 3 packs, 3 × 3.50 = £10.50", "Shop Q is cheaper"], { svg: water }],
+  ["Is it cheaper to buy 10 pens from shop X or shop Y?", { pick: ["Shop X", "Shop Y"], i: 0 }, "Shop X: 10 × £1.20, then 25% off.", ["Shop X: 10 × 1.20 = £12, then 25% off: 12 × 0.75 = £9", "Shop Y: 2 lots of 5: 2 × 4.80 = £9.60", "Shop X is cheaper"], { svg: pens }]
+];
+NOTES.U721.t[4] = ["5 apples cost 80p at shop A. 7 apples cost £1.19 at shop B. Which shop is better value?", { pick: ["Shop A", "Shop B"], i: 0 }, "Find the cost of 1 apple at each shop.", ["Shop A: 80 ÷ 5 = 16p each", "Shop B: 119 ÷ 7 = 17p each", "Shop A is better value"]];
+NOTES.U721.g = [["In direct proportion, if one amount doubles, the other [?doubles].", "To compare value for money, find the cost of [?one|1] item."], ["doubles", "halves", "one"]];
+NOTES.U357.t = [
+  ["It takes 1 pump 20 minutes to empty a pool. How long would 5 identical pumps take?", 4, "5 times as many pumps, so a fifth of the time.", ["20 ÷ 5 = 4 minutes"], { u: "minutes" }],
+  ["It takes 5 people 6 hours to clear a garden. How long would 1 person take?", 30, "1 person does all the work alone.", ["5 × 6 = 30 hours", "Assumption: everyone works at the same rate"], { u: "hours" }],
+  ["If 4 people share a pizza, they get 6 slices each. How many would each get if 8 people shared the same pizza?", 3, "Twice as many people, so half as many each.", ["6 ÷ 2 = 3 slices"], { u: "slices" }],
+  ["If 5 people share a bag of marbles, they get 12 each. How many would each get if only 4 people shared it?", 15, "Find the total first.", ["Total: 5 × 12 = 60", "60 ÷ 4 = 15 marbles"], { u: "marbles" }],
+  ["It takes 4 people 45 minutes to set up a hall. How long would 6 people take?", 30, "Find how long 1 person would take.", ["1 person: 4 × 45 = 180 minutes", "6 people: 180 ÷ 6 = 30 minutes"], { u: "minutes" }],
+  ["4 old printers take 30 minutes. 2 new printers take 36 minutes. Would it be quicker to use 3 old printers or 3 new printers?", { pick: ["3 old printers", "3 new printers"], i: 0 }, "Find how long 1 printer of each kind takes.", ["Old: 1 takes 4 × 30 = 120 min, so 3 take 40 min", "New: 1 takes 2 × 36 = 72 min, so 3 take 24 min", "3 new printers are quicker"]]
+];
+NOTES.U357.t[5][1] = { pick: ["3 old printers", "3 new printers"], i: 1 };
+NOTES.U357.g = [["In inverse proportion, if one amount doubles, the other [?halves].", "More workers means [?less] time."], ["halves", "doubles", "less", "more"]];
+NOTES.U610.t = [
+  ["Use £1 = €1.15 to work out a) how much £80 is worth in euros, b) how much €69 is worth in pounds.", [["a) Euros", 92, { u: "€" }], ["b) Pounds", 60, { u: "£" }]], "Pounds to euros: × 1.15. Euros to pounds: ÷ 1.15.", ["a) 80 × 1.15 = €92", "b) 69 ÷ 1.15 = £60"]],
+  ["Zoe changed $300 into €285. Complete the rate she used: $1 = €?", 0.95, "285 ÷ 300.", ["285 ÷ 300 = 0.95", "$1 = €0.95"], { pre: "$1 = €" }],
+  ["A game costs £45 on a British website and €54 on a French website. £1 = €1.18. Which website is cheaper?", { pick: ["British", "French"], i: 0 }, "Change £45 into euros.", ["45 × 1.18 = €53.10", "€53.10 is less than €54", "The British website is cheaper"]],
+  ["Kim wants to change £300 into dirhams. How many more dirhams would she get at Exchange A than at Exchange B?", 21, "Work out both amounts.", ["A: 300 × 4.62 = 1386 AED", "B: 300 × 4.55 = 1365 AED", "21 AED more"], { svg: dirhamRates, u: "AED" }],
+  ["Ben wants €230. How much does this cost him in the cheaper shop?", 198.28, "Divide by each rate.", ["Shop C: 230 ÷ 1.10 = £209.09", "Shop D: 230 ÷ 1.16 = £198.28", "£198.28 in shop D"], { svg: euroRates, u: "£" }]
+];
+NOTES.U610.g = [["To change pounds into another currency, [?multiply] by the rate.", "To change back into pounds, [?divide] by the rate."], ["multiply", "divide"]];
 })();

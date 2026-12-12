@@ -225,4 +225,32 @@ NOTES.U228 = {
 };
 // Shared with the end of topic tests.
 window.Y9Q = { areaModel };
+const F = a => ({ fac: a, label: "Your answer (like (x + 2)(x + 5))", keys: ["²"] });
+const S2 = (a, b) => ({ kind: "sols", ans: [a, b], keys: ["or"], label: "Your answer (like x = 2 or x = −3)" });
+NOTES.U178.t = [
+  ["Factorise x² + 8x + 15.", F("(x + 3)(x + 5)"), "Find two numbers that multiply to 15 and add to 8.", ["3 × 5 = 15 and 3 + 5 = 8", "(x + 3)(x + 5)"]],
+  ["Factorise x² + 13x + 36.", F("(x + 4)(x + 9)"), "Pairs for 36: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6.", ["4 × 9 = 36 and 4 + 9 = 13", "(x + 4)(x + 9)"]],
+  ["Factorise x² + 3x − 18.", F("(x + 6)(x − 3)"), "One number is positive and one is negative.", ["6 × (−3) = −18 and 6 + (−3) = 3", "(x + 6)(x − 3)"]],
+  ["Factorise x² − 5x − 24.", F("(x − 8)(x + 3)"), "Multiply to −24, add to −5.", ["(−8) × 3 = −24 and −8 + 3 = −5", "(x − 8)(x + 3)"]],
+  ["Factorise x² − 11x + 28.", F("(x − 4)(x − 7)"), "Both numbers are negative.", ["(−4) × (−7) = 28 and −4 + (−7) = −11", "(x − 4)(x − 7)"]],
+  ["Factorise x² − 14x + 49.", F("(x − 7)²"), "(−7) × (−7) = 49.", ["(−7) × (−7) = 49 and −7 + (−7) = −14", "(x − 7)(x − 7) = (x − 7)²"]]
+];
+NOTES.U178.g = [["To factorise x² + bx + c, find two numbers that [?multiply] to give c and [?add] to give b."], ["multiply", "add", "subtract"]];
+NOTES.U963.t = [
+  ["Expand (x + 6)(x − 6).", { alg: "x² − 36" }, "The x terms cancel out.", ["x² − 6x + 6x − 36", "x² − 36"]],
+  ["Factorise x² − 64.", F("(x + 8)(x − 8)"), "64 = 8².", ["64 = 8²", "(x + 8)(x − 8)"]],
+  ["Factorise 9x² − 16.", F("(3x + 4)(3x − 4)"), "9x² = (3x)² and 16 = 4².", ["(3x)² − 4²", "(3x + 4)(3x − 4)"]],
+  ["Factorise 25x² − y².", F("(5x + y)(5x − y)"), "25x² = (5x)².", ["(5x)² − y²", "(5x + y)(5x − y)"]],
+  ["Factorise 36x² − 49y².", F("(6x + 7y)(6x − 7y)"), "36x² = (6x)² and 49y² = (7y)².", ["(6x)² − (7y)²", "(6x + 7y)(6x − 7y)"]]
+];
+NOTES.U963.g = [["a² − b² = (a + b)([?a − b|a-b])", "x² + 9 [?does not|doesn't] factorise, because it is not a subtraction."], null, "The difference of two squares must be a subtraction."];
+NOTES.U228.t = [
+  ["Solve (x + 4)(x − 2) = 0.", S2(-4, 2), "Set each bracket equal to 0.", ["x + 4 = 0 or x − 2 = 0", "x = −4 or x = 2"]],
+  ["Solve x² + 6x = 0.", S2(0, -6), "Take out the common factor x.", ["x(x + 6) = 0", "x = 0 or x = −6"]],
+  ["Solve x² + 9x + 20 = 0.", S2(-4, -5), "Factorise first.", ["(x + 4)(x + 5) = 0", "x = −4 or x = −5"]],
+  ["Solve x² + 2x − 35 = 0.", S2(-7, 5), "Factorise: multiply to −35, add to 2.", ["(x + 7)(x − 5) = 0", "x = −7 or x = 5"]],
+  ["Solve x² − 10x + 21 = 0.", S2(3, 7), "Both numbers in the brackets are negative.", ["(x − 3)(x − 7) = 0", "x = 3 or x = 7"]],
+  ["Solve x² − 18 = 3x.", S2(6, -3), "Make one side 0 first.", ["x² − 3x − 18 = 0", "(x − 6)(x + 3) = 0", "x = 6 or x = −3"]]
+];
+NOTES.U228.g = [["If A × B = 0, then A = 0 [?or] B = 0.", "(x − 3) = 0 gives x = [?3]."], ["or", "and", "3", "−3"]];
 })();

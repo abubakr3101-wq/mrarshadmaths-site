@@ -217,4 +217,38 @@ NOTES.U669 = {
 };
 // Shared with the end of topic tests.
 window.Y9LG = { G, eqG, scaled, pts };
+const E = a => ({ kind: "eqn", ans: a, keys: [], label: "Equation (like y = 2x + 1)" });
+const YT = (xs, ys) => xs.map((x, i) => [`y when x = ${x}`, ys[i]]);
+const GI = (m, c) => [["Gradient", m], ["y-intercept", c]];
+NOTES.U741.t = [
+  ["Complete the table of values for y = 3x − 2, ready to draw the graph.", YT(["−2", "−1", "0", "1", "2"], [-8, -5, -2, 1, 4]), "Multiply x by 3, then subtract 2.", ["x = −2: 3 × −2 − 2 = −8", "−8, −5, −2, 1, 4"]],
+  ["Complete the table of values for y = −3x + 2.", YT(["−2", "−1", "0", "1", "2"], [8, 5, 2, -1, -4]), "When x = −2, −3x = +6.", ["x = −2: −3 × −2 + 2 = 6 + 2 = 8", "8, 5, 2, −1, −4"]],
+  ["Complete the table of values for y = {1/2}x + 1.", YT(["−4", "−2", "0", "2", "4"], [-1, 0, 1, 2, 3]), "Half of x, then add 1.", ["x = −4: {1/2} × −4 + 1 = −1", "−1, 0, 1, 2, 3"]],
+  ["Complete the table of values for x + y = 6.", YT(["−1", "0", "1", "2", "3"], [7, 6, 5, 4, 3]), "The two numbers add to 6.", ["When x = −1, y = 7", "7, 6, 5, 4, 3"]],
+  ["Complete the table of values for 3x − y = 1.", YT(["−1", "0", "1", "2"], [-4, -1, 2, 5]), "Rearrange: y = 3x − 1.", ["y = 3x − 1", "x = −1: y = −3 − 1 = −4", "−4, −1, 2, 5"]],
+  ["Complete the table of values for 2y − x = 6.", YT(["−2", "0", "2"], [2, 3, 4]), "Rearrange: y = {x + 6/2}.", ["2y = x + 6, so y = {x + 6/2}", "x = −2: y = {4/2} = 2", "2, 3, 4"]],
+  ["Where does 4x + 3y = 12 cross the axes?", [["Crosses the y-axis at y =", 3], ["Crosses the x-axis at x =", 4]], "Put x = 0, then y = 0.", ["x = 0: 3y = 12, so y = 3. Point (0, 3)", "y = 0: 4x = 12, so x = 4. Point (3, 0)… (4, 0)"]]
+];
+NOTES.U741.t[6][3] = ["x = 0: 3y = 12, so y = 3. Point (0, 3)", "y = 0: 4x = 12, so x = 4. Point (4, 0)", "Join the points and extend the line"];
+NOTES.U741.g = [["To draw y = 2x + 1, make a [?table] of values, plot the points and join them with a straight line.", "For x + y = 5, when x = 0, y = [?5]."], ["table", "5", "0"]];
+NOTES.U315.t = [
+  ["Work out the equation of the line.", E("y = x − 1"), "How much up for 1 across? Where does it cross the y-axis?", ["Up 1 for every 1 across, so m = 1", "It crosses the y-axis at −1, so c = −1", "y = x − 1"], { svg: eqG(1, -1, { x0: -3, x1: 5, y0: -4, y1: 5, label: "The line y = x − 1 on a grid." }) }],
+  ["Work out the equation of the line.", E("y = 2x"), "It goes through the origin.", ["Across 1, up 2: m = 2", "c = 0", "y = 2x"], { svg: eqG(2, 0, { x0: -3, x1: 4, y0: -6, y1: 8, tri: [1, 1], label: "The line y = 2x through the origin, with a triangle across 1 and up 2." }) }],
+  ["Work out the equation of the line.", E("y = 3x + 1"), "Use the triangle: up ÷ across.", ["Across 2, up 6: m = 3", "c = 1", "y = 3x + 1"], { svg: eqG(3, 1, { x0: -3, x1: 3, y0: -5, y1: 9, tri: [0, 2], label: "The line y = 3x + 1 with a triangle across 2 and up 6." }) }],
+  ["Work out the equation of the line.", E("y = 2x − 5"), "It crosses the y-axis below 0.", ["Across 2, up 4: m = 2", "c = −5", "y = 2x − 5"], { svg: eqG(2, -5, { x0: -1, x1: 6, y0: -6, y1: 7, tri: [1, 2], label: "The line y = 2x − 5 with a triangle across 2 and up 4." }) }],
+  ["Work out the equation of the line.", E("y = −3x + 2"), "The line goes down, so the gradient is negative.", ["Across 1, down 3: m = −3", "c = 2", "y = −3x + 2"], { svg: eqG(-3, 2, { x0: -2, x1: 3, y0: -6, y1: 8, tri: [0, 1], label: "The line y = −3x + 2 with a triangle across 1 and down 3." }) }],
+  ["Work out the equation of the line.", E("y = 1/3x + 1"), "Across 3, up 1.", ["Across 3, up 1: m = {1/3}", "c = 1", "y = {1/3}x + 1"], { svg: eqG(1 / 3, 1, { x0: -4, x1: 6, y0: -3, y1: 5, tri: [0, 3], label: "The line y = one third x + 1 with a triangle across 3 and up 1." }) }],
+  ["Work out the equation of the line.", E("y = −30x + 90"), "Look at the scale on the y-axis.", ["It crosses the y-axis at 90, so c = 90", "From (0, 90) to (2, 30): across 2, down 60", "m = −30", "y = −30x + 90"], { svg: scaled(-30, 90, { xmax: 3, ymax: 90, ux: 60, uy: 2, ystep: 10, marks: [0, 2], label: "A line from (0, 90) to (3, 0). The y-axis goes up in 10s." }) }]
+];
+NOTES.U315.g = [["Gradient = change in [?y] ÷ change in [?x].", "In y = mx + c, c is where the line crosses the [?y-axis|y axis]."], ["y", "x", "y-axis"]];
+NOTES.U669.t = [
+  ["The equation of a line is y = 5x + 8. Where does it cross the y-axis?", { kind: "pts", ans: [[0, 8]], label: "Point (like (0, 2))" }, "c is the y-intercept.", ["c = 8", "(0, 8)"]],
+  ["Work out the gradient and y-intercept of y = 4x − 7.", GI(4, -7), "Keep the sign with the number.", ["Gradient 4, y-intercept −7"]],
+  ["Work out the gradient and y-intercept of y = 9 − 3x.", GI(-3, 9), "Rewrite it as y = −3x + 9.", ["y = −3x + 9", "Gradient −3, y-intercept 9"]],
+  ["Work out the gradient and y-intercept of y − 8 = 5x.", GI(5, 8), "Add 8 to both sides.", ["y = 5x + 8", "Gradient 5, y-intercept 8"]],
+  ["Work out the gradient and y-intercept of y + 6 = 2x − 1.", GI(2, -7), "Subtract 6 from both sides.", ["y = 2x − 7", "Gradient 2, y-intercept −7"]],
+  ["Work out the gradient and y-intercept of y = {3/4}x + 2.", GI("3/4", 2), "The gradient is the number in front of x.", ["Gradient {3/4}, y-intercept 2"]],
+  ["Work out the gradient and y-intercept of 2y = 3x − 7.", GI("3/2", "-7/2"), "Divide every term by 2.", ["y = {3/2}x − {7/2}", "Gradient {3/2}, y-intercept −{7/2}"]]
+];
+NOTES.U669.g = [["In y = mx + c, m is the [?gradient] and c is the [?y-intercept|y intercept]."], ["gradient", "y-intercept"]];
 })();

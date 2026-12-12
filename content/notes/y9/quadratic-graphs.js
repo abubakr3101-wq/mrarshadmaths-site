@@ -347,4 +347,59 @@ NOTES.U601 = {
 };
 // Shared with the end of topic tests.
 window.Y9QG = { G, sk, dots, both, hline, lineF, yvals, blank };
+// ---------- Your turn ----------
+const YV = (v, xs, ys) => xs.map((x, i) => [`${v} when ${v === "h" ? "t" : "x"} = ${x}`, ys[i]]);
+const SO = (a, o = {}) => ({ kind: "sols", ans: a, keys: ["or"], label: "Solutions (like x = 2 or x = −3)", ...o });
+const PT = (a, label = "Coordinates (like (2, 3))") => ({ kind: "pts", ans: a, label });
+const PTS = a => PT(a, "All the points (like (2, 0), (0, 5))");
+NOTES.U989.t = [
+  ["Complete the table of values for y = x² + 3, ready to draw the graph.", YV("y", ["−3", "−2", "−1", "0", "1", "2", "3"], [12, 7, 4, 3, 4, 7, 12]), "Square x first, then add 3. (−3)² = 9.", ["x = −3: (−3)² + 3 = 9 + 3 = 12", "12, 7, 4, 3, 4, 7, 12"]],
+  ["Complete the table of values for y = x² − 5.", YV("y", ["−3", "−2", "−1", "0", "1", "2", "3"], [4, -1, -4, -5, -4, -1, 4]), "Square x first, then subtract 5.", ["x = −2: (−2)² − 5 = 4 − 5 = −1", "4, −1, −4, −5, −4, −1, 4"]],
+  ["Complete the table of values for y = x² + 2x − 3.", YV("y", ["−4", "−3", "−2", "−1", "0", "1", "2"], [5, 0, -3, -4, -3, 0, 5]), "Work out x², then 2x, then − 3, and add them.", ["x = −4: 16 − 8 − 3 = 5", "5, 0, −3, −4, −3, 0, 5"]],
+  ["Complete the table of values for y = x² − 6x + 5.", YV("y", ["0", "1", "2", "3", "4", "5", "6"], [5, 0, -3, -4, -3, 0, 5]), "−6x for x = 2 is −12.", ["x = 2: 4 − 12 + 5 = −3", "5, 0, −3, −4, −3, 0, 5"]],
+  ["Complete the table of values for y = 2x² − 4x + 1.", YV("y", ["−1", "0", "1", "2", "3"], [7, 1, -1, 1, 7]), "Square x first, then multiply by 2.", ["x = −1: 2 × 1 + 4 + 1 = 7", "x = 3: 2 × 9 − 12 + 1 = 7", "7, 1, −1, 1, 7"]],
+  ["Complete the table of values for y = 8 − x².", YV("y", ["−3", "−2", "−1", "0", "1", "2", "3"], [-1, 4, 7, 8, 7, 4, -1]), "(−3)² = 9, so 8 − 9 = −1.", ["x = −3: 8 − (−3)² = 8 − 9 = −1", "−1, 4, 7, 8, 7, 4, −1", "−x² makes a ∩ shape"]],
+  ["The height of a ball is h = 4 + 3t − t² metres after t seconds. Complete the table, then say when the ball is highest.", [...YV("h", ["0", "1", "2", "3", "4"], [4, 6, 6, 4, 0]), ["Highest at t =", 1.5, { unit: "seconds" }]], "h is the same at t = 1 and t = 2, so the top is halfway between.", ["t = 1: 4 + 3 − 1 = 6", "4, 6, 6, 4, 0", "The top is halfway between t = 1 and t = 2: t = 1.5"]]
+];
+NOTES.U989.g = [["A quadratic with +x² makes a [?U] shape. With −x² it makes an [?upside-down|upside down] U shape.", "Join the plotted points with one smooth [?curve], not a ruler.", "Put negative x-values in [?brackets] before you square them."], ["U", "upside-down", "curve", "ruler", "brackets"]];
+
+const recog3 = panels([x => 0.15 * x * x * x - 0.8 * x, x => 0.5 * x * x - 1.5, x => 0.8 * x + 0.5, x => 2 - 0.6 * (x - 0.5) * (x - 0.5), x => 1.2 / x, x => 0.5 * (x + 1) * (x + 1) - 2.2],
+  "Six graphs. A: S-shaped cubic curve. B: U-shaped curve. C: straight line. D: upside-down U curve. E: two separate curves in opposite corners. F: U-shaped curve shifted to the left.");
+const yq = x => x * x - 6 * x + 8, gyq = { x0: -1, x1: 7, y0: -2, y1: 9, ux: 46, uy: 22 };
+const yqG = G(gyq, [[yq, 0, 6]], null, "Graph of y = x² − 6x + 8. It crosses the y-axis at 8, the x-axis at 2 and 4, and its lowest point is (3, −1).");
+const tpT = sk(x => -x * x + 4 * x + 1, { xa: -0.6, xb: 4.6, ox: 60, sx: 42, W: 300, H: 260 }, [[0, 1, "(0, 1)", -8, 16], [4, 1, "(4, 1)", 8, 16]], "Sketch of y = −x² + 4x + 1, an upside-down U through (0, 1) and (4, 1).");
+const ball = x => 3 + 2 * x - x * x, gball = { x0: 0, x1: 3.5, y0: 0, y1: 5, ux: 100, uy: 40, gx: 0.5, gy: 0.5, zero: true, xl: "Time (s)", yl: "Height (m)" };
+NOTES.U667.t = [
+  ["Which of these graphs show quadratic functions?", { set: "B, D, F" }, "Look for U shapes and upside-down U shapes.", ["B and F are U shapes, D is a ∩ shape", "B, D and F"], { svg: recog3, label: "Letters (like A, B)" }],
+  ["The graph of y = x² − 6x + 8 is shown. Write down the y-intercept and the x-intercepts.", [["y-intercept", PT([[0, 8]])], ["x-intercepts", SO([2, 4])]], "Where does the curve cross each axis?", ["It crosses the y-axis at (0, 8)", "It crosses the x-axis at x = 2 and x = 4"], { svg: yqG }],
+  ["For the same graph of y = x² − 6x + 8, write down the turning point and the line of symmetry.", [["Turning point", PT([[3, -1]])], ["Line of symmetry", { kind: "eqn", ans: "x = 3", keys: [], label: "Equation (like x = 1)" }]], "The lowest point is halfway between the roots 2 and 4.", ["The lowest point is (3, −1)", "The vertical line through it: x = 3"], { svg: yqG }],
+  ["The sketch shows y = −x² + 4x + 1. Work out the coordinates of the turning point.", PT([[2, 5]]), "(0, 1) and (4, 1) have the same y-value, so the line of symmetry is halfway.", ["Line of symmetry: x = (0 + 4) ÷ 2 = 2", "y = −(2)² + 4 × 2 + 1 = −4 + 8 + 1 = 5", "Turning point (2, 5)"], { svg: tpT }],
+  ["The graph models the height of a ball. Answer each part.", [["Height it was thrown from", 3, { unit: "m" }], ["Time of maximum height", 1, { unit: "seconds" }], ["Time in the air", 3, { unit: "seconds" }]], "Thrown: where t = 0. Highest: the turning point. Lands: where h = 0.", ["Thrown from the h-intercept: 3 m", "The turning point is at 1 second", "It lands where h = 0: 3 seconds"], { svg: G(gball, [[ball, 0, 3]], null, "Height of a ball: starts at (0, 3), highest at (1, 4), lands at (3, 0).") }]
+];
+NOTES.U667.g = [["The highest or lowest point of a quadratic graph is called the [?turning] point.", "The line of symmetry is a [?vertical] line through the turning point, so its equation is x = ….", "The points where the curve crosses the x-axis are called the [?roots]."], ["turning", "vertical", "roots", "horizontal"]];
+
+NOTES.U310.t = [
+  ["Sketch y = x² − 9. Write down the coordinates of every point where it crosses the axes.", PTS([[-3, 0], [3, 0], [0, -9]]), "Put x = 0. Then put y = 0 and solve x² = 9.", ["x = 0: y = −9", "y = 0: x² = 9, so x = 3 or x = −3", "(−3, 0), (3, 0) and (0, −9)"]],
+  ["Sketch y = x² + 4.", [["y-intercept", PT([[0, 4]])], ["Does it cross the x-axis?", { pick: ["Yes", "No"], i: 1 }]], "Can x² ever equal −4?", ["x = 0: y = 4", "x² = −4 has no solutions", "It never meets the x-axis"]],
+  ["Sketch y = −x² + 36.", [["Shape", { pick: ["U shape", "∩ shape"], i: 1 }], ["Points on the axes", PTS([[-6, 0], [6, 0], [0, 36]])]], "−x² gives which shape? Then put x = 0 and y = 0.", ["−x², so a ∩ shape", "x = 0: y = 36", "y = 0: x² = 36, so x = ±6"]],
+  ["Sketch y = x² + 5x. Write down the coordinates of every point where it crosses the axes.", PTS([[0, 0], [-5, 0]]), "Factorise: y = x(x + 5).", ["y = x(x + 5)", "y = 0 when x = 0 or x = −5", "(0, 0) and (−5, 0)"]],
+  ["Sketch y = x² + 2x − 8. Write down the coordinates of every point where it crosses the axes.", PTS([[-4, 0], [2, 0], [0, -8]]), "Factorise into two brackets, then set each one to 0.", ["x = 0: y = −8", "(x + 4)(x − 2) = 0", "x = −4 or x = 2", "(−4, 0), (2, 0) and (0, −8)"]]
+];
+NOTES.U310.g = [["To find the y-intercept, put [?x] = 0.", "To find the x-intercepts, put [?y] = 0 and solve, often by [?factorising|factorizing|factorise].", "If x² = a negative number, the curve [?never] meets the x-axis."], ["x", "y", "factorising", "never"]];
+
+const p1 = x => x * x + x - 6, gp1t = { x0: -4, x1: 3, y0: -7, y1: 7, ux: 64, uy: 20 };
+const p2 = x => x * x - 6 * x + 4, gp2t = { x0: 0, x1: 7, y0: -6, y1: 8, ux: 60, uy: 22, gx: 0.2, gy: 0.5 };
+const p3 = x => x * x - 2 * x - 2, gp3t = { x0: -2, x1: 4, y0: -4, y1: 7, ux: 70, uy: 24, gx: 0.2, gy: 0.5 };
+const p4 = x => x * x - 2 * x - 3, gp4t = { x0: -3, x1: 5, y0: -5, y1: 9, ux: 56, uy: 20 };
+const p5 = x => x * x - 4 * x + 1, gp5t = { x0: -1, x1: 6, y0: -4, y1: 7, ux: 62, uy: 22 };
+const gp6t = { x0: -3, x1: 5, y0: -5, y1: 8, ux: 56, uy: 22 };
+NOTES.U601.t = [
+  ["Use the graph of y = x² + x − 6 to solve x² + x − 6 = 0.", SO([-3, 2]), "Where does the curve cross the x-axis?", ["The curve crosses the x-axis at x = −3 and x = 2", "x = −3 or x = 2"], { svg: G(gp1t, [[p1, -3.9, 2.9]], null, "Graph of y = x² + x − 6 crossing the x-axis at −3 and 2.") }],
+  ["Use the graph of y = x² − 6x + 4 to estimate the solutions of x² − 6x + 4 = 0 to 1 decimal place.", SO([0.8, 5.2], { tol: 0.11 }), "Each small square across is 0.2.", ["The curve crosses the x-axis at about 0.8 and 5.2", "x ≈ 0.8 or x ≈ 5.2"], { svg: G(gp2t, [[p2, 0, 6.4]], null, "Graph of y = x² − 6x + 4 crossing the x-axis at about 0.8 and 5.2.") }],
+  ["The table for y = x² − 2x − 2 gives y = 6, 1, −2, −3, −2, 1, 6 for x = −2 to 4. Here is its graph. Estimate the solutions of x² − 2x − 2 = 0.", SO([-0.7, 2.7], { tol: 0.11 }), "Read where the curve crosses the x-axis. Each small square across is 0.2.", ["Read where the curve crosses the x-axis", "x ≈ −0.7 or x ≈ 2.7"], { svg: G(gp3t, [[p3, -1.9, 3.9]], dots(p3, [-1, 0, 1, 2, 3]), "Graph of y = x² − 2x − 2 crossing the x-axis at about −0.7 and 2.7.") }],
+  ["Use the graph of y = x² − 2x − 3 to solve x² − 2x − 3 = 5.", SO([-2, 4]), "Draw the line y = 5 and see where it meets the curve.", ["Draw y = 5", "It meets the curve at x = −2 and x = 4"], { svg: G(gp4t, [[p4, -2.5, 4.5]], null, "Graph of y = x² − 2x − 3.") }],
+  ["The graphs of y = x² − 4x + 1 and y = x − 3 are shown. Solve x² − 4x + 1 = x − 3.", SO([1, 4]), "Find where the curve and the line cross. Use the x-values.", ["The two graphs cross at (1, −2) and (4, 1)", "x = 1 or x = 4"], { svg: G(gp5t, [[p5, -0.9, 4.9]], both(lineF(1, -3, -1, 6), P => P.text(5.1, 2.4, "y = x − 3", { size: 13, a: "start" })), "The curve y = x² − 4x + 1 and the line y = x − 3 meet at (1, −2) and (4, 1).") }],
+  ["The graph of y = x² − 2x − 3 is shown. You want to solve x² − 3x − 4 = 0. Which line should you draw, and what are the solutions?", [["Line to draw", { kind: "eqn", ans: "y = x + 1", keys: [], label: "Equation (like y = 2x + 1)" }], ["Solutions", SO([-1, 4])]], "Rearrange x² − 3x − 4 = 0 so the left side is x² − 2x − 3.", ["Add x and add 1 to both sides: x² − 2x − 3 = x + 1", "Draw y = x + 1", "It meets the curve at x = −1 and x = 4"], { svg: G(gp6t, [[p4, -2.4, 4.4]], null, "Graph of y = x² − 2x − 3.") }]
+];
+NOTES.U601.g = [["The solutions of x² − 4x + 1 = 0 are where the curve crosses the [?x-axis|x axis].", "To solve x² − 4x + 1 = 6, draw the line y = [?6] and read off the [?x]-values where it meets the curve.", "Answers read from a graph are [?estimates|estimate]."], ["x-axis", "6", "x", "estimates", "y-axis"]];
 })();
