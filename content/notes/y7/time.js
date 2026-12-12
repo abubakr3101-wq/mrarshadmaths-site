@@ -329,4 +329,54 @@ NOTES.M747 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M515.t = [
+  ["Convert:", [["a) 7 hours into minutes", 420, { unit: "minutes" }], ["b) 300 minutes into hours", 5, { unit: "hours" }]], "There are 60 minutes in an hour.", ["7 × 60 = **420 minutes**", "300 ÷ 60 = **5 hours**"]],
+  ["Convert 3 hours and 17 minutes into minutes.", 197, "3 hours = 3 × 60 minutes. Then add 17.", ["3 × 60 = 180", "180 + 17 = 197 minutes"], { u: "minutes" }],
+  ["Convert 5 minutes and 24 seconds into seconds.", 324, "5 minutes = 5 × 60 seconds. Then add 24.", ["5 × 60 = 300", "300 + 24 = 324 seconds"], { u: "seconds" }],
+  ["Convert 200 seconds into minutes and seconds.", [["Minutes", 3], ["Seconds", 20]], "3 minutes = 180 seconds. 4 minutes = 240 is too many.", ["3 minutes = 180 seconds", "200 − 180 = 20", "**3 minutes 20 seconds**"]],
+  ["Convert 170 minutes into hours and minutes.", [["Hours", 2], ["Minutes", 50]], "2 hours = 120 minutes.", ["2 hours = 120 minutes", "170 − 120 = 50", "**2 hours 50 minutes**"]],
+  ["How many days are there in 6 weeks?", 42, "There are 7 days in a week.", ["6 × 7 = 42 days"], { u: "days" }],
+  ["How many hours are there in two and a half days?", 60, "2 days = 48 hours. Half a day = 12 hours.", ["2 × 24 = 48", "48 + 12 = 60 hours"], { u: "hours" }],
+  ["How many minutes are there in an hour and three quarters?", 105, "Three quarters of an hour is 45 minutes.", ["60 ÷ 4 × 3 = 45", "60 + 45 = 105 minutes"], { u: "minutes" }],
+  ["How many seconds are there in 1 hour and 10 minutes?", 4200, "1 hour 10 minutes = 70 minutes.", ["70 minutes", "70 × 60 = 4200 seconds"], { u: "seconds" }]
+];
+NOTES.M515.g = [["There are [?60] minutes in an hour and [?24] hours in a day.", "1.5 hours is 1 hour and [?30] minutes.", "There are [?7] days in a week."], ["60", "24", "30", "50", "7"]];
+NOTES.M892.t = [
+  ["To show seven o'clock, where do the hands point?", [["Long hand points to", { pick: ["12", "7"], i: 0 }], ["Short hand points to", { pick: ["12", "7"], i: 1 }]], "At an o'clock time the long hand is on 12.", ["Long hand on **12**", "Short hand on **7**"]],
+  ["To show half past two, where does the short hand point?", { pick: ["On the 2", "Halfway between 2 and 3", "On the 6"], i: 1 }, "At half past, the short hand has moved halfway to the next hour.", ["Long hand on 6", "Short hand halfway between 2 and 3"]],
+  ["What time does this clock show?", { pick: ["quarter past nine", "quarter to nine", "quarter to ten"], i: 2 }, "The long hand is on 9: that is quarter to. Which hour is the short hand nearly at?", ["Long hand on 9: quarter to", "Short hand nearly at 10: quarter to ten"], { svg: clock({ h: 9, m: 45 }, "Clock showing quarter to ten.") }],
+  ["How many minutes past 8 o'clock does this clock show?", 40, "Each number on the clock is 5 minutes for the long hand.", ["The long hand is on 8", "8 × 5 = 40 minutes"], { svg: clock({ h: 8, m: 40 }, "Clock showing 40 minutes past 8."), u: "minutes" }],
+  ["To show twenty to six, which number does the long hand point to?", 8, "Twenty minutes before the 12 is 4 numbers back.", ["20 minutes before 12: 4 numbers back", "The long hand points to 8"]],
+  ["Write 16:45 using the 12-hour clock.", "4.45 pm|4:45 pm|4.45pm|4:45pm", "16 is more than 12, so it is pm. 16 − 12 = 4.", ["16 − 12 = 4", "4.45 pm"]],
+  ["This clock shows a time in the evening. Write it using the 24-hour clock.", "21:25|2125|21.25", "Read the 12-hour time, then add 12 to the hour.", ["The clock shows 9.25", "Evening: 9 + 12 = 21", "21:25"], { svg: clock({ h: 9, m: 25 }, "Clock showing 25 minutes past 9.") }]
+];
+NOTES.M892.g = [["At half past, the long hand points to [?6].", "On the 24-hour clock, 3.20 pm is [?15:20|1520|15.20].", "Midnight is [?00:00|0000] on the 24-hour clock."], ["6", "12", "15:20", "00:00"]];
+NOTES.M627.t = [
+  ["What time is 2 hours and 25 minutes later than 6.20 pm?", "8.45 pm|8:45 pm|8.45pm|8:45pm|8.45|8:45", "Add the hours first, then the minutes.", ["6.20 pm + 2 hours = 8.20 pm", "8.20 pm + 25 minutes = 8.45 pm"]],
+  ["The clock shows a time in the morning. What time was it 3 hours and 15 minutes earlier?", "8.05 am|8:05 am|8.05am|8:05am|8.05|8:05", "The clock shows 11.20 am. Take off the hours first.", ["The clock shows 11.20 am", "11.20 − 3 hours = 8.20", "8.20 − 15 minutes = 8.05 am"], { svg: clock({ h: 11, m: 20 }, "Clock showing twenty past eleven.") }],
+  ["What time is 45 minutes later than 3.35 pm?", "4.20 pm|4:20 pm|4.20pm|4:20pm|4.20|4:20", "25 minutes takes you to 4.00 pm.", ["3.35 + 25 minutes = 4.00 pm", "45 − 25 = 20 more minutes", "4.20 pm"]],
+  ["What time was it 50 minutes before 10:15? Use the 24-hour clock.", "09:25|9:25|0925", "15 minutes back takes you to 10:00.", ["15 minutes back: 10:00", "50 − 15 = 35 more minutes back", "09:25"]],
+  ["A match started at 13:40 and finished at 16:15. How long was it?", [["Hours", 2], ["Minutes", 35]], "13:40 to 14:00 is 20 minutes. Then count the hours.", ["13:40 to 14:00: 20 minutes", "14:00 to 16:00: 2 hours", "16:00 to 16:15: 15 minutes", "**2 hours 35 minutes**"]],
+  ["A journey started at 2.45 pm and finished at 7.10 pm. How long did it take?", [["Hours", 4], ["Minutes", 25]], "2.45 to 3.00 is 15 minutes.", ["2.45 to 3.00: 15 minutes", "3.00 to 7.00: 4 hours", "7.00 to 7.10: 10 minutes", "**4 hours 25 minutes**"]]
+];
+NOTES.M627.g = [["To find the time 40 minutes after 9.30, go 30 minutes to [?10.00|10:00|10] then 10 more minutes.", "There are [?60] minutes in an hour, not 100.", "From 11:50 to 12:20 is [?30] minutes."], ["10.00", "60", "100", "30"]];
+NOTES.M963.t = [
+  ["Use the bus timetable above. How long does the 09:20 bus take to get from Station Road to Hospital?", 51, "Read down the 09:20 column to Hospital.", ["The 09:20 bus reaches Hospital at 10:11", "09:20 to 10:11 is 51 minutes"], { u: "minutes" }],
+  ["Use the cinema times above. Mo arrives at 9.40 pm. Which film is showing, and how many minutes of it are left?", [["Film", { pick: ["Space Race", "Dino Days", "Night Owl"], i: 2 }], ["Minutes left", 105]], "9.40 pm = 21:40. Night Owl runs from 21:10 to 23:25.", ["9.40 pm = 21:40, during **Night Owl**", "21:40 to 23:25 = 1 hour 45 minutes = **105 minutes**"]],
+  ["Every train takes the same time from Leeds to Hull. The 07:20 train arrives at 08:35. When does the 10:50 train arrive?", "12:05|1205", "Find the journey time first: 07:20 to 08:35.", ["07:20 to 08:35 is 1 hour 15 minutes", "10:50 + 1 hour 15 minutes = 12:05"]],
+  ["Every train takes the same time from Bath to Bristol: 07:05 to 07:31. A train reaches Bristol at 12:10. When did it leave Bath?", "11:44|1144", "Journey time: 07:05 to 07:31 is 26 minutes. Count back 26 minutes from 12:10.", ["07:05 to 07:31 is 26 minutes", "12:10 − 26 minutes = 11:44"]],
+  ["Use the bus timetable above. Ella must be at Park Lane by 09:00. She walks 6 minutes to Station Road. What is the latest time she can leave home?", "07:59|7:59|0759", "Which bus reaches Park Lane before 09:00? It leaves Station Road at 08:05.", ["The 08:05 bus reaches Park Lane at 08:40", "08:05 − 6 minutes = 07:59"]]
+];
+NOTES.M963.g = [["To read a timetable, find the bus [?column] and read down it.", "To find the latest time to leave, work [?backwards] from the arrival time."], ["column", "row", "backwards", "forwards"]];
+NOTES.M747.t = [
+  ["How many days are in this month? What day of the week is the date circled?", [["Days", 30], ["Day", { pick: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], i: 5 }]], "Find the last date. Then read up the column of the circled date.", ["The last date is 30: **30 days**", "The 17th is in the Saturday column: **Saturday**"], { svg: cal({ title: "April 2027", start: 3, days: 30, circle: [17] }, "Calendar for April 2027, starting on a Thursday. The 17th is circled.") }],
+  ["Write the 4th of September 2029 in the form dd/mm/yyyy.", "04/09/2029|4/9/2029", "September is month 9. Use two digits for the day and the month.", ["September is month 9", "04/09/2029"]],
+  ["A parcel was sent on 26th April. It arrived 8 days later. What date did it arrive?", "4th May|4 May|04/05|4/5|May 4th|May 4", "April has 30 days. 4 days takes you to 30th April.", ["4 days: 30th April", "4 more days: 4th May"]],
+  ["Tickets were bought on 6th August. The concert is on 29th August. How many days before the concert were they bought?", 23, "Subtract the dates.", ["29 − 6 = 23 days"], { u: "days" }],
+  ["A trip ended on 24/03/2027. It started 1 week and 4 days earlier. On what date in March did it start?", 13, "1 week and 4 days = 11 days.", ["1 week and 4 days = 11 days", "24 − 11 = 13", "13th March: 13/03/2027"], { pre: "Date:" }],
+  ["Homework was due on 05/12/2027. Isla handed it in 2 weeks early. What date did she hand it in?", "21/11/2027|21st November|21 November|21/11", "2 weeks = 14 days. 5 days back takes you to 30th November.", ["2 weeks = 14 days", "5 days back: 30th November", "9 more days back: 21st November", "21/11/2027"]]
+];
+NOTES.M747.g = [["April, June, September and November have [?30] days.", "February has [?28] days, or 29 in a leap year.", "The 3rd of May 2028 is written [?03/05/2028|3/5/2028]."], ["30", "31", "28"]];
 })();

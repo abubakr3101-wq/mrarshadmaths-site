@@ -66,4 +66,15 @@ NOTES.M478 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M478.t = [
+  ["1 coach seats 52 people. How many people can 4 coaches seat?", 208, "4 times as many coaches, so 4 times as many people.", ["52 × 4 = 208"]],
+  ["5 apples cost 65p. How much does 1 apple cost?", 13, "Divide the cost by 5.", ["65 ÷ 5 = 13p"], { u: "p" }],
+  ["A recipe for 3 people needs 90 g of butter. How much butter is needed for 12 people?", 360, "12 is 4 times 3.", ["12 = 3 × 4", "90 × 4 = 360 g"], { u: "g" }],
+  ["30 cookies need 240 g of flour. How many cookies can 80 g of flour make?", 10, "80 g is 240 g ÷ 3.", ["240 ÷ 3 = 80", "30 ÷ 3 = 10 cookies"], { u: "cookies" }],
+  ["6 tickets cost £54. How much do 4 tickets cost?", 36, "Find the cost of 1 ticket first.", ["1 ticket: 54 ÷ 6 = £9", "4 tickets: 9 × 4 = £36"], { pre: "£" }],
+  ["Smoothie (makes 4): 200 ml yoghurt, 8 strawberries, 1 banana. Mia uses 500 ml of yoghurt.", [["a) How many smoothies does she make?", 10], ["b) How many strawberries does she need?", 20]], "Yoghurt for 1 smoothie: 200 ÷ 4 = 50 ml.", ["Yoghurt for 1: 50 ml", "a) 500 ÷ 50 = **10 smoothies**", "b) Strawberries for 1: 2, so 2 × 10 = **20**"]]
+];
+NOTES.M478.g = [["If 1 book costs £3, then 5 books cost £[?15].", "To find the cost of 1 item, [?divide] the total cost by the number of items."], ["divide", "multiply", "15"]];
 })();

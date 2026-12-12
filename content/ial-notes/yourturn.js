@@ -23,7 +23,7 @@ window.YT = (() => {
   /* ---------- Reading what students type ---------- */
   const SUPC = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "+", "ⁿ": "n", "ᐟ": "/", "ˣ": "x" };
   function norm(s) {
-    return String(s).replace(/[−–—]/g, "-").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/½/g, "(1/2)").replace(/¼/g, "(1/4)").replace(/¾/g, "(3/4)")
+    return String(s).replace(/[−–—]/g, "-").replace(/(\d+)\s+(\d+)\s*\/\s*(\d+)/g, "($1+$2/$3)").replace(/[×·]/g, "*").replace(/÷/g, "/").replace(/½/g, "(1/2)").replace(/¼/g, "(1/4)").replace(/¾/g, "(3/4)")
       .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᐟˣ]+/g, m => "^(" + [...m].map(c => SUPC[c]).join("") + ")")
       .replace(/sqrt/gi, "√").replace(/pi/gi, "π").replace(/\s+/g, "");
   }
@@ -81,8 +81,10 @@ window.YT = (() => {
     const form = () => P.test ? P.test(norm(s), s) : null;
     if (k === "pick") return s === String(P.ans) ? { ok: true } : { ok: false };
     if (k === "word") {
-      const w = x => String(x).toLowerCase().replace(/[−–—]/g, "-").replace(/[.!]$/, "").replace(/\s+/g, " ").trim();
+      const w = x => String(x).toLowerCase().replace(/[−–—]/g, "-").replace(/[×x*]/g, "×").replace(/[.!]$/, "").replace(/\s*([,:<>=+×÷/()-])\s*/g, "$1").replace(/\s+/g, " ").trim();
       const A = [].concat(P.ans);
+      if (P.prod) { const L = x => String(x).replace(/\^2/g, "²").replace(/\^3/g, "³").split(/[×x*]/).map(t => t.trim()).filter(Boolean).sort().join("×"); return { ok: A.some(a => L(a) === L(s)) }; }
+      if (P.set) { const L = x => String(x).split(/,|\band\b|&/).map(w).filter(Boolean).sort().join("|"); return { ok: A.some(a => L(a) === L(s)) }; }
       if (A.some(a => w(a) === w(s))) return { ok: true };
       const v = tryEv(s);
       return { ok: v != null && A.some(a => { const b = tryEv(String(a)); return b != null && near(v, b); }) };
@@ -214,7 +216,7 @@ window.YT = (() => {
     if (k === "sols") return P.ans.map(a => `${v} = ${num(a)}`).join(" or ");
     if (k === "pts") return P.ans.map(p => `(${num(p[0])}, ${num(p[1])})`).join(" and ");
     if (k === "fx") return pretty(P.ans) + (P.c ? " + c" : "");
-    if (k === "num") return num(P.ans) + (P.unit ? (P.unit === "°" ? "°" : " " + P.unit) : "");
+    if (k === "num") return (P.pre || "") + num(P.ans) + (P.unit ? (P.unit === "°" ? "°" : " " + P.unit) : "");
     return pretty(P.ans);
   }
 
@@ -228,7 +230,7 @@ window.YT = (() => {
     let ks = P.keys || T.keys;
     if (!ks) {
       ks = ["²", "pow", "√"];
-      if (P.kind === "num") ks = [];
+      if (P.kind === "num" || P.kind === "word") ks = [];
       if (P.kind === "ineq") ks = ["≤", "≥", "or"];
       if (P.kind === "sols") ks = ["√", "±", "or"];
       if (P.kind === "pts") ks = ["√"];

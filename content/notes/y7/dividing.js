@@ -305,4 +305,41 @@ NOTES.M491 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M462.t = [
+  ["How many times does 6 divide into 54?", 9, "Which number times 6 makes 54?", ["6 × 9 = 54", "9"]],
+  ["5 friends share 23 sweets equally. How many does each get, and how many are left over?", [["Each gets", 4], ["Left over", 3]], "5 × 4 = 20 and 5 × 5 = 25 is too many.", ["5 × 4 = 20", "Each gets **4**", "23 − 20 = **3** left over"]],
+  ["Use the 14 times table to work out 98 ÷ 14.", 7, "Keep adding 14: 14, 28, 42, ...", ["14, 28, 42, 56, 70, 84, 98", "98 = 14 × 7", "7"]]
+];
+NOTES.M462.g = [["32 ÷ 4 = [?8] because 4 × 8 = 32.", "17 ÷ 5 = 3 remainder [?2].", "The remainder must be [?smaller|less] than the number you divide by."], ["smaller", "bigger", "2", "8"]];
+NOTES.M354.t = [
+  ["Work out 696 ÷ 3.", 232, "Divide each digit by 3.", ["6 ÷ 3 = 2,  9 ÷ 3 = 3,  6 ÷ 3 = 2", "232"]],
+  ["Work out 72 ÷ 4.", 18, "7 ÷ 4 = 1 remainder 3. Carry the 3.", ["7 ÷ 4 = 1 r 3", "32 ÷ 4 = 8", "18"]],
+  ["Work out 852 ÷ 3.", 284, "8 ÷ 3 = 2 r 2. Carry the 2.", ["8 ÷ 3 = 2 r 2", "25 ÷ 3 = 8 r 1", "12 ÷ 3 = 4", "284"]],
+  ["174 plants are shared equally between 6 gardens. How many in each garden?", 29, "1 ÷ 6 = 0 r 1, so start with 17 ÷ 6.", ["17 ÷ 6 = 2 r 5", "54 ÷ 6 = 9", "29 plants"]],
+  ["Work out 4935 ÷ 15.", 329, "Write out some of the 15 times table first.", ["49 ÷ 15 = 3 r 4", "43 ÷ 15 = 2 r 13", "135 ÷ 15 = 9", "329"]]
+];
+NOTES.M354.g = [["In short division, if a digit doesn't divide exactly, [?carry] the remainder to the next digit.", "If a digit is too small to divide, write [?0|zero] in the answer.", "624 ÷ 3 = [?208]"], ["carry", "borrow", "0"]];
+NOTES.M873.t = [
+  ["A coach has 58 stickers. She puts them into sets of 7. How many stickers are left over?", 2, "7 × 8 = 56.", ["7 × 8 = 56", "58 − 56 = 2"]],
+  ["Work out 467 ÷ 4. Give your answer as a whole number and a remainder.", [["Whole number", 116], ["Remainder", 3]], "4 ÷ 4 = 1, then 6 ÷ 4, then 27 ÷ 4.", ["4 ÷ 4 = 1", "6 ÷ 4 = 1 r 2", "27 ÷ 4 = 6 r 3", "**116 remainder 3**"]],
+  ["Sam needs 350 cups. Cups come in packs of 6. What is the smallest number of packs she needs?", 59, "350 ÷ 6 = 58 remainder 2. Is 58 packs enough?", ["350 ÷ 6 = 58 remainder 2", "58 packs is only 348 cups: not enough", "Round up: 59 packs"]],
+  ["Egg boxes hold 6 eggs. How many boxes can be filled with 350 eggs?", 58, "350 ÷ 6 = 58 remainder 2. The last 2 eggs don't fill a box.", ["350 ÷ 6 = 58 remainder 2", "Round down: 58 boxes"]]
+];
+NOTES.M873.g = [["\"What is the smallest number of buses needed?\" means round [?up].", "\"How many full boxes?\" means round [?down].", "25 ÷ 4 = 6 remainder [?1]."], ["up", "down"]];
+NOTES.M262.t = [
+  ["Calculate 58.4 ÷ 4.", 14.6, "Keep the decimal point in line with the one in 58.4.", ["5 ÷ 4 = 1 r 1,  18 ÷ 4 = 4 r 2,  24 ÷ 4 = 6", "14.6"]],
+  ["Work out 163.5 ÷ 5.", 32.7, "1 ÷ 5 = 0 r 1, so start with 16 ÷ 5.", ["16 ÷ 5 = 3 r 1,  13 ÷ 5 = 2 r 3,  35 ÷ 5 = 7", "32.7"]],
+  ["A plank is 176.32 cm long. It is cut into 4 equal pieces. How long is each piece?", 44.08, "Work out 176.32 ÷ 4.", ["17 ÷ 4 = 4 r 1,  16 ÷ 4 = 4,  3 ÷ 4 = 0 r 3,  32 ÷ 4 = 8", "44.08 cm"], { u: "cm" }],
+  ["Work out 27 ÷ 4.", 6.75, "27 ÷ 4 = 6 r 3. Write 27 as 27.00 and carry on.", ["27 ÷ 4 = 6 r 3", "30 ÷ 4 = 7 r 2,  20 ÷ 4 = 5", "6.75"]],
+  ["Work out 40.2 ÷ 12.", 3.35, "40 ÷ 12 = 3 r 4. Carry on with 42 ÷ 12, then add a zero.", ["40 ÷ 12 = 3 r 4", "42 ÷ 12 = 3 r 6", "60 ÷ 12 = 5", "3.35"]]
+];
+NOTES.M262.g = [["Never write a [?remainder] after a decimal point.", "Instead, add [?zeros|zero|0] and keep dividing.", "9 ÷ 4 = [?2.25]"], ["remainder", "zeros"]];
+NOTES.M491.t = [
+  ["Work out 36 ÷ 0.04.", 900, "Multiply both numbers by 100: 3600 ÷ 4.", ["3600 ÷ 4", "900"]],
+  ["Work out 4.56 ÷ 0.6.", 7.6, "Multiply both numbers by 10: 45.6 ÷ 6.", ["45.6 ÷ 6", "45 ÷ 6 = 7 r 3,  36 ÷ 6 = 6", "7.6"]],
+  ["Work out 5.52 ÷ 2.4.", 2.3, "Multiply both numbers by 10: 55.2 ÷ 24.", ["55.2 ÷ 24", "55 ÷ 24 = 2 r 7,  72 ÷ 24 = 3", "2.3"]]
+];
+NOTES.M491.g = [["To work out 6 ÷ 0.2, multiply both numbers by [?10] to get 60 ÷ 2 = [?30].", "Dividing by a number less than 1 makes the answer [?bigger|larger]."], ["bigger", "smaller", "10", "100"]];
 })();

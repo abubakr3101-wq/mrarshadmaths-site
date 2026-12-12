@@ -253,4 +253,38 @@ NOTES.M803 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M113.t = [
+  ["Work out:", [["a) 58 × 10", 580], ["b) 58 × 100", 5800]], "× 10 moves the digits 1 place left. × 100 moves them 2 places.", ["58 × 10 = **580**", "58 × 100 = **5800**"]],
+  ["Work out:", [["a) 63 ÷ 10", 6.3], ["b) 63 ÷ 100", 0.63]], "÷ 10 moves the digits 1 place right. ÷ 100 moves them 2 places.", ["63 ÷ 10 = **6.3**", "63 ÷ 100 = **0.63**"]],
+  ["Work out:", [["a) 0.47 × 100", 47], ["b) 0.47 × 1000", 470]], "Move the digits 2 places left, then 3 places left.", ["0.47 × 100 = **47**", "0.47 × 1000 = **470**"]],
+  ["Work out:", [["a) 8.2 ÷ 100", 0.082], ["b) 8.2 ÷ 1000", 0.0082]], "Move the digits 2 places right, then 3 places right.", ["8.2 ÷ 100 = **0.082**", "8.2 ÷ 1000 = **0.0082**"]],
+  ["Work out:", [["a) 56 ÷ 10", 5.6], ["b) 56 × 0.1", 5.6]], "Multiplying by 0.1 is the same as dividing by 10.", ["56 ÷ 10 = **5.6**", "56 × 0.1 = **5.6**"]]
+];
+NOTES.M113.g = [["Multiplying by 100 moves the digits [?2|two] places to the left.", "Dividing by 10 moves the digits 1 place to the [?right].", "Multiplying by 0.1 is the same as dividing by [?10]."], ["left", "right", "2", "10"]];
+NOTES.M911.t = [
+  ["Multiply 7 by 800.", 5600, "Work out 7 × 8 first, then multiply by 100.", ["7 × 8 = 56", "56 × 100", "5600"]],
+  ["Work out 60 × 40.", 2400, "6 × 4 = 24, then put two zeros on.", ["6 × 4 = 24", "Two zeros: 2400"]],
+  ["Leo buys 300 stickers costing 20p each. How much does he spend, in pounds?", 60, "3 × 2 = 6, so 300 × 20 = 6000p. Then change to pounds.", ["300 × 20 = 6000p", "6000p = £60"], { pre: "£" }],
+  ["Work out 4 × 0.006.", 0.024, "4 × 6 = 24. 0.006 has 3 decimal places.", ["4 × 6 = 24", "3 decimal places: 0.024"]],
+  ["Given that 34 × 126 = 4284, work out 3.4 × 1.26.", 4.284, "Count the decimal places: 1 + 2 = 3.", ["3.4 has 1 decimal place, 1.26 has 2. Total: 3", "4.284"]]
+];
+NOTES.M911.g = [["To work out 30 × 50, do 3 × 5 = 15 then add [?2|two] zeros: [?1500].", "0.4 × 2 = [?0.8]"], null, "Count the zeros and the decimal places in the question."];
+NOTES.M187.t = [
+  ["Work out 27 × 3.", 81, "3 × 7 = 21. Write 1, carry 2.", ["3 × 7 = 21. Write 1, carry 2", "3 × 2 = 6, plus 2 = 8", "81"]],
+  ["Calculate 207 × 8.", 1656, "8 × 7 = 56. Write 6, carry 5. Don't forget the 0 in the tens.", ["8 × 7 = 56. Write 6, carry 5", "8 × 0 = 0, plus 5 = 5", "8 × 2 = 16", "1656"]],
+  ["Work out 53 × 24.", 1272, "Use a grid: 50 × 20, 50 × 4, 3 × 20 and 3 × 4.", ["1000 + 200 + 60 + 12", "1272"]],
+  ["A bike costs £68. How much would 304 bikes cost?", 20672, "68 × 304 = 68 × 300 + 68 × 4.", ["68 × 300 = 20 400", "68 × 4 = 272", "£20 672"], { pre: "£" }],
+  ["A pencil costs 24p. A school buys 315 pencils. How much is this in pounds?", 75.6, "Work out 24 × 315 in pence, then divide by 100.", ["24 × 315 = 6300 + 1260 = 7560p", "£75.60"], { pre: "£", show: "£75.60" }]
+];
+NOTES.M187.g = [["In 46 × 3, first do 3 × 6 = 18: write 8 and [?carry] 1.", "46 × 3 = [?138]", "Money in pounds needs [?2|two] decimal places."], ["carry", "borrow", "2", "3"]];
+NOTES.M803.t = [
+  ["Work out 4 × 0.7.", 2.8, "4 × 7 = 28. One decimal place.", ["4 × 7 = 28", "2.8"]],
+  ["Work out 4 × 12.3.", 49.2, "4 × 123 = 492. One decimal place.", ["4 × 123 = 492", "49.2"]],
+  ["Work out 0.6 × 0.2.", 0.12, "6 × 2 = 12. Count the decimal places: 1 + 1 = 2.", ["6 × 2 = 12", "2 decimal places: 0.12"]],
+  ["Work out 1.3 × 2.4.", 3.12, "13 × 24 = 312. Count the decimal places: 1 + 1 = 2.", ["13 × 24 = 200 + 40 + 60 + 12 = 312", "2 decimal places: 3.12"]],
+  ["6 people buy cinema tickets. A ticket costs £5.25. How much is paid in total?", 31.5, "6 × 525 = 3150. Two decimal places.", ["6 × 525 = 3150", "£31.50"], { pre: "£", show: "£31.50" }]
+];
+NOTES.M803.g = [["To work out 0.3 × 0.5, do 3 × 5 = 15, then count [?2|two] decimal places: [?0.15].", "2.1 × 3 = [?6.3]"], null, "Count the decimal places in both numbers and add them."];
 })();

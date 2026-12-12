@@ -295,4 +295,46 @@ NOTES.M265 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M216.t = [
+  ["Find the reciprocal of:", [["a) {2/7}", "7/2"], ["b) {9/5}", "5/9"]], "Swap the numerator and the denominator.", ["a) **{7/2}**", "b) **{5/9}**"]],
+  ["Find the reciprocal of:", [["a) {1/6}", 6], ["b) 8", "1/8"]], "8 = {8/1}.", ["a) {6/1} = **6**", "b) **{1/8}**"]],
+  ["Find the reciprocal of ~2{3/5}~.", "5/13", "Make an improper fraction first: 2{3/5} = {13/5}.", ["2{3/5} = {13/5}", "{5/13}"]],
+  ["Find the reciprocal of {4/11}. Give your answer as a mixed number.", "2 3/4", "The reciprocal is {11/4}. Then 11 ÷ 4.", ["{11/4}", "11 ÷ 4 = 2 remainder 3", "2{3/4}"]]
+];
+NOTES.M216.g = [["The reciprocal of {3/8} is [?8/3].", "The reciprocal of 5 is [?1/5].", "Before finding the reciprocal of a mixed number, change it to an [?improper] fraction."], ["improper", "proper"]];
+NOTES.M157.t = [
+  ["Work out:", [["a) ~5 × {1/7}~", "5/7"], ["b) ~{2/9} × 4~", "8/9"]], "Multiply the numerator only.", ["a) **{5/7}**", "b) **{8/9}**"]],
+  ["Work out ~{2/5} × {3/7}~.", "6/35", "Multiply the tops, multiply the bottoms.", ["{2 × 3/5 × 7}", "{6/35}"]],
+  ["Work out ~4 × {5/6}~. Give your answer as a mixed number.", "3 1/3", "{20/6} = {10/3}.", ["{20/6} = {10/3}", "3{1/3}"]],
+  ["A box of apples weighs 12 kg. How much does {2/3} of a box weigh?", 8, "{2/3} × 12.", ["12 ÷ 3 × 2", "8 kg"], { u: "kg" }],
+  ["Work out ~{5/6} × {3/10}~.", "1/4", "Cancel first: 5 and 10 share 5, 3 and 6 share 3.", ["{1/2} × {1/2}", "{1/4}"]],
+  ["Work out ~{4/9} × {15/16}~.", "5/12", "4 and 16 share 4. 15 and 9 share 3.", ["{1/3} × {5/4}", "{5/12}"]]
+];
+NOTES.M157.g = [["To multiply fractions, multiply the [?numerators] and multiply the denominators.", "{1/2} × {1/3} = [?1/6]"], ["numerators", "denominators"]];
+NOTES.M110.t = [
+  ["Work out ~3 ÷ {1/4}~.", 12, "How many quarters fit into 3?", ["Each whole has 4 quarters", "3 × 4 = 12"]],
+  ["Work out ~8 ÷ {4/5}~.", 10, "Keep, flip, change: 8 × {5/4}.", ["8 × {5/4} = {40/4}", "10"]],
+  ["Work out ~{2/3} ÷ {3/5}~.", "1 1/9", "{2/3} × {5/3}.", ["{2/3} × {5/3} = {10/9}", "1{1/9}"]],
+  ["Work out ~5 ÷ {3/4}~.", "6 2/3", "5 × {4/3}.", ["5 × {4/3} = {20/3}", "6{2/3}"]],
+  ["Work out ~{4/9} ÷ {8/15}~.", "5/6", "{4/9} × {15/8}, then cancel.", ["Cancel 4 and 8, 15 and 9: {1/3} × {5/2}", "{5/6}"]]
+];
+NOTES.M110.g = [["To divide by a fraction: keep, [?flip], change.", "{2/3} ÷ {1/4} = {2/3} × [?4/1|4]"], ["flip", "add"]];
+NOTES.M197.t = [
+  ["Work out ~3{1/2} × 3~.", "10 1/2", "3{1/2} = {7/2}.", ["{7/2} × 3 = {21/2}", "10{1/2}"]],
+  ["Work out ~{2/3} × 1{3/5}~.", "1 1/15", "1{3/5} = {8/5}.", ["{2/3} × {8/5} = {16/15}", "1{1/15}"]],
+  ["Work out ~2{1/3} × 6~.", 14, "2{1/3} = {7/3}.", ["{7/3} × 6 = {42/3}", "14"]],
+  ["Work out ~{5/8} × 2{2/5}~.", "1 1/2", "2{2/5} = {12/5}. Then cancel.", ["{5/8} × {12/5}", "Cancel: {1/2} × {3/1}", "{3/2} = 1{1/2}"]],
+  ["Work out ~1{1/3} × 2{1/4}~.", 3, "{4/3} × {9/4}. Cancel the 4s and the 3 with 9.", ["{4/3} × {9/4}", "{1/1} × {3/1}", "3"]]
+];
+NOTES.M197.g = [["Before multiplying, change mixed numbers to [?improper] fractions.", "1{1/2} as an improper fraction is [?3/2]."], ["improper", "proper"]];
+NOTES.M265.t = [
+  ["Work out ~4 ÷ 1{2/3}~.", "2 2/5", "1{2/3} = {5/3}. Then 4 × {3/5}.", ["4 ÷ {5/3} = 4 × {3/5}", "{12/5} = 2{2/5}"]],
+  ["Work out ~3{1/3} ÷ {5/9}~.", 6, "{10/3} × {9/5}, then cancel.", ["{10/3} × {9/5}", "Cancel: {2/1} × {3/1}", "6"]],
+  ["Work out ~10 ÷ 2{1/2}~.", 4, "2{1/2} = {5/2}. 10 × {2/5}.", ["10 × {2/5} = {20/5}", "4"]],
+  ["Work out ~2{1/4} ÷ {3/4}~.", 3, "{9/4} × {4/3}.", ["{9/4} × {4/3}", "Cancel: {3/1} × {1/1}", "3"]],
+  ["Work out ~3{1/5} ÷ 1{1/3}~.", "2 2/5", "{16/5} ÷ {4/3} = {16/5} × {3/4}.", ["{16/5} × {3/4} = {48/20}", "{12/5} = 2{2/5}"]]
+];
+NOTES.M265.g = [["Change every mixed number first, then [?flip] the second fraction.", "2{1/2} ÷ {1/2} = [?5]"], ["flip", "add"]];
 })();

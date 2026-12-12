@@ -180,4 +180,28 @@ NOTES.M690 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M920.t = [
+  ["Work out the perimeter of the rectangle.", 14, "Count the edges all the way round.", ["4 + 3 + 4 + 3", "14 cm"], { svg: g(R(4, 3), "Rectangle 4 squares by 3 squares."), u: "cm" }],
+  ["Work out the perimeter of the shape.", 20, "Start at a corner and go round.", ["2 + 3 + 3 + 2 + 5 + 5", "20 cm"], { svg: g([[0, 0], [2, 0], [2, 3], [5, 3], [5, 5], [0, 5]], "L shape made from two rectangles."), u: "cm" }],
+  ["Work out the perimeter of the shape.", 22, "Don't forget the edges inside the gap.", ["1 + 3 + 2 + 3 + 1 + 4 + 4 + 4", "22 cm"], { svg: g([[0, 0], [1, 0], [1, 3], [3, 3], [3, 0], [4, 0], [4, 4], [0, 4]], "U shape made from three rectangles."), u: "cm" }]
+];
+NOTES.M920.g = [["Perimeter is the total [?distance|length] around the outside of a shape.", "On a centimetre grid, each edge is [?1] cm."], ["distance", "1", "area"]];
+NOTES.M635.t = [
+  ["Work out the perimeter of the rectangle.", 26, "Add all four sides.", ["8 + 5 + 8 + 5", "26 cm"], { svg: f(R(8, 5), ["8 cm", "5 cm", "8 cm", "5 cm"], "Rectangle 8 cm by 5 cm."), u: "cm" }],
+  ["Work out the perimeter of the triangle.", 22.4, "Add the three sides.", ["9 + 7 + 6.4", "22.4 cm"], { svg: f([[0, 5], [9, 5], [4, 0]], ["9 cm", "7 cm", "6.4 cm"], "Triangle with sides 9 cm, 7 cm and 6.4 cm.", { ra: [] }), u: "cm" }],
+  ["Work out the perimeter of the rectangle.", 40, "Only two sides are labelled, but there are four sides.", ["14 + 6 + 14 + 6", "40 cm"], { svg: f(R(14, 6), ["14 cm", "6 cm", null, null], "Rectangle 14 cm by 6 cm with two sides labelled."), u: "cm" }],
+  ["Work out the perimeter of the shape.", 20.8, "Add all four sides.", ["7.4 + 4.4 + 5 + 4", "20.8 cm"], { svg: f([[0, 4], [7.4, 4], [5.6, 0], [0.6, 0]], ["7.4 cm", "4.4 cm", "5 cm", "4 cm"], "Trapezium with sides 7.4, 4.4, 5 and 4 cm.", { ra: [] }), u: "cm" }],
+  ["Work out the perimeter of a regular hexagon with a side length of 9 cm.", 54, "A hexagon has 6 equal sides.", ["6 × 9", "54 cm"], { u: "cm" }],
+  ["The perimeter of the rectangle is 30 cm. What is the value of k?", 11, "Take away the two widths, then halve.", ["4 + 4 = 8", "30 − 8 = 22", "k = 22 ÷ 2 = 11 cm"], { svg: f(R(11, 4), ["k", "4 cm", null, null], "Rectangle with length k and width 4 cm."), pre: "k =", u: "cm" }]
+];
+NOTES.M635.g = [["To find the perimeter, [?add] the lengths of all the sides.", "A square with sides of 5 cm has perimeter [?20] cm."], ["add", "multiply", "20", "25"]];
+NOTES.M690.t = [
+  ["Work out the perimeter of the shape.", 42, "Add all six sides.", ["12 + 5 + 7 + 4 + 5 + 9", "42 cm"], { svg: f([[0, 0], [12, 0], [12, 5], [5, 5], [5, 9], [0, 9]], ["12 cm", "5 cm", "7 cm", "4 cm", "5 cm", "9 cm"], "L shape with all six sides labelled."), u: "cm" }],
+  ["Find the values of a and b.", [["a", 6, { unit: "cm" }], ["b", 4, { unit: "cm" }]], "Across: a + 4 = 10. Down: 3 + b = 7.", ["a + 4 = 10, so **a = 6 cm**", "3 + b = 7, so **b = 4 cm**"], { svg: f([[0, 0], [10, 0], [10, 3], [4, 3], [4, 7], [0, 7]], ["10 cm", "3 cm", "a", "b", "4 cm", "7 cm"], "L shape with two missing sides a and b.") }],
+  ["Work out the value of x, then the perimeter of the shape.", [["x", 9, { unit: "cm" }], ["Perimeter", 50, { unit: "cm" }]], "x = 13 − 4.", ["x = 13 − 4 = **9 cm**", "13 + 5 + 9 + 7 + 4 + 12 = **50**"], { svg: f([[0, 0], [13, 0], [13, 5], [4, 5], [4, 12], [0, 12]], ["13 cm", "5 cm", "x", "7 cm", "4 cm", "12 cm"], "L shape with one missing side x.") }],
+  ["Ava has 34 m of fencing for her garden. Is that enough?", [["Perimeter", 36, { unit: "m" }], ["Enough?", { pick: ["Yes", "No"], i: 1 }]], "Find the two missing sides first: 9 − 6 and 9 − 4.", ["Missing sides: 9 − 6 = 3 m and 9 − 4 = 5 m", "9 + 4 + 3 + 5 + 6 + 9 = **36 m**", "**No**, she needs 2 m more"], { svg: f([[0, 0], [9, 0], [9, 4], [6, 4], [6, 9], [0, 9]], ["9 m", "4 m", null, null, "6 m", "9 m"], "L-shaped garden with four sides labelled.") }]
+];
+NOTES.M690.g = [["Before adding, find a length for [?every] side.", "In an L shape, the two short sides across add up to the long side [?across]."], ["every", "across", "down"]];
 })();

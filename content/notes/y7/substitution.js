@@ -239,4 +239,37 @@ NOTES.M979 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M417.t = [
+  ["When g = 6, work out:", [["a) 4 + g", 10], ["b) g + 9", 15]], "Swap g for 6.", ["4 + 6 = **10**", "6 + 9 = **15**"]],
+  ["When k = 9, work out:", [["a) k − 4", 5], ["b) 20 − k", 11]], "Swap k for 9.", ["9 − 4 = **5**", "20 − 9 = **11**"]],
+  ["What is the value of 5h when h = 6?", 30, "5h means 5 × h.", ["5 × 6 = 30"]],
+  ["Work out the value of ~{g/4}~ when g = 28.", 7, "{g/4} means g ÷ 4.", ["28 ÷ 4 = 7"]]
+];
+NOTES.M417.g = [["3m means 3 [?×|times|multiplied by] m.", "When m = 5, 3m = [?15].", "When m = 5, m + 3 = [?8]."], ["×", "+", "15", "35"]];
+NOTES.M327.t = [
+  ["Work out the value of 2 + 4y when y = 3.", 14, "Multiply first: 4y = 4 × 3.", ["4 × 3 = 12", "2 + 12 = 14"]],
+  ["What is the value of 5y − 3 when y = 4?", 17, "5 × 4 first, then subtract 3.", ["5 × 4 = 20", "20 − 3 = 17"]],
+  ["What is the value of ~{h/4} + 6~ when h = 20?", 11, "Divide first: 20 ÷ 4.", ["20 ÷ 4 = 5", "5 + 6 = 11"]],
+  ["What is the value of 7 + b² when b = 5?", 32, "b² = 5 × 5.", ["5 × 5 = 25", "7 + 25 = 32"]],
+  ["Find the value of 3(10 − 2d) when d = 4.", 6, "Brackets first: 10 − 2 × 4.", ["10 − 8 = 2", "3 × 2 = 6"]]
+];
+NOTES.M327.g = [["When a = 4, 2a + 1 = [?9].", "When a = 4, a² = [?16].", "Always do × before [?+|addition|adding]."], ["+", "16", "8", "9"]];
+NOTES.M208.t = [
+  ["d = 20 − 3c. Find the value of d when c = 4.", 8, "Swap c for 4: 20 − 3 × 4.", ["d = 20 − 12", "d = 8"], { pre: "d =" }],
+  ["v = u + 5t. Find v when u = 6 and t = 9.", 51, "v = 6 + 5 × 9.", ["v = 6 + 45", "v = 51"], { pre: "v =" }],
+  ["~m = n + {t/2}~. Find m when n = −10 and t = 8.", -6, "m = −10 + 8 ÷ 2.", ["m = −10 + 4", "m = −6"], { pre: "m =" }],
+  ["a = 4(1.5 + b). Find a when b = 3.5.", 20, "Brackets first: 1.5 + 3.5.", ["a = 4 × 5", "a = 20"], { pre: "a =" }],
+  ["y = 30 + x². Find y when x = −3.", 39, "(−3)² = 9, not −9.", ["x² = (−3)² = 9", "y = 30 + 9", "y = 39"], { pre: "y =" }]
+];
+NOTES.M208.g = [["When x = −5, x² = [?25].", "In p = 2q + 1, when q = 3, p = [?7]."], null, "Put the numbers in place of the letters, then use the order of operations."];
+NOTES.M979.t = [
+  ["Seconds = 60 × number of minutes. How many seconds are there in 7 minutes?", 420, "Work out 60 × 7.", ["60 × 7", "420 seconds"], { u: "seconds" }],
+  ["Area of a rectangle = length × width. Find the area of a rectangle 9 cm long and 6 cm wide.", 54, "Area = 9 × 6.", ["9 × 6", "54 cm²"], { u: "cm²" }],
+  ["Hiring a bike costs £15 per day plus a £20 deposit. Cost = 15 × days + 20. Find the cost for 6 days.", 110, "15 × 6 first, then add 20.", ["15 × 6 = 90", "90 + 20 = £110"], { pre: "£" }],
+  ["Points P = 8w − 15, where w is the number of wins. Find P for 12 wins.", 81, "8 × 12 first, then subtract 15.", ["8 × 12 = 96", "96 − 15 = 81"]],
+  ["Distance ~= ({u + v/2}) × t~. A car slows from u = 14 m/s to v = 6 m/s in t = 4 seconds. Find the distance.", 40, "(14 + 6) ÷ 2 first.", ["(14 + 6) ÷ 2 = 10", "10 × 4 = 40 m"], { u: "m" }]
+];
+NOTES.M979.g = [["A formula shows how to work out one quantity from [?others|other quantities].", "If cost = 5 × hours + 10, the cost for 3 hours is [?25]."], null, "Swap the words in the formula for the numbers you are given."];
 })();

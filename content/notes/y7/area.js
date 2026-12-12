@@ -293,4 +293,46 @@ NOTES.M996 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+const P1 = (x, y) => ({ kind: "pts", ans: [[x, y]] });
+NOTES.M900.t = [
+  ["Work out the area of the rectangle.", 15, "Count the squares: rows × squares in each row.", ["3 rows of 5 squares", "15 cm²"], { svg: g(R(5, 3), "Rectangle 5 by 3."), u: "cm²" }],
+  ["Work out the area of the shape.", 7, "Count the squares.", ["4 + 3", "7 cm²"], { svg: g([[0, 0], [4, 0], [4, 1], [3, 1], [3, 2], [0, 2]], "Shape made from a row of 4 squares above a row of 3 squares."), u: "cm²" }],
+  ["Work out the area of the shape.", "7 1/2", "Count the whole squares, then two halves make one whole.", ["Whole squares: 7", "Half squares: 1", "7{1/2} cm²"], { svg: g([[0, 0], [3, 0], [4, 1], [4, 2], [0, 2]], "Shape with one half square."), u: "cm²", dec: true }],
+  ["Work out the area of the shaded shape.", 16, "Count the whole rectangle, then take away the hole.", ["Whole rectangle: 5 × 4 = 20 squares", "Hole: 4 squares", "20 − 4 = 16 cm²"], { svg: shp({ pts: R(5, 4), grid: true, u: 24, holes: [{ pts: R(2, 2, 2, 1) }] }, "5 by 4 rectangle with a 2 by 2 hole."), u: "cm²" }]
+];
+NOTES.M900.g = [["Area is the amount of [?space|surface] inside a shape.", "Area is measured in [?square] units, like cm².", "Two half squares make [?one|1] whole square."], ["space", "square", "one", "perimeter"]];
+NOTES.M390.t = [
+  ["Work out the area of the rectangle.", 10, "Rows × squares in each row, or length × width.", ["5 × 2", "10 cm²"], { svg: shp({ pts: R(5, 2), grid: true, gm: 0, u: 30, pad: 46, labs: ["5 cm", "2 cm", null, null] }, "5 cm by 2 cm rectangle with a grid inside."), u: "cm²" }],
+  ["Find the area of the rectangle.", 63, "Area = length × width.", ["9 × 7", "63 mm²"], { svg: f(R(9, 7), ["9 mm", "7 mm", null, null], "Rectangle 9 mm by 7 mm."), u: "mm²" }],
+  ["Work out the area of the rectangle.", 18, "Only use one length and one width.", ["6 × 3", "18 cm²"], { svg: f(R(6, 3), ["6 cm", "3 cm", "6 cm", "3 cm"], "Rectangle with all four sides labelled: 6, 3, 6, 3 cm."), u: "cm²" }],
+  ["Calculate the area of a square with sides of 11 m.", 121, "All sides of a square are equal: 11 × 11.", ["11 × 11", "121 m²"], { u: "m²" }],
+  ["The area of the rectangle is 28 cm². What is the length y?", 4, "7 × y = 28.", ["7 × y = 28", "y = 28 ÷ 7 = 4 cm"], { svg: f(R(7, 4), ["7 cm", "y", null, null], "Rectangle with sides 7 cm and y, area 28 cm²."), u: "cm" }]
+];
+NOTES.M390.g = [["Area of a rectangle = length [?×|times|multiplied by] width.", "A rectangle 5 cm by 3 cm has area [?15] cm².", "Adding the four sides gives the [?perimeter]."], ["×", "+", "perimeter", "area"]];
+NOTES.M269.t = [
+  ["Work out the area of this compound shape.", 30, "Split along the dashed line into two rectangles.", ["Top: 4 × 3 = 12", "Bottom: 9 × 2 = 18", "12 + 18 = 30 cm²"], { svg: f([[0, 0], [4, 0], [4, 3], [9, 3], [9, 5], [0, 5]], ["4 cm", "3 cm", "5 cm", "2 cm", "9 cm", "5 cm"], "L shape split into two rectangles by a dashed line.", { segs: [cut([0, 3], [4, 3])] }), u: "cm²" }],
+  ["The hole is 4 cm by 2 cm. Calculate the area of the shaded section.", 62, "Big rectangle minus the hole.", ["Big rectangle: 10 × 7 = 70", "Hole: 4 × 2 = 8", "70 − 8 = 62 cm²"], { svg: shp({ pts: R(10, 7), labs: ["10 cm", "7 cm", null, null], holes: [{ pts: R(4, 2, 3, 2) }] }, "10 by 7 rectangle with a 4 by 2 rectangular hole."), u: "cm²" }],
+  ["Work out the area of this T shape.", 52, "Split it into the top bar and the stem.", ["Top: 10 × 2 = 20", "Stem: 4 × 8 = 32", "20 + 32 = 52 cm²"], { svg: f([[0, 0], [10, 0], [10, 2], [7, 2], [7, 10], [3, 10], [3, 2], [0, 2]], ["10 cm", "2 cm", null, "8 cm", "4 cm", null, null, null], "T shape."), u: "cm²" }],
+  ["Work out the area of this compound shape.", 46, "Split across at the dashed line.", ["Top: 8 × 4 = 32", "Bottom: 2 × 7 = 14", "32 + 14 = 46 cm²"], { svg: f([[0, 0], [8, 0], [8, 4], [2, 4], [2, 11], [0, 11]], ["8 cm", "4 cm", "6 cm", "7 cm", "2 cm", "11 cm"], "L shape with all sides labelled, split by a dashed line.", { segs: [cut([0, 4], [2, 4])] }), u: "cm²" }],
+  ["Work out the area of this compound shape.", 34, "Find the missing bottom side first: 4 + 3.", ["Missing bottom side: 4 + 3 = 7 cm", "Top part: 4 × 5 = 20      Bottom part: 7 × 2 = 14", "20 + 14 = 34 cm²"], { svg: f([[0, 0], [4, 0], [4, 5], [7, 5], [7, 7], [0, 7]], ["4 cm", "5 cm", "3 cm", "2 cm", null, "7 cm"], "L shape with the bottom side missing."), u: "cm²" }],
+  ["Work out the area of this compound shape.", 44, "Find the missing height first: 8 − 5.", ["Missing height: 8 − 5 = 3 cm", "Top part: 7 × 5 = 35      Bottom part: 3 × 3 = 9", "35 + 9 = 44 cm²"], { svg: f([[0, 0], [7, 0], [7, 5], [3, 5], [3, 8], [0, 8]], ["7 cm", "5 cm", null, null, "3 cm", "8 cm"], "L shape with two inner sides missing."), u: "cm²" }]
+];
+NOTES.M269.g = [["To find the area of an L shape, [?split] it into two rectangles.", "Then [?add] the two areas together.", "For a shape with a hole, [?subtract] the area of the hole."], ["split", "add", "subtract", "multiply"]];
+NOTES.M610.t = [
+  ["Work out the area of the triangle.", 15, "Base × height, then divide by 2.", ["6 × 5 = 30", "30 ÷ 2 = 15 cm²"], { svg: f([[0, 5], [6, 5], [0, 0]], ["6 cm", null, "5 cm"], "Right-angled triangle with base 6 cm and height 5 cm."), u: "cm²" }],
+  ["Work out the area of the triangle.", 35, "Use the base and the perpendicular height.", ["10 × 7 = 70", "70 ÷ 2 = 35 cm²"], { svg: shp({ pts: [[0, 7], [10, 7], [7, 0]], labs: ["10 cm", null, null], segs: [ht(7, 0, 7, "7 cm", [-1, 0], true)] }, "Triangle with base 10 cm and perpendicular height 7 cm."), u: "cm²" }],
+  ["Work out the area of the triangle.", 36, "Ignore the sloping sides. Use base 12 cm and height 6 cm.", ["12 × 6 = 72", "72 ÷ 2 = 36 cm²"], { svg: shp({ pts: [[0, 6], [12, 6], [4, 0]], labs: ["12 cm", "10 cm", "7.2 cm"], segs: [ht(4, 0, 6, "6 cm")] }, "Triangle with base 12 cm, sloping sides 10 cm and 7.2 cm, and height 6 cm."), u: "cm²" }],
+  ["Calculate the area of the triangle.", 60, "The height can be outside the triangle.", ["10 × 12 = 120", "120 ÷ 2 = 60 mm²"], { svg: shp({ pts: [[0, 12], [10, 12], [16, 0]], labs: ["10 mm", null, null], segs: [{ a: [10, 12], b: [16, 12], dash: true, w: 1.4 }, { a: [16, 0], b: [16, 12], dash: true, lab: "12 mm", dx: 8, a2: "start", ra: [-1, 0] }] }, "Obtuse triangle with base 10 mm and height 12 mm measured outside the triangle."), u: "mm²" }],
+  ["The area of a triangle is 30 cm². Its base is 10 cm. What is its perpendicular height?", 6, "10 × height ÷ 2 = 30, so 10 × height = 60.", ["10 × height = 60", "height = 60 ÷ 10 = 6 cm"], { u: "cm" }]
+];
+NOTES.M610.g = [["Area of a triangle = base × [?perpendicular height|height] ÷ 2.", "The height must be at a [?right] angle to the base.", "A triangle with base 6 cm and height 4 cm has area [?12] cm²."], ["perpendicular height", "right", "sloping side", "12", "24"]];
+NOTES.M996.t = [
+  ["Work out the area of this compound shape.", 54, "Rectangle + triangle on top.", ["Rectangle: 8 × 5 = 40", "Triangle: 8 × 3.5 ÷ 2 = 14", "40 + 14 = 54 cm²"], { svg: shp({ pts: [[0, 3.5], [4, 0], [8, 3.5], [8, 8.5], [0, 8.5]], labs: [null, null, "5 cm", "8 cm", null], ra: [3, 4], segs: [cut([0, 3.5], [8, 3.5]), ht(4, 0, 3.5, "3.5 cm")] }, "House shape: an 8 by 5 rectangle with a triangle of height 3.5 on top."), u: "cm²" }],
+  ["Work out the area of the shaded section.", 65, "Rectangle minus the triangular hole.", ["Rectangle: 10 × 8 = 80", "Triangle: 6 × 5 ÷ 2 = 15", "80 − 15 = 65 cm²"], { svg: shp({ pts: R(10, 8), labs: ["10 cm", "8 cm", null, null], holes: [{ pts: [[2, 7], [8, 7], [5, 2]], labs: ["6 cm", null, null], out: true }], segs: [ht(5, 2, 7, "5 cm")] }, "10 by 8 rectangle with a triangular hole, base 6 cm and height 5 cm."), u: "cm²" }],
+  ["The bottom of this shape is a square. Work out the area of the shape.", 84, "The triangle's base is the side of the square: 8 cm.", ["Square: 8 × 8 = 64", "Triangle: 8 × 5 ÷ 2 = 20", "64 + 20 = 84 cm²"], { svg: shp({ pts: [[0, 5], [4, 0], [8, 5], [8, 13], [0, 13]], labs: [null, null, "8 cm", null, null], ticks: [[2, 1], [3, 1], [4, 1]], ra: [3, 4], segs: [cut([0, 5], [8, 5]), ht(4, 0, 5, "5 cm")] }, "Square of side 8 cm with a triangle of height 5 cm on top."), u: "cm²" }],
+  ["Work out the area of the shape.", 42, "Split into a rectangle and a triangle. The triangle's base is 12 − 9.", ["Rectangle: 9 × 4 = 36", "Triangle base: 12 − 9 = 3, so 3 × 4 ÷ 2 = 6", "36 + 6 = 42 cm²"], { svg: f([[0, 0], [9, 0], [12, 4], [0, 4]], ["9 cm", null, "12 cm", "4 cm"], "Shape with a top of 9 cm, a bottom of 12 cm and height 4 cm.", { segs: [cut([9, 0], [9, 4])] }), u: "cm²" }]
+];
+NOTES.M996.g = [["Split the shape into a [?rectangle] and a triangle.", "Area of the triangle = base × height ÷ [?2].", "If the triangle is a hole, [?subtract] its area."], ["rectangle", "2", "add", "subtract"]];
 })();

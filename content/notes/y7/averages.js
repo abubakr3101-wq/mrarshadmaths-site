@@ -238,4 +238,39 @@ NOTES.M940 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M328.t = [
+  ["Here is a list: 12, 6, 21, 9, 15. Find:", [["a) the maximum", 21], ["b) the minimum", 6], ["c) the range", 15]], "Range = largest − smallest.", ["a) **21**", "b) **6**", "c) 21 − 6 = **15**"]],
+  ["The lengths of some snakes are 1.8 m, 3.2 m, 2.5 m, 0.9 m and 2.1 m. Work out the range.", 2.3, "Largest − smallest.", ["3.2 − 0.9", "2.3 m"], { u: "m" }],
+  ["Work out the range of these temperatures: ~2°C, −6°C, 4°C, −1°C, 7°C~", 13, "Highest − lowest: 7 − (−6).", ["Highest 7°C, lowest −6°C", "7 − (−6) = 7 + 6", "13°C"], { u: "°C" }],
+  ["The range of a set of numbers is 14. The minimum is 37. What is the maximum?", 51, "Maximum = minimum + range.", ["37 + 14 = 51"]]
+];
+NOTES.M328.g = [["Range = largest value [?−|-|minus|subtract] smallest value.", "The range of 3, 10, 7 is [?7]."], null, "The range shows how spread out the data is."];
+NOTES.M934.t = [
+  ["Find the median of 3, 4, 8, 12, 15.", 8, "They are in order already. Find the middle one.", ["The middle value is 8"]],
+  ["Find the median of 9, 2, 7, 11, 2, 5, 10.", 7, "Put them in order first.", ["In order: 2, 2, 5, 7, 9, 10, 11", "The 4th value is the middle", "7"]],
+  ["Find the median temperature: ~−3°C, 2°C, −8°C, 5°C, −1°C~", -1, "Put them in order, smallest first.", ["In order: −8, −3, −1, 2, 5", "−1°C"], { u: "°C" }],
+  ["Find the median of 16, 12, 18, 16, 10, 21.", 16, "Six values: the median is halfway between the 3rd and 4th.", ["In order: 10, 12, 16, 16, 18, 21", "Middle pair: 16 and 16", "16"]],
+  ["Find the median of 5, 14, 8, 11, 3, 12, 16, 10.", 10.5, "Eight values: find the middle pair and go halfway.", ["In order: 3, 5, 8, 10, 11, 12, 14, 16", "Middle pair: 10 and 11", "10.5"]],
+  ["The heights of six plants are 12 cm, 25 cm, 31 cm, 18 cm, 28 cm and 20 cm. Find the median.", 22.5, "In order, then halfway between the middle two.", ["In order: 12, 18, 20, 25, 28, 31", "(20 + 25) ÷ 2 = 22.5 cm"], { u: "cm" }],
+  ["Find the median of 6.4, 8.2, 3.6, 5.8.", 6.1, "In order: 3.6, 5.8, 6.4, 8.2.", ["(5.8 + 6.4) ÷ 2 = 12.2 ÷ 2", "6.1"]]
+];
+NOTES.M934.g = [["To find the median, first put the values in [?order].", "The median of 1, 4, 6, 9 is [?5]."], ["order", "middle"]];
+NOTES.M841.t = [
+  ["Find the mode: Cat, Dog, Fish, Dog, Cat, Dog, Bird", "Dog", "Which one appears most often?", ["Dog appears 3 times", "Dog"]],
+  ["Find the mode of 6, 2, 9, 2, 5, 8.", 2, "Which number appears most often?", ["2 appears twice", "2"]],
+  ["The shoe sizes of some pupils are 5, 6, 4, 6, 5, 6, 7. Find the mode.", 6, "Count how many times each size appears.", ["5 appears twice, 6 appears 3 times", "6"]],
+  ["Find the modes of 3, 9, 4, 9, 3, 7.", { set: "3, 9" }, "Two numbers appear twice each.", ["3 and 9 both appear twice", "3 and 9"]]
+];
+NOTES.M841.g = [["The mode is the value that appears [?most] often.", "The mode of 2, 5, 5, 8 is [?5]."], ["most", "least", "5", "2"]];
+NOTES.M940.t = [
+  ["Find the mean of 4, 7, 9, 8.", 7, "Add them up, then divide by 4.", ["Total: 28", "28 ÷ 4 = 7"]],
+  ["Find the mean of 5, 0, 3, 8.", 4, "0 is still a value, so there are 4 values.", ["Total: 16", "16 ÷ 4 = 4"]],
+  ["Four games cost £8, £5, £8 and £11. Find the mean cost.", 8, "Total ÷ 4.", ["Total: £32", "32 ÷ 4 = £8"], { pre: "£" }],
+  ["Find the mean of 2.4, 1.5, 3.3, 2.8.", 2.5, "Add them, then divide by 4.", ["Total: 10", "10 ÷ 4 = 2.5"]],
+  ["Eight dogs have a mean mass of 9 kg. What is their total mass?", 72, "Total = mean × how many.", ["9 × 8 = 72 kg"], { u: "kg" }],
+  ["Four numbers have a mean of 6. Three of them are 3, 8 and 5. Find the fourth number.", 8, "Total of all four: 6 × 4.", ["6 × 4 = 24", "3 + 8 + 5 = 16", "24 − 16 = 8"]]
+];
+NOTES.M940.g = [["Mean = total of the values [?÷|divided by] how many values there are.", "The mean of 2, 4, 6 is [?4]."], ["÷", "×", "4", "12"]];
 })();

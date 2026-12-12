@@ -209,4 +209,31 @@ NOTES.M523 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+const PPN = ["parallel", "perpendicular", "neither"];
+const ppn = i => ({ pick: PPN, i });
+NOTES.M814.t = [
+  ["Are the line segments parallel, perpendicular or neither?", [["a", ppn(1)], ["b", ppn(0)], ["c", ppn(2)]], "Count squares across and up for each segment.", ["a) One goes 3 right and 1 up, the other 1 right and 3 down: **perpendicular**", "b) Both go 2 right and 3 up: **parallel**", "c) They get further apart: **neither**"], { svg: side([pr([0, 1], [3, 0], [1, 1], [2, 4], "a"), pr([0, 3], [2, 0], [2, 4], [4, 1], "b"), pr([0, 0], [4, 1], [0, 2], [4, 4], "c")], ["a", "b", "c"], "Three pairs of line segments on a grid.") }],
+  ["Which notation shows that two lines are perpendicular?", { pick: ["Matching arrows", "A small square at the corner", "Matching dashes"], i: 1 }, "Perpendicular lines meet at a right angle.", ["A small square shows a right angle"]],
+  ["Use rectangle ABCD above. Which side is parallel to AD?", { pick: ["AB", "BC", "CD"], i: 1 }, "Look for the matching arrows.", ["AD and BC have matching arrows: BC"]],
+  ["Use the pentagon ABCDE above. Which side is the same length as CD?", { pick: ["AB", "BC", "DE", "EA"], i: 2 }, "Look for the matching dashes.", ["CD and DE both have two dashes: DE"]],
+  ["In rectangle PQRS, which side is perpendicular to PQ at Q?", { pick: ["SR", "QR", "PS"], i: 1 }, "It meets PQ at a right angle at Q.", ["QR meets PQ at Q at a right angle"]]
+];
+NOTES.M814.g = [["[?Parallel] lines go in the same direction and never meet.", "[?Perpendicular] lines meet at a right angle.", "Sides of equal length are marked with matching [?dashes]."], ["Parallel", "Perpendicular", "dashes", "arrows"]];
+const TRI = ["equilateral", "isosceles", "scalene"];
+NOTES.M276.t = [
+  ["What type is each triangle?", [["a) sides 7 cm, 7 cm, 7 cm", { pick: TRI, i: 0 }], ["b) sides 4 cm, 6 cm, 8 cm", { pick: TRI, i: 2 }], ["c) sides 9 cm, 5 cm, 9 cm", { pick: TRI, i: 1 }]], "Count how many sides are equal.", ["a) All equal: **equilateral**", "b) None equal: **scalene**", "c) Two equal: **isosceles**"]],
+  ["A triangle has angles 60°, 60° and 60°. Another has angles 50°, 50° and 80°. What types are they?", [["First", { pick: TRI, i: 0 }], ["Second", { pick: TRI, i: 1 }]], "Equal angles go with equal sides.", ["All angles equal: **equilateral**", "Two equal angles: **isosceles**"]],
+  ["A triangle has all three sides marked with different numbers of dashes. What type is it?", { pick: TRI, i: 2 }, "Different dashes mean different lengths.", ["No sides equal: scalene"]],
+  ["A quadrilateral has 4 equal sides and 4 right angles. What is it?", { pick: ["square", "rhombus", "rectangle", "kite"], i: 0 }, "Equal sides and right angles.", ["square"]],
+  ["Is each shape a regular polygon, an irregular polygon or not a polygon?", [["a) an equilateral triangle", { pick: ["regular", "irregular", "not a polygon"], i: 0 }], ["b) a circle", { pick: ["regular", "irregular", "not a polygon"], i: 2 }], ["c) a rectangle 5 cm by 3 cm", { pick: ["regular", "irregular", "not a polygon"], i: 1 }]], "A polygon has only straight sides. Regular means all sides and angles are equal.", ["a) **regular**", "b) curved: **not a polygon**", "c) sides not all equal: **irregular**"]]
+];
+NOTES.M276.g = [["An [?isosceles] triangle has two equal sides.", "A [?scalene] triangle has no equal sides.", "A regular polygon has all sides and all [?angles] equal."], ["isosceles", "scalene", "equilateral", "angles"]];
+NOTES.M523.t = [
+  ["How many lines of symmetry does this T shape have?", 1, "Imagine folding it so the halves match exactly.", ["A vertical line down the middle of the stem", "1"], { svg: g(TSH, "T shape.") }],
+  ["How many lines of symmetry does each shape have?", [["a) square", 4], ["b) Z shape above", 0], ["c) regular hexagon", 6]], "A regular polygon with n sides has n lines of symmetry.", ["a) **4**", "b) **0**", "c) **6**"]],
+  ["Write down the order of rotational symmetry of each shape.", [["a) rectangle", 2], ["b) plus shape", 4], ["c) regular hexagon", 6]], "Count how many times the shape fits on top of itself in one full turn.", ["a) **order 2**", "b) **order 4**", "c) **order 6**"]]
+];
+NOTES.M523.g = [["A square has [?4] lines of symmetry.", "A regular pentagon has rotational symmetry of order [?5].", "A shape that only fits on itself once in a full turn has order [?1]."], ["1", "4", "5"]];
 })();

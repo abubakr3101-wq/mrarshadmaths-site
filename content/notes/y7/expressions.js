@@ -306,4 +306,46 @@ NOTES.M949 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M813.t = [
+  ["Which expression means the same as 6k?", { pick: ["6 + k", "6 − k", "6 × k", "6 ÷ k"], i: 2 }, "A number written next to a letter means multiply.", ["6k means 6 multiplied by k", "6 × k"]],
+  ["Write expressions for:", [["a) 8 less than w", { alg: "w − 8" }], ["b) w more than 8", { alg: "8 + w" }]], "\"8 less than w\": start with w and take 8 away.", ["8 less than w: **w − 8**", "w more than 8: **8 + w** (or w + 8)"]],
+  ["Simplify:", [["a) r × 9", { alg: "9r" }], ["b) 3r × 6", { alg: "18r" }], ["c) r × r", { alg: "r²" }]], "Multiply the numbers. r × r is r squared.", ["r × 9 = **9r**", "3r × 6 = 3 × 6 × r = **18r**", "r × r = **r²**"]],
+  ["Fully simplify:", [["a) 3 × 7 × h", { alg: "21h" }], ["b) m × 4 × n", { alg: "4mn" }], ["c) 6 × a × 3b", { alg: "18ab" }]], "Multiply the numbers, then write the letters in alphabetical order.", ["3 × 7 × h = **21h**", "m × 4 × n = **4mn**", "6 × a × 3b = **18ab**"]],
+  ["Zara has n stickers. Ben has three times as many. Cara has 5 fewer than Zara. Write expressions for Ben and Cara.", [["Ben", { alg: "3n" }], ["Cara", { alg: "n − 5" }]], "Three times as many: multiply by 3. 5 fewer: subtract 5.", ["Ben: **3n**", "Cara: **n − 5**"]]
+];
+NOTES.M813.g = [["7p means 7 [?×|times|multiplied by] p.", "\"4 less than y\" is written y [?−|-] 4.", "a × a is written [?a²|a^2]."], ["×", "+", "−", "a²"]];
+NOTES.M830.t = [
+  ["What is the variable in 9 + 2k?", "k", "The variable is the letter.", ["k"]],
+  ["Which list shows all the terms of 3m + 5m² + 4?", { pick: ["3m and 5m²", "3m, 5m² and 4", "3, 5 and 4"], i: 1 }, "Terms are separated by + and − signs.", ["3m, 5m² and 4"]],
+  ["In 8h + 2 + 3h², find the coefficients.", [["Coefficient of h²", 3], ["Coefficient of h", 8]], "The coefficient is the number in front of the letter.", ["h²: **3**", "h: **8**"]],
+  ["Is each one an expression, an equation or an inequality?", [["a) 7q", { pick: ["expression", "equation", "inequality"], i: 0 }], ["b) 3t < 18", { pick: ["expression", "equation", "inequality"], i: 2 }], ["c) 5m = 35", { pick: ["expression", "equation", "inequality"], i: 1 }]], "An equation has =. An inequality has < or >. An expression has neither.", ["7q: **expression**", "3t < 18: **inequality**", "5m = 35: **equation**"]]
+];
+NOTES.M830.g = [["In 4x + 9, the coefficient of x is [?4].", "In 6 + y, the coefficient of y is [?1].", "2n + 1 = 9 is an [?equation] because it has an = sign."], ["equation", "expression", "inequality", "1", "4"]];
+NOTES.M795.t = [
+  ["Simplify:", [["a) 4k + 3k", { alg: "7k" }], ["b) n + 5n + 2", { alg: "6n + 2" }]], "Add the k terms. n means 1n.", ["4k + 3k = **7k**", "n + 5n = 6n, and 2 stays: **6n + 2**"]],
+  ["Fully simplify:", [["a) 8d − 5d", { alg: "3d" }], ["b) 7b − 2b − 4", { alg: "5b − 4" }]], "Subtract the letter terms. The number stays as it is.", ["8d − 5d = **3d**", "7b − 2b = 5b: **5b − 4**"]],
+  ["Fully simplify 6x + 2 − 4x + 5x.", { alg: "7x + 2" }, "Each term keeps the sign in front of it: +6x, −4x, +5x.", ["6 − 4 + 5 = 7", "7x + 2"]],
+  ["Fully simplify 7h + 3 − 2h + 5.", { alg: "5h + 8" }, "Collect the h terms, then the numbers.", ["Letters: 7h − 2h = 5h", "Numbers: 3 + 5 = 8", "5h + 8"]],
+  ["Fully simplify 4 + 3c + 6 − 8c.", { alg: "10 − 5c" }, "Numbers: 4 + 6. Letters: 3c − 8c.", ["Numbers: 4 + 6 = 10", "Letters: 3c − 8c = −5c", "10 − 5c"]]
+];
+NOTES.M795.g = [["Like terms have the same [?letter|letters].", "In 9a + 2 − 3a, the 3a is [?subtracted|taken away].", "9a + 2 − 3a = [?6a + 2|6a+2|2 + 6a]"], ["letter", "number", "subtracted", "added"]];
+NOTES.M531.t = [
+  ["Fully simplify 4a + 7b + 3a.", { alg: "7a + 7b" }, "Collect the a terms. The b term stays.", ["a terms: 4a + 3a = 7a", "7a + 7b"]],
+  ["Fully simplify 3x + 4y + 5x + 2y.", { alg: "8x + 6y" }, "x terms together, y terms together.", ["x: 8x.  y: 6y", "8x + 6y"]],
+  ["Fully simplify 2m + 5 + n + 6m + 1.", { alg: "8m + n + 6" }, "m terms, n terms, then numbers.", ["m: 8m.  n: n.  Numbers: 6", "8m + n + 6"]],
+  ["Fully simplify 8r + 3s − 5r + 4s.", { alg: "3r + 7s" }, "r: 8r − 5r.  s: 3s + 4s.", ["r: 3r.  s: 7s", "3r + 7s"]],
+  ["Fully simplify 7p + 2q + 5 + 6q − 6p.", { alg: "p + 8q + 5" }, "p: 7p − 6p = 1p, which is just p.", ["p: 7p − 6p = p.  q: 8q", "p + 8q + 5"]],
+  ["Fully simplify 5a + 4b + 3c − 4b + a − 5c.", { alg: "6a − 2c" }, "The b terms cancel out: 4b − 4b = 0.", ["a: 6a.  b: 0.  c: 3c − 5c = −2c", "6a − 2c"]]
+];
+NOTES.M531.g = [["2x + 5y cannot be simplified because they are not [?like] terms.", "3a + 4b + 2a = [?5a + 4b|5a+4b|4b + 5a]"], ["like", "unlike"]];
+NOTES.M949.t = [
+  ["Simplify 6k² + 3k².", { alg: "9k²" }, "k² terms are like terms. Add the numbers in front.", ["9k²"]],
+  ["Fully simplify:", [["a) 2y² + 5y + 4y²", { alg: "6y² + 5y" }], ["b) 9w² + 2w − 4w²", { alg: "5w² + 2w" }]], "y² and y are not like terms.", ["2y² + 4y² = 6y²: **6y² + 5y**", "9w² − 4w² = 5w²: **5w² + 2w**"]],
+  ["Fully simplify 5e² + 3e + 2 − e² + 4e.", { alg: "4e² + 7e + 2" }, "e²: 5e² − e². e: 3e + 4e.", ["e²: 4e².  e: 7e.  Number: 2", "4e² + 7e + 2"]],
+  ["Fully simplify 8x² + y² + 9 − 3x² + 4y².", { alg: "5x² + 5y² + 9" }, "x² terms, y² terms, then the number.", ["x²: 5x².  y²: 5y².  Number: 9", "5x² + 5y² + 9"]],
+  ["Fully simplify 2pq + 4p + 3 + 6qp + p + q.", { alg: "8pq + 5p + q + 3" }, "qp is the same as pq.", ["pq: 2pq + 6pq = 8pq", "p: 4p + p = 5p", "8pq + 5p + q + 3"]]
+];
+NOTES.M949.g = [["x² + x² = [?2x²|2x^2]", "x² and x are [?not] like terms.", "ab and [?ba] are like terms."], ["2x²", "x⁴", "not", "ba"]];
 })();

@@ -326,4 +326,50 @@ NOTES.M108 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M752.t = [
+  ["The first four multiples of 6 are 6, 12, 18, 24. Write down the next three multiples of 6.", "30, 36, 42", "Keep adding 6.", ["30, 36, 42"]],
+  ["Write down the first four multiples of 9.", "9, 18, 27, 36", "9 × 1, 9 × 2, 9 × 3, 9 × 4", ["9, 18, 27, 36"]],
+  ["Work out the sixth multiple of 7.", 42, "The sixth multiple is 7 × 6.", ["7 × 6 = 42"]],
+  ["Which of these are multiples of 6? 16, 24, 6, 32, 30", { set: "6, 24, 30" }, "Which ones are in the 6 times table?", ["6 = 6 × 1, 24 = 6 × 4, 30 = 6 × 5", "6, 24 and 30"]],
+  ["Which of these are multiples of 40? 20, 80, 140, 400, 4", { set: "80, 400" }, "80 = 40 × 2. Check each one.", ["80 = 40 × 2 and 400 = 40 × 10", "80 and 400"]],
+  ["Write down all the multiples of 9 between 40 and 70.", { set: "45, 54, 63" }, "9 × 5 = 45 is the first one after 40.", ["9 × 5 = 45, 9 × 6 = 54, 9 × 7 = 63", "45, 54 and 63"]]
+];
+NOTES.M752.g = [["The multiples of 5 are 5, 10, [?15], 20, ...", "The first multiple of 8 is [?8].", "The third multiple of 4 is [?12]."], null, "Multiples are the numbers in the times table."];
+NOTES.M227.t = [
+  ["Find the LCM of 6 and 8.", 24, "List the multiples of each number and find the first one that is in both lists.", ["Multiples of 6: 6, 12, 18, 24", "Multiples of 8: 8, 16, 24", "LCM = 24"]],
+  ["Find the LCM of 15 and 25.", 75, "List the multiples of 25 and check which one 15 divides into.", ["Multiples of 25: 25, 50, 75", "75 ÷ 15 = 5", "LCM = 75"]],
+  ["Find the LCM of 4, 6 and 10.", 60, "List the multiples of 10 and check each one.", ["Multiples of 10: 10, 20, 30, 40, 50, 60", "60 ÷ 4 = 15 and 60 ÷ 6 = 10", "LCM = 60"]],
+  ["One bus comes every 12 minutes. Another comes every 20 minutes. They both leave together at 9:00. After how many minutes do they next leave together?", 60, "Find the LCM of 12 and 20.", ["Multiples of 20: 20, 40, 60", "60 ÷ 12 = 5", "60 minutes"], { u: "minutes" }]
+];
+NOTES.M227.g = [["LCM stands for lowest common [?multiple].", "The LCM of 3 and 4 is [?12]."], ["multiple", "factor", "12", "7"]];
+NOTES.M823.t = [
+  ["Which of these are divisible by 3? 214, 522, 1311", { set: "522, 1311" }, "Add up the digits of each number.", ["214: 2 + 1 + 4 = 7, no", "522: 5 + 2 + 2 = 9, yes", "1311: 1 + 3 + 1 + 1 = 6, yes", "522 and 1311"]],
+  ["Write down all the factors of 35.", { set: "1, 5, 7, 35" }, "Factor pairs: 1 × 35 and 5 × 7.", ["1 × 35 and 5 × 7", "1, 5, 7, 35"]],
+  ["Work out all the factors of 30.", { set: "1, 2, 3, 5, 6, 10, 15, 30" }, "Find the factor pairs: 1 × 30, 2 × 15, ...", ["1 × 30, 2 × 15, 3 × 10, 5 × 6", "1, 2, 3, 5, 6, 10, 15, 30"]],
+  ["Work out all the factors of 36.", { set: "1, 2, 3, 4, 6, 9, 12, 18, 36" }, "36 is a square number: 6 × 6, so write 6 only once.", ["1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6", "1, 2, 3, 4, 6, 9, 12, 18, 36"]]
+];
+NOTES.M823.g = [["Factors come in [?pairs].", "A number is divisible by 3 if the sum of its [?digits] is divisible by 3.", "1 and [?20] are a factor pair of 20."], ["pairs", "digits", "20", "multiples"]];
+NOTES.M698.t = [
+  ["Find the HCF of 16 and 24.", 8, "List the factors of each number. Find the biggest one in both lists.", ["Factors of 16: 1, 2, 4, 8, 16", "Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24", "HCF = 8"]],
+  ["Find the HCF of 15 and 25.", 5, "List the factors of each number.", ["Factors of 15: 1, 3, 5, 15", "Factors of 25: 1, 5, 25", "HCF = 5"]],
+  ["Find the HCF of 32 and 48.", 16, "List the factors of 32 and check which ones divide into 48.", ["Factors of 32: 1, 2, 4, 8, 16, 32", "48 ÷ 16 = 3", "HCF = 16"]],
+  ["Find the HCF of 18, 24 and 42.", 6, "Find the biggest factor of 18 that also divides 24 and 42.", ["Factors of 18: 1, 2, 3, 6, 9, 18", "6 divides into 24 and 42", "HCF = 6"]],
+  ["Tom has 30 pencils and 45 rubbers. He puts them into identical packs with none left over. What is the largest number of packs he can make?", 15, "Find the HCF of 30 and 45.", ["HCF of 30 and 45 = 15", "15 packs, each with 2 pencils and 3 rubbers"], { u: "packs" }]
+];
+NOTES.M698.g = [["HCF stands for highest common [?factor].", "The HCF of 8 and 12 is [?4].", "The HCF can never be bigger than the [?smallest] number."], ["factor", "multiple", "4", "smallest", "biggest"]];
+NOTES.M322.t = [
+  ["Write down the factors of 21 and of 23. Which one is prime?", [["Factors of 21", { set: "1, 3, 7, 21" }], ["Factors of 23", { set: "1, 23" }], ["Prime", { pick: ["21", "23"], i: 1 }]], "A prime number has exactly two factors.", ["21: **1, 3, 7, 21**", "23: **1, 23**", "**23** is prime"]],
+  ["Which of these are prime? 27, 2, 29, 9, 31, 1", { set: "2, 29, 31" }, "1 is not prime. 27 = 3 × 9 and 9 = 3 × 3.", ["2, 29 and 31"]]
+];
+NOTES.M322.g = [["A prime number has exactly [?two|2] factors.", "[?1|one] is not a prime number.", "The only even prime number is [?2]."], ["two", "1", "2", "three"]];
+NOTES.M108.t = [
+  ["Write as products of their prime factors:", [["a) 21", "3 × 7|7 × 3"], ["b) 22", "2 × 11|11 × 2"]], "Find two primes that multiply to make each number.", ["21 = **3 × 7**", "22 = **2 × 11**"]],
+  ["Write 42 as the product of its prime factors.", "2 × 3 × 7", "42 = 2 × 21, then split 21.", ["42 = 2 × 21 and 21 = 3 × 7", "2 × 3 × 7"]],
+  ["Write 330 as the product of its prime factors.", "2 × 3 × 5 × 11", "330 = 2 × 165, 165 = 3 × 55, 55 = 5 × 11.", ["330 = 2 × 165 = 2 × 3 × 55", "2 × 3 × 5 × 11"]],
+  ["Write 90 as the product of its prime factors in index form.", "2 × 3² × 5|2 × 3^2 × 5", "90 = 2 × 45, 45 = 3 × 15, 15 = 3 × 5.", ["90 = 2 × 3 × 3 × 5", "3 × 3 = 3²", "2 × 3² × 5"], { keys: ["²"] }],
+  ["What number has the prime factor decomposition 5² × 11?", 275, "5² = 25.", ["5² = 25", "25 × 11 = 275"]]
+];
+NOTES.M108.g = [["A factor tree keeps splitting until every end is a [?prime] number.", "12 = 2 × 2 × 3 = 2[?²|^2] × 3 in index form."], ["prime", "square", "²", "³"]];
 })();

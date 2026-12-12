@@ -243,4 +243,33 @@ NOTES.M331 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+const TYPES = ["acute", "right angle", "obtuse", "reflex"];
+const ty = i => ({ pick: TYPES, i });
+NOTES.M502.t = [
+  ["A wheel makes a three-quarter turn, then a half turn. How many degrees does it turn in total?", 450, "A three-quarter turn is 270°. A half turn is 180°.", ["270 + 180", "450°"], { u: "°" }],
+  ["Write the type of each angle.", [["a", ty(2)], ["b", ty(3)], ["c", ty(0)]], "Acute: less than 90°. Obtuse: between 90° and 180°. Reflex: more than 180°.", ["a: **obtuse**", "b: **reflex**", "c: **acute**"], { svg: side([A(120), A(220), A(35)], ["a", "b", "c"], "Three angles: a is between a right angle and a straight line, b is more than a straight line, c is less than a right angle.") }],
+  ["Use the quadrilateral ABCD above. What type of angle is a) angle BCD b) angle ADC?", [["a) angle BCD", ty(2)], ["b) angle ADC", ty(1)]], "The middle letter tells you which corner the angle is at.", ["a) the angle at C: **obtuse**", "b) the angle at D: **right angle**"]]
+];
+NOTES.M502.g = [["An [?acute] angle is less than 90°.", "An angle between 90° and 180° is [?obtuse].", "A full turn is [?360]°."], ["acute", "obtuse", "reflex", "360", "180"]];
+NOTES.M541.t = [
+  ["Estimate the size of the angle.", { kind: "num", ans: 40, tol: 10, near: "Close! Look again: is it nearer to half a right angle (45°)?" }, "Compare it with half a right angle (45°).", ["A bit less than half a right angle", "About 40°"], { svg: A(40), u: "°", hint: "Compare it with half a right angle (45°)." }],
+  ["Estimate the size of the angle.", { kind: "num", ans: 130, tol: 10 }, "It's obtuse. Is it nearer 90° or 180°?", ["Obtuse, about halfway between 90° and 180°", "About 130°"], { svg: A(130, 20), u: "°" }],
+  ["Estimate the size of the reflex angle.", { kind: "num", ans: 300, tol: 10 }, "Estimate the small angle first, then take it from 360°.", ["The small angle is about 60°", "360 − 60", "About 300°"], { svg: A(300), u: "°" }],
+  ["Estimate the size of the obtuse angle y in the triangle.", { kind: "num", ans: 120, tol: 10 }, "More than 90° but well less than 180°.", ["More than a right angle, less than a straight line", "About 120°"], { svg: shp({ pts: tri(25, 35), angs: [[2, "y", 18]] }, "A triangle with one obtuse angle y at the top."), u: "°" }]
+];
+NOTES.M541.g = [["Half a right angle is [?45]°.", "An angle a bit less than a straight line could be about [?170]°."], ["45", "90", "170", "350"]];
+NOTES.M780.t = [
+  ["What is the size of the angle?", 70, "Find the arm on 0. Count up from that 0.", ["The arm on the right is on 0 of the outer scale", "The angle is acute: 70°"], { svg: P(70), u: "°" }],
+  ["What is the size of the angle?", 125, "The left arm is on the 0 of the inner scale. Count up from there.", ["Inner scale from 0", "The angle is obtuse: 125°"], { svg: P(125, true), u: "°" }],
+  ["The small angle measures 72°. What is the size of the reflex angle?", 288, "The reflex angle and the small angle make a full turn.", ["360 − 72", "288°"], { u: "°" }]
+];
+NOTES.M780.g = [["Put the centre [?cross] of the protractor on the corner of the angle.", "Count up from the [?0|zero] on one arm.", "An obtuse angle must measure between 90° and [?180]°."], ["cross", "0", "180", "360"]];
+NOTES.M331.t = [
+  ["To draw an angle of 40°, you put the centre on the point and the 0 line along your line. Which number do you count up to?", 40, "Count up from the 0 on your line.", ["Count 0, 10, 20, 30, 40", "40"]],
+  ["You are drawing an angle of 115°. Which type of angle should it look like?", ty(2), "115° is between 90° and 180°.", ["115° is obtuse: the arm leans back past the 90 mark"]],
+  ["To draw a reflex angle of 310°, what size small angle do you draw first?", 50, "The reflex angle and the small angle add up to 360°.", ["360 − 310 = 50", "Draw 50°, then mark the outside angle"], { u: "°" }]
+];
+NOTES.M331.g = [["To draw a reflex angle of 300°, first draw an angle of [?60]°.", "Always draw angles with a sharp pencil, a ruler and a [?protractor]."], ["60", "300", "protractor", "compass"]];
 })();

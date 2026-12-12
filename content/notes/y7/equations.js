@@ -189,4 +189,33 @@ NOTES.M647 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M707.t = [
+  ["Solve x − 6 = 9.", 15, "Add 6 to both sides.", ["x = 9 + 6", "x = 15"], { pre: "x =" }],
+  ["Solve x + 8 = 13.", 5, "Subtract 8 from both sides.", ["x = 13 − 8", "x = 5"], { pre: "x =" }],
+  ["Solve 6f = 42.", 7, "Divide both sides by 6.", ["f = 42 ÷ 6", "f = 7"], { pre: "f =" }],
+  ["Solve ~{t/5} = 8~.", 40, "Multiply both sides by 5.", ["t = 8 × 5", "t = 40"], { pre: "t =" }],
+  ["Solve 51 = k + 36.", 15, "Subtract 36 from both sides.", ["51 − 36 = k", "k = 15"], { pre: "k =" }],
+  ["Solve 73 = 10y. Give your answer as a decimal.", 7.3, "Divide both sides by 10.", ["y = 73 ÷ 10", "y = 7.3"], { pre: "y =" }],
+  ["Solve these equations.", [["a) 15 + x = −4", -19, { pre: "x =" }], ["b) ~{x/3} = −6~", -18, { pre: "x =" }]], "a) Subtract 15 from both sides.  b) Multiply both sides by 3.", ["a) x = −4 − 15 = **−19**", "b) x = −6 × 3 = **−18**"]]
+];
+NOTES.M707.g = [["To solve x + 5 = 12, [?subtract] 5 from both sides.", "To solve 3x = 12, [?divide] both sides by 3.", "Whatever you do to one side, you must do to the [?other] side."], ["add", "subtract", "multiply", "divide", "other"]];
+NOTES.M634.t = [
+  ["Solve 4x − 5 = 23.", 7, "Add 5 to both sides first.", ["4x = 28", "x = 7"], { pre: "x =" }],
+  ["Solve 5w + 2 = 37.", 7, "Subtract 2 from both sides first.", ["5w = 35", "w = 7"], { pre: "w =" }],
+  ["Solve 22 = 3r − 8.", 10, "Add 8 to both sides first.", ["30 = 3r", "r = 10"], { pre: "r =" }],
+  ["Solve 69 = 4 + 10y. Give your answer as a decimal.", 6.5, "Subtract 4 from both sides, then divide by 10.", ["65 = 10y", "y = 6.5"], { pre: "y =" }],
+  ["Solve 3x − 2 = −17.", -5, "Add 2 to both sides, then divide by 3.", ["3x = −15", "x = −5"], { pre: "x =" }],
+  ["Solve 20 − 3y = 8.", 4, "Add 3y to both sides: 20 = 8 + 3y.", ["20 = 8 + 3y", "12 = 3y", "y = 4"], { pre: "y =" }]
+];
+NOTES.M634.g = [["To solve 2x + 3 = 11, first [?subtract] 3 from both sides: 2x = [?8].", "Then divide both sides by 2: x = [?4]."], ["add", "subtract", "8", "4"]];
+NOTES.M647.t = [
+  ["Solve ~{x/5} + 2 = 9~.", 35, "Subtract 2 first, then multiply by 5.", ["{x/5} = 7", "x = 35"], { pre: "x =" }],
+  ["Solve ~{k/4} − 9 = −3~.", 24, "Add 9 first, then multiply by 4.", ["{k/4} = 6", "k = 24"], { pre: "k =" }],
+  ["Solve ~7 = {n/3} − 5~.", 36, "Add 5 to both sides, then multiply by 3.", ["12 = {n/3}", "n = 36"], { pre: "n =" }],
+  ["Solve ~11 − {y/3} = 5~.", 18, "Add {y/3} to both sides: 11 = 5 + {y/3}.", ["11 = 5 + {y/3}", "6 = {y/3}", "y = 18"], { pre: "y =" }],
+  ["Solve ~{2f/3} + 4 = 14~.", 15, "Subtract 4, multiply by 3, then divide by 2.", ["{2f/3} = 10", "2f = 30", "f = 15"], { pre: "f =" }]
+];
+NOTES.M647.g = [["To solve {x/2} + 1 = 6, first subtract [?1].", "Then [?multiply] both sides by 2: x = [?10]."], ["1", "6", "multiply", "divide", "10"]];
 })();
