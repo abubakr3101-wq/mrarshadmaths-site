@@ -21,7 +21,21 @@ NOTES.M106 = {
     { ex: { q: "Calculate −7 − (−3).", w: ["−7 − (−3) = −7 + 3", "**−4**"] } },
     { h: "Missing numbers" },
     { ex: { q: "Find the missing number: 9 + ? = 4", w: ["From 9 to 4 is 5 to the left", "**−5**"] } },
+    { gaps: { gaps: [
+      "Adding a positive number: move [?right] on the number line.",
+      "Subtracting a positive number: move [?left] on the number line.",
+      "Colder means the temperature goes [?down].",
+      "−5 − (−2) is the same as −5 [?+|plus|add] 2, so the answer is [?−3]."
+    ], bank: ["left", "right", "up", "down", "+"], hint: "Look at the number line examples above. The last one is like −7 − (−3)." } },
     { tip: "Two minus signs next to each other make a plus: 6 − (−2) = 6 + 2 = 8." }
+  ],
+  tries: [
+    { q: "What temperature is 9°C colder than 4°C?", kind: "num", ans: -5, unit: "°C", hint: "Colder means subtract: start at 4 and go down 9.", w: ["4 − 9: go down 9 from 4", "**−5°C**"] },
+    { q: "What temperature is 8°C warmer than −6°C?", kind: "num", ans: 2, neg: true, unit: "°C", hint: "Warmer means add: start at −6 and go up 8.", w: ["−6 + 8: go up 8 from −6", "**2°C**"] },
+    { q: "Work out −7 + 4.", kind: "num", ans: -3, hint: "Start at −7 and move 4 to the right.", w: ["Start at −7, move 4 right", "**−3**"] },
+    { q: "Work out −2 − 6.", kind: "num", ans: -8, hint: "Start at −2 and move 6 to the left.", w: ["Start at −2, move 6 left", "**−8**"] },
+    { q: "Calculate −9 − (−5).", kind: "num", ans: -4, hint: "Subtracting −5 is the same as adding 5.", w: ["−9 − (−5) = −9 + 5", "**−4**"] },
+    { q: "Find the missing number: 6 + ? = 1", kind: "num", ans: -5, hint: "On a number line, how far is it from 6 to 1, and which way?", w: ["From 6 to 1 is 5 to the left", "**−5**"] }
   ],
   sheet: {
     title: "Adding and Subtracting Negative Numbers",
@@ -77,6 +91,12 @@ NOTES.M288 = {
     { h: "The sign rules" },
     { table: { head: ["Signs", "Answer", "Example"], rows: [["+ × +", "+", "3 × 4 = 12"], ["− × −", "+", "−3 × −4 = 12"], ["− × +", "−", "−3 × 4 = −12"], ["+ × −", "−", "3 × −4 = −12"]] } },
     { key: ["Same signs: the answer is positive", "Different signs: the answer is negative"] },
+    { try: { q: "Work out:", hint: "First do 6 × 7 = 42. Then use the signs: same signs positive, different signs negative.", w: ["6 × 7 = 42", "a) both positive: **42**", "b) same signs: **42**", "c) different signs: **−42**", "d) different signs: **−42**"], parts: [
+      { label: "a) ~6 × 7~", kind: "num", ans: 42, neg: true },
+      { label: "b) ~−6 × −7~", kind: "num", ans: 42, neg: true },
+      { label: "c) ~−6 × 7~", kind: "num", ans: -42 },
+      { label: "d) ~6 × −7~", kind: "num", ans: -42 }
+    ] } },
     { h: "Dividing" },
     { p: "The same rules work for division." },
     { ex: { q: "Calculate 24 ÷ −3,  −24 ÷ −3  and  −24 ÷ 3.", w: ["Different signs: 24 ÷ −3 = **−8**", "Same signs: −24 ÷ −3 = **8**", "Different signs: −24 ÷ 3 = **−8**"] } },
@@ -84,7 +104,23 @@ NOTES.M288 = {
     { ex: { q: "Calculate (−4)².", w: ["(−4)² = −4 × −4", "Same signs: **16**"] } },
     { h: "Function machines" },
     { ex: { q: "Find the output when the input is 18.", svg: machine(["÷ −3", "+ 2"], "18", "?", "Function machine: input 18, divide by −3, add 2, output unknown."), w: ["18 ÷ −3 = −6", "−6 + 2 = **−4**"] } },
+    { gaps: { gaps: [
+      "Same signs: the answer is [?positive].",
+      "Different signs: the answer is [?negative].",
+      "~−8 × −3 =~ [?24]",
+      "~−20 ÷ 4 =~ [?−5]",
+      "~(−6)² =~ [?36]"
+    ], bank: ["positive", "negative"], hint: "Look at the sign rules table at the top. (−6)² means −6 × −6." } },
     { tip: "A square is never negative: (−4)² = 16, not −16." }
+  ],
+  tries: [
+    { q: "Calculate:", hint: "35 ÷ 5 = 7. Then use the signs.", w: ["35 ÷ 5 = 7", "Different signs: 35 ÷ −5 = **−7**", "Same signs: −35 ÷ −5 = **7**", "Different signs: −35 ÷ 5 = **−7**"], parts: [
+      { label: "a) ~35 ÷ −5~", kind: "num", ans: -7 },
+      { label: "b) ~−35 ÷ −5~", kind: "num", ans: 7, neg: true },
+      { label: "c) ~−35 ÷ 5~", kind: "num", ans: -7 }
+    ] },
+    { q: "Calculate (−7)².", kind: "num", ans: 49, neg: true, hint: "(−7)² means −7 × −7. Same signs give a positive answer.", w: ["(−7)² = −7 × −7", "Same signs: **49**"] },
+    { q: "Find the output when the input is 30.", svg: machine(["÷ −5", "− 1"], "30", "?", "Function machine: input 30, divide by −5, subtract 1, output unknown."), kind: "num", ans: -7, hint: "Do the first step: 30 ÷ −5. Then subtract 1 from your answer.", w: ["30 ÷ −5 = −6", "−6 − 1 = **−7**"] }
   ],
   sheet: {
     title: "Multiplying and Dividing Negative Numbers",

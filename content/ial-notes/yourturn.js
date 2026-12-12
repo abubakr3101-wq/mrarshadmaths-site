@@ -10,6 +10,9 @@
 //   ineq   ans = text like "x < −2 or x > 3", "−4 < k < 4". Any order, either way round.
 //   eqn    ans = an equation, e.g. "y = 9x − 15". Any rearrangement is right. form: "abc" wants ax + by + c = 0 with integers.
 //   pick   opts = choices, ans = index of the right one.
+//   word   ans = a word or list of words that are all right, e.g. ["right", "to the right"]. Case and spaces don't matter.
+// Fill in the gaps (KS3 notes): T = { gaps: ["Adding a positive: move [?right].", ...], bank: ["left", "right"], hint }.
+//   Each [?answer|other answer] becomes a box in the sentence. A number in a gap is marked as a number.
 // test(s) may return a "Nearly! ..." message when the value is right but the form is not.
 window.YT = (() => {
   const S = {};
@@ -77,8 +80,15 @@ window.YT = (() => {
     if (!s) return { msg: k === "pick" ? "Tap your answer first." : "Type your answer in the box first." };
     const form = () => P.test ? P.test(norm(s), s) : null;
     if (k === "pick") return s === String(P.ans) ? { ok: true } : { ok: false };
+    if (k === "word") {
+      const w = x => String(x).toLowerCase().replace(/[−–—]/g, "-").replace(/[.!]$/, "").replace(/\s+/g, " ").trim();
+      const A = [].concat(P.ans);
+      if (A.some(a => w(a) === w(s))) return { ok: true };
+      const v = tryEv(s);
+      return { ok: v != null && A.some(a => { const b = tryEv(String(a)); return b != null && near(v, b); }) };
+    }
     if (k === "num" || k === "exact") {
-      const t = s.replace(/^[a-zθ]\s*=\s*/i, "").replace(/(cm²|cm|m²|km|m|°|rad(ians)?|units?)$/i, "").trim();
+      const t = s.replace(/^[a-zθ]\s*=\s*/i, "").replace(/^[£$]/, "").replace(/(cm²|cm³|mm²|mm|cm|m²|km|kg|g|ml|m|°C|°|rad(ians)?|units?|p)$/i, "").trim();
       const v = tryEv(t);
       if (v == null) return { msg: k === "exact" ? "Type a number, like 3√2 or 5/4 (use the √ button for a square root)." : "Type your answer as a number, like 4.5" };
       const a = typeof P.ans === "number" ? P.ans : ev(P.ans);
@@ -209,7 +219,9 @@ window.YT = (() => {
   }
 
   /* ---------- Drawing a Your turn box ---------- */
-  const partsOf = T => T.parts || [T];
+  // Gaps: split each sentence into text and answer boxes once.
+  const gapParts = T => T._gp || (T._gp = T.gaps.flatMap(L => [...String(L).matchAll(/\[\?([^\]]+)\]/g)].map(m => ({ kind: "word", ans: m[1].split("|"), gap: true }))));
+  const partsOf = T => T.gaps ? gapParts(T) : T.parts || [T];
   const KEYS = { "²": "²", "√": "√", "π": "π", "±": "±", "≤": "≤", "≥": "≥", "x =": "x = ", "or": " or ", "+ c": " + c", "θ": "θ" };
   function keysFor(T, P) {
     if (P.kind === "pick") return [];
@@ -225,7 +237,34 @@ window.YT = (() => {
     }
     return ks;
   }
+  function gapsInner(id) {
+    const X = S[id], T = X.T, done = X.state !== "ask", Ps = partsOf(T);
+    let j = 0;
+    const line = L => String(L).split(/(\[\?[^\]]+\])/).map(bit => {
+      if (!/^\[\?/.test(bit)) return fmt(bit);
+      const k = j++, P = Ps[k], res = X.res[k], ok = res && res.ok;
+      if (X.state === "wrong" && !ok) return `<b class="gap-ans">${fmt(P.ans[0])}</b>`;
+      const cls = ok ? " ok" : res && res.ok === false ? " bad" : "";
+      const w = Math.max(3, ...P.ans.map(a => [...String(a)].length)) + 3;
+      return `<input class="prac-in yt-in gap-in${cls}" style="width:${w}ch" data-yt="${id}" data-k="${k}" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${k + 1}" value="${esc(X.typed[k] || "")}"${done || ok ? " disabled" : ""}>`;
+    }).join("");
+    const nBad = X.res.filter(r => r && r.ok === false).length;
+    let fb = "";
+    if (X.state === "right") fb = `<div class="fb good"><b>Correct!</b> ${X.tries > 1 ? "You got there." : "Every gap is right."}</div>`;
+    else if (X.state === "wrong") fb = `<div class="fb bad">The answers are filled in for you in <b>bold</b>.</div>`;
+    else if (X.msg) fb = `<div class="fb note">${fmt(X.msg)}</div>`;
+    else if (X.tries) fb = `<div class="fb bad"><b>Not quite.</b> ${nBad === 1 ? "One gap is" : nBad + " gaps are"} wrong. ${X.tries === 1 ? "Have another go." : X.hint ? "Try again, or reveal the answers." : "Try again, or reveal a hint."}</div>`;
+    if (X.state === "ask" && X.hint) fb += `<div class="fb hint"><b>Hint</b> ${fmt(T.hint || "Read the notes above again: every answer is in them.")}</div>`;
+    return `
+      <span class="lbl">${fmt(T.title || "Fill in the gaps")}</span>
+      ${T.q ? `<p class="exq">${fmt(T.q)}</p>` : ""}
+      ${T.bank ? `<p class="gap-bank"><span>Word bank:</span> ${T.bank.map(w => `<span class="w">${fmt(w)}</span>`).join(" ")}</p>` : ""}
+      <ol class="gap-lines${T.gaps.length === 1 ? " one" : ""}">${T.gaps.map(L => `<li>${line(L)}</li>`).join("")}</ol>
+      <div class="prac-fb" aria-live="polite">${fb}</div>
+      <div class="prac-btns">${done ? `<button type="button" class="btn yt-again" data-yt="${id}">Try it again</button>` : `<button type="button" class="btn main yt-check" data-yt="${id}">Check</button>${X.tries >= 2 && !X.hint ? `<button type="button" class="btn yt-hint" data-yt="${id}">Reveal a hint</button>` : ""}${X.hint ? `<button type="button" class="btn yt-reveal" data-yt="${id}">Reveal answers</button>` : ""}`}</div>`;
+  }
   function inner(id) {
+    if (S[id].T.gaps) return gapsInner(id);
     const X = S[id], T = X.T, done = X.state !== "ask", Ps = partsOf(T);
     const field = (P, j) => {
       const res = X.res[j];
@@ -235,7 +274,7 @@ window.YT = (() => {
       const keys = done || !ks.length ? "" : `<div class="igx-keys yt-keys">${ks.map(t => t === "pow"
         ? `<button type="button" class="igx-key yt-pow" data-yt="${id}" data-k="${j}" aria-pressed="${!!on}" title="Type a power">${on ? "&darr; back down" : "&#9633;<sup>n</sup>"}</button>`
         : `<button type="button" class="igx-key yt-key" data-yt="${id}" data-k="${j}" data-ins="${esc(KEYS[t] || t)}">${t === "²" ? "&#9633;²" : esc(t)}</button>`).join("")}</div>`;
-      return `<label class="yt-field"><span class="yt-lbl">${fmt(P.label || "Your answer")}</span><span class="prac-box">${P.pre ? `<span class="pre">${fmt(P.pre)}</span>` : ""}<input class="prac-in yt-in${cls}${P.kind === "num" ? "" : " wide"}" data-yt="${id}" data-k="${j}" type="text" inputmode="${P.kind === "num" && !P.neg ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(X.typed[j] || "")}"${done ? " disabled" : ""}>${P.unit ? `<span class="unit">${fmt(P.unit)}</span>` : ""}</span>${keys}</label>`;
+      return `<label class="yt-field"><span class="yt-lbl">${fmt(P.label || "Your answer")}</span><span class="prac-box">${P.pre ? `<span class="pre">${fmt(P.pre)}</span>` : ""}<input class="prac-in yt-in${cls}${P.kind === "num" ? "" : " wide"}" data-yt="${id}" data-k="${j}" type="text" inputmode="${P.kind === "num" && !P.neg && !(typeof P.ans === "number" && P.ans < 0) ? "decimal" : "text"}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(X.typed[j] || "")}"${done ? " disabled" : ""}>${P.unit ? `<span class="unit">${fmt(P.unit)}</span>` : ""}</span>${keys}</label>`;
     };
     const answer = T.show || Ps.map(P => (Ps.length > 1 ? (P.label ? P.label.replace(/:$/, "") + ": " : "") : "") + display(P)).join(";  ");
     let fb = "";
@@ -249,7 +288,7 @@ window.YT = (() => {
       <span class="lbl">Your turn</span>
       <p class="exq">${fmt(T.q)}</p>
       ${T.svg ? `<figure>${T.svg}</figure>` : ""}
-      <div class="yt-fields">${Ps.map(field).join("")}</div>
+      <div class="yt-fields${Ps.length > 1 && Ps.every(P => P.kind === "num") ? " cols" : ""}">${Ps.map(field).join("")}</div>
       <div class="prac-fb" aria-live="polite">${fb}</div>
       <div class="prac-btns">${done ? `<button type="button" class="btn yt-again" data-yt="${id}">Try it again</button>` : `<button type="button" class="btn main yt-check" data-yt="${id}">Check</button>${X.tries >= 2 && !X.hint ? `<button type="button" class="btn yt-hint" data-yt="${id}">Reveal a hint</button>` : ""}${X.hint ? `<button type="button" class="btn yt-reveal" data-yt="${id}">Reveal answer</button>` : ""}`}</div>`;
   }
@@ -257,23 +296,31 @@ window.YT = (() => {
   function html(T) {
     const id = "yt" + (++seq);
     S[id] = fresh(T);
-    return `<div class="yourturn ask" id="${id}">${inner(id)}</div>`;
+    return `<div class="yourturn ask${T.gaps ? " gaps" : ""}" id="${id}">${inner(id)}</div>`;
   }
   function redraw(id, focusK) {
     const el = document.getElementById(id); if (!el) return;
     const X = S[id];
-    el.className = "yourturn " + X.state + (X.state === "ask" && X.tries ? " tried" : "");
+    el.className = "yourturn " + X.state + (X.state === "ask" && X.tries ? " tried" : "") + (X.T.gaps ? " gaps" : "");
     el.innerHTML = inner(id);
     window.tidyLabels && window.tidyLabels(el);
     const touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
-    if (X.state === "ask" && focusK != null && !touch) { const inp = el.querySelectorAll(".yt-in")[focusK]; if (inp) inp.focus(); }
+    if (X.state === "ask" && focusK != null && !touch) { const inp = el.querySelector(`.yt-in[data-k="${focusK}"]`); if (inp && !inp.disabled) inp.focus(); }
     if (X.state !== "ask") el.querySelector(".prac-fb").scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   const keep = id => { const X = S[id]; document.querySelectorAll(`#${id} .yt-in`).forEach(i => { X.typed[+i.dataset.k] = i.value; }); };
   function check(id) {
     const X = S[id], Ps = partsOf(X.T);
     keep(id);
-    X.msg = ""; X.res = Ps.map((P, j) => mark(P, X.typed[j]));
+    X.msg = "";
+    if (X.T.gaps) {
+      if (Ps.every((P, j) => !String(X.typed[j] || "").trim())) { X.msg = "Type a word or number in each box first."; return redraw(id, 0); }
+      X.res = Ps.map((P, j) => String(X.typed[j] || "").trim() ? mark(P, X.typed[j]) : { ok: false });
+      X.tries++; X.n++;
+      if (X.res.every(r => r.ok)) X.state = "right";
+      return redraw(id, X.res.findIndex(r => !r.ok));
+    }
+    X.res = Ps.map((P, j) => mark(P, X.typed[j]));
     const hold = X.res.findIndex(r => r.msg);
     if (hold > -1) { X.msg = X.res[hold].msg; return redraw(id, hold); }
     X.tries++; X.n++;

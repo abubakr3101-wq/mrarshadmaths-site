@@ -426,8 +426,19 @@ function block(b) {
   if (b.svg) return `<figure>${b.svg}${b.cap ? `<figcaption>${fmt(b.cap)}</figcaption>` : ""}</figure>`;
   if (b.table) return `<div class="tbl"><table>${b.table.head ? `<thead><tr>${b.table.head.map(c => `<th>${fmt(c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${b.table.rows.map(r => `<tr>${r.map(c => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   if (b.try) return window.YT ? YT.html(b.try) : "";
+  if (b.gaps) return window.YT ? YT.html(b.gaps.gaps ? b.gaps : { gaps: b.gaps }) : "";
   if (b.ex) return `<div class="working"><span class="lbl">${b.ex.title || "Worked example"}</span><p class="exq">${fmt(b.ex.q)}</p>${b.ex.table ? block({ table: b.ex.table }) : ""}${b.ex.svg || ""}${(b.ex.w || []).map(fmt).join("<br>")}</div>`;
   return "";
+}
+
+// KS3 notes can list Your turn questions in tries: [...]. One goes in straight after each worked example,
+// in order (null skips an example); any left over go before the last Watch out tip.
+function withTries(N) {
+  if (!N.tries) return N.notes;
+  const T = N.tries.slice(), out = [];
+  N.notes.forEach(b => { out.push(b); if (b.ex && T.length) { const x = T.shift(); if (x) out.push({ try: x }); } });
+  if (T.length) { const at = out.length && out[out.length - 1].tip ? out.length - 1 : out.length; out.splice(at, 0, ...T.filter(Boolean).map(x => ({ try: x }))); }
+  return out;
 }
 
 /* ---------- One subtopic: Notes, then Worksheet, then Answers ---------- */
@@ -503,7 +514,7 @@ function topicPage(ctx) {
   const tools = kind => `<div class="sheet-tools"><button class="btn print">Print</button>${dl(kind)}</div>`;
   let body;
   if (T === "notes") body = `
-      <article class="card notes">${N.notes.map(block).join("")}</article>
+      <article class="card notes">${withTries(N).map(block).join("")}</article>
       <div class="nav">
         <a class="btn" href="${ctx.hash}">&larr; All topics</a>
         ${N.sheet ? `<a class="btn main" href="${ctx.hash}/${i}/sheet">Now try the worksheet &rarr;</a>` : next}
