@@ -168,4 +168,28 @@ NOTES.U301 = {
 };
 // Shared with the end of topic tests.
 window.Y9EI = { iv };
+const EI = (a, v = "x") => ({ kind: "ineq", ans: a, label: `Error interval (like 2.5 ≤ ${v} < 3.5)`, keys: ["≤"] });
+NOTES.U657.t = [
+  ["A mass is 4.3 kg, correct to 1 decimal place. Write its error interval, using m.", EI("4.25 ≤ m < 4.35", "m"), "Half of 0.1 is 0.05.", ["4.3 − 0.05 = 4.25 and 4.3 + 0.05 = 4.35", "4.25 ≤ m < 4.35"]],
+  ["A school has 1200 pupils, to the nearest 100. Write the error interval, using n.", EI("1150 ≤ n < 1250", "n"), "Half of 100 is 50.", ["1150 ≤ n < 1250"]],
+  ["x = 5.70, correct to 2 decimal places. Write the error interval.", EI("5.695 ≤ x < 5.705"), "Half of 0.01 is 0.005.", ["5.695 ≤ x < 5.705"]],
+  ["A number n rounded to the nearest 10 is 140. Complete: □ ≤ n < □", [["Lower bound", 135], ["Upper bound", 145]], "Half of 10 is 5.", ["135 ≤ n < 145"]],
+  ["y = 0.08, correct to 1 significant figure. Write the error interval.", EI("0.075 ≤ y < 0.085", "y"), "The first significant figure is in the hundredths.", ["The unit is 0.01, half is 0.005", "0.075 ≤ y < 0.085"]],
+  ["t = 6300, correct to 2 significant figures. Write the error interval.", EI("6250 ≤ t < 6350", "t"), "The second significant figure is in the hundreds.", ["The unit is 100, half is 50", "6250 ≤ t < 6350"]]
+];
+NOTES.U657.g = [["For a number rounded to the nearest 10, the bounds are [?5] below and 5 above.", "The lower bound uses [?≤|<=] and the upper bound uses <."], ["5", "10", "≤", "<"]];
+const TRS = { strict: "Nearly! Keep the digits you were asked for, even a 0 at the end.", label: "Your answer" };
+NOTES.U108.t = [
+  ["Truncate 7.4592 to 2 decimal places.", "7.45", "Keep the first 2 decimal places, throw away the rest.", ["7.45|92", "7.45"], TRS],
+  ["Truncate 15.97 to a whole number.", "15", "Keep up to the units.", ["15|.97", "15"], TRS],
+  ["Use a calculator to find √90, then truncate your answer to 1 decimal place.", "9.4", "√90 = 9.4868…", ["√90 = 9.4868…", "Keep 1 decimal place: 9.4", "(Rounded to 1 d.p. it would be 9.5)"], TRS]
+];
+NOTES.U108.g = [["Truncating means you just [?cut off|chop off] the digits, without rounding.", "5.68 truncated to 1 d.p. is [?5.6], but rounded it is 5.7."], null, "Never round up when you truncate."];
+NOTES.U301.t = [
+  ["x truncated to a whole number is 23. Write the error interval.", EI("23 ≤ x < 24"), "The unit is 1.", ["23 ≤ x < 24"]],
+  ["b truncated to 1 d.p. is 6.8. Complete: 6.8 ≤ b < □", 6.9, "Anything from 6.8 to 6.8999… truncates to 6.8.", ["6.8 ≤ b < 6.9"]],
+  ["y truncated to 2 d.p. is 1.57. Write the error interval.", EI("1.57 ≤ y < 1.58", "y"), "The unit is 0.01.", ["1.57 ≤ y < 1.58"]],
+  ["x truncated to 2 d.p. is 2.49. Write the error interval.", EI("2.49 ≤ x < 2.5"), "2.49 + 0.01 = 2.50.", ["2.49 + 0.01 = 2.50", "2.49 ≤ x < 2.5"]]
+];
+NOTES.U301.g = [["For a truncated number, the interval starts at the [?value] and goes up by one unit."], ["value", "half"]];
 })();

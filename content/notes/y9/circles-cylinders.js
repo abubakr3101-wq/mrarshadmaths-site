@@ -378,4 +378,36 @@ NOTES.U915 = {
 };
 // Shared with the end of topic tests.
 window.Y9C = { SF, cyl, netFig };
+const PIK = { keys: ["π"], label: "Your answer (use the π button)" };
+NOTES.U221.t = [
+  ["Find the arc length of a sector with radius 8 cm and angle 70°. Give your answer to 3 significant figures.", 9.77, "{70/360} × 2 × π × 8.", ["{70/360} × 2 × π × 8 = 9.7738…", "9.77 cm"], { svg: sectorFig({ ang: 70, rLab: "8 cm", aLab: "70°", r: 110 }, "A sector with radius 8 cm and angle 70 degrees."), u: "cm" }],
+  ["Find the exact arc length of a sector with radius 12 cm and angle 150°.", "10π", "Leave π in your answer.", ["{150/360} × 2 × π × 12 = {5/12} × 24π", "10π cm"], { ...PIK, u: "cm" }],
+  ["A circle has radius 7 cm. (a) Find its circumference. (b) The minor arc AB has angle 45°. Find its length. Give both to 1 d.p.", [["(a) Circumference", 44.0, { u: "cm" }], ["(b) Arc AB", 5.5, { u: "cm" }]], "45° is {1/8} of the circle.", ["(a) 2 × π × 7 = 43.98… = 44.0 cm", "(b) {1/8} × 43.98… = 5.5 cm"]],
+  ["A circle has radius 10 m. The minor sector has angle 72°. Find the length of the major arc in terms of π.", "16π", "Major angle = 360° − 72°.", ["Major angle = 288°", "{288/360} × 2 × π × 10 = {4/5} × 20π", "16π m"], { svg: sectorFig({ ang: 288, start: 0, rLab: "10 m", r: 90 }, "A major sector of radius 10 m. The missing minor sector has angle 72 degrees."), ...PIK, u: "m" }],
+  ["Find the perimeter of a sector with radius 6 cm and angle 100°. Give your answer to 3 s.f.", 22.5, "Arc length + 2 radii.", ["Arc = {100/360} × 2 × π × 6 = 10.471…", "Perimeter = 10.471… + 6 + 6 = 22.5 cm"], { svg: sectorFig({ ang: 100, rLab: "6 cm", aLab: "100°", r: 100 }, "A sector with radius 6 cm and angle 100 degrees."), u: "cm" }],
+  ["A sector has radius 12 cm and an arc length of 4π cm. Find the angle θ.", 60, "{θ/360} × 24π = 4π.", ["{θ/360} × 24π = 4π", "{θ/360} = {1/6}", "θ = 60°"], { u: "°" }]
+];
+NOTES.U221.g = [["Arc length = {θ/360} × [?2πr|πd].", "The perimeter of a sector = arc length + [?2] radii."], null, "Arc length is a fraction of the circumference."];
+NOTES.U373.t = [
+  ["Find the area of a sector with radius 5 cm and angle 144°. Give your answer to 1 d.p.", 31.4, "{144/360} = {2/5}.", ["{144/360} × π × 5² = {2/5} × 25π = 10π", "31.4 cm²"], { u: "cm²" }],
+  ["Find the area of a sector with radius 4 cm and angle 225°. Leave your answer in terms of π.", "10π", "{225/360} = {5/8}.", ["{225/360} × π × 4² = {5/8} × 16π", "10π cm²"], { ...PIK, u: "cm²" }],
+  ["A circle has radius 9 cm. (a) Find its area. (b) A sector has angle 50°. Find its area. Give both to 1 d.p.", [["(a) Area of circle", 254.5, { u: "cm²" }], ["(b) Area of sector", 35.3, { u: "cm²" }]], "(b) is {50/360} of (a).", ["(a) π × 9² = 254.46… = 254.5 cm²", "(b) {50/360} × 254.46… = 35.3 cm²"]],
+  ["A circle has radius 15 m. The minor sector has angle 80°. Find the area of the major sector to 2 d.p.", 549.78, "Major angle = 280°.", ["Major angle = 360° − 80° = 280°", "{280/360} × π × 15² = 549.778…", "549.78 m²"], { u: "m²" }],
+  ["A sector has radius 6 cm and area 40 cm². Find its angle, to 1 d.p.", 127.3, "{θ/360} × π × 36 = 40.", ["θ = {40 × 360/36π}", "θ = 127.3°"], { u: "°" }]
+];
+NOTES.U373.g = [["Area of a sector = {θ/360} × [?πr²|πr^2].", "Area is measured in [?square] units, like cm²."], null, "Square the radius."];
+NOTES.U464.t = [
+  ["Find the surface area of a cylinder with radius 4 cm and height 9 cm. Give your answer to 1 d.p.", 326.7, "Two circles + curved surface.", ["Two circles: 2 × π × 4² = 32π", "Curved surface: 2 × π × 4 × 9 = 72π", "Total: 104π = 326.7 cm²"], { svg: cyl("4 cm", "9 cm", { h: 117 }), u: "cm²" }],
+  ["A cylinder has diameter 12 cm and height 5 cm. Find its surface area to 1 d.p.", 414.7, "Halve the diameter first.", ["Radius = 6 cm", "Two circles: 2 × π × 36 = 72π", "Curved surface: 2 × π × 6 × 5 = 60π", "Total: 132π = 414.7 cm²"], { u: "cm²" }],
+  ["The net of a cylinder is shown. Use it to find the surface area of the cylinder, to 1 d.p.", 326.7, "The rectangle is 2 × π × 4 long.", ["Rectangle: 2 × π × 4 × 9 = 72π", "Two circles: 2 × π × 16 = 32π", "Total: 104π = 326.7 cm²"], { svg: netFig("4 cm", "9 cm", "Net of a cylinder: two circles of radius 4 cm and a rectangle of height 9 cm."), u: "cm²" }],
+  ["A cylinder has radius 5 mm and height 11 mm. Find its surface area in terms of π.", "160π", "2πr² + 2πrh.", ["2 × π × 25 + 2 × π × 5 × 11", "= 50π + 110π = 160π mm²"], { ...PIK, u: "mm²" }]
+];
+NOTES.U464.g = [["A cylinder has two circles and a [?curved] surface.", "The curved surface opens out into a [?rectangle]."], ["curved", "rectangle", "triangle"]];
+NOTES.U915.t = [
+  ["A cylinder has a cross-sectional area of 35 cm² and a length of 12 cm. Find its volume.", 420, "Area of cross-section × length.", ["35 × 12 = 420 cm³"], { u: "cm³" }],
+  ["Find the volume of a cylinder with radius 5 cm and height 8 cm, to 1 d.p.", 628.3, "π × 5² × 8.", ["π × 25 × 8 = 200π", "= 628.3 cm³"], { u: "cm³" }],
+  ["A cylinder has diameter 8 cm and height 6 cm. Find its volume, to 1 d.p.", 301.6, "The radius is 4 cm.", ["Radius = 4 cm", "π × 16 × 6 = 96π", "= 301.6 cm³"], { u: "cm³" }],
+  ["A cylinder has volume 800 cm³ and radius 6 cm. Find its height, to 3 s.f.", 7.07, "π × 36 × h = 800.", ["h = {800/36π}", "h = 7.07 cm"], { u: "cm" }]
+];
+NOTES.U915.g = [["Volume of a cylinder = π × [?radius]² × height."], ["radius", "diameter"]];
 })();

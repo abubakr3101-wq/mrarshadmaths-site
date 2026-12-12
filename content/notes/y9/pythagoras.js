@@ -257,4 +257,25 @@ NOTES.U828 = {
 };
 // Shared with the end of topic tests.
 window.Y9PY = { shape, rt, fig, rtAt, coord, proveTri };
+const CM = { u: "cm" };
+NOTES.U385.t = [
+  ["Which side is the hypotenuse?", { pick: ["k", "m", "n"], i: 1 }, "The hypotenuse is opposite the right angle.", ["Find the right angle, then look at the side opposite it", "m is the hypotenuse"], { svg: rtAt([60, 120], -60, 100, 130, ["k", "m", "n"], { label: "A right-angled triangle tilted on its side, with sides labelled k, m and n." }) }],
+  ["Work out the length of the hypotenuse.", 10, "Square, add, then square root.", ["c² = 6² + 8² = 36 + 64 = 100", "c = √100 = 10 cm"], { svg: rt(8, 6, ["8 cm", "c", "6 cm"]), ...CM }],
+  ["Work out the length of x. Give your answer to 1 decimal place.", 11.2, "x² = 5² + 10².", ["x² = 5² + 10² = 25 + 100 = 125", "x = √125 = 11.180…", "x = 11.2 mm"], { svg: rt(10, 5, ["10 mm", "x", "5 mm"], { corner: "tr" }), u: "mm" }],
+  ["Calculate the length of x.", 7, "The hypotenuse is 25 cm, so subtract.", ["x² = 25² − 24² = 625 − 576 = 49", "x = √49 = 7 cm"], { svg: rt(24, 7, ["24 cm", "25 cm", "x"], { corner: "br" }), ...CM }],
+  ["Calculate the length of GH. Give your answer to 1 decimal place.", 9.8, "GK is opposite the right angle, so it is the hypotenuse: subtract.", ["GH² = 14² − 10² = 196 − 100 = 96", "GH = √96 = 9.797…", "GH = 9.8 m"], { svg: fig([[40, 150], [177, 150], [40, 10]], ["", "14 m", "10 m"], { ra: [0], verts: ["H", "G", "K"], label: "Triangle GHK with a right angle at H. GK = 14 m is the hypotenuse, HK = 10 m and GH is unknown." }), u: "m" }]
+];
+NOTES.U385.g = [["The longest side of a right-angled triangle is the [?hypotenuse].", "To find the hypotenuse, square the two shorter sides and [?add].", "To find a shorter side, [?subtract]."], ["hypotenuse", "add", "subtract"]];
+const trap3 = svg(250, 165, shape([[30, 130], [210, 130], [138, 34], [30, 34]], ["15 cm", "", "9 cm", "8 cm"], { ra: [0, 3] }), "A right-angled trapezium. Bottom 15 cm, top 9 cm, height 8 cm. The slanted side is unknown.");
+NOTES.U828.t = [
+  ["Calculate the length of the diagonal AC of rectangle ABCD. Give your answer to 3 significant figures.", 12.5, "The diagonal is the hypotenuse.", ["d² = 11² + 6² = 121 + 36 = 157", "d = √157 = 12.529…", "12.5 cm"], { svg: rectV(198, 108, ["11 cm", "6 cm", "", ""], ["A", "B", "C", "D"], "Rectangle ABCD, 11 cm by 6 cm, with the diagonal AC drawn dashed."), ...CM }],
+  ["Work out the perimeter of the trapezium.", 42, "Make a right-angled triangle 15 − 9 = 6 cm across and 8 cm up.", ["slant² = 6² + 8² = 36 + 64 = 100, so slant = 10", "Perimeter = 15 + 9 + 8 + 10 = 42 cm"], { svg: trap3, ...CM }],
+  ["Work out the perpendicular height of an equilateral triangle with sides of 8 cm. Give your answer to 1 d.p.", 6.9, "Half the base is 4 cm.", ["h² = 8² − 4² = 64 − 16 = 48", "h = √48 = 6.928…", "6.9 cm"], { svg: iso(8, 8, ["8 cm", "8 cm", "h"], "Equilateral triangle with sides 8 cm and its height h drawn from the top to the middle of the base."), ...CM }],
+  ["Work out the area of this isosceles triangle. Give your answer to 1 d.p.", 31.2, "Find the height first: half the base is 5 cm.", ["h² = 8² − 5² = 64 − 25 = 39, so h = 6.244…", "Area = {1/2} × 10 × 6.244… = 31.22…", "31.2 cm²"], { svg: iso(10, 8, ["10 cm", "8 cm", ""], "Isosceles triangle with two sides of 8 cm and a base of 10 cm, with its height drawn dashed."), u: "cm²" }],
+  ["Calculate the distance between A and B.", 10, "Across 6, up 8.", ["Across: 4 − (−2) = 6. Up: 9 − 1 = 8", "AB² = 6² + 8² = 100", "AB = 10 units"], { svg: coord([-2, 1], [4, 9], true), u: "units" }],
+  ["Calculate the distance between (−3, 4) and (2, −6). Give your answer to 1 d.p.", 11.2, "Difference in x: 5. Difference in y: 10.", ["d² = 5² + 10² = 25 + 100 = 125", "d = √125 = 11.180…", "11.2 units"], { u: "units" }],
+  ["Decide if the triangle is right-angled.", { pick: ["It is right-angled", "It is not right-angled"], i: 0 }, "Does 20² + 21² = 29²?", ["20² + 21² = 400 + 441 = 841", "29² = 841", "Equal, so it is right-angled"], { svg: proveTri(21, 20, 29, "A triangle with sides 21 cm, 20 cm and 29 cm. No right angle is marked.") }],
+  ["Decide if a triangle with sides 6 cm, 8 cm and 11 cm is right-angled.", { pick: ["It is right-angled", "It is not right-angled"], i: 1 }, "Does 6² + 8² = 11²?", ["6² + 8² = 36 + 64 = 100", "11² = 121", "100 ≠ 121, so it is not right-angled"]]
+];
+NOTES.U828.g = [["The distance between two points: find the difference in x and in y, then use [?Pythagoras|Pythagoras' theorem]."], null, "Draw a right-angled triangle under the line."];
 })();

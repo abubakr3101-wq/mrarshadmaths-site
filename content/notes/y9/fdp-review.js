@@ -373,4 +373,53 @@ NOTES.U349 = {
     ] }
   }
 };
+const PC = { u: "%" }, ORDL = { label: "Your list (like 0.2, 0.25, 0.3)" };
+NOTES.U888.t = [
+  ["Write 0.36 as a fraction in its simplest form.", "9/25", "0.36 is 36 hundredths.", ["{36/100}", "Divide top and bottom by 4: {9/25}"]],
+  ["Write {13/25} as a decimal.", 0.52, "Make the bottom 100.", ["× 4 on top and bottom", "{13/25} = {52/100} = 0.52"]],
+  ["Write 85% as a fraction in its simplest form.", "17/20", "85% = {85/100}.", ["{85/100}", "Divide by 5: {17/20}"]],
+  ["Write {7/50} as a percentage.", 14, "Make the bottom 100.", ["× 2 on top and bottom: {14/100}", "14%"], PC],
+  ["Write 0.09, 0.045 and 1.6 as percentages.", [["0.09", 9, PC], ["0.045", 4.5, PC], ["1.6", 160, PC]], "× 100 each time.", ["0.09 = 9%", "0.045 = 4.5%", "1.6 = 160%"]],
+  ["Write 8%, 37.5% and 210% as decimals.", [["8%", 0.08], ["37.5%", 0.375], ["210%", 2.1]], "÷ 100 each time.", ["8% = 0.08", "37.5% = 0.375", "210% = 2.1"]]
+];
+NOTES.U888.g = [["To change a decimal to a percentage, [?multiply] by 100.", "0.3 = [?30]%, but 0.03 = [?3]%."], ["multiply", "divide", "30", "3"]];
+NOTES.U594.t = [
+  ["Write in ascending order: 3.45, 3.5, 3.05, 3.4, 3.54", "3.05, 3.4, 3.45, 3.5, 3.54", "Write them all with 2 decimal places.", ["3.45, 3.50, 3.05, 3.40, 3.54", "3.05, 3.4, 3.45, 3.5, 3.54"], ORDL],
+  ["Write in ascending order: {7/10}, {3/4}, {18/25}, {69/100}", "69/100, 7/10, 18/25, 3/4", "Make every bottom 100.", ["{70/100}, {75/100}, {72/100}, {69/100}", "{69/100}, {7/10}, {18/25}, {3/4}"], { label: "Your list (like 1/2, 3/5)" }],
+  ["Write in descending order: 0.82, {4/5}, 0.8, {21/25}", "21/25, 0.82, 4/5, 0.8|21/25, 0.82, 0.8, 4/5", "{4/5} = 0.8 and {21/25} = 0.84.", ["{4/5} = 0.8, {21/25} = 0.84", "{21/25}, 0.82, then {4/5} and 0.8 (they are equal)"], { label: "Your list (biggest first)" }],
+  ["Write in ascending order: 0.45, {11/25}, 46%, {2/5}, 0.455", "2/5, 11/25, 0.45, 0.455, 46%", "Change everything to decimals.", ["As decimals: 0.45, 0.44, 0.46, 0.4, 0.455", "{2/5}, {11/25}, 0.45, 0.455, 46%"], ORDL],
+  ["A bill is shared. Dan pays {7/20} and Eve pays 38%. Fay pays the rest. Who pays the most?", "Eve", "Change {7/20} to a percentage, then find Fay's share.", ["Dan: {7/20} = 35%", "Fay: 100 − 35 − 38 = 27%", "Eve"]]
+];
+NOTES.U594.g = [["To compare fractions, decimals and percentages, change them all to [?decimals|percentages].", "0.7 is [?bigger|greater] than 0.65, because 0.70 > 0.65."], ["decimals", "bigger", "smaller"]];
+NOTES.U881.t = [
+  ["Find {2/3} of 36.", 24, "Divide by 3, then multiply by 2.", ["{1/3} of 36 = 12", "{2/3} = 12 × 2 = 24"]],
+  ["Lena had £56. She spent {3/8} of it on a game. How much did the game cost?", 21, "56 ÷ 8 × 3.", ["56 ÷ 8 = 7", "7 × 3 = £21"], { u: "£" }],
+  ["What is {7/10} of 23, as a decimal?", 16.1, "23 ÷ 10 = 2.3.", ["23 ÷ 10 = 2.3", "2.3 × 7 = 16.1"]],
+  ["40 students: {3/8} play an instrument and the rest do not. How many do not play an instrument?", 25, "Find {3/8} of 40 first.", ["Play: 40 ÷ 8 × 3 = 15", "Do not: 40 − 15 = 25"], { u: "students" }],
+  ["Sami has walked {3/5} of a path. He has walked 42 m. How long is the path?", 70, "{3/5} is 42 m, so {1/5} is 42 ÷ 3.", ["{1/5} is 42 ÷ 3 = 14", "Whole path: 14 × 5 = 70 m"], { u: "m" }]
+];
+NOTES.U881.g = [["To find a fraction of an amount, divide by the [?denominator|bottom], then multiply by the [?numerator|top]."], ["denominator", "numerator"]];
+NOTES.U916.t = [
+  ["Work out {5/9} of 783 g.", 435, "783 ÷ 9 × 5.", ["783 ÷ 9 × 5", "435 g"], { u: "g" }],
+  ["Work out {5/16} of 342. Give your answer as a decimal.", 106.875, "342 ÷ 16 × 5.", ["342 ÷ 16 × 5", "106.875"]],
+  ["A candle is 14.4 cm tall. The wick is {5/24} of the total height. What is the height of the rest of the candle?", 11.4, "Find the wick first, then subtract.", ["Wick: 14.4 ÷ 24 × 5 = 3 cm", "Rest: 14.4 − 3 = 11.4 cm"], { u: "cm" }]
+];
+NOTES.U916.g = [["{3/8} of an amount is the amount ÷ [?8] × [?3]."], null, "Divide by the bottom, multiply by the top."];
+NOTES.U554.t = [
+  ["Find 1% of 5800 and 10% of 3400.", [["1% of 5800", 58], ["10% of 3400", 340]], "1%: ÷ 100. 10%: ÷ 10.", ["5800 ÷ 100 = 58", "3400 ÷ 10 = 340"]],
+  ["Find 4% of 700.", 28, "Find 1% first.", ["1% = 7", "4% = 7 × 4 = 28"]],
+  ["Find 30% of 140 and 5% of 60.", [["30% of 140", 42], ["5% of 60", 3]], "Find 10% first.", ["10% of 140 = 14, so 30% = 42", "10% of 60 = 6, so 5% = 3"]],
+  ["Find 15% of 36.", 5.4, "15% = 10% + 5%.", ["10% = 3.6 and 5% = 1.8", "15% = 3.6 + 1.8 = 5.4"]],
+  ["A drink costs £3. 61% of the price is tax and costs. How much is that?", 1.83, "1% of £3 is 3p.", ["1% of £3 = 3p, so 61% = 183p", "£1.83"], { u: "£" }],
+  ["Find 120% of 350 and 2.5% of 800.", [["120% of 350", 420], ["2.5% of 800", 20]], "120% = 100% + 20%. 2.5% = 1% + 1% + 0.5%.", ["100% = 350, 20% = 70, so 120% = 420", "1% = 8, so 2.5% = 8 + 8 + 4 = 20"]]
+];
+NOTES.U554.g = [["To find 10%, divide by [?10]. To find 1%, divide by [?100].", "5% is [?half] of 10%."], ["10", "100", "half", "double"]];
+NOTES.U349.t = [
+  ["Find 23% of 84.", 19.32, "23% = 0.23.", ["0.23 × 84", "19.32"]],
+  ["Find 9% of 47.", 4.23, "9% = 0.09, not 0.9.", ["0.09 × 47 = 4.23"]],
+  ["Find 135% of 64.", 86.4, "135% = 1.35.", ["1.35 × 64 = 86.4"]],
+  ["Find 0.6% of 95.", 0.57, "0.6% = 0.006.", ["0.006 × 95 = 0.57"]],
+  ["Ana surveys 60 people: 35% walk to work. She then surveys 120 people: 22.5% walk to work. How many more walkers are in the second survey?", 6, "Find each number of walkers.", ["0.35 × 60 = 21 and 0.225 × 120 = 27", "27 − 21 = 6"]]
+];
+NOTES.U349.g = [["7% as a decimal is [?0.07].", "To find a percentage of an amount, multiply the amount by the [?decimal]."], ["0.07", "0.7", "decimal"]];
 })();

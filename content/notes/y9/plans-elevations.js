@@ -222,4 +222,10 @@ NOTES.U743 = {
 };
 // Shared with the end of topic tests.
 window.Y9PE = { iso, viewSvg, blankGrid, prism, dimView, viewsRow, shp, viewRow, inner };
+NOTES.U743.t = [
+  ["A cuboid is 6 cm long, 4 cm wide and 3 cm high. What size rectangles are its plan and front elevation?", [["Plan: length", 6, { u: "cm" }], ["Plan: width", 4, { u: "cm" }], ["Front: length", 6, { u: "cm" }], ["Front: height", 3, { u: "cm" }]], "The plan is the view from above. The front elevation is the view from the front.", ["Plan: a 6 cm by 4 cm rectangle", "Front: a 6 cm by 3 cm rectangle"]],
+  ["A right-angled triangular prism is 8 cm long. The triangle is 5 cm wide and 2 cm high. The sloping face is at the front. Which shape is the side elevation, and what size rectangle is the plan?", [["Side elevation", { pick: ["Rectangle", "Triangle", "Square"], i: 1 }], ["Plan: length", 8, { u: "cm" }], ["Plan: width", 5, { u: "cm" }]], "From the side you see the end of the prism.", ["Side: the triangle", "Plan: from above you see an 8 cm by 5 cm rectangle"]],
+  ["A triangular prism has an isosceles triangle at the front, with base 8 cm and height 5 cm. The prism is 10 cm long. What is the front elevation, and what size is the plan?", [["Front elevation", { pick: ["Rectangle", "Triangle", "Circle"], i: 1 }], ["Plan: width", 8, { u: "cm" }], ["Plan: length", 10, { u: "cm" }]], "From the front you see the triangle. From above you see a rectangle.", ["Front: the triangle, base 8 cm, height 5 cm", "Plan: an 8 cm by 10 cm rectangle, with a line down the middle"]]
+];
+NOTES.U743.g = [["The [?plan] is the view from above.", "The front [?elevation] is the view from the front."], ["plan", "elevation", "net"]];
 })();

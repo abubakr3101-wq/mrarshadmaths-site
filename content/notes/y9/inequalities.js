@@ -199,4 +199,38 @@ NOTES.U337 = {
 };
 // Shared with the end of topic tests.
 window.Y9IN = { nl, blank, tri };
+const IQ = a => ({ kind: "ineq", ans: a, label: "Your answer (like x > 4)", keys: ["≤", "≥"] });
+NOTES.U738.t = [
+  ["Solve 8x > 7x + 5.", IQ("x > 5"), "Subtract 7x from both sides.", ["Subtract 7x", "x > 5"]],
+  ["Solve 5a ≥ 36 − 4a.", IQ("a ≥ 4"), "Add 4a to both sides.", ["Add 4a: 9a ≥ 36", "Divide by 9: a ≥ 4"]],
+  ["Solve 6x < 2x − 20.", IQ("x < -5"), "Subtract 2x from both sides.", ["Subtract 2x: 4x < −20", "Divide by 4: x < −5"]],
+  ["Solve 3y + 28 > 7y.", IQ("y < 7"), "Subtract 3y, then read it from the y side.", ["Subtract 3y: 28 > 4y", "Divide by 4: 7 > y", "y < 7"]],
+  ["Solve 5k − 12 ≤ 8k.", IQ("k ≥ -4"), "Subtract 5k from both sides.", ["Subtract 5k: −12 ≤ 3k", "Divide by 3: −4 ≤ k, so k ≥ −4"]],
+  ["Solve 8p + 5 < 2p + 41.", IQ("p < 6"), "Subtract 2p, then subtract 5.", ["Subtract 2p: 6p + 5 < 41", "Subtract 5: 6p < 36", "p < 6"]],
+  ["Solve 6n + 4 ≤ 25 − 4n.", IQ("n ≤ 2.1"), "Add 4n first.", ["Add 4n: 10n + 4 ≤ 25", "Subtract 4: 10n ≤ 21", "n ≤ 2.1"]],
+  ["Solve 3w + 17 < 7w − 7.", IQ("w > 6"), "Subtract 3w, then add 7.", ["Subtract 3w: 17 < 4w − 7", "Add 7: 24 < 4w", "Divide by 4: 6 < w, so w > 6"]]
+];
+NOTES.U738.g = [["If you multiply or divide both sides by a [?negative] number, you must reverse the inequality sign.", "8 > y is the same as y [?<] 8."], ["negative", "positive", "<", ">"]];
+const OF = (at, open) => [`Circle at ${at}`, { pick: ["Open circle", "Filled circle"], i: open ? 0 : 1 }];
+NOTES.U145.t = [
+  ["Write down the inequality shown.", IQ("-3 ≤ x < 2"), "Filled circle: included. Open circle: not included.", ["Filled circle at −3: x ≥ −3", "Open circle at 2: x < 2", "−3 ≤ x < 2"], { svg: nl(-5, 4, -3, false, 2, true, "Number line from −3 (filled circle) to 2 (open circle).") }],
+  ["Write down the inequality shown.", IQ("-2.5 < x ≤ 1.5"), "The circles are halfway between whole numbers.", ["Open circle at −2.5, filled circle at 1.5", "−2.5 < x ≤ 1.5"], { svg: nl(-4, 3, -2.5, true, 1.5, false, "Number line from −2.5 (open circle) to 1.5 (filled circle).") }],
+  ["You draw −2 ≤ x < 3 on a number line. What goes at −2 and at 3?", [OF("−2", false), OF("3", true)], "≤ includes the number, < does not.", ["Filled circle at −2", "Open circle at 3", "A line joining them"]],
+  ["Solve 8 ≤ 4x < 20.", IQ("2 ≤ x < 5"), "Divide all three parts by 4.", ["Divide all three parts by 4", "2 ≤ x < 5"]],
+  ["Solve 3 < x − 5 ≤ 9.", IQ("8 < x ≤ 14"), "Add 5 to all three parts.", ["Add 5 to all three parts", "8 < x ≤ 14"]],
+  ["Solve 11 ≤ 3x + 2 < 26.", IQ("3 ≤ x < 8"), "Subtract 2, then divide by 3.", ["Subtract 2: 9 ≤ 3x < 24", "Divide by 3: 3 ≤ x < 8"]],
+  ["List the integers that satisfy −9 < 2x − 3 ≤ 5.", { set: "−2, −1, 0, 1, 2, 3, 4" }, "Add 3, then divide by 2.", ["Add 3: −6 < 2x ≤ 8", "Divide by 2: −3 < x ≤ 4", "−2, −1, 0, 1, 2, 3, 4"], { label: "Integers (like 1, 2, 3)" }],
+  ["Solve 1 < {x − 2/4} < 3.", IQ("6 < x < 14"), "Multiply all parts by 4 first.", ["Multiply by 4: 4 < x − 2 < 12", "Add 2: 6 < x < 14"]]
+];
+NOTES.U145.g = [["In a double inequality, do the same thing to all [?three] parts.", "−4 < x ≤ 3 includes [?3] but not −4."], ["three", "two", "3", "−4"]];
+NOTES.U337.t = [
+  ["When 12 is subtracted from a number y, the result is more than 25. Write and solve an inequality.", IQ("y > 37"), "y − 12 > 25.", ["y − 12 > 25", "Add 12: y > 37"]],
+  ["A rectangle has length 7 cm and width w cm. Its area is at least 56 cm². Find the possible values of w.", IQ("w ≥ 8"), "Area = 7w.", ["7w ≥ 56", "Divide by 7: w ≥ 8"], { svg: rectDim({ w: 210, h: 110, top: "7 cm", side: "w cm" }, "A rectangle 7 cm by w cm.") }],
+  ["p pencils are shared equally among 5 pupils. Each pupil gets fewer than 8 pencils. Write and solve an inequality for p.", IQ("p < 40"), "p ÷ 5 < 8.", ["p ÷ 5 < 8", "Multiply by 5: p < 40"]],
+  ["A number t is doubled, then 7 is subtracted. The result is more than 15. Find the possible values of t.", IQ("t > 11"), "2t − 7 > 15.", ["2t − 7 > 15", "2t > 22", "t > 11"]],
+  ["Zara thinks of a number n. She adds 6 to a quarter of her number. The result is at most 10. Find the possible values of n.", IQ("n ≤ 16"), "n ÷ 4 + 6 ≤ 10.", ["n ÷ 4 + 6 ≤ 10", "n ÷ 4 ≤ 4", "n ≤ 16"]],
+  ["A rectangle has length 12 cm and width x cm. Its perimeter is at most 5x cm. Find the smallest possible width.", 8, "2(12 + x) ≤ 5x.", ["2(12 + x) ≤ 5x", "24 + 2x ≤ 5x", "24 ≤ 3x, so x ≥ 8", "Smallest width: 8 cm"], { svg: rectDim({ w: 240, h: 160, top: "12 cm", side: "x cm" }, "A rectangle 12 cm by x cm."), u: "cm" }],
+  ["Sam has saved £180 and adds £25 each week. Tom has saved £300 and adds £15 each week. After how many weeks will Sam first have more than Tom?", 13, "180 + 25w > 300 + 15w.", ["180 + 25w > 300 + 15w", "10w > 120, so w > 12", "A whole number of weeks: 13 weeks"], { u: "weeks" }]
+];
+NOTES.U337.g = [["\"At least\" means [?≥|>=] and \"at most\" means [?≤|<=]."], ["≥", "≤", ">", "<"]];
 })();

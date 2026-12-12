@@ -392,4 +392,52 @@ NOTES.U966 = {
 };
 // Shared with the end of topic tests.
 window.Y9DT = { DT, clock, labs };
+const PT = (x, y, lab) => ({ kind: "pts", ans: [[x, y]], label: lab || "Point (like (20, 5))" });
+const TIME = { label: "Time (like 14:05)" };
+const leah = DT({ x1: 40, y1: 7, xs: 5, ys: 1, gx: 5, gy: 0.5, ux: 10, uy: 30, xl: "Time (minutes)", yl: "Distance (km)", dots: true }, [[[[0, 0], [30, 6]]]], "A straight line from (0, 0) to (30 minutes, 6 km).");
+const fin = DT({ x1: 50, y1: 12, xs: 5, ys: 2, gx: 5, gy: 1, ux: 8.6, uy: 18, xl: "Time (minutes)", yl: "Distance (km)", dots: true }, [[[[0, 0], [15, 6], [25, 6]]], [[[25, 6], [45, 11]], null, null, { dash: "7 5" }]], "Finn's ride: (0, 0) to (15, 6), rest to (25, 6), final stage dashed to (45, 11).");
+const ferry = DT({ x1: 50, y1: 25, xs: 5, ys: 5, gx: 5, gy: 1, ux: 8.4, uy: 9, xl: "Time (minutes)", yl: "Distance (km)" }, [[[[0, 0], [20, 10], [30, 10], [45, 22]]]], "A ferry: (0, 0) to (20, 10), flat to (30, 10), then up to (45, 22).");
+const bus2 = DT({ x1: 120, y1: 45, xs: 20, ys: 5, gx: 10, gy: 5, ux: 3.9, uy: 5.2, xl: "Time", yl: "Distance from Ashby (miles)", xf: clock(9) }, [[[[0, 0], [20, 15], [40, 15], [70, 35], [90, 35], [120, 0]]]], "A bus from Ashby to Brook and back: 09:00 at 0, 09:20 at 15 miles, stops until 09:40, 10:10 at 35 miles (Brook), stops until 10:30, back at Ashby at 11:00.");
+const ants = DT({ x1: 40, y1: 350, xs: 5, ys: 50, gx: 5, gy: 25, ux: 10.4, uy: 0.6, xl: "Time (minutes)", yl: "Distance (cm)" }, [[[[0, 0], [40, 300]], "P", [36, 310]], [[[10, 0], [40, 180]], "Q", [38.5, 150]]], "Two ants. P goes from (0, 0) to (40, 300). Q starts at 10 minutes and goes from (10, 0) to (40, 180).");
+NOTES.U403.t = [
+  ["Leah walks 6 km at a constant speed in 30 minutes. Which two points do you join to draw the graph?", [["Start", PT(0, 0)], ["End", PT(30, 6)]], "Start: 0 minutes, 0 km.", ["Plot (0, 0) and (30, 6)", "Join them with a straight line"]],
+  ["Ola drives 50 miles to a lake. She drives 30 miles from 08:00 to 08:30, then stops for 15 minutes, then drives at a steady speed and arrives at 09:15. Which point does the final stage end at?", { kind: "pts", ans: [[75, 50]], label: "Point (minutes after 08:00, miles)" }, "09:15 is 75 minutes after 08:00.", ["The stop ends at (45 minutes, 30 miles)", "She arrives at 09:15 = 75 minutes, 50 miles from home: (75, 50)"]],
+  ["Finn cycles 11 km. He cycles the first 6 km in 15 minutes, then rests for 10 minutes. He then cycles the rest of the way in 20 minutes. Find the final point.", PT(45, 11), "The rest ends at 25 minutes.", ["The rest ends at 15 + 10 = 25 minutes", "The final stage ends at 25 + 20 = 45 minutes", "(45, 11)"], { svg: fin }],
+  ["Ali walks 3 km in 30 minutes. He rests for 10 minutes, then walks another 1.5 km in 15 minutes. Which points do you plot?", [["After walking", PT(30, 3)], ["After resting", PT(40, 3)], ["At the end", PT(55, 4.5)]], "Add the times and the distances as you go.", ["(30, 3)", "30 + 10 = 40 minutes: (40, 3)", "40 + 15 = 55 minutes, 3 + 1.5 = 4.5 km: (55, 4.5)"]],
+  ["Kai leaves home at 10:00 and cycles to a park 8 miles away. He arrives at 10:40 and stays until 11:10. He cycles home and arrives at 11:50. When is he back at 0 miles?", "11:50|11.50|1150", "Home means 0 miles.", ["Plot (10:00, 0), (10:40, 8), (11:10, 8)", "Home: (11:50, 0)"], TIME],
+  ["Ruby leaves home at 13:00 and arrives at a museum 12 miles away at 13:45. She stays for 2 hours 15 minutes, then travels home in 30 minutes. When does she leave the museum, and when does she get home?", [["Leaves the museum", "16:00|16.00|1600|4pm|4:00"], ["Gets home", "16:30|16.30|1630|4:30|4:30pm"]], "13:45 + 2 hours 15 minutes.", ["She leaves at 13:45 + 2 h 15 min = 16:00", "Home at 16:00 + 30 minutes = 16:30", "Plot (13:00, 0), (13:45, 12), (16:00, 12), (16:30, 0)"]]
+];
+NOTES.U403.t[0][4] = { svg: leah };
+NOTES.U403.g = [["On a distance-time graph, a [?flat|horizontal] line means the person has stopped.", "On the way back the line goes [?down]."], ["flat", "down", "up"]];
+NOTES.U914.t = [
+  ["The graph shows a ferry's journey. (a) How far had it travelled after 10 minutes? (b) How long did it take to travel the first 10 km?", [["(a)", 5, { u: "km" }], ["(b)", 20, { u: "minutes" }]], "(a) Up from 10 minutes, then across.", ["(a) 5 km", "(b) Across from 10 km, down to 20 minutes"], { svg: ferry }],
+  ["How far did the bus travel between 09:40 and 10:10?", 20, "Read both distances.", ["At 09:40: 15 miles. At 10:10: 35 miles", "35 − 15 = 20 miles"], { svg: bus2, u: "miles" }],
+  ["How long did the bus stop for the first time?", 20, "Find the first flat line.", ["The flat line goes from 09:20 to 09:40", "20 minutes"], { svg: bus2, u: "minutes" }],
+  ["(a) How far is Brook from Ashby? (b) How far did the bus travel in total?", [["(a)", 35, { u: "miles" }], ["(b)", 70, { u: "miles" }]], "The highest point is Brook.", ["(a) 35 miles", "(b) 35 there and 35 back: 70 miles"], { svg: bus2 }],
+  ["Two ants walk in the same direction along a wall. How far apart are they after 30 minutes?", 105, "Read both lines at 30 minutes.", ["At 30 minutes: P is at 225 cm, Q is at 120 cm", "225 − 120 = 105 cm"], { svg: ants, u: "cm" }],
+  ["Owen walks from home to a shop, then to his friend's house. How far does he walk altogether?", 6.5, "Home to the shop, then shop to friend's.", ["Home to the shop: 4 km", "Shop to friend's: 4 − 1.5 = 2.5 km", "4 + 2.5 = 6.5 km"], { svg: owen, u: "km" }],
+  ["For how long altogether was the bus stopped?", 40, "Add both flat parts.", ["09:20 to 09:40 is 20 minutes", "10:10 to 10:30 is 20 minutes", "40 minutes"], { svg: bus2, u: "minutes" }]
+];
+NOTES.U914.g = [["The furthest point from the start is the [?highest] point on the graph."], ["highest", "last"]];
+const sw = DT({ x1: 90, y1: 60, xs: 10, ys: 10, gx: 5, gy: 5, ux: 4.6, uy: 3.6, xl: "Time (seconds)", yl: "Distance (m)" }, [[[[0, 0], [40, 50], [50, 50], [75, 0]]]], "A swim across a pool and back: (0, 0) to (40, 50), rest to (50, 50), back to (75, 0).");
+NOTES.U462.t = [
+  ["The graph shows a drone's flight. In which section was it (a) fastest (b) at rest?", [["(a) Fastest", "R"], ["(b) At rest", "Q"]], "The steepest line is the fastest.", ["(a) R is the steepest: 200 m in 2 minutes", "(b) Q is flat"], { svg: fly }],
+  ["The graph shows part of a sprint. Calculate the runner's speed.", 6, "Distance ÷ time.", ["Distance: 300 m. Time: 50 seconds", "300 ÷ 50 = 6 m/s"], { svg: sprint, u: "m/s" }],
+  ["Calculate the speed of the lorry between 13:30 and 15:30.", 90, "Use the change in distance.", ["Distance: 250 − 70 = 180 km", "Time: 2 hours", "180 ÷ 2 = 90 km/h"], { svg: lorry, u: "km/h" }],
+  ["Calculate the speed of the car from 60 to 160 miles into its journey.", 40, "Find the times at 60 miles (setting off again) and 160 miles.", ["60 miles at 1.5 hours, 160 miles at 4 hours", "Distance: 100 miles. Time: 2.5 hours", "100 ÷ 2.5 = 40 mph"], { svg: kofi2, u: "mph" }],
+  ["Calculate the average speed of the go-kart between 5 and 25 seconds.", 12.5, "Read the distances at 5 and 25 seconds.", ["At 5 seconds: 25 m. At 25 seconds: 275 m", "Distance: 250 m. Time: 20 seconds", "250 ÷ 20 = 12.5 m/s"], { svg: kart2, u: "m/s" }],
+  ["The graph shows part of a bus journey back to the depot. Calculate its speed in km/h.", 40, "45 minutes = 0.75 hours.", ["Distance: 30 km. Time: 65 − 20 = 45 minutes = 0.75 hours", "30 ÷ 0.75 = 40 km/h"], { svg: bus, u: "km/h" }],
+  ["A swimmer went across a pool and back. What was her fastest speed?", 2, "Work out the speed for each length.", ["Across: 50 m in 40 seconds = 1.25 m/s", "Back: 50 m in 25 seconds = 2 m/s", "Fastest = 2 m/s"], { svg: sw, u: "m/s" }]
+];
+NOTES.U462.g = [["On a distance-time graph, the [?steeper] the line, the faster the speed.", "Speed = distance ÷ [?time]."], ["steeper", "flatter", "time"]];
+NOTES.U966.t = [
+  ["A cyclist travels for 3 hours at a constant 25 km/h. (a) How far does she travel? (b) Which point does the line end at?", [["(a) Distance", 75, { u: "km" }], ["(b) End point", PT(3, 75, "Point (hours, km)")]], "Distance = speed × time.", ["(a) 25 × 3 = 75 km", "(b) Plot (0, 0) and (3, 75), then join them"]],
+  ["Lee runs a 300 m race. He runs the first 180 m in 30 seconds and the remaining 120 m at 6 m/s. Where does the graph end?", PT(50, 300, "Point (seconds, m)"), "Time = 120 ÷ 6.", ["Time = 120 ÷ 6 = 20 seconds", "30 + 20 = 50 seconds: (50, 300)"]],
+  ["Ruth drives 90 km in 1.5 hours, stops for 30 minutes, then drives the final 2 hours at 60 km/h. Where does the graph end?", PT(4, 210, "Point (hours, km)"), "Distance = 60 × 2.", ["Distance = 60 × 2 = 120 km", "90 + 120 = 210 km, at 1.5 + 0.5 + 2 = 4 hours: (4, 210)"]],
+  ["Yusuf cycles to a park 10 miles away, arriving after 45 minutes. He stays until 75 minutes, then cycles home at 15 mph. Where does the graph end?", PT(115, 0, "Point (minutes, miles)"), "Time = 10 ÷ 15 hours.", ["Time = 10 ÷ 15 = {2/3} hour = 40 minutes", "75 + 40 = 115 minutes, home: (115, 0)"]],
+  ["Ella cycles for 30 seconds at 7 m/s, then cycles another 200 m at 5 m/s. Which two points do you plot after the start?", [["End of stage 1", PT(30, 210, "Point (s, m)")], ["End of stage 2", PT(70, 410, "Point (s, m)")]], "Stage 2 time = 200 ÷ 5.", ["Stage 1: 7 × 30 = 210 m: (30, 210)", "Stage 2: 200 ÷ 5 = 40 s: (70, 410)"]],
+  ["A team rows 1000 m. For the first 150 seconds they row at 4 m/s. They row the rest at 2.5 m/s. Where does the graph end?", PT(310, 1000, "Point (s, m)"), "Find the distance left, then the time.", ["Stage 1: 4 × 150 = 600 m", "The rest: 400 m. Time: 400 ÷ 2.5 = 160 s", "150 + 160 = 310: (310, 1000)"]],
+  ["Sara walks to a lake at 4 km/h. It takes her 1.5 hours. She stays for 1 hour, then walks home at 3 km/h. When does she get home (hours after she left)?", 4.5, "Distance to the lake = 4 × 1.5.", ["Out: 4 × 1.5 = 6 km", "Stay until 2.5 hours", "Home: 6 ÷ 3 = 2 hours, so 2.5 + 2 = 4.5 hours"], { u: "hours" }]
+];
+NOTES.U966.g = [["Distance = speed × [?time].", "40 minutes is [?2/3] of an hour."], ["time", "2/3", "0.4"]];
 })();

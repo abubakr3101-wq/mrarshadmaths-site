@@ -320,4 +320,53 @@ NOTES.U533 = {
 };
 // Shared with the end of topic tests.
 window.Y9PC = { pctBars, dataTable };
+const GBP = { u: "£" }, PCT = { u: "%" };
+NOTES.U773.t = [
+  ["Increase 640 by 10%.", 704, "Find 10%, then add it on.", ["10% of 640 = 64", "640 + 64 = 704"]],
+  ["Decrease 7000 by 1%.", 6930, "Find 1%, then take it away.", ["1% of 7000 = 70", "7000 − 70 = 6930"]],
+  ["Increase 340 by 5%.", 357, "5% is half of 10%.", ["10% = 34, so 5% = 17", "340 + 17 = 357"]],
+  ["Decrease 65 by 20%.", 52, "20% = 10% × 2.", ["10% = 6.5, so 20% = 13", "65 − 13 = 52"]],
+  ["A watch costs £260. In a sale the price is reduced by 15%. What is the sale price?", 221, "15% = 10% + 5%.", ["10% = £26, 5% = £13, so 15% = £39", "260 − 39 = £221"], GBP],
+  ["A house worth £4500 for a shed rises in value by 12%. What is its new value?", 5040, "12% = 10% + 1% + 1%.", ["10% = 450, 1% = 45, so 12% = 540", "4500 + 540 = £5040"], GBP],
+  ["Decrease 60 by 23%.", 46.2, "23% = 10% + 10% + 1% + 1% + 1%.", ["10% = 6, 20% = 12, 1% = 0.6, 3% = 1.8", "23% = 13.8", "60 − 13.8 = 46.2"]],
+  ["Increase 90 by 150%.", 225, "150% = 100% + 50%.", ["100% = 90, 50% = 45, so 150% = 135", "90 + 135 = 225"]]
+];
+NOTES.U773.t[5][0] = "A shed bought for £4500 rises in value by 12%. What is its new value?";
+NOTES.U773.g = [["To increase by a percentage, find the percentage, then [?add] it on.", "To decrease, find the percentage, then [?subtract|take it away] it."], ["add", "subtract"]];
+NOTES.U671.t = [
+  ["Increase 34 by 28%.", 43.52, "Multiplier 1.28.", ["34 × 1.28 = 43.52"]],
+  ["What number is 7% smaller than 86?", 79.98, "Multiplier 0.93.", ["86 × 0.93 = 79.98"]],
+  ["A bike costs £240. Its price is reduced by 13%. What is the sale price?", 208.8, "Multiplier 0.87.", ["240 × 0.87 = 208.8", "£208.80"], GBP],
+  ["Increase 64 by 3.5%. Decrease 120 by 22.5%.", [["64 increased by 3.5%", 66.24], ["120 decreased by 22.5%", 93]], "Multipliers 1.035 and 0.775.", ["64 × 1.035 = 66.24", "120 × 0.775 = 93"]],
+  ["A calf weighs 85 kg. Its weight increases by 42.4%. How much does it weigh now?", 121.04, "Multiplier 1.424.", ["85 × 1.424 = 121.04 kg"], { u: "kg" }],
+  ["A town has 18 500 people. The population falls by 0.8%. What is the population now?", 18352, "Multiplier 0.992.", ["18 500 × 0.992 = 18 352"]],
+  ["Increase 360 by 125%.", 810, "100% + 125% = 225%.", ["360 × 2.25 = 810"]]
+];
+NOTES.U671.g = [["To increase by 23%, multiply by [?1.23].", "To decrease by 6%, multiply by [?0.94]."], ["1.23", "0.23", "0.94", "0.06"]];
+NOTES.U286.t = [
+  ["45% of a value is 117. Find the original value.", 260, "Find 1% first.", ["1% = 117 ÷ 45 = 2.6", "100% = 260"]],
+  ["8% of a value is 56. Find the original value.", 700, "1% = 56 ÷ 8.", ["1% = 7", "100% = 700"]],
+  ["120% of a value is 540. Find the original value.", 450, "1% = 540 ÷ 120.", ["1% = 4.5", "100% = 450"]],
+  ["A number is increased by 35% to give 621. Find the original number.", 460, "621 is 135%.", ["621 is 135%", "621 ÷ 1.35 = 460"]],
+  ["A jacket is reduced by 40% in a sale. The sale price is £57. Find the original price.", 95, "£57 is 60%.", ["£57 is 60%", "57 ÷ 0.6 = £95"], GBP],
+  ["A runner's new best time is 13.86 s, a decrease of 1% on her old best. Find her old best.", 14, "13.86 s is 99%.", ["13.86 is 99%", "13.86 ÷ 0.99 = 14 s"], { u: "s" }],
+  ["A bag of crisps has 15% less salt. It now has 1.36 g. How much did it have before?", 1.6, "1.36 g is 85%.", ["1.36 g is 85%", "1.36 ÷ 0.85 = 1.6 g"], { u: "g" }]
+];
+NOTES.U286.g = [["After a 20% decrease, the new amount is [?80]% of the original.", "So to find the original, divide by [?0.8]."], ["80", "120", "0.8", "1.2"]];
+NOTES.U278.t = [
+  ["Find the percentage increase when 60 is increased to 78.", 30, "Change ÷ original × 100.", ["Change = 18", "18 ÷ 60 × 100 = 30%"], PCT],
+  ["Find the percentage decrease when 450 is decreased to 342.", 24, "Change ÷ original × 100.", ["Change = 108", "108 ÷ 450 × 100 = 24%"], PCT],
+  ["The table shows the population of a town. Find the percentage increase from 2015 to 2020.", 12, "The original is the 2015 population.", ["Change = 19 320 − 17 250 = 2070", "2070 ÷ 17 250 × 100 = 12%"], { svg: dataTable([["Year", "2010", "2015", "2020"], ["Population", "16 800", "17 250", "19 320"]], "Population of a town: 16 800 in 2010, 17 250 in 2015 and 19 320 in 2020."), ...PCT }],
+  ["Mia bought a bike for £150 and sold it for £118.50. Find her percentage loss.", 21, "Loss ÷ what she paid × 100.", ["Loss = £31.50", "31.50 ÷ 150 × 100 = 21%"], PCT],
+  ["A puppy weighed 450 g at birth and 1.2 kg at four weeks. Find the percentage increase, to the nearest 1%.", 167, "Change both to grams first.", ["1.2 kg = 1200 g", "Change = 750 g", "750 ÷ 450 × 100 = 166.6…", "167%"], PCT]
+];
+NOTES.U278.g = [["Percentage change = change ÷ [?original] × 100."], ["original", "new"]];
+NOTES.U533.t = [
+  ["£420 is invested at 5% simple interest per year. How much interest is paid after 3 years?", 63, "5% of 420 each year.", ["5% of 420 = £21 a year", "21 × 3 = £63"], GBP],
+  ["£2500 is saved at 3% per year simple interest. How much is in the account after 8 years?", 3100, "Find the interest, then add it to £2500.", ["3% of 2500 = £75 a year", "75 × 8 = £600", "2500 + 600 = £3100"], GBP],
+  ["A loan of £6400 gathers simple interest at 1.5% per year. How much is paid back after 5 years?", 6880, "1.5% of 6400 a year.", ["1.5% of 6400 = £96 a year", "96 × 5 = £480", "6400 + 480 = £6880"], GBP],
+  ["Leo borrowed £800 at 4% simple interest per year. He now owes £1056. How many years have passed?", 8, "Interest ÷ interest each year.", ["Interest = 1056 − 800 = £256", "4% of 800 = £32 a year", "256 ÷ 32 = 8 years"], { u: "years" }],
+  ["£5000 is saved at simple interest. After 4 years there is £5560. Find the interest rate.", 2.8, "Find the interest each year first.", ["Interest = £560, so £140 a year", "140 ÷ 5000 × 100 = 2.8%"], PCT]
+];
+NOTES.U533.g = [["With simple interest, the interest is the [?same] every year."], ["same", "bigger"]];
 })();

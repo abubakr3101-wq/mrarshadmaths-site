@@ -191,4 +191,25 @@ NOTES.U280 = {
 };
 // Shared with the end of topic tests.
 window.Y9P = { ftable, probScale };
+NOTES.U166.t = [
+  ["The probability that a bus is late is {2/9}. On how many of 45 days would you expect it to be late?", 10, "{2/9} × 45.", ["{2/9} × 45 = 45 ÷ 9 × 2", "10 days"], { u: "days" }],
+  ["A fair spinner has 12 equal sections and 5 are shaded. (a) What is the probability of landing on a shaded section? (b) How many times would you expect a shaded section in 48 spins?", [["(a)", "5/12"], ["(b)", 20]], "(b) Probability × number of spins.", ["(a) {5/12}", "(b) {5/12} × 48 = 20"], { svg: shaded(12, 5, "A spinner with 12 equal sections, 5 of them shaded.") }],
+  ["The probability that an egg is cracked is 4%. A farm packs 650 eggs. How many would you expect to be cracked?", 26, "4% = 0.04.", ["0.04 × 650 = 26"], { u: "eggs" }],
+  ["The probability of scoring a goal from a penalty is 75%. How many penalties must be taken to expect 36 goals?", 48, "75% of the penalties = 36.", ["75% = 36, so 25% = 12", "100% = 48 penalties"], { u: "penalties" }]
+];
+NOTES.U166.g = [["Expected number = probability × number of [?trials]."], ["trials", "outcomes"]];
+NOTES.U580.t = [
+  ["A coin is spun several times. (a) How many spins were there? (b) What is the relative frequency of green?", [["(a) Spins", 40], ["(b) Relative frequency of green", "7/40"]], "Add all the frequencies.", ["(a) 11 + 9 + 7 + 13 = 40", "(b) {7/40}"], { svg: ftable([["Colour", "Red", "Blue", "Green", "Yellow"], ["Frequency", 11, 9, 7, 13]], "Spinner results: red 11, blue 9, green 7, yellow 13.", 80) }],
+  ["Omar rolls a dice 30 times and gets a 4 five times. Priya rolls it 120 times and gets a 4 eighteen times. Whose results give the better estimate, and what is that estimate?", [["Whose results?", "Priya|Priya's"], ["Best estimate", "3/20"]], "More trials give a better estimate.", ["Priya's: she did more trials", "Best estimate: {18/120} = {3/20}"]],
+  ["A coin is flipped 40 times and lands on heads 31 times. Is the coin likely to be biased?", { pick: ["Yes, it may be biased", "No, it is fair"], i: 0 }, "Compare {31/40} with {1/2}.", ["Theoretical probability of heads: 0.5", "Experimental probability: {31/40} ≈ 0.78", "Much bigger, so the coin may be biased"]]
+];
+NOTES.U580.t[0][0] = "A spinner is spun several times. (a) How many spins were there? (b) What is the relative frequency of green?";
+NOTES.U580.g = [["Relative frequency = number of times it happened ÷ total number of [?trials].", "[?More] trials give a better estimate."], ["trials", "More", "Fewer"]];
+const engTree = freqTree({ total: 50, a: [30, 20], aLab: ["Pass Eng.", "Fail Eng."], b: [[18, 12], [7, 13]], bLab: ["Pass sci.", "Fail sci."] }, "Frequency tree: 50 students. 30 passed English: 18 passed science, 12 failed. 20 failed English: 7 passed science, 13 failed.");
+NOTES.U280.t = [
+  ["The tree shows 80 photos. How many are nature photos? What is the probability that a photo chosen at random is a black and white photo of people?", [["Nature photos", 43], ["P(black and white, people)", "19/80"]], "Nature: add both nature branches.", ["Nature: 32 + 11 = 43", "B & W people: 19 out of 80: {19/80}"], { svg: big(photoTree) }],
+  ["50 pupils were asked about pets and siblings. 28 have a pet. Of those with no pet, 9 have a sibling. 17 have a pet and a sibling. Find the missing numbers.", [["No pet", 22], ["Pet, no sibling", 11], ["No pet, no sibling", 13]], "No pet = 50 − 28.", ["No pet: 50 − 28 = 22", "Pet, no sibling: 28 − 17 = 11", "No pet, no sibling: 22 − 9 = 13"]],
+  ["Use this tree. A student is picked at random. Find P(passed exactly one test) and P(passed at least one test).", [["P(exactly one)", "19/50"], ["P(at least one)", "37/50"]], "Exactly one: pass English fail science, or fail English pass science.", ["Exactly one: 12 + 7 = 19, so {19/50}", "At least one: 50 − 13 = 37, so {37/50}"], { svg: big(engTree) }]
+];
+NOTES.U280.g = [["In a frequency tree, the numbers on the branches from one point add up to the number at that [?point|start]."], null, "28 = 17 + 11."];
 })();

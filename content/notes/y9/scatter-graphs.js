@@ -331,4 +331,54 @@ NOTES.U128 = (() => {
 })();
 // Shared with the end of topic tests.
 window.Y9SG = { sg, dt, panel, POS, NEG, NONE, WPOS, WNEG };
+// ---------- Your turn ----------
+{
+  const gAx = { x: [0, 10, 2], y: [0, 10, 2], ux: 22, uy: 18, xt: "Goals", yt: "Assists" };
+  const GP = [[1, 2], [2, 1], [3, 4], [5, 3], [6, 6], [8, 5], [9, 8], [7, 4, "A", -9, 14], [4, 7, "B", 9, -10], [4, 6, "C", 9, 10]];
+  const rAx = { x: [0, 8, 1], y: [0, 80, 10], ux: 34, uy: 2.4, xt: "Revision (hours)", yt: "Test score" };
+  const REV = [[1, 30], [3, 45], [5.5, 52], [6, 61], [7.5, 70]];
+  const MC = ["A", "B", "C"];
+  NOTES.U199.t = [
+    ["Which cross shows a player who scored 4 goals and made 7 assists?", { pick: MC, i: 1 }, "Go along the Goals axis to 4, then up to 7.", ["Along to 4 on the Goals axis", "Up to 7 on the Assists axis", "That cross is B. A has the numbers swapped"], { svg: sg(gAx, GP, {}, "Goals against assists. Cross A is at 7 goals and 4 assists, B at 4 goals and 7 assists, C at 4 goals and 6 assists.") }],
+    ["The table shows the hours of revision and the test scores of five students. One cross has been plotted wrongly. How many hours of revision does the table give for that student?", 4.5, "Check each cross against the table. Look carefully at values halfway between the numbers.", ["The table has (1, 30), (3, 45), (4.5, 52), (6, 61), (7.5, 70)", "The cross for a score of 52 is at 5.5 hours, not 4.5", "4.5"], { u: "hours", svg: dt([["Revision (hours)", "1", "3", "4.5", "6", "7.5"], ["Test score", "30", "45", "52", "61", "70"]], "Table of revision hours and test scores.") + sg(rAx, REV, {}, "Five crosses at (1, 30), (3, 45), (5.5, 52), (6, 61) and (7.5, 70).") }],
+    ["You want to draw a scatter graph of the heights and weights of some cats. The tallest is 34 cm and the heaviest is 6.8 kg. The height axis goes up in 5s and the weight axis in 1s, both from 0. What is the smallest number each axis must reach?", [["Height axis up to", 35, { unit: "cm" }], ["Weight axis up to", 7, { unit: "kg" }]], "Go to the first step above the largest value.", ["34 cm: the next 5 is 35, so 0 to 35", "6.8 kg: the next whole number is 7, so 0 to 7"]],
+    ["The table shows the temperature and the number of ice lollies sold. The temperatures go from 13 °C to 27 °C and the sales go from 82 to 104. The temperature axis goes up in 2s from an even number, and the sales axis goes up in 5s from a false origin. Where should each axis start?", [["Temperature axis starts at", 12, { unit: "°C" }], ["Sales axis starts at", 80]], "Start just below the smallest value, at a number in the step pattern.", ["Smallest temperature 13: the even number below it is 12", "Smallest sales 82: the multiple of 5 below it is 80 (a false origin)"]]
+  ];
+  NOTES.U199.g = [["Each pair of data is plotted as one small [?cross|×].", "Go [?along] the horizontal axis first, then up.", "The steps on each axis must be [?equal]."], ["cross", "along", "equal", "up"]];
+}
+{
+  const mAx = { x: [0, 12, 2], y: [0, 14, 2], ux: 22, uy: 14, xt: "Maths score", yt: "Science score" };
+  const MS = [[1, 3], [2, 2], [3, 5], [4, 4], [5, 7], [6, 8], [7, 6], [8, 10], [9, 11], [10, 12], [3, 3], [8, 9]];
+  const ppAx = { x: [0, 10, 2], y: [0, 10, 2], ux: 24, uy: 18, xt: "Revision (hours)", yt: "Test score" };
+  const shAx2 = { x: [140, 190, 10], y: [3, 11, 1], ux: 6.4, uy: 26, xt: "Height (cm)", yt: "Shoe size" };
+  const SH2 = [[146, 4], [151, 4.5], [155, 5.5], [159, 6], [163, 6.5], [168, 7], [172, 8], [178, 5], [182, 9], [186, 10]];
+  NOTES.U277.t = [
+    ["The scatter graph shows the scores of some students in a maths test and a science test. One student scored 6 in maths. What did they score in science?", 8, "Go up from 6 on the Maths axis to the cross, then across.", ["Go up from 6 to the cross", "Read across to the Science axis", "8"], { svg: sg(mAx, MS, {}, "Maths against science scores for twelve students. The only cross above 6 in maths is at 8 in science.") }],
+    ["Use the same graph. How many students scored more than 8 in science?", 4, "'More than 8' does not include a cross on 8.", ["Draw a line across at 8", "Count the crosses above it: 9, 10, 11, 12", "4 students"], { u: "students", svg: sg(mAx, MS, { hl: [[8]] }, "The same graph with a dashed line across at 8.") }],
+    ["Describe the relationship between revision time and test score.", { pick: ["As revision time increases, the test score increases", "As revision time increases, the test score decreases", "There is no relationship"], i: 0 }, "Do the crosses go up or down from left to right?", ["The crosses go up from left to right", "As revision time increases, the test score increases"], { svg: sg(ppAx, POS.map(([x, y]) => [x, Math.min(9.6, y)]), {}, "Revision time against test score: the crosses go up from left to right.") }],
+    ["The scatter graph shows the heights and shoe sizes of some people. Write down the coordinates of the outlier.", { kind: "pts", ans: [[178, 5]], label: "Coordinates (like (150, 4))" }, "Which cross does not follow the pattern of the others?", ["Taller people tend to have bigger shoe sizes", "The person 178 cm tall with shoe size 5 does not fit", "(178, 5)"], { svg: sg(shAx2, SH2, {}, "Height against shoe size: shoe size rises with height, except one person 178 cm tall with shoe size 5.") }]
+  ];
+  NOTES.U277.g = [["If one variable increases as the other increases, there is [?positive] correlation.", "A point that does not fit the pattern is an [?outlier]."], ["positive", "negative", "outlier"]];
+}
+{
+  const NG = [[1, 8.5], [2, 8], [3, 7], [4, 6.5], [5, 5], [6, 4.5], [7, 3], [8, 2.5], [9, 1.5], [3.5, 6], [6.5, 3.7]];
+  const lAx = { x: [0, 10, 1], y: [0, 10, 2], ux: 32, uy: 20, xt: "x", yt: "y" };
+  const dAx = { x: [0, 50, 10], y: [0, 70, 10], ux: 6.4, uy: 3.4, xt: "Distance (km)", yt: "Time (minutes)" };
+  const JR = [[5, 15], [8, 16], [12, 24], [15, 25], [20, 32], [22, 33], [28, 40], [32, 48], [36, 50], [40, 55], [45, 62]];
+  const sAx2 = { x: [0, 10, 1], y: [4, 11, 1], ux: 32, uy: 26, xt: "Screen time (hours)", yt: "Sleep (hours)" };
+  const SL = [[1, 10.2], [2, 9.3], [3, 9.2], [4, 8.4], [5, 8.1], [6, 7.3], [7, 7.2], [8, 6.4], [9, 6.2], [2.5, 9.5], [6.5, 7.0]];
+  const gAx2 = { x: [0, 10, 1], y: [0, 300, 50], ux: 32, uy: 0.8, xt: "Number of guests", yt: "Cost (£)" };
+  const GU = [[1, 80], [2, 85], [3, 115], [4, 125], [5, 155], [6, 165], [7, 195], [8, 205], [9, 235]];
+  const vAx = { x: [0, 10, 1], y: [0, 700, 100], ux: 32, uy: 0.3, xt: "Age (months)", yt: "Value (£)" };
+  const VA = [[1, 560], [2, 490], [3, 460], [4, 390], [5, 360], [6, 290], [7, 260], [8, 190], [9, 160]];
+  NOTES.U128.t = [
+    ["Which one of the straight lines is a suitable line of best fit?", { pick: ["A", "B", "C", "D"], i: 0 }, "It should follow the slope, with crosses on both sides.", ["B is too steep. C is too flat", "D slopes the wrong way", "A follows the slope with crosses on both sides"], { svg: sg(lAx, NG, { lines: [[0, 9.4, 10, 0.7, "A", 9.7, 1.5], [2, 10, 7, 0, "B", 2.6, 9.6], [0, 6, 10, 4, "C", 9.6, 4.7], [0, 2, 10, 9, "D", 9.6, 8.3]] }, "Eleven crosses falling from (1, 8.5) to (9, 1.5) and four lines A to D.") }],
+    ["The scatter graph shows the distance and time of 11 journeys, with a line of best fit. Estimate the time for a 25 km journey.", 38, "Go up from 25 to the line, then across.", ["Go up from 25 to the line of best fit", "Read across: about 38 minutes"], { u: "minutes", tol: 2, svg: sg(dAx, JR, { line: [0, 8, 50, 68] }, "Distance against time with a line of best fit from (0, 8) to (50, 68).") }],
+    ["The scatter graph shows the screen time and sleep of some students. Estimate the sleep of a student with 6 hours of screen time.", 7.5, "Go up from 6 to the line, then across.", ["The line slopes down, but the method is the same", "Go up from 6 to the line, then across", "About 7.5 hours"], { u: "hours", tol: 0.2, svg: sg(sAx2, SL, { line: [0, 10.5, 10, 5.5] }, "Screen time against sleep with a line of best fit from (0, 10.5) to (10, 5.5).") }],
+    ["Use the same graph. Why is it unreliable to estimate the sleep of a student with 14 hours of screen time?", { pick: ["14 hours is outside the range of the data", "There are not enough crosses", "The line of best fit slopes down"], i: 0 }, "Look at the screen times in the data.", ["The data only goes from 1 to 9 hours of screen time", "14 hours is outside the data, so the trend may not continue"]],
+    ["The scatter graph shows the cost of some parties and the number of guests. Work out the equation of the line of best fit.", { kind: "eqn", ans: "y = 20x + 50", keys: [], label: "Equation (like y = 2x + 1)" }, "c is where the line crosses the vertical axis. m = rise ÷ run.", ["The line crosses the vertical axis at 50, so c = 50", "From (0, 50) to (10, 250): rise 200, run 10", "m = 200 ÷ 10 = 20", "y = 20x + 50"], { svg: sg(gAx2, GU, { line: [0, 50, 10, 250] }, "Guests against cost with a line of best fit from (0, 50) to (10, 250).") }],
+    ["The scatter graph shows the age and value of some phones. Work out the equation of the line of best fit, then say why it is unreliable for the value after 14 months.", [["Equation", { kind: "eqn", ans: "y = -50x + 600", keys: [], label: "Equation (like y = 2x + 1)" }], ["Why unreliable?", { pick: ["It gives a negative value, which is impossible", "The phone gets more valuable", "The gradient is negative"], i: 0 }]], "Find c and m. Then put x = 14 into your equation.", ["c = 600. From (0, 600) to (10, 100): rise −500, run 10, so m = −50", "y = −50x + 600", "x = 14: −50 × 14 + 600 = −100", "A value cannot be negative: the trend does not continue"], { svg: sg(vAx, VA, { line: [0, 600, 10, 100] }, "Age against value with a line of best fit from (0, 600) to (10, 100).") }]
+  ];
+  NOTES.U128.g = [["A line of best fit is one [?straight] line that follows the trend of the crosses.", "Using the line to estimate outside the range of the data is [?unreliable]."], ["straight", "unreliable", "curved"]];
+}
 })();

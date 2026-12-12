@@ -189,4 +189,28 @@ NOTES.U181 = {
     ] }
   }
 };
+const S = (sub, rhs) => ({ sub, rhs });
+NOTES.U675.t = [
+  ["Make x the subject of x − 7 = y and of k = x + p.", [["x − 7 = y", S("x", "y + 7")], ["k = x + p", S("x", "k − p")]], "Do the opposite: + 7, then − p.", ["Add 7 to both sides: x = y + 7", "Subtract p from both sides: x = k − p"]],
+  ["Make y the subject of y − 3c = 5d.", S("y", "5d + 3c"), "3c is subtracted from y, so add 3c to both sides.", ["Add 3c to both sides", "y = 5d + 3c"]],
+  ["Make t the subject of v = at, and x the subject of y = {x/4}.", [["v = at", S("t", "v/a")], ["y = {x/4}", S("x", "4y")]], "Divide by a. Multiply by 4.", ["Divide both sides by a: t = {v/a}", "Multiply both sides by 4: x = 4y"]],
+  ["Make w the subject of {w/3} = mn.", S("w", "3mn"), "w is divided by 3, so multiply both sides by 3.", ["Multiply both sides by 3", "w = 3mn"]],
+  ["Make r the subject of r² = a.", "±√a|±√(a)|+-√a|± √a", "Square root both sides. It can be positive or negative.", ["Square root both sides", "r = ±√a"], { pre: "r =", keys: ["√", "±"], label: "Your answer" }],
+  ["Make x the subject of √x = p, and of ∛x = q.", [["√x = p", S("x", "p²")], ["∛x = q", S("x", "q³")]], "Square both sides. Cube both sides.", ["Square both sides: x = p²", "Cube both sides: x = q³"]],
+  ["Speed is s = {d/t}, where d is distance and t is time. Make d the subject, then find the distance when s = 12 m/s and t = 35 s.", [["d =", S("d", "st")], ["Distance", 420, { u: "m" }]], "Multiply both sides by t.", ["d = st", "d = 12 × 35 = 420 m"]]
+];
+NOTES.U675.g = [["To undo + 5, [?subtract] 5 from both sides.", "To undo × 3, [?divide] both sides by 3.", "To undo a square, take the square [?root]."], ["subtract", "divide", "root", "add"]];
+NOTES.U181.t = [
+  ["Make x the subject of 3x + 4 = y.", S("x", "(y − 4)/3"), "Subtract 4, then divide by 3.", ["Subtract 4: 3x = y − 4", "Divide by 3: x = {y − 4/3}"]],
+  ["Make a the subject of p = {a + k/d}.", S("a", "dp − k"), "Multiply by d, then subtract k.", ["Multiply by d: dp = a + k", "Subtract k: a = dp − k"]],
+  ["Make t the subject of g = ft + 3, and of g = f(t + 3).", [["g = ft + 3", S("t", "(g − 3)/f")], ["g = f(t + 3)", S("t", "g/f − 3")]], "For the bracket, divide by f first.", ["g − 3 = ft, so t = {g − 3/f}", "{g/f} = t + 3, so t = {g/f} − 3"]],
+  ["Make y the subject of by + cd = 7.", S("y", "(7 − cd)/b"), "Subtract cd, then divide by b.", ["Subtract cd: by = 7 − cd", "Divide by b: y = {7 − cd/b}"]],
+  ["Make k the subject of m = 2 + √k.", S("k", "(m − 2)²"), "Subtract 2, then square.", ["Subtract 2: m − 2 = √k", "Square: k = (m − 2)²"]],
+  ["Make b the subject of h = (b + s)².", "−s ± √h|± √h − s|±√h − s|-s ± √h|−s±√h", "Square root (±), then subtract s.", ["Square root: ±√h = b + s", "Subtract s: b = −s ± √h"], { pre: "b =", keys: ["√", "±"], label: "Your answer" }],
+  ["Make x the subject of {c/x} = d.", S("x", "c/d"), "Multiply by x, then divide by d.", ["Multiply by x: c = dx", "Divide by d: x = {c/d}"]],
+  ["Make n the subject of w = v − n.", S("n", "v − w"), "Add n, then subtract w.", ["Add n: w + n = v", "Subtract w: n = v − w"]],
+  ["Make g the subject of {g/3k} + r = s.", S("g", "3k(s − r)"), "Subtract r, then multiply by 3k.", ["Subtract r: {g/3k} = s − r", "Multiply by 3k: g = 3k(s − r)"]],
+  ["The perimeter of a rectangle is p = 2(l + 5). Make l the subject, then find l when p = 36.", [["l =", S("l", "p/2 − 5")], ["Value of l", 13]], "Divide by 2, then subtract 5.", ["{p/2} = l + 5", "l = {p/2} − 5", "l = 18 − 5 = 13"]]
+];
+NOTES.U181.g = [["To make x the subject of y = 2x + 1, first [?subtract] 1, then [?divide] by 2."], ["subtract", "divide", "add", "multiply"]];
 })();

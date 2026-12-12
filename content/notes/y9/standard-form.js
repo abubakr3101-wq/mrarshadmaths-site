@@ -236,4 +236,35 @@ NOTES.U161 = {
     ] }
   }
 };
+const SF = { keys: ["pow"], label: "Your answer (like 3.2 × 10⁴: type x for ×)", strict: "Nearly! That is the right value, but write it in standard form: a number from 1 to less than 10, × a power of 10." };
+const SF2 = (a, b) => [[a[0], a[1], SF], [b[0], b[1], SF]];
+NOTES.U264.t = [
+  ["Work out 3 × (3 × 10⁵) and (4 × 10²) × 10⁶.", SF2(["3 × (3 × 10⁵)", "9 × 10⁵"], ["(4 × 10²) × 10⁶", "4 × 10⁸"]), "Multiply the number parts. Add the powers.", ["3 × 3 = 9, so 9 × 10⁵", "10² × 10⁶ = 10⁸, so 4 × 10⁸"]],
+  ["Work out (4 × 10³) × (2 × 10⁵).", "8 × 10⁸", "4 × 2, and 10³ × 10⁵.", ["4 × 2 = 8", "10³ × 10⁵ = 10⁸", "8 × 10⁸"], SF],
+  ["Work out (6 × 10⁴) × (7 × 10²).", "4.2 × 10⁷", "6 × 7 = 42, which is not between 1 and 10.", ["6 × 7 = 42 and 10⁴ × 10² = 10⁶", "42 = 4.2 × 10¹", "4.2 × 10⁷"], SF],
+  ["Work out (8 × 10⁷) ÷ 4 and (9 × 10⁹) ÷ 10³.", SF2(["(8 × 10⁷) ÷ 4", "2 × 10⁷"], ["(9 × 10⁹) ÷ 10³", "9 × 10⁶"]), "Divide the number parts. Subtract the powers.", ["8 ÷ 4 = 2, so 2 × 10⁷", "10⁹ ÷ 10³ = 10⁶, so 9 × 10⁶"]],
+  ["Work out (6 × 10⁸) ÷ (3 × 10²).", "2 × 10⁶", "6 ÷ 3, and 10⁸ ÷ 10².", ["6 ÷ 3 = 2", "10⁸ ÷ 10² = 10⁶", "2 × 10⁶"], SF],
+  ["Work out (9.6 × 10⁴) ÷ (3 × 10⁻²).", "3.2 × 10⁶", "4 − (−2) = 6.", ["9.6 ÷ 3 = 3.2", "4 − (−2) = 6, so 10⁶", "3.2 × 10⁶"], SF],
+  ["Work out (1.5 × 10⁸) ÷ (5 × 10³).", "3 × 10⁴", "1.5 ÷ 5 = 0.3, which is not between 1 and 10.", ["1.5 ÷ 5 = 0.3 and 10⁸ ÷ 10³ = 10⁵", "0.3 = 3 × 10⁻¹", "3 × 10⁴"], SF]
+];
+NOTES.U264.g = [["When you multiply powers of 10, [?add] the powers.", "When you divide powers of 10, [?subtract] the powers."], ["add", "subtract", "multiply"]];
+NOTES.U290.t = [
+  ["Work out (5 × 10⁶) + (3 × 10⁶) and (9 × 10³) − (4 × 10³).", SF2(["Sum", "8 × 10⁶"], ["Difference", "5 × 10³"]), "The powers are the same, so add or subtract the number parts.", ["5 + 3 = 8, so 8 × 10⁶", "9 − 4 = 5, so 5 × 10³"]],
+  ["Work out (7 × 10⁵) + (9 × 10⁵).", "1.6 × 10⁶", "7 + 9 = 16. Then write 16 in standard form.", ["16 × 10⁵", "16 = 1.6 × 10¹", "1.6 × 10⁶"], SF],
+  ["Work out (4.3 × 10⁶) − (3.9 × 10⁶).", "4 × 10⁵", "4.3 − 3.9 = 0.4.", ["0.4 × 10⁶", "0.4 = 4 × 10⁻¹", "4 × 10⁵"], SF],
+  ["Work out (6.1 × 10⁵) + (4 × 10⁴).", "6.5 × 10⁵", "Write them as ordinary numbers first.", ["610 000 + 40 000 = 650 000", "6.5 × 10⁵"], SF],
+  ["Work out (3.2 × 10⁶) − (5.4 × 10⁵).", "2.66 × 10⁶", "3 200 000 − 540 000.", ["3 200 000 − 540 000 = 2 660 000", "2.66 × 10⁶"], SF],
+  ["Work out (4.8 × 10⁻³) + (3.2 × 10⁻⁴).", "5.12 × 10⁻³", "0.0048 + 0.00032.", ["0.0048 + 0.00032 = 0.00512", "5.12 × 10⁻³"], SF],
+  ["Work out (8.56 × 10⁻²) − (6 × 10⁻⁴).", "8.5 × 10⁻²", "0.0856 − 0.0006.", ["0.0856 − 0.0006 = 0.085", "8.5 × 10⁻²"], SF]
+];
+NOTES.U290.g = [["To add numbers in standard form with different powers, first write them as [?ordinary] numbers.", "(3 × 10⁴) + (2 × 10³) = 30 000 + 2000 = [?32000|32 000]"], null, "You cannot just add the powers."];
+NOTES.U161.t = [
+  ["Work out (3.5 × 10⁻⁵) × (6.4 × 10²).", "2.24 × 10⁻²", "Use brackets on your calculator.", ["Calculator: 0.0224", "2.24 × 10⁻²"], SF],
+  ["Work out (9.2 × 10⁷) ÷ (4.3 × 10⁻³). Give your answer to 3 s.f.", "2.14 × 10¹⁰", "Use the ×10ˣ key, or brackets.", ["Calculator: 21 395 348 837…", "= 2.139… × 10¹⁰", "2.14 × 10¹⁰ (3 s.f.)"], SF],
+  ["Work out (4.26 × 10⁷) + (8.1 × 10⁶).", "5.07 × 10⁷", "42 600 000 + 8 100 000.", ["42 600 000 + 8 100 000 = 50 700 000", "5.07 × 10⁷"], SF],
+  ["Work out (5 × 10⁻³) − (2.7 × 10⁻⁴).", "4.73 × 10⁻³", "0.005 − 0.00027.", ["0.005 − 0.00027 = 0.00473", "4.73 × 10⁻³"], SF],
+  ["Work out [(6.3 × 10⁴) + (2.7 × 10³)] ÷ (2 × 10⁻²).", "3.285 × 10⁶", "Work out the top first.", ["63 000 + 2700 = 65 700", "65 700 ÷ 0.02 = 3 285 000", "3.285 × 10⁶"], SF],
+  ["A grain of rice weighs 2.5 × 10⁻⁵ kg. A sack holds 2.4 × 10¹ kg of rice. How many grains are in the sack? Give your answer in standard form.", "9.6 × 10⁵", "Total mass ÷ mass of one grain.", ["(2.4 × 10¹) ÷ (2.5 × 10⁻⁵) = 960 000", "9.6 × 10⁵"], SF]
+];
+NOTES.U161.g = [["On a calculator, put [?brackets] round each number in standard form."], ["brackets", "commas"]];
 })();

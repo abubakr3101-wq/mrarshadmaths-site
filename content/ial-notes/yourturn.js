@@ -86,12 +86,12 @@ window.YT = (() => {
       if (P.prod) { const L = x => String(x).replace(/\^2/g, "²").replace(/\^3/g, "³").split(/[×x*]/).map(t => t.trim()).filter(Boolean).sort().join("×"); return { ok: A.some(a => L(a) === L(s)) }; }
       if (P.set) { const L = x => String(x).split(/,|\band\b|&/).map(w).filter(Boolean).sort().join("|"); return { ok: A.some(a => L(a) === L(s)) }; }
       if (A.some(a => w(a) === w(s))) return { ok: true };
-      const v = tryEv(s);
-      if (P.strict) return v != null && A.some(a => { const b = tryEv(String(a)); return b != null && near(v, b); }) ? { msg: P.strict } : { ok: false };
+      const dg = x => String(x).replace(/\s*°\s*$/, ""), v = tryEv(dg(s));
+      if (P.strict) return v != null && A.some(a => { const b = tryEv(dg(a)); return b != null && near(v, b); }) ? { msg: P.strict } : { ok: false };
       return { ok: v != null && A.some(a => { const b = tryEv(String(a)); return b != null && near(v, b); }) };
     }
     if (k === "num" || k === "exact") {
-      const t = s.replace(/^[a-zθ]\s*=\s*/i, "").replace(/^[£$]/, "").replace(/(square units?|mm³|m³|km²|cm²|cm³|mm²|mm|cm|m²|km|kg|g|ml|m|°C|°|rad(ians)?|units?|p|%)$/i, "").trim().replace(/(\d),(?=\d{3}(\D|$))/g, "$1");
+      const t = s.replace(/^[a-zθ]\s*=\s*/i, "").replace(/^[£$€]/, "").replace(/(square units?|mm³|m³|km²|cm²|cm³|mm²|mm|cm|m²|km|kg|g|ml|m|°C|°|rad(ians)?|units?|p|%)$/i, "").trim().replace(/(\d),(?=\d{3}(\D|$))/g, "$1");
       const v = tryEv(t);
       if (v == null) return { msg: k === "exact" ? "Type a number, like 3√2 or 5/4 (use the √ button for a square root)." : "Type your answer as a number, like 4.5" };
       const a = typeof P.ans === "number" ? P.ans : ev(P.ans);
