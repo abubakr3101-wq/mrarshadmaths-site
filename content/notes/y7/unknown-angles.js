@@ -195,4 +195,31 @@ NOTES.M351 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+const DG = { u: "°" };
+NOTES.M818.t = [
+  ["Work out the size of angle p.", 57, "Angles on a straight line add up to 180°.", ["180 − 123", "p = 57°"], { svg: line([123], ["123°", "p"]), pre: "p =", ...DG }],
+  ["Work out the value of y.", 76, "Add the angles you know, then subtract from 180°.", ["48 + 56 = 104", "180 − 104", "y = 76°"], { svg: line([48, 124], ["48°", "y", "56°"]), pre: "y =", ...DG }],
+  ["Work out the size of angle g.", 63, "The square is a right angle: 90°.", ["90 + 27 = 117", "180 − 117", "g = 63°"], { svg: line([63, 90], ["g", "27°", ""]), pre: "g =", ...DG }],
+  ["Work out the size of angle w.", 145, "Angles around a point add up to 360°.", ["360 − 215", "w = 145°"], { svg: point([90, 235], ["w", "215°"]), pre: "w =", ...DG }],
+  ["Work out the size of angle d.", 105, "Add the two angles you know, then subtract from 360°.", ["130 + 125 = 255", "360 − 255", "d = 105°"], { svg: point([0, 130, 255], ["130°", "125°", "d"]), pre: "d =", ...DG }]
+];
+NOTES.M818.g = [["Angles on a straight line add up to [?180]°.", "Angles around a point add up to [?360]°.", "A right angle is [?90]°."], ["90", "180", "360"]];
+NOTES.M163.t = [
+  ["Which angle is vertically opposite angle q?", { pick: ["p", "r", "s"], i: 2 }, "Vertically opposite angles are across the crossing point from each other.", ["q and s are vertically opposite"], { svg: cross(55, ["p", "q", "r", "s"]) }],
+  ["Three straight lines meet at a point. Which angle is vertically opposite angle b?", { pick: ["c", "d", "e", "f"], i: 2 }, "Follow both arms of b through the point.", ["Opposite b is e"], { svg: THREE(["a", "b", "c", "d", "e", "f"]) }],
+  ["Find the sizes of angles m and n.", [["m", 112, { unit: "°" }], ["n", 68, { unit: "°" }]], "m is opposite 112°. n is on a straight line with 112°.", ["m is vertically opposite 112°: **m = 112°**", "n = 180 − 112 = **68°**"], { svg: cross(112, ["112°", "n", "m", ""]) }],
+  ["Find the sizes of angles a, b and c.", [["a", 142, { unit: "°" }], ["b", 38, { unit: "°" }], ["c", 142, { unit: "°" }]], "a is on a straight line with 38°.", ["a = 180 − 38 = **142°**", "b is opposite 38°: **38°**", "c is opposite a: **142°**"], { svg: cross(38, ["38°", "a", "b", "c"]) }],
+  ["Three straight lines meet at a point. Work out angle x.", 85, "The two angles next to each other are opposite x together.", ["35 + 50", "x = 85°"], { svg: L([0, 35, 85, 180, 215, 265], [[0, 35, "35°", 40], [35, 85, "50°", 30], [180, 265, "x", 30]], "Three straight lines meeting at a point. Angles 35° and 50° sit next to each other. Angle x is opposite both of them."), pre: "x =", ...DG }]
+];
+NOTES.M163.g = [["Vertically opposite angles are [?equal].", "If one angle where two lines cross is 70°, the angle next to it is [?110]°."], ["equal", "110", "70"]];
+NOTES.M351.t = [
+  ["Work out angle x.", 63, "Angles in a triangle add up to 180°.", ["58 + 59 = 117", "180 − 117", "x = 63°"], { svg: T(tri(58, 59), [[0, "58°", 24], [1, "59°", 24], [2, "x", 20]]), pre: "x =", ...DG }],
+  ["Work out angle d.", 55, "The right angle is 90°.", ["90 + 35 = 125", "180 − 125", "d = 55°"], { svg: T(rtri(35), [[1, "35°", 26], [2, "d", 20]], "A right-angled triangle.", { ra: [0] }), pre: "d =", ...DG }],
+  ["The apex angle of an isosceles triangle is 50°. Work out each base angle.", 65, "Take 50 from 180, then halve.", ["180 − 50 = 130", "130 ÷ 2 = 65°"], { svg: iso(50, ["b", "b", "50°"]), ...DG }],
+  ["Each base angle of an isosceles triangle is 41°. Work out the apex angle.", 98, "Add the two base angles, then take from 180°.", ["41 + 41 = 82", "180 − 82 = 98°"], { svg: iso(98, ["41°", "41°", "a"]), pre: "a =", ...DG }],
+  ["Work out angles q and r.", [["q", 50, { unit: "°" }], ["r", 75, { unit: "°" }]], "q is on a straight line with 130°.", ["q = 180 − 130 = **50°**", "r = 180 − 55 − 50 = **75°**"], { svg: T(tri(55, 50), [[0, "55°", 24], [1, "q", 22], [2, "r", 20]], "A triangle with its base extended past the right corner. The outside angle there is 130°.", { extra: ext(tri(55, 50), "130°"), pad: 56 }) }]
+];
+NOTES.M351.g = [["Angles in a triangle add up to [?180]°.", "An isosceles triangle has two equal [?angles|sides]."], ["180", "360", "angles"]];
 })();

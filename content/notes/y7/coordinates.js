@@ -122,4 +122,23 @@ NOTES.M230 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+const P1 = (x, y) => ({ kind: "pts", ans: [[x, y]] });
+NOTES.M618.t = [
+  ["Write down the coordinates of each point.", [["A", P1(4, 1)], ["B", P1(-3, 2)], ["C", P1(-1, -4)], ["D", P1(3, -2)]], "Go across first (x), then up or down (y).", ["A: 4 right, 1 up: **(4, 1)**", "B: 3 left, 2 up: **(−3, 2)**", "C: 1 left, 4 down: **(−1, −4)**", "D: 3 right, 2 down: **(3, −2)**"], { svg: grid([[4, 1, "A"], [-3, 2, "B"], [-1, -4, "C"], [3, -2, "D"]], "Grid from −5 to 5 with points A, B, C and D.") }],
+  ["Write down the coordinates of G and H.", [["G", P1(0, -2)], ["H", P1(3, 0)]], "A point on the y-axis has x = 0. A point on the x-axis has y = 0.", ["G is on the y-axis: **(0, −2)**", "H is on the x-axis: **(3, 0)**"], { svg: grid([[0, -2, "G"], [3, 0, "H"]], "Grid with point G on the y-axis and point H on the x-axis.") }],
+  ["Which point has an x-coordinate of −3? A(3, −3), B(−3, 1), C(1, −3)", { pick: ["A", "B", "C"], i: 1 }, "The x-coordinate is the first number.", ["B(−3, 1)"]],
+  ["Each grid line on the x-axis is worth 2 and on the y-axis is worth 5. Write down the coordinates of R and S.", [["R", P1(-8, -5)], ["S", P1(6, -20)]], "Read the scale on each axis first.", ["R: **(−8, −5)**", "S: **(6, −20)**"], { svg: grid(SCALE.slice(2), "Grid from −10 to 10 on the x-axis and −20 to 20 on the y-axis, with points R and S.", { x0: -10, x1: 10, y0: -20, y1: 20, u: 15, xs: 2, ys: 5, gx: 2, gy: 5 }) }]
+];
+NOTES.M618.g = [["Coordinates are written ([?x], y).", "The x-coordinate tells you how far [?across].", "Every point on the y-axis has x = [?0]."], ["x", "y", "across", "up", "0"]];
+NOTES.M230.t = [
+  ["Work out the perimeter and area of the rectangle.", [["Perimeter", 22, { unit: "units" }], ["Area", 30, { unit: "square units" }]], "Width: 8 − 3. Height: 6 − 0.", ["Width: 8 − 3 = 5      Height: 6 − 0 = 6", "Perimeter: 5 + 6 + 5 + 6 = **22 units**", "Area: 5 × 6 = **30 square units**"], { svg: sk([[3, 6], [8, 6], [8, 0], [3, 0]], "Rectangle with corners (3, 6), (8, 6), (8, 0) and (3, 0).") }],
+  ["A, B and C are three corners of a rectangle. Find the coordinates of D.", P1(6, 1), "D is below C and level with A.", ["x from C, y from A", "(6, 1)"], { svg: grid([[1, 1, "A"], [1, 4, "B"], [6, 4, "C"]], "Grid with A(1, 1), B(1, 4) and C(6, 4).", { x0: 0, x1: 8, y0: 0, y1: 6 }) }],
+  ["A, B and C are three corners of a kite. The kite is symmetrical about the line through B and C. Find D.", P1(-2, 1), "A is 3 to the right of the line x = 1, so D is 3 to the left.", ["A is 3 right of x = 1", "D is 3 left of x = 1: (−2, 1)"], { svg: grid([[4, 1, "A"], [1, 3, "B"], [1, -4, "C"]], "Grid with A(4, 1), B(1, 3) and C(1, −4).", { x0: -3, x1: 5, y0: -5, y1: 4 }) }],
+  ["ABCD is a square. A is (−1, 2) and B is (3, 2). C and D are above AB. Find C and D.", [["C", P1(3, 6)], ["D", P1(-1, 6)]], "Side length: 3 − (−1) = 4. Go up 4.", ["Side length: 4", "**C(3, 6)** and **D(−1, 6)**"]],
+  ["A rectangle has opposite corners at (−3, 4) and (6, −1). Find its perimeter.", 28, "Width: 6 − (−3). Height: 4 − (−1).", ["Width: 9      Height: 5", "9 + 5 + 9 + 5 = 28 units"], { u: "units" }],
+  ["One side of a square goes from (2, 1) to (6, 1). The square is above this side. Find the other two corners.", { kind: "pts", ans: [[2, 5], [6, 5]] }, "Side length: 6 − 2 = 4. Go up 4 from each end.", ["Side length: 4", "(2, 5) and (6, 5)"]]
+];
+NOTES.M230.g = [["The rectangle from (1, 2) to (6, 2) to (6, 5) to (1, 5) is [?5] units wide and [?3] units tall.", "Its area is [?15] square units."], null, "Subtract the x-coordinates for the width and the y-coordinates for the height."];
 })();

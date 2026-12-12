@@ -433,7 +433,59 @@ function block(b) {
 
 // KS3 notes can list Your turn questions in tries: [...]. One goes in straight after each worked example,
 // in order (null skips an example); any left over go before the last Watch out tip.
+// Short form (N.t, N.g) used across KS3:
+//   N.t = [[q, ans, hint, working lines, extra fields], ...]  (null skips a worked example)
+//     ans: a number → typed number; "3/4" or "2√5" → exact value; "word|other word" → words;
+//          [[label, ans], ...] → several parts; { pick: [choices], i } → tap the right choice; an object with kind → as is.
+//   N.g = [[sentences with [?gaps]], word bank, hint] → Fill in the gaps, put before the last Watch out tip.
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const isMixed = t => /\d\s+\d+\s*\/\s*\d/.test(t);
+const fracForm0 = (n, raw) => /\d\.\d/.test(raw) ? "Nearly! Give your answer as a fraction." : [...raw.matchAll(/(\d+)\s*\/\s*(\d+)/g)].some(m => gcd(+m[1], +m[2]) > 1) ? "Nearly! Simplify your fraction fully." : null;
+// { alg: "8m² + 4m" }: an expression, right if it is equal for every value of its letters and has no more terms than the answer.
+const nTerms = t => String(t).replace(/\s/g, "").replace(/^[−-]/, "").split(/[+−-]/).filter(Boolean).length;
+function algPart(ans, o) {
+  const v = [...new Set(String(ans).match(/[a-z]/g) || [])].join("") || "x";
+  return { kind: "fx", ans: String(ans).replace(/²/g, "^2").replace(/³/g, "^3"), v, show: ans, keys: /[²³^]/.test(ans) ? ["²"] : [], test: (n, raw) => /\(/.test(raw) && !/\(/.test(ans) ? "Nearly! Multiply out the brackets." : nTerms(raw.replace(/^[a-z]\s*=/, "")) > nTerms(ans) ? "Nearly! That's equal, but simplify it fully: collect the like terms." : null, ...o };
+}
+// A fraction answer must be written like the model answer: a mixed number, or a single (maybe improper) fraction.
+const fracFor = (ans, any) => (n, raw) => (any ? (/\d\.\d/.test(raw) ? "Nearly! Give your answer as a fraction." : null) : fracForm0(n, raw)) || (isMixed(ans) && !isMixed(raw) && /\//.test(raw) ? "Nearly! Write it as a mixed number, like 2 1/3." : !isMixed(ans) && isMixed(raw) ? "Nearly! Write it as a single fraction, like 7/3." : null);
+const FRAC_LBL = "Your answer (type a fraction like 3/4)";
+// { fac: "3(x + 4)" }: factorise fully. { set: "1, 3, 11, 33" }: a list in any order.
+function facPart(ans, o) {
+  const P = algPart(ans, o), pre = t => String(t).split("(")[0].replace(/\s|\*/g, "");
+  P.test = (n, raw) => !/\(/.test(raw) ? "Nearly! Write it with a bracket, like 3(x + 4)." : pre(raw) !== pre(ans) ? "Nearly! That's equal, but factorise fully: take out the highest common factor." : null;
+  return P;
+}
+function kPart(a, o = {}) {
+  if (a && a.fac) return facPart(a.fac, o);
+  if (typeof a === "string" && /^\d+[²³]?( × \d+[²³]?)+$/.test(a.split("|")[0])) return { kind: "word", prod: true, ans: a.split("|"), show: a.split("|")[0], keys: ["²"], ...o };
+  if (a && a.set) return { kind: "word", set: true, ans: [a.set], show: a.set, ...o };
+  if (a && a.alg) return algPart(a.alg, o);
+  if (a && typeof a === "object" && !Array.isArray(a)) return a.pick ? { kind: "pick", opts: a.pick, ans: a.i, ...o } : { ...a, ...o };
+  if (typeof a === "number") return { kind: "num", ans: a, neg: true, ...o };
+  if (/\//.test(a) && !o.dec && /^[−-]?(\d+ )?\d+\/\d+$/.test(String(a).trim())) return { kind: "exact", ans: String(a).replace(/−/g, "-"), show: String(a).replace(/-/g, "−").replace(/\s*(\d+)\/(\d+)/g, "{$1/$2}"), test: fracFor(String(a), o.nosimp), label: o.label || FRAC_LBL, keys: [], ...o };
+  if (/^[−-]?\d+ \d+\/\d+$/.test(a) || /^[−-]?[\d.]*(\/\d+|√\d+|π)[\d.\/]*$/.test(String(a).replace(/\s/g, ""))) return { kind: "exact", ans: String(a).replace(/−/g, "-"), show: String(a).replace(/-/g, "−"), ...o };
+  return { kind: "word", ans: String(a).split("|"), show: String(a).split("|")[0], ...o };
+}
+function kTry(e) {
+  if (!Array.isArray(e)) return e;
+  const [q, a, hint, w, o = {}] = e;
+  const W = w ? w.slice() : undefined;
+  if (W && W.length && !/\*\*/.test(W.join(""))) W[W.length - 1] = "**" + W[W.length - 1] + "**";
+  const T = { q, hint, w: W };
+  const { u, ...rest } = o;
+  if (Array.isArray(a)) T.parts = a.map(([label, x, po]) => kPart(x, { label, ...(po || {}) }));
+  else return Object.assign(T, kPart(a, u ? { unit: u, ...rest } : rest));
+  return Object.assign(T, rest);
+}
 function withTries(N) {
+  if (N.t && !N.tries) N.tries = N.t.map(e => e && kTry(e));
+  if (N.g && !N._g) {
+    N._g = true;
+    const [lines, bank, hint] = N.g, b = { gaps: { gaps: lines, bank, hint } }, L = N.notes;
+    const at = L.length && L[L.length - 1].tip ? L.length - 1 : L.length;
+    N.notes = L.slice(0, at).concat([b], L.slice(at));
+  }
   if (!N.tries) return N.notes;
   const T = N.tries.slice(), out = [];
   N.notes.forEach(b => { out.push(b); if (b.ex && T.length) { const x = T.shift(); if (x) out.push({ try: x }); } });

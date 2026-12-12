@@ -214,4 +214,38 @@ NOTES.M100 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M637.t = [
+  ["Work out 6 × 34 by partitioning.", 204, "6 × 34 = 6 × 30 + 6 × 4.", ["6 × (30 + 4) = 6 × 30 + 6 × 4", "= 180 + 24 = 204"], { svg: area(6, [[30, "30", "?"], [4, "4", "?"]], "A rectangle 6 tall split into widths 30 and 4.") }],
+  ["Work out 9 × 16 + 9 × 4.", 180, "Both parts have × 9: 9 × (16 + 4).", ["9 × (16 + 4)", "= 9 × 20 = 180"]],
+  ["Work out 15 × 37 − 15 × 27.", 150, "Both parts have × 15: 15 × (37 − 27).", ["15 × (37 − 27)", "= 15 × 10 = 150"]],
+  ["Work out 7 × 99.", 693, "99 = 100 − 1.", ["7 × (100 − 1) = 700 − 7", "= 693"]]
+];
+NOTES.M637.g = [["4 × 23 = 4 × 20 + 4 × [?3] = [?92]", "5 × 98 = 5 × 100 − 5 × [?2]"], null, "Split the number into tens and ones, or into a round number take away a small number."];
+NOTES.M237.t = [
+  ["Expand:", [["a) 4(x + 5)", { alg: "4x + 20" }], ["b) 6(x − 3)", { alg: "6x − 18" }]], "Multiply the number outside by each term inside.", ["4 × x + 4 × 5 = **4x + 20**", "6 × x − 6 × 3 = **6x − 18**"]],
+  ["Expand:", [["a) 3(2x + 5)", { alg: "6x + 15" }], ["b) 5(4x − 1)", { alg: "20x − 5" }]], "3 × 2x = 6x.", ["3 × 2x = 6x and 3 × 5 = 15: **6x + 15**", "5 × 4x = 20x and 5 × 1 = 5: **20x − 5**"]],
+  ["Expand 4(3 − 2x).", { alg: "12 − 8x" }, "4 × 3 = 12 and 4 × 2x = 8x. Keep the minus sign.", ["12 − 8x"]],
+  ["Expand:", [["a) x(x + 4)", { alg: "x² + 4x" }], ["b) 3x(x + 2)", { alg: "3x² + 6x" }]], "x × x = x².", ["x × x = x²: **x² + 4x**", "3x × x = 3x²: **3x² + 6x**"]],
+  ["Expand 5(a + 2b).", { alg: "5a + 10b" }, "Multiply both terms by 5.", ["5a + 10b"]]
+];
+NOTES.M237.g = [["To expand a bracket, multiply [?every|each] term inside by the term outside.", "2(x + 7) = 2x + [?14]", "3(x − 4) = 3x [?−|-] 12"], ["every", "+", "−", "14"]];
+NOTES.M792.t = [
+  ["Simplify 4(x + 3) + 2.", { alg: "4x + 14" }, "Expand, then add the numbers.", ["4x + 12 + 2", "4x + 14"]],
+  ["Simplify 3(x + 2) + 5x.", { alg: "8x + 6" }, "Expand, then collect the x terms.", ["3x + 6 + 5x", "8x + 6"]],
+  ["Simplify 3(x + 1) + 2(x + 5).", { alg: "5x + 13" }, "Expand both brackets, then collect like terms.", ["3x + 3 + 2x + 10", "5x + 13"]],
+  ["Simplify 4(x + 3) + 3(x − 2).", { alg: "7x + 6" }, "3(x − 2) = 3x − 6.", ["4x + 12 + 3x − 6", "7x + 6"]],
+  ["Simplify 5(x + 2) − 3(x + 1).", { alg: "2x + 7" }, "The − in front multiplies both terms: −3 × x and −3 × 1.", ["5x + 10 − 3x − 3", "2x + 7"]],
+  ["Simplify x(x + 4) + 2(x + 3).", { alg: "x² + 6x + 6" }, "x × x = x².", ["x² + 4x + 2x + 6", "x² + 6x + 6"]]
+];
+NOTES.M792.g = [["First [?expand] the brackets, then collect like terms.", "−2(x + 1) = −2x [?−|-] 2"], ["expand", "factorise", "+", "−"]];
+NOTES.M100.t = [
+  ["Factorise 4x + 20.", { fac: "4(x + 5)" }, "4 is a factor of 4x and of 20.", ["4x = 4 × x and 20 = 4 × 5", "4(x + 5)"]],
+  ["Factorise 7x + 7.", { fac: "7(x + 1)" }, "7 = 7 × 1.", ["7(x + 1)"]],
+  ["Factorise 10x + 15.", { fac: "5(2x + 3)" }, "The HCF of 10 and 15 is 5.", ["5(2x + 3)"]],
+  ["Factorise fully 16x + 24.", { fac: "8(2x + 3)" }, "The HCF of 16 and 24 is 8.", ["The HCF of 16 and 24 is 8", "8(2x + 3)"]],
+  ["Factorise:", [["a) x² + 9x", { fac: "x(x + 9)" }], ["b) 4x² + 10x", { fac: "2x(2x + 5)" }]], "x is a factor of x² and of 9x. For b), the HCF of 4x² and 10x is 2x.", ["**x(x + 9)**", "**2x(2x + 5)**"]]
+];
+NOTES.M100.g = [["Factorising is the opposite of [?expanding|expand].", "6x + 8 = [?2](3x + 4)", "To factorise fully, take out the [?highest] common factor."], ["expanding", "highest", "lowest", "2"]];
 })();

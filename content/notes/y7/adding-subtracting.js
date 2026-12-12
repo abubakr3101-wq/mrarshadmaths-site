@@ -258,4 +258,37 @@ NOTES.M152 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M928.t = [
+  ["Work out 523 + 364.", 887, "Line up the digits from the right. Add the ones, then the tens, then the hundreds.", ["Ones: 3 + 4 = 7", "Tens: 2 + 6 = 8", "Hundreds: 5 + 3 = 8", "887"]],
+  ["Work out 258 + 63.", 321, "Ones: 8 + 3 = 11. Write 1, carry 1.", ["Ones: 8 + 3 = 11. Write 1, carry 1", "Tens: 5 + 6 + 1 = 12. Write 2, carry 1", "Hundreds: 2 + 1 = 3", "321"]],
+  ["A cake uses 264 g of flour, 50 g of cocoa and 187 g of sugar. What is the total mass?", 501, "Add all three: 264 + 50 + 187.", ["Ones: 4 + 0 + 7 = 11. Write 1, carry 1", "Tens: 6 + 5 + 8 + 1 = 20. Write 0, carry 2", "Hundreds: 2 + 1 + 2 = 5", "501 g"], { u: "g" }],
+  ["Add together 926, 4507 and 68.", 5501, "Line up from the right. The ones add to 21: write 1, carry 2.", ["Ones: 6 + 7 + 8 = 21. Write 1, carry 2", "Tens: 2 + 0 + 6 + 2 = 10. Write 0, carry 1", "Hundreds: 9 + 5 + 1 = 15. Write 5, carry 1", "Thousands: 4 + 1 = 5", "5501"]]
+];
+NOTES.M928.g = [["In column addition, line up the numbers from the [?right].", "If a column adds up to 10 or more, [?carry] the 1 into the next column.", "In 467 + 85, the ones add to [?12]."], ["left", "right", "carry", "borrow"]];
+NOTES.M429.t = [
+  ["Work out 4.2 + 3.5.", 7.7, "Line up the decimal points. Add the tenths, then the ones.", ["Tenths: 2 + 5 = 7", "Ones: 4 + 3 = 7", "7.7"]],
+  ["Work out 6.38 + 2.85.", 9.23, "Line up the points. Hundredths: 8 + 5 = 13. Write 3, carry 1.", ["Hundredths: 8 + 5 = 13. Write 3, carry 1", "Tenths: 3 + 8 + 1 = 12. Write 2, carry 1", "Ones: 6 + 2 + 1 = 9", "9.23"]],
+  ["A jacket costs £42.75 and a hat costs £19. How much do they cost altogether?", 61.75, "Write £19 as £19.00.", ["42.75 + 19.00", "£61.75"], { pre: "£" }],
+  ["On Monday 3.8 mm of rain fell, on Tuesday 5.46 mm and on Wednesday 2.7 mm. How much rain fell altogether?", 11.96, "Fill the gaps with zeros: 3.80 + 5.46 + 2.70", ["3.80 + 5.46 + 2.70", "11.96 mm"], { u: "mm" }],
+  ["Add together 54.26, 31.008 and 417.", 502.268, "417 has its decimal point at the end: 417.000", ["54.260 + 31.008 + 417.000", "502.268"]]
+];
+NOTES.M429.g = [["When adding decimals, line up the [?decimal points|points|decimal point].", "A whole number has its decimal point at the [?end]: 54 = 54.0", "Use [?zeros|zero|0] to fill the empty places."], ["decimal points", "end", "start", "zeros"]];
+NOTES.M347.t = [
+  ["Work out 597 − 34.", 563, "Ones, then tens, then hundreds.", ["Ones: 7 − 4 = 3", "Tens: 9 − 3 = 6", "Hundreds: 5 − 0 = 5", "563"]],
+  ["Work out 673 − 48.", 625, "3 − 8 cannot be done, so borrow 1 ten.", ["Borrow: the 7 becomes 6, the 3 becomes 13", "13 − 8 = 5", "Tens: 6 − 4 = 2", "Hundreds: 6", "625"]],
+  ["Subtract 347 from 816.", 469, "\"Subtract 347 from 816\" means 816 − 347.", ["816 − 347", "469"]],
+  ["Amara had £3724. She spent £3658. How much does she have left?", 66, "Work out 3724 − 3658.", ["3724 − 3658", "£66"], { pre: "£" }],
+  ["Find the difference between 704 and 58.", 646, "704 − 58. The tens digit is 0, so borrow from the hundreds first.", ["704 − 58", "Borrow: 7 becomes 6, 0 becomes 10, then 10 becomes 9 and 4 becomes 14", "14 − 8 = 6,  9 − 5 = 4,  6 − 0 = 6", "646"]]
+];
+NOTES.M347.g = [["\"Subtract 20 from 50\" means [?50 − 20|50-20].", "If the top digit is smaller, [?borrow] 1 from the next column.", "The difference between 9 and 23 is [?14]."], ["borrow", "carry", "50 − 20", "20 − 50"]];
+NOTES.M152.t = [
+  ["Work out 58.9 − 32.6.", 26.3, "Line up the points. Tenths, then ones, then tens.", ["Tenths: 9 − 6 = 3", "Ones: 8 − 2 = 6", "Tens: 5 − 3 = 2", "26.3"]],
+  ["Find the difference between £9.25 and £4.75.", 4.5, "Work out 9.25 − 4.75. Give money with 2 decimal places.", ["9.25 − 4.75", "£4.50"], { pre: "£", show: "£4.50" }],
+  ["Kai has 12.06 m of ribbon. He uses 5.32 m. How much is left?", 6.74, "Work out 12.06 − 5.32, lining up the points.", ["12.06 − 5.32", "6.74 m"], { u: "m" }],
+  ["Subtract 27.08 from 586.4.", 559.32, "Write 586.4 as 586.40, then work out 586.40 − 27.08.", ["586.40 − 27.08", "559.32"]],
+  ["Work out the number that is 48.7 less than 150.", 101.3, "Write 150 as 150.0, then work out 150.0 − 48.7.", ["150.0 − 48.7", "101.3"]]
+];
+NOTES.M152.g = [["Write 85 as [?85.0] before subtracting 12.4 from it.", "\"Subtract 3.2 from 7.9\" means 7.9 − [?3.2].", "7.9 − 3.2 = [?4.7]"], null, "Line up the decimal points and give whole numbers a decimal point and a zero."];
 })();

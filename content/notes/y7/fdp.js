@@ -243,4 +243,33 @@ NOTES.M235 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M958.t = [
+  ["Write as fractions in their simplest form:", [["a) 0.6", "3/5"], ["b) 0.04", "1/25"], ["c) 0.35", "7/20"]], "0.6 is 6 tenths. 0.04 is 4 hundredths. 0.35 is 35 hundredths.", ["a) {6/10} = **{3/5}**", "b) {4/100} = **{1/25}**", "c) {35/100} = **{7/20}**"]],
+  ["Write as decimals:", [["a) {4/5}", 0.8], ["b) {3/20}", 0.15], ["c) {7/25}", 0.28]], "Make the denominator 10 or 100.", ["a) {8/10} = **0.8**", "b) {15/100} = **0.15**", "c) {28/100} = **0.28**"]]
+];
+NOTES.M958.g = [["0.3 = {3/[?10]}", "0.07 = {7/[?100]}", "{1/4} = [?0.25]"], ["10", "100", "0.25"]];
+NOTES.M264.t = [
+  ["Write:", [["a) 43% as a fraction", "43/100"], ["b) {29/100} as a percentage", "29%|29"]], "Per cent means out of 100.", ["a) **{43/100}**", "b) **29%**"]],
+  ["Write 35% as a fraction in its simplest form.", "7/20", "{35/100}, then divide by 5.", ["{35/100} = {7/20}"]],
+  ["Write as percentages:", [["a) {7/10}", "70%|70"], ["b) {9/50}", "18%|18"], ["c) {4/5}", "80%|80"], ["d) {11/20}", "55%|55"], ["e) {8/25}", "32%|32"]], "Make each denominator 100.", ["a) **70%**", "b) {18/100} = **18%**", "c) {80/100} = **80%**", "d) {55/100} = **55%**", "e) {32/100} = **32%**"]],
+  ["Write:", [["a) 0.47 as a percentage", "47%|47"], ["b) 0.9 as a percentage", "90%|90"], ["c) 3% as a decimal", 0.03]], "Decimal to percentage: × 100. Percentage to decimal: ÷ 100.", ["a) **47%**", "b) 0.90 = **90%**", "c) 3 ÷ 100 = **0.03**"]]
+];
+NOTES.M264.g = [["Per cent means out of [?100].", "{1/2} = 0.5 = [?50]%", "To change a decimal to a percentage, multiply by [?100]."], ["10", "100", "50"]];
+NOTES.M553.t = [
+  ["Order from smallest: 54%, 45%, 5%, 50%", "5%, 45%, 50%, 54%", "Compare the percentages. Type them with commas.", ["5%, 45%, 50%, 54%"]],
+  ["Order from smallest: 0.6, 0.58, 0.605, 0.06", "0.06, 0.58, 0.6, 0.605", "Give them all 3 decimal places: 0.600, 0.580, 0.605, 0.060", ["0.06, 0.58, 0.6, 0.605"]],
+  ["Order from smallest: {2/5}, {9/20}, {11/25}", "2/5, 11/25, 9/20", "Write each one out of 100: 40, 45, 44.", ["Out of 100: 40, 45, 44", "{2/5}, {11/25}, {9/20}"]],
+  ["Order from smallest: 0.3, {27/100}, 32%", "27/100, 0.3, 32%", "Write them all as percentages.", ["27%, 30%, 32%", "{27/100}, 0.3, 32%"]],
+  ["Order from smallest: {1/4}, 0.2, 22%, 0.02, {3/10}", "0.02, 0.2, 22%, 1/4, 3/10", "As percentages: 25%, 20%, 22%, 2%, 30%.", ["As percentages: 25%, 20%, 22%, 2%, 30%", "0.02, 0.2, 22%, {1/4}, {3/10}"]]
+];
+NOTES.M553.g = [["To compare fractions, decimals and percentages, change them all into the [?same] form.", "0.4 is [?bigger|larger|greater] than 0.38."], ["same", "bigger", "smaller"]];
+NOTES.M235.t = [
+  ["Zoe scored 9 out of 10. What percentage is that?", 90, "{9/10} = {90/100}.", ["{9/10} = {90/100}", "90%"], { u: "%" }],
+  ["18 of the 40 pupils in a class walk to school. What percentage is that?", 45, "18 ÷ 40, then × 100.", ["18 ÷ 40 = 0.45", "0.45 × 100 = 45%"], { u: "%" }],
+  ["A £64 coat is reduced by £4.80. What percentage is the reduction?", 7.5, "4.80 ÷ 64, then × 100.", ["4.80 ÷ 64 = 0.075", "7.5%"], { u: "%" }],
+  ["19 out of 27 bulbs flowered. What percentage is that? Give your answer to 1 decimal place.", { kind: "num", ans: 70.4, tol: 0.05 }, "19 ÷ 27 × 100, then round.", ["19 ÷ 27 = 0.70370...", "× 100 = 70.370...", "70.4%"], { u: "%" }]
+];
+NOTES.M235.g = [["To find a percentage, put the [?part] on top and the whole underneath.", "15 out of 50 is [?30]%."], ["part", "whole", "30"]];
 })();

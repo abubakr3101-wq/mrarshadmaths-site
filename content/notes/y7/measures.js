@@ -207,4 +207,33 @@ NOTES.M487 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M828.t = [
+  ["How many millilitres of water are in the jug?", 450, "Count the spaces between two labels to find what each space is worth.", ["Each space is 100 ÷ 2 = 50 ml", "One space above 400: 450 ml"], { svg: J(1000, 450), u: "ml" }],
+  ["What is the mass of the flour?", 570, "There are 10 spaces between 500 and 600, so each space is 10 g.", ["Each space is 10 g", "7 spaces past 500: 570 g"], { svg: S(1000, 570), u: "g" }],
+  ["The tape measure shows the end of a shelf. How long is the shelf?", 87.5, "Each cm has 10 small divisions, so each is 0.1 cm.", ["5 divisions past 87", "87.5 cm"], { svg: ruler({ min: 85, max: 89, to: 87.5 }, "Tape measure from 85 to 89 cm. The shelf ends at 87.5 cm."), u: "cm" }],
+  ["Jug A has 550 ml of water. Jug B has 300 ml. How many millilitres are there altogether?", 850, "Add the two amounts.", ["550 + 300 = 850 ml"], { u: "ml" }],
+  ["An empty box has a mass of 240 g. With books in it, the mass is 790 g. What is the mass of the books?", 550, "Take the box away from the total.", ["790 − 240 = 550 g"], { u: "g" }],
+  ["Which is the best estimate for the mass of a bag of sugar?", { pick: ["1 g", "1 kg", "100 kg"], i: 1 }, "A bag of sugar is about the same as a bag of flour.", ["About 1 kg"]]
+];
+NOTES.M828.g = [["On a scale, first work out what each [?space|division] is worth.", "If the labels go up in 100 and there are 5 spaces, each space is worth [?20]."], ["space", "label", "20", "5"]];
+NOTES.M774.t = [
+  ["Convert:", [["a) 9 cm into mm", 90, { unit: "mm" }], ["b) 360 mm into cm", 36, { unit: "cm" }]], "1 cm = 10 mm.", ["9 × 10 = **90 mm**", "360 ÷ 10 = **36 cm**"]],
+  ["Convert:", [["a) 6.4 cm into mm", 64, { unit: "mm" }], ["b) 58 mm into cm", 5.8, { unit: "cm" }], ["c) 2.7 mm into cm", 0.27, { unit: "cm" }]], "cm to mm: × 10. mm to cm: ÷ 10.", ["6.4 × 10 = **64 mm**", "58 ÷ 10 = **5.8 cm**", "2.7 ÷ 10 = **0.27 cm**"]],
+  ["Convert:", [["a) 8 m into cm", 800, { unit: "cm" }], ["b) 4500 cm into m", 45, { unit: "m" }], ["c) 3.2 m into cm", 320, { unit: "cm" }], ["d) 60 cm into m", 0.6, { unit: "m" }]], "1 m = 100 cm.", ["8 × 100 = **800 cm**", "4500 ÷ 100 = **45 m**", "3.2 × 100 = **320 cm**", "60 ÷ 100 = **0.6 m**"]],
+  ["Convert:", [["a) 9 km into m", 9000, { unit: "m" }], ["b) 24.5 km into m", 24500, { unit: "m" }], ["c) 82 m into km", 0.082, { unit: "km" }]], "1 km = 1000 m.", ["9 × 1000 = **9000 m**", "24.5 × 1000 = **24 500 m**", "82 ÷ 1000 = **0.082 km**"]],
+  ["Convert:", [["a) 2386 mm into cm", 238.6, { unit: "cm" }], ["b) 7.06 m into cm", 706, { unit: "cm" }]], "mm to cm: ÷ 10. m to cm: × 100.", ["2386 ÷ 10 = **238.6 cm**", "7.06 × 100 = **706 cm**"]],
+  ["Convert:", [["a) 35 kg into g", 35000, { unit: "g" }], ["b) 8400 g into kg", 8.4, { unit: "kg" }]], "1 kg = 1000 g.", ["35 × 1000 = **35 000 g**", "8400 ÷ 1000 = **8.4 kg**"]],
+  ["Convert:", [["a) 6 litres into ml", 6000, { unit: "ml" }], ["b) 2500 ml into litres", 2.5, { unit: "litres" }]], "1 litre = 1000 ml.", ["6 × 1000 = **6000 ml**", "2500 ÷ 1000 = **2.5 litres**"]]
+];
+NOTES.M774.g = [["1 m = [?100] cm and 1 km = [?1000] m.", "To change kg into g, [?multiply] by 1000.", "1 litre = [?1000] ml."], ["10", "100", "1000", "multiply", "divide"]];
+NOTES.M487.t = [
+  ["Choose the best unit: mg, g or kg.", [["a) Mass of a dog", { pick: ["mg", "g", "kg"], i: 2 }], ["b) Mass of an ant", { pick: ["mg", "g", "kg"], i: 0 }], ["c) Mass of an apple", { pick: ["mg", "g", "kg"], i: 1 }]], "Very small things: mg. Hand-sized things: g. Heavy things: kg.", ["Dog: **kg**", "Ant: **mg**", "Apple: **g**"]],
+  ["Choose the best unit: mm, cm, m or km.", [["a) Length of a pencil", { pick: ["mm", "cm", "m", "km"], i: 1 }], ["b) Length of a bus", { pick: ["mm", "cm", "m", "km"], i: 2 }], ["c) Distance to the next town", { pick: ["mm", "cm", "m", "km"], i: 3 }]], "Think about how big each thing is.", ["Pencil: **cm**", "Bus: **m**", "Next town: **km**"]],
+  ["Choose the best unit: ml or litres.", [["a) A cup of tea", { pick: ["ml", "litres"], i: 0 }], ["b) A paddling pool", { pick: ["ml", "litres"], i: 1 }]], "Small amounts: ml. Large amounts: litres.", ["Cup of tea: **ml**", "Paddling pool: **litres**"]],
+  ["Choose the most sensible unit.", [["a) Capacity of a bucket", { pick: ["ml", "litres", "kg"], i: 1 }], ["b) Mass of a coin", { pick: ["g", "kg", "litres"], i: 0 }]], "Capacity is measured in ml or litres. Mass is measured in g or kg.", ["Bucket: **litres**", "Coin: **g**"]],
+  ["Choose the most sensible unit.", [["a) Area of a classroom floor", { pick: ["cm²", "m²", "km²"], i: 1 }], ["b) Area of a postage stamp", { pick: ["cm²", "m²", "km²"], i: 0 }]], "Area uses square units. Pick the size that fits.", ["Classroom floor: **m²**", "Postage stamp: **cm²**"]]
+];
+NOTES.M487.g = [["Mass is measured in g and [?kg].", "Capacity is measured in ml and [?litres].", "Area is measured in square units, like [?m²|cm²|m^2|cm^2]."], ["kg", "litres", "m²", "km"]];
 })();

@@ -369,4 +369,40 @@ NOTES.M738 = {
 };
 // Shared with the end of topic tests.
 window.Y7C = { tab, bars, backBars, picto };
+
+// ---------- Your turn and Fill in the gaps ----------
+const TB = window.D.tbl;
+NOTES.M899.t = [
+  ["Use the hats table above. a) How many hats were sold on Saturday? b) On which day were 5 hats sold?", [["a)", 12], ["b)", { pick: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], i: 2 }]], "Find the day, then read across to its number.", ["a) **12**", "b) **Wednesday**"]],
+  ["Use the game scores table above. a) How many children scored 2? b) Which score did 2 children get? c) How many children scored 4 or more?", [["a)", 6], ["b)", 6], ["c)", 13]], "For c), add the frequencies for 4, 5 and 6.", ["a) **6**", "b) **6**", "c) 3 + 8 + 2 = **13**"]],
+  ["Use the medals table above. a) How many bronze medals did Kenya win? b) How many gold medals were won altogether? c) How many medals were won altogether?", [["a)", 6], ["b)", 19], ["c)", 61]], "Read across the row and down the column.", ["a) **6**", "b) **19**", "c) **61**"]],
+  ["Find the missing values in this two-way table.", [["Cats who are female", 8], ["Total dogs", 15], ["Total female", 14], ["Grand total", 27]], "Each row and each column must add up to its total.", ["Cats female: 12 − 4 = **8**", "Dogs total: 9 + 6 = **15**", "Female total: 8 + 6 = **14**", "Grand total: 12 + 15 = **27**"], { svg: TB([["", "Male", "Female", "Total"], ["Cats", "4", "□", "12"], ["Dogs", "9", "6", "□"], ["Total", "13", "□", "□"]], "Two-way table of cats and dogs. Cats: male 4, female missing, total 12. Dogs: male 9, female 6, total missing. Totals: male 13, female missing, grand total missing.", 84) }]
+];
+NOTES.M899.g = [["In a two-way table, the totals across and down must reach the same [?grand total|total].", "A frequency tells you how [?many] times something happens."], ["grand total", "many"]];
+NOTES.M597.t = [
+  ["What number does [tally:17] show?", 17, "Count the gates in fives, then add the single lines.", ["Three gates: 15", "Two single lines: 15 + 2 = 17"]],
+  ["Here are some colours: Red, Blue, Red, Green, Red, Blue, Red, Red, Green, Blue. How many tally marks go next to each colour?", [["Red", 5], ["Blue", 3], ["Green", 2]], "Go through the list once, crossing off each colour as you go.", ["Red: **5**", "Blue: **3**", "Green: **2**", "Check: 5 + 3 + 2 = 10"]],
+  ["The tally chart shows the number of houses above. How many more houses are on Mill Lane than on Park Road?", 4, "Mill Lane has 11, Park Road has 7.", ["11 − 7 = 4"]],
+  ["A tally shows [tally:8]. What number goes in the frequency column?", 8, "One gate is 5.", ["5 + 3 = 8"]]
+];
+NOTES.M597.g = [["Each tally line stands for [?1|one].", "The [?5th|fifth|5] line goes across the other four to make a gate.", "[tally:12] shows [?12]."], ["1", "5th", "12"]];
+NOTES.M644.t = [
+  ["Use the travel pictogram above. a) How many people come by car? b) How many people cycle?", [["a) Car", 6], ["b) Cycle", 3]], "One circle = 4 people. Half a circle = 2. Three quarters = 3.", ["a) 1 circle and a half: 4 + 2 = **6**", "b) three quarters of a circle: **3**"]],
+  ["One circle stands for 4 sweets. How many circles do you draw for 18 sweets?", "4 1/2", "18 ÷ 4.", ["18 ÷ 4 = 4.5", "4{1/2} circles"], { dec: true, label: "Circles" }]
+];
+NOTES.M644.g = [["Always read the [?key] first.", "If one circle stands for 6 people, half a circle stands for [?3] people."], ["key", "title", "3", "6"]];
+NOTES.M460.t = [
+  ["A shop sold 7, 4, 10, 6 and 9 drinks from Monday to Friday. On a bar chart, which day has the tallest bar?", { pick: ["Mon", "Tue", "Wed", "Thu", "Fri"], i: 2 }, "The tallest bar shows the biggest number.", ["10 is the biggest: Wednesday"]],
+  ["On a dual bar chart, how should each pair of bars be drawn?", { pick: ["With a gap between them", "Touching each other", "On top of each other"], i: 1 }, "Look at the dual bar chart above.", ["Each pair of bars touches, with a gap between pairs"]],
+  ["On a back-to-back bar chart, which side do the girls' bars go?", { pick: ["Left", "Right"], i: 1 }, "Look at the key of the chart above.", ["Girls' bars go to the right"]],
+  ["Use the stacked bar chart above. For class 7B, where does the bus section start and finish?", [["Starts at", 8], ["Finishes at", 22]], "7B: walk 8, bus 14. The bus section sits on top of the walk section.", ["Bus starts at the top of walk: **8**", "8 + 14 = **22**"]]
+];
+NOTES.M460.g = [["Every bar must be the same [?width].", "The frequency axis needs an [?even] scale.", "On a stacked bar chart, the top of each bar is the [?total]."], ["width", "even", "total"]];
+NOTES.M738.t = [
+  ["Use the subjects bar chart above. How many pupils chose science? Which subject was the least popular?", [["Science", 7], ["Least popular", { pick: ["Maths", "English", "Science", "Art", "PE"], i: 3 }]], "The scale goes up in 2s.", ["Science: halfway between 6 and 8: **7**", "The shortest bar is **Art**"]],
+  ["Use the ice creams and drinks chart above. How many ice creams were sold on Monday? On which day were the most ice creams sold?", [["Monday", 8], ["Most", { pick: ["Mon", "Tue", "Wed", "Thu"], i: 1 }]], "Ice creams are the lighter bars.", ["Monday ice creams: **8**", "Most ice creams: **Tuesday** (12)"]],
+  ["Use the clubs chart above. How many boys are in the football club? How many pupils are in the choir?", [["Boys in football", 12], ["Pupils in choir", 13]], "Boys are on the left. Add both sides for the choir.", ["Football boys: **12**", "Choir: 3 + 10 = **13**"]],
+  ["Use the stacked bar chart above. How many pears were sold on Saturday?", 10, "Pears go from 15 to 25.", ["25 − 15 = 10"]]
+];
+NOTES.M738.g = [["Always check the [?scale] before reading a bar.", "On a stacked bar, a section's size is top [?−|-|minus] bottom."], ["scale", "key", "−", "+"]];
 })();

@@ -115,4 +115,26 @@ NOTES.M931 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M835.t = [
+  ["Work out:", [["a) ~{3/11} + {5/11}~", "8/11"], ["b) ~{7/10} − {4/10}~", "3/10"]], "Same denominator: add or subtract the numerators only.", ["3 + 5 = 8: **{8/11}**", "7 − 4 = 3: **{3/10}**"]],
+  ["Work out ~{1/6} + {3/6}~. Simplify your answer.", "2/3", "{4/6}, then simplify.", ["{4/6}", "Simplify: {2/3}"]],
+  ["Work out:", [["a) ~{1/3} + {4/9}~", "7/9"], ["b) ~{7/10} − {1/5}~", "1/2"]], "{1/3} = {3/9}.  {1/5} = {2/10}.", ["{3/9} + {4/9} = **{7/9}**", "{7/10} − {2/10} = {5/10} = **{1/2}**"]],
+  ["Work out:", [["a) ~{3/4} + {1/5}~", "19/20"], ["b) ~{5/6} − {3/4}~", "1/12"]], "Use 20 for the first and 12 for the second.", ["{15/20} + {4/20} = **{19/20}**", "{10/12} − {9/12} = **{1/12}**"]],
+  ["Work out ~{1/3} + {1/4} + {1/6}~.", "3/4", "Use 12ths.", ["{4/12} + {3/12} + {2/12} = {9/12}", "{3/4}"]],
+  ["Solve ~x + {1/3} = {3/4}~.", "5/12", "x = {3/4} − {1/3}. Use 12ths.", ["x = {9/12} − {4/12}", "x = {5/12}"], { pre: "x =" }],
+  ["Ana spends {1/2} of her money on a coat and {1/5} on shoes. What fraction is left?", "3/10", "Add the two fractions, then take the total from 1.", ["{1/2} + {1/5} = {5/10} + {2/10} = {7/10}", "1 − {7/10} = {3/10}"]]
+];
+NOTES.M835.g = [["To add fractions, the [?denominators] must be the same.", "{1/2} + {1/4} = {2/4} + {1/4} = [?3/4]", "Never add the [?denominators|bottom numbers]."], ["denominators", "numerators"]];
+NOTES.M931.t = [
+  ["Work out:", [["a) ~4 + 1{2/7}~", "5 2/7"], ["b) ~1{2/9} + 2{5/9}~", "3 7/9"]], "Add the wholes, then add the fractions.", ["4 + 1{2/7} = **5{2/7}**", "1 + 2 = 3 and {2/9} + {5/9} = {7/9}: **3{7/9}**"]],
+  ["Work out ~2{2/3} + 1{2/3}~.", "4 1/3", "{2/3} + {2/3} = {4/3} = 1{1/3}.", ["Wholes: 2 + 1 = 3", "Fractions: {4/3} = 1{1/3}", "3 + 1{1/3} = 4{1/3}"]],
+  ["Work out:", [["a) ~1{1/2} + 2{1/3}~", "3 5/6"], ["b) ~2{3/4} + 1{1/2}~", "4 1/4"]], "Add the wholes. Use a common denominator for the fractions.", ["3 and {3/6} + {2/6} = {5/6}: **3{5/6}**", "3 and {3/4} + {2/4} = {5/4} = 1{1/4}: **4{1/4}**"]],
+  ["Work out:", [["a) ~5{6/7} − 2{4/7}~", "3 2/7"], ["b) ~4 − {2/5}~", "3 3/5"]], "For b), write 4 as 3{5/5}.", ["3 and {2/7}: **3{2/7}**", "3{5/5} − {2/5} = **3{3/5}**"]],
+  ["Work out ~4{5/6} − 1{1/4}~.", "3 7/12", "Wholes: 4 − 1. Fractions: use 12ths.", ["Wholes: 3", "Fractions: {10/12} − {3/12} = {7/12}", "3{7/12}"]],
+  ["Work out ~3{1/7} − 1{4/7}~.", "1 4/7", "Make improper fractions: {22/7} − {11/7}.", ["{22/7} − {11/7} = {11/7}", "1{4/7}"]],
+  ["Work out ~4{1/3} − 1{3/4}~.", "2 7/12", "{13/3} − {7/4}. Use 12ths.", ["{52/12} − {21/12} = {31/12}", "2{7/12}"]]
+];
+NOTES.M931.g = [["To add mixed numbers, add the [?wholes|whole numbers] and then add the fractions.", "{6/5} = 1[?1/5]", "2{1/3} + 1{1/3} = [?3 2/3]"], ["wholes", "fractions"]];
 })();

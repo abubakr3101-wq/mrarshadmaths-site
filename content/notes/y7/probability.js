@@ -361,4 +361,50 @@ NOTES.M817 = {
 };
 // Shared with the end of topic tests.
 window.Y7P = { scale };
+
+// ---------- Your turn and Fill in the gaps ----------
+const CH = ["impossible", "unlikely", "even chance", "likely", "certain"];
+const ch = i => ({ pick: CH, i });
+NOTES.M655.t = [
+  null,
+  ["A bag has 1 red and 7 yellow sweets. One is taken at random. Describe the chance of taking", [["a) a yellow sweet", ch(3)], ["b) a red sweet", ch(1)], ["c) a blue sweet", ch(0)]], "Most of the sweets are yellow. There are no blue ones.", ["a) **likely**", "b) **unlikely**", "c) **impossible**"]],
+  ["A fair six-sided dice is rolled. Describe the chance of getting", [["a) a number greater than 6", ch(0)], ["b) a number less than 4", ch(2)], ["c) a number from 1 to 6", ch(4)]], "Count how many of the 6 numbers work each time.", ["a) None: **impossible**", "b) 1, 2, 3: 3 out of 6: **even chance**", "c) All of them: **certain**"]],
+  ["Use the spinners above (B = blue, R = red). Which spinner makes landing on red likely?", { pick: ["A", "B", "C", "D", "E"], i: 2 }, "Red should be more than half of the spinner, but not all of it.", ["Spinner C has 3 red parts out of 4: likely"]]
+];
+NOTES.M655.g = [["An event that can never happen is [?impossible].", "An event that must happen is [?certain].", "Getting heads when you flip a coin is an [?even chance]."], ["impossible", "certain", "even chance", "likely"]];
+NOTES.M941.t = [
+  ["A box has 2 pears, 5 plums and 8 kiwis. One is picked at random.", [["a) P(plum)", "5/15|1/3", { nosimp: true }], ["b) Which fruit has a probability of {8/15}?", { pick: ["pear", "plum", "kiwi"], i: 2 }]], "There are 2 + 5 + 8 = 15 fruits.", ["a) {5/15} = **{1/3}**", "b) **kiwi**"]],
+  ["A bag has 4 red, 7 blue and 2 green counters. What is the probability of picking blue?", "7/13", "Total: 4 + 7 + 2.", ["Total: 13", "{7/13}"]],
+  ["There are 25 cards. 6 are red, 8 are blue, 4 are green and the rest are white. What is the probability a card picked at random is white?", "7/25", "White: 25 − 6 − 8 − 4.", ["White: 7", "{7/25}"]],
+  ["The fair spinner above is spun once. What is the probability of getting a number less than 4?", "3/10", "Less than 4: 1, 2, 3.", ["3 ways out of 10", "{3/10}"]]
+];
+NOTES.M941.g = [["P(event) = number of ways it can happen ÷ total number of [?outcomes].", "The probabilities of all the outcomes add up to [?1]."], ["outcomes", "1", "100"]];
+NOTES.M938.t = [
+  ["20 pupils are in a class. 9 wear glasses. One is picked at random. Write the probability they wear glasses as", [["a) a fraction", "9/20"], ["b) a decimal", 0.45]], "{9/20} = {45/100}.", ["a) **{9/20}**", "b) **0.45**"]],
+  ["A jar has 63 red and 37 green marbles. Write the probability of picking red as", [["a) a decimal", 0.63], ["b) a percentage", "63%|63"]], "Total 100, so P = {63/100}.", ["a) **0.63**", "b) **63%**"]],
+  ["A bag has 3 white and 1 black counter. Write P(white) as", [["a fraction", "3/4"], ["a decimal", 0.75], ["a percentage", "75%|75"]], "{3/4} = {75/100}.", ["**{3/4}, 0.75, 75%**"]],
+  ["In a group of 25, 8 are left-handed. Write the probability of picking a left-handed person as", [["a decimal", 0.32], ["a percentage", "32%|32"]], "{8/25} = {32/100}.", ["{8/25} = {32/100}", "**0.32, 32%**"]],
+  ["Which is most likely: an event with probability 0.45, {2/5} or 48%?", { pick: ["0.45", "{2/5}", "48%"], i: 2 }, "Change them all to percentages.", ["45%, 40%, 48%", "48%"]]
+];
+NOTES.M938.g = [["A probability of {1/2} is the same as 0.5 or [?50]%.", "A probability of 0.9 is very [?likely]."], ["50", "likely", "unlikely"]];
+NOTES.M755.t = [
+  ["A dice is rolled. Are these mutually exclusive?", [["a) rolling a 1, rolling a 6", { pick: ["Yes", "No"], i: 0 }], ["b) rolling an odd number, rolling a 3", { pick: ["Yes", "No"], i: 1 }]], "Mutually exclusive means they can't both happen at once.", ["a) **yes**", "b) 3 is odd: **no**"]],
+  ["Find:", [["a) P(not win) when P(win) = {2/9}", "7/9"], ["b) P(no snow) when P(snow) = 0.15", 0.85], ["c) P(not late) when P(late) = 27%", "73%|73"]], "P(not A) = 1 − P(A).", ["a) 1 − {2/9} = **{7/9}**", "b) 1 − 0.15 = **0.85**", "c) 100% − 27% = **73%**"]],
+  ["A spinner lands on red with probability 0.1, blue 0.45 and yellow 25%. The only other colour is green. Find:", [["P(green)", 0.2], ["P(red or green)", 0.3]], "All the probabilities add up to 1. 25% = 0.25.", ["P(green) = 1 − 0.1 − 0.45 − 0.25 = **0.2**", "P(red or green) = 0.1 + 0.2 = **0.3**"]],
+  ["Using the same spinner, find the probability of landing on neither blue nor yellow.", 0.3, "P(blue or yellow) = 0.45 + 0.25.", ["P(blue or yellow) = 0.7", "1 − 0.7 = 0.3"]]
+];
+NOTES.M755.g = [["P(not A) = [?1] − P(A).", "If P(rain) = 0.4, then P(no rain) = [?0.6]."], ["1", "0", "0.6"]];
+NOTES.M718.t = [
+  ["A coin is flipped and a fair dice is rolled. Find P(tails and a number less than 3).", "1/6", "12 outcomes. Tails and less than 3: T1, T2.", ["2 × 6 = 12 outcomes", "T1, T2: 2 outcomes", "{2/12} = {1/6}"]],
+  ["Two fair spinners are spun. One is numbered 1 to 3, the other 1 to 4. The scores are added. Find P(total of 4).", "1/4", "12 outcomes. Total 4: 1 + 3, 2 + 2, 3 + 1.", ["12 outcomes", "Total of 4 appears 3 times", "{3/12} = {1/4}"]],
+  ["Use the sample space diagram above. Two fair dice are rolled and the scores added. Find P(total of 10).", "1/12", "Count the 10s in the diagram: 4 + 6, 5 + 5, 6 + 4.", ["36 outcomes", "10 appears 3 times", "{3/36} = {1/12}"]]
+];
+NOTES.M718.g = [["A coin and a dice give 2 × 6 = [?12] outcomes.", "Two dice give [?36] outcomes."], ["12", "36", "8"]];
+NOTES.M817.t = [
+  ["A shop has 3 ice cream flavours (vanilla, chocolate, mint) and 2 toppings (sprinkles, sauce). How many different ice creams with one flavour and one topping are there?", 6, "Fix the flavour, then go through the toppings.", ["Vanilla–sprinkles, vanilla–sauce, chocolate–sprinkles, chocolate–sauce, mint–sprinkles, mint–sauce", "3 × 2 = 6"]],
+  ["Two of P, Q, R, S and T are chosen. How many different pairs are there?", 10, "PQ, PR, PS, PT, then QR, ... QP is the same as PQ.", ["PQ, PR, PS, PT", "QR, QS, QT", "RS, RT", "ST", "10 pairs"]],
+  ["Two-digit numbers are made from the digits 4, 5, 6 and 7. Each digit is used at most once. How many numbers can be made?", 12, "45, 46, 47, then 54, ... Here 45 and 54 are different.", ["4 choices for the first digit, then 3 for the second", "4 × 3 = 12"]],
+  ["How many ways are there to arrange the letters X, Y and Z?", 6, "XYZ, XZY, then start with Y, then Z.", ["XYZ, XZY, YXZ, YZX, ZXY, ZYX", "6 ways"]]
+];
+NOTES.M817.g = [["List outcomes in [?order] so you don't miss any.", "With 3 starters and 4 mains, there are [?12] possible meals."], ["order", "12", "7"]];
 })();

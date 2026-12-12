@@ -375,4 +375,51 @@ NOTES.M431 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M763.t = [
+  ["What number goes in the box?", 90, "Find the gap first: 60 − 50 = 10. Then count on.", ["Each gap: 60 − 50 = 10", "Count on: 70, 80, 90", "90"], { svg: nline({ min: 50, max: 100, step: 10, labels: [50, 60], box: 90 }, "Number line from 50 to 100 in steps of 10. 50 and 60 are labelled. There is a box at the 5th mark.") }],
+  ["What number goes in the box?", 7.3, "From 7 to 8 there are 10 gaps, so each gap is 0.1.", ["Each gap: 1 ÷ 10 = 0.1", "7.3"], { svg: nline({ min: 7, max: 8, step: 0.1, u: 44, labels: [7, 8], box: 7.3 }, "Number line from 7 to 8 with 10 equal gaps. There is a box at the 3rd mark.") }],
+  ["Work out 2.7 + 0.6.", 3.3, "Jump to the next whole number first: 2.7 + 0.3 = 3.", ["2.7 + 0.3 = 3", "3 + 0.3", "3.3"]],
+  ["What number is halfway between 15 and 16?", 15.5, "Halfway between two whole numbers next to each other is .5", ["15.5"]],
+  ["What number is halfway between 8 and 14?", 11, "Add them and halve.", ["(8 + 14) ÷ 2 = 22 ÷ 2", "11"]]
+];
+NOTES.M763.g = [["To find what each gap is worth, find the [?difference] between two labelled numbers, then [?divide] by the number of gaps.", "From 3 to 4 split into 10 equal gaps, each gap is worth [?0.1].", "Halfway between 4 and 10 is [?7]."], ["difference", "divide", "multiply", "total"]];
+NOTES.M704.t = [
+  ["Put these numbers in order, smallest first: 472, 427, 481, 418", "418, 427, 472, 481", "Compare the hundreds, then the tens. Separate the numbers with commas.", ["All have 4 hundreds, so compare the tens: 1, 2, 7, 8", "418, 427, 472, 481"]],
+  ["Fill in the gap: 659 = 600 + □ + 9", 50, "659 is 6 hundreds, 5 tens and 9 ones.", ["5 tens = 50", "50"]],
+  ["Write four hundred and seven in figures.", 407, "Use a 0 to hold the empty tens place.", ["4 hundreds, 0 tens, 7 ones", "407"]],
+  ["Write three million, forty thousand and six in figures.", 3040006, "Write it in blocks of three digits: 3 | 040 | 006.", ["3 million: 3 _ _ _ _ _ _", "Forty thousand: 040", "Six: 006", "3 040 006"]]
+];
+NOTES.M704.g = [["In 5 382, the digit 3 is worth [?300].", "Six hundred and five in figures is [?605].", "We use a [?0|zero] to hold a place that is empty."], ["0", "300", "605", "30"]];
+NOTES.M522.t = [
+  ["Write the number with four ones and seven tenths.", 4.7, "Ones go before the point, tenths go just after it.", ["4 ones, then 7 tenths", "4.7"]],
+  ["Write the decimal with 6 tenths, 2 ones and 3 hundreds.", 302.6, "Put each digit in its column. There are no tens, so use a 0.", ["3 hundreds, 0 tens, 2 ones, 6 tenths", "302.6"]],
+  ["Order, smallest first: 3.6, 3.1, 3.9, 3.4", "3.1, 3.4, 3.6, 3.9", "The ones are the same, so compare the tenths.", ["3.1, 3.4, 3.6, 3.9"]],
+  ["Order, smallest first: 2.45, 2.5, 2.09, 2.4, 2.51", "2.09, 2.4, 2.45, 2.5, 2.51", "Give each number 2 decimal places: 2.45, 2.50, 2.09, 2.40, 2.51", ["2.45, 2.50, 2.09, 2.40, 2.51", "Compare tenths, then hundredths", "2.09, 2.4, 2.45, 2.5, 2.51"]]
+];
+NOTES.M522.g = [["The first digit after the decimal point is the [?tenths] digit.", "The second digit after the point is the [?hundredths] digit.", "[?3.7] is bigger than 3.65."], ["tenths", "hundredths", "thousandths", "3.7"]];
+NOTES.M527.t = [
+  ["Which temperature is lower: −7°C or −2°C?", { pick: ["−7°C", "−2°C"], i: 0 }, "Which one is further below zero?", ["−7 is further below zero than −2", "−7°C is lower"]],
+  ["What number is the arrow pointing to?", -3, "Count left from 0.", ["Count left from 0: −1, −2, −3", "−3"], { svg: nline({ min: -6, max: 2, step: 1, labels: [-6, 0, 2], arrow: -3 }, "Number line from −6 to 2 with −6, 0 and 2 labelled and an arrow 3 marks to the left of 0.") }],
+  ["Choose < or > for each pair.", [["−5 □ 2", { pick: ["<", ">"], i: 0 }], ["−1 □ −8", { pick: ["<", ">"], i: 1 }]], "The number further left on the number line is smaller.", ["−5 is left of 2: −5 < 2", "−1 is right of −8: −1 > −8"]],
+  ["Write in ascending order: 45, −45, −4, 400, −400, 4", "−400, −45, −4, 4, 45, 400", "Negatives first, starting with the one furthest from zero.", ["Negatives: −400, −45, −4", "Positives: 4, 45, 400", "−400, −45, −4, 4, 45, 400"]],
+  ["Write in ascending order: 2.4, −2.8, 1.9, −2.1, −1, −0.5", "−2.8, −2.1, −1, −0.5, 1.9, 2.4", "Negatives first: the one furthest from zero is smallest.", ["−2.8, −2.1, −1, −0.5, 1.9, 2.4"]]
+];
+NOTES.M527.g = [["Negative numbers are to the [?left] of 0 on a number line.", "−9 is [?smaller|less] than −3.", "Ascending order means from [?smallest] to largest."], ["left", "right", "smaller", "bigger", "smallest"]];
+NOTES.M111.t = [
+  ["Round to the nearest 10:", [["a) 83", 80], ["b) 86", 90]], "Look at the ones digit. 5 or more: round up.", ["83: ones digit 3, round down: **80**", "86: ones digit 6, round up: **90**"]],
+  ["Round 750 to the nearest 100.", 800, "It is between 700 and 800. Look at the tens digit.", ["Tens digit is 5, so round up", "800"]],
+  ["Which of these round to 3000 to the nearest 1000? Tap the one that does: 2399, 2501, 3501", { pick: ["2399", "2501", "3501"], i: 1 }, "Numbers from 2500 up to 3499 round to 3000.", ["2500 to 3499 round to 3000", "2501"]],
+  ["Round to the nearest 100:", [["a) 5968", 6000], ["b) 29 951", 30000]], "The tens digit is 5 or more, so the hundreds digit goes up. A 9 going up becomes 10.", ["5968 is between 5900 and 6000: **6000**", "29 951 is between 29 900 and 30 000: **30 000**"]]
+];
+NOTES.M111.g = [["To round to the nearest 10, look at the [?ones|units] digit.", "If that digit is 5 or more, round [?up].", "347 rounded to the nearest 100 is [?300]."], ["ones", "tens", "up", "down"]];
+NOTES.M431.t = [
+  ["Round to the nearest integer:", [["a) 9.6", 10], ["b) 23.38", 23]], "Look at the tenths digit.", ["9.6: tenths digit 6, round up: **10**", "23.38: tenths digit 3, round down: **23**"]],
+  ["Round to 1 decimal place:", [["a) 17.36", 17.4], ["b) 5.829", 5.8]], "Look at the hundredths digit.", ["17.36: hundredths digit 6, round up: **17.4**", "5.829: hundredths digit 2, round down: **5.8**"]],
+  ["Round to 2 decimal places:", [["a) 6.784", 6.78], ["b) 3.1259", 3.13]], "Look at the thousandths digit.", ["6.784: thousandths digit 4, round down: **6.78**", "3.1259: thousandths digit 5, round up: **3.13**"]],
+  ["Round 7.354 to 2 decimal places, then round 7.354 to 1 decimal place.", [["2 d.p.", 7.35], ["1 d.p.", 7.4]], "Always round the original number 7.354.", ["2 d.p.: look at the 4: **7.35**", "1 d.p.: look at the 5: **7.4**"]],
+  ["Round 13.97 to 1 decimal place.", "14.0", "9 tenths goes up to 10 tenths, which is 1 whole. Keep a 0 to show 1 decimal place.", ["13.97 → 14.0", "14.0"]]
+];
+NOTES.M431.g = [["To round to 1 decimal place, look at the [?hundredths] digit.", "8.46 rounded to 1 decimal place is [?8.5].", "6.97 rounded to 1 decimal place is [?7.0]."], ["tenths", "hundredths"]];
 })();

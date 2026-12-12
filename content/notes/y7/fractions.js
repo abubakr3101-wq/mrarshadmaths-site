@@ -354,4 +354,60 @@ NOTES.M601 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+const NS = { nosimp: true };
+NOTES.M158.t = [
+  ["What fraction of each shape is shaded?", [["a)", "1/6", NS], ["b)", "1/9", NS]], "Count the shaded parts and the total number of equal parts.", ["a) 1 out of 6 equal parts: **{1/6}**", "b) 1 out of 9 equal squares: **{1/9}**"], { svg: side([B(6, 1, 250), G(3, 3, 1)], ["a", "b"], "A bar in 6 equal parts with 1 shaded, and a 3 by 3 grid with 1 square shaded.") }],
+  ["What fraction of each shape is shaded?", [["a)", "5/9", NS], ["b)", "3/8", NS]], "Shaded parts on top, total parts on the bottom.", ["a) **{5/9}**", "b) **{3/8}**"], { svg: side([B(9, 5, 300), P(8, 3)], ["a", "b"], "A bar in 9 equal parts with 5 shaded, and a circle in 8 equal parts with 3 shaded.") }],
+  ["A rectangle is made of 15 squares. How many squares should you shade to show {2/3} of it?", 10, "15 ÷ 3 = 5 squares in each third.", ["15 ÷ 3 = 5 squares in each third", "2 × 5 = 10 squares"], { svg: G(3, 5, 0), u: "squares" }],
+  ["A bar is split into 12 equal parts. How many parts should you shade to show {3/4} of it?", 9, "12 ÷ 4 = 3 parts in each quarter.", ["12 ÷ 4 = 3 parts in each quarter", "3 × 3 = 9 parts"], { svg: B(12, 0), u: "parts" }],
+  ["What fraction of this shape is shaded?", "4/9", "Count all the squares, then the shaded ones.", ["All the squares: 9", "Shaded: 4", "{4/9}"], { svg: cs(["##o.", "o#o.", "o#o."], "A shape made of 9 squares with 4 shaded."), nosimp: true }]
+];
+NOTES.M158.g = [["In a fraction, the bottom number is the total number of [?equal] parts.", "The top number is the number of parts [?shaded]."], ["equal", "shaded", "unshaded"]];
+NOTES.M939.t = [
+  ["Write five out of thirteen as a fraction.", "5/13", "Part on top, whole on the bottom.", ["{5/13}"], NS],
+  ["A box has 17 pens. 9 of them are black. What fraction of the pens are black?", "9/17", "Black pens on top, all the pens on the bottom.", ["{9/17}"], NS],
+  ["Write as fractions:", [["a) 41p as a fraction of £1", "41/100", NS], ["b) 37 minutes as a fraction of 1 hour", "37/60", NS]], "£1 = 100p. 1 hour = 60 minutes.", ["£1 = 100p: **{41/100}**", "1 hour = 60 minutes: **{37/60}**"]],
+  ["A pizza is shared equally between 7 people. What fraction does each person get?", "1/7", "One share out of 7.", ["{1/7}"], NS],
+  ["Omar had 25 stickers. He gave away 8. What fraction of the stickers does he have now?", "17/25", "How many are left? Put that over the 25 he started with.", ["25 − 8 = 17 left", "{17/25}"], NS],
+  ["A bag has 7 green and 4 yellow counters. What fraction are green?", "7/11", "Find the total first.", ["Total: 7 + 4 = 11", "{7/11}"], NS],
+  ["A 2 cm by 2 cm square is cut out of a 5 cm by 3 cm rectangle. What fraction of the rectangle has been removed?", "4/15", "Removed area over the whole area.", ["Removed: 2 × 2 = 4 cm²", "Whole: 5 × 3 = 15 cm²", "{4/15}"], NS]
+];
+NOTES.M939.g = [["In a fraction, the top number is the [?part] and the bottom number is the [?whole].", "3 out of 10 as a fraction is [?3/10]."], ["part", "whole"]];
+NOTES.M410.t = [
+  ["{3/4} = {9/12}. What is the multiplier?", 3, "What do you multiply 4 by to get 12?", ["3 × 3 = 9 and 4 × 3 = 12", "× 3"], { pre: "×" }],
+  ["Find the missing number: ~{1/3} = {□/18}~", 6, "3 × 6 = 18, so multiply the top by 6 too.", ["3 × 6 = 18", "1 × 6 = 6"]],
+  ["Find the missing number: ~{2/5} = {□/30}~", 12, "5 × 6 = 30.", ["5 × 6 = 30", "2 × 6 = 12"]],
+  ["Find the missing number: ~{3/8} = {15/□}~", 40, "3 × 5 = 15.", ["3 × 5 = 15", "8 × 5 = 40"]],
+  ["Find the missing numbers: ~{3/4} = {□/20} = {21/□}~", [["First box", 15], ["Second box", 28]], "4 × 5 = 20. Then 3 × 7 = 21.", ["4 × 5 = 20, so 3 × 5 = **15**", "3 × 7 = 21, so 4 × 7 = **28**"]]
+];
+NOTES.M410.g = [["To make an equivalent fraction, [?multiply] the top and bottom by the same number.", "{1/2} = {□/10}: the missing number is [?5]."], ["multiply", "add", "5"]];
+NOTES.M671.t = [
+  ["Simplify {4/12}.", "1/3", "4 divides into both.", ["4 ÷ 4 = 1 and 12 ÷ 4 = 3", "{1/3}"]],
+  ["Simplify {10/25}.", "2/5", "5 divides into both.", ["Common factor 5", "{2/5}"]],
+  ["Simplify:", [["a) {18/24}", "3/4"], ["b) {20/45}", "4/9"]], "Divide by the HCF: 6 for the first, 5 for the second.", ["{18/24}: ÷ 6 gives **{3/4}**", "{20/45}: ÷ 5 gives **{4/9}**"]],
+  ["Simplify:", [["a) {45/100}", "9/20"], ["b) {28/100}", "7/25"]], "Try dividing by 5 or by 4.", ["{45/100}: ÷ 5 gives **{9/20}**", "{28/100}: ÷ 4 gives **{7/25}**"]],
+  ["Can {16/27} be simplified?", { pick: ["Yes", "No"], i: 1 }, "List the factors of 16 and of 27. Is there a common factor other than 1?", ["Factors of 16: 1, 2, 4, 8, 16", "Factors of 27: 1, 3, 9, 27", "No"]],
+  ["A club has 150 members. 50 of them are juniors. What fraction are juniors? Simplify fully.", "1/3", "{50/150}: divide the top and bottom by 50.", ["{50/150}", "÷ 50 gives {1/3}"]]
+];
+NOTES.M671.g = [["To simplify a fraction, [?divide] the top and bottom by a common factor.", "{6/8} simplified is [?3/4]."], ["divide", "multiply"]];
+NOTES.M335.t = [
+  ["Put {4/9}, {7/9}, {1/9} in ascending order.", "1/9, 4/9, 7/9", "Same denominator: compare the numerators. Type them with commas.", ["{1/9}, {4/9}, {7/9}"]],
+  ["Which is bigger, {3/4} or {4/5}?", { pick: ["{3/4}", "{4/5}"], i: 1 }, "Use 20ths: {15/20} and {16/20}.", ["{15/20} and {16/20}", "{4/5} is bigger"]],
+  ["Put {1/2}, {5/8}, {3/8} in descending order (biggest first).", "5/8, 1/2, 3/8", "{1/2} = {4/8}.", ["{1/2} = {4/8}", "{5/8}, {1/2}, {3/8}"]],
+  ["Put {2/3}, {5/6}, {7/12}, {3/4} in ascending order.", "7/12, 2/3, 3/4, 5/6", "Use twelfths.", ["{8/12}, {10/12}, {7/12}, {9/12}", "{7/12}, {2/3}, {3/4}, {5/6}"]],
+  ["Put {3/4}, {2/3}, {7/10} in ascending order.", "2/3, 7/10, 3/4", "Use 60ths: 45, 40 and 42.", ["{45/60}, {40/60}, {42/60}", "{2/3}, {7/10}, {3/4}"]],
+  ["Which is bigger, {5/8} or {2/3}?", { pick: ["{5/8}", "{2/3}"], i: 1 }, "Use 24ths.", ["{15/24} and {16/24}", "{2/3} is bigger"]],
+  ["Which fraction is between {1/4} and {1/2}?", { pick: ["{1/5}", "{3/8}", "{5/8}"], i: 1 }, "Use eighths: {1/4} = {2/8} and {1/2} = {4/8}.", ["{2/8} and {4/8}", "{3/8} is between them"]]
+];
+NOTES.M335.g = [["To compare fractions, give them a common [?denominator].", "{1/8} is [?smaller|less] than {1/5}.", "Ascending means [?smallest] first."], ["denominator", "numerator", "smaller", "smallest"]];
+NOTES.M601.t = [
+  ["Write 1{2/3} as an improper fraction.", "5/3", "1 whole = {3/3}.", ["{3/3} + {2/3}", "{5/3}"]],
+  ["Write 4{3/7} as an improper fraction.", "31/7", "4 wholes = 4 × 7 = 28 sevenths.", ["4 × 7 = 28", "28 + 3 = 31", "{31/7}"]],
+  ["Write {9/8} as a mixed number.", "1 1/8", "{8/8} = 1 whole.", ["{8/8} = 1, with {1/8} left", "1{1/8}"]],
+  ["Write {29/6} as a mixed number.", "4 5/6", "29 ÷ 6 = 4 remainder 5.", ["29 ÷ 6 = 4 r 5", "4{5/6}"]],
+  ["Put {7/3}, 2{1/2}, {11/5} in ascending order.", "11/5, 7/3, 2 1/2", "Write each one as a mixed number first.", ["{7/3} = 2{1/3}      {11/5} = 2{1/5}", "{11/5}, {7/3}, 2{1/2}"], { label: "Your answer (type 2 1/2 for 2{1/2})" }]
+];
+NOTES.M601.g = [["In an improper fraction, the top is [?bigger|greater|larger] than the bottom.", "2{1/4} as an improper fraction is [?9/4].", "{7/2} as a mixed number is [?3 1/2]."], ["bigger", "smaller"]];
 })();

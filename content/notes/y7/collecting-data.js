@@ -180,4 +180,28 @@ NOTES.M440 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M945.t = [
+  ["Some pupils chose a snack: Crisps, Fruit, Crisps, Bar, Fruit, Crisps, Fruit, Fruit, Crisps, Fruit, Bar. Find the frequency of each snack.", [["Crisps", 4], ["Fruit", 5], ["Bar", 2], ["Total", 11]], "Make one tally mark each time, then count.", ["Crisps **4**, Fruit **5**, Bar **2**", "Total **11**"]],
+  ["Some people said how many cars they own: 1, 0, 2, 1, 1, 3, 0, 1, 2, 1. Find the frequency for each number.", [["0 cars", 2], ["1 car", 5], ["2 cars", 2], ["3 cars", 1]], "Go through the list once, in order.", ["0: **2**, 1: **5**, 2: **2**, 3: **1**", "Total: 10 people"]],
+  ["Runners said how many laps they ran: 3, 8, 12, 6, 14, 2, 9, 11, 7, 15. How many go in each group?", [["1–5", 2], ["6–10", 4], ["11–15", 4]], "6, 7, 8 and 9 go in the 6–10 group.", ["1–5: 3, 2: **2**", "6–10: 8, 6, 9, 7: **4**", "11–15: 12, 14, 11, 15: **4**"]]
+];
+NOTES.M945.g = [["Add up the frequency column to check it equals the number of [?results|people|values].", "In a grouped tally chart, 7 goes in the [?6–10|6-10] group."], ["results", "6–10", "1–5"]];
+NOTES.M127.t = [
+  ["Find the modal pet.", "Cat", "Which has the highest frequency?", ["The highest frequency is 11", "Cat"], { svg: ft("Pet", ["Dog", "Cat", "Fish", "Rabbit"], ["8", "11", "3", "5"], "Frequency table of pets: dog 8, cat 11, fish 3, rabbit 5.", 74) }],
+  ["Find the modal number of brothers.", 1, "The mode is the value with the highest frequency, not the frequency.", ["The highest frequency is 9", "Mode = 1 brother"], { svg: ft("Brothers", ["0", "1", "2", "3"], ["6", "9", "4", "1"], "Frequency table of brothers: 0 brothers 6, 1 brother 9, 2 brothers 4, 3 brothers 1.") }],
+  ["Find the median number of goals.", 1.5, "Total: 4 + 6 + 5 + 3 + 2 = 20. The median is halfway between the 10th and 11th values.", ["20 values: the 10th and 11th", "Values 1 to 4 are 0, values 5 to 10 are 1, values 11 to 15 are 2", "The 10th is 1 and the 11th is 2", "Median = 1.5"], { svg: GOALS }],
+  ["Find the median number of pets.", 2, "Total: 3 + 4 + 5 + 1 = 13. The median is the 7th value.", ["13 values: the 7th is the middle", "Values 1 to 3 are 1, values 4 to 7 are 2", "Median = 2"], { svg: ft("Pets", ["1", "2", "3", "4"], ["3", "4", "5", "1"], "Frequency table of pets: 1 pet 3 people, 2 pets 4, 3 pets 5, 4 pets 1.") }],
+  ["Find the mean number of goals in the goals table.", 1.65, "Multiply each number of goals by its frequency and add them up.", ["0 × 4 + 1 × 6 + 2 × 5 + 3 × 3 + 4 × 2 = 0 + 6 + 10 + 9 + 8 = 33", "Total frequency: 20", "33 ÷ 20 = 1.65"], { svg: GOALS }],
+  ["Find the mean number of eggs in a nest.", 3.6, "Eggs × frequency, add, then divide by the total frequency.", ["2 × 1 + 3 × 4 + 4 × 3 + 5 × 2 = 2 + 12 + 12 + 10 = 36", "Total frequency: 10", "36 ÷ 10 = 3.6"], { svg: ft("Eggs", ["2", "3", "4", "5"], ["1", "4", "3", "2"], "Frequency table of eggs: 2 eggs 1 nest, 3 eggs 4, 4 eggs 3, 5 eggs 2.") }],
+  ["Find the range of the number of rooms.", 3, "Ignore values with a frequency of 0.", ["Smallest value with people: 2. Largest: 5", "5 − 2 = 3"], { svg: ft("Rooms", ["1", "2", "3", "4", "5", "6"], ["0", "3", "6", "4", "1", "0"], "Frequency table of rooms: 1 room 0, 2 rooms 3, 3 rooms 6, 4 rooms 4, 5 rooms 1, 6 rooms 0.") }]
+];
+NOTES.M127.g = [["In a frequency table, the mode is the value with the highest [?frequency].", "To find the mean, divide the total of value × frequency by the total [?frequency]."], ["frequency", "value"]];
+NOTES.M440.t = [
+  ["Which average can you find for pupils' favourite colours?", { pick: ["Mean", "Median", "Mode"], i: 2 }, "Colours are words. You can't add them or put them in number order.", ["Only the mode"]],
+  ["Team A scored 3, 5, 4, 4, 5. Team B scored 1, 8, 2, 7, 6. Who is more consistent?", [["Range A", 2], ["Range B", 7], ["More consistent", { pick: ["Team A", "Team B"], i: 0 }]], "Find each range. The smaller range is more consistent.", ["A: 5 − 3 = **2**", "B: 8 − 1 = **7**", "**Team A** has the smaller range"]],
+  ["Five houses cost £200k, £210k, £220k, £230k and £990k. Find the mean and the median. Which average is better here?", [["Mean (£k)", 370], ["Median (£k)", 220], ["Better average", { pick: ["Mean", "Median"], i: 1 }]], "£990k is an outlier.", ["Mean: 1850 ÷ 5 = **370**", "Median: **220**", "The **median** is better: the outlier pulls the mean up"]]
+];
+NOTES.M440.g = [["An [?outlier] is a value much bigger or smaller than the rest.", "With an outlier, the [?median] usually describes the data better than the mean.", "A smaller range means the data is more [?consistent]."], ["outlier", "median", "mean", "consistent"]];
 })();

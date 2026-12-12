@@ -253,4 +253,36 @@ NOTES.M409 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M135.t = [
+  ["Write 7 × 7 × 7 × 7 in index form.", "7⁴|7^4", "How many times is 7 multiplied?", ["7 is multiplied 4 times", "7⁴"], { keys: ["pow"] }],
+  ["Calculate:", [["a) 6²", 36], ["b) 4³", 64], ["c) 23¹", 23]], "6² = 6 × 6.  4³ = 4 × 4 × 4.  A power of 1 leaves the number as it is.", ["6² = 6 × 6 = **36**", "4³ = 4 × 4 × 4 = **64**", "23¹ = **23**"]],
+  ["Work out the value of (−9)².", 81, "(−9)² means −9 × −9. Same signs give a positive answer.", ["(−9)² = −9 × −9", "81"]],
+  ["Calculate:", [["a) √81", 9], ["b) the cube root of 27", 3]], "Which number times itself makes 81? Which number × itself × itself makes 27?", ["9 × 9 = 81, so √81 = **9**", "3 × 3 × 3 = 27, so the cube root of 27 is **3**"]]
+];
+NOTES.M135.g = [["4³ means 4 × 4 × [?4], which equals [?64].", "The square root of 100 is [?10].", "Any number to the power 1 is [?itself|the same number]."], ["4", "3", "10", "itself"]];
+NOTES.M521.t = [
+  ["Calculate 20 − 7 + 4.", 17, "+ and − are equal, so work left to right.", ["20 − 7 = 13", "13 + 4 = 17"]],
+  ["Work out 24 ÷ 4 × 3.", 18, "÷ and × are equal, so work left to right.", ["24 ÷ 4 = 6", "6 × 3 = 18"]],
+  ["Calculate 23 − 4 × 5.", 3, "Multiply before you subtract.", ["4 × 5 = 20", "23 − 20 = 3"]],
+  ["Calculate 40 − 6 × 3 + 5.", 27, "Do 6 × 3 first, then work left to right.", ["6 × 3 = 18", "40 − 18 + 5 = 27"]],
+  ["Calculate 15 − (2 + 12 ÷ 3).", 9, "Inside the brackets, divide first: 12 ÷ 3 = 4.", ["12 ÷ 3 = 4, then 2 + 4 = 6", "15 − 6 = 9"]],
+  ["Calculate 3 × 5².", 75, "Indices come before multiplication.", ["5² = 25", "3 × 25 = 75"]],
+  ["Calculate 2 × (3 + 1²)².", 32, "Brackets first: 3 + 1 = 4. Then square, then multiply.", ["Brackets: 3 + 1 = 4", "Index: 4² = 16", "2 × 16 = 32"]]
+];
+NOTES.M521.g = [["The order is: Brackets, [?Indices], Division and Multiplication, Addition and Subtraction.", "Division and multiplication are equal, so work from [?left] to right.", "4 + 3 × 2 = [?10]"], ["Indices", "left", "right", "14"]];
+NOTES.M952.t = [
+  ["What number goes in the gap? 27 + 46 = 46 + □", 27, "Addition is commutative: you can swap the order.", ["Addition is commutative", "27"]],
+  ["Work out 10 − 4 and 4 − 10.", [["10 − 4", 6], ["4 − 10", -6], ["Are they the same?", { pick: ["Yes", "No"], i: 1 }]], "Subtract each way round.", ["10 − 4 = **6**", "4 − 10 = **−6**", "**No**, so subtraction is not commutative"]],
+  ["Given that 5 ÷ 10 = 0.5, is 5 ÷ 10 = 10 ÷ 5?", { pick: ["Yes", "No"], i: 1 }, "Work out 10 ÷ 5.", ["10 ÷ 5 = 2, which is not 0.5", "No, so division is not commutative"]]
+];
+NOTES.M952.g = [["Addition and [?multiplication] are commutative: you can swap the order.", "Subtraction and division are [?not] commutative.", "6 × 9 = 9 × [?6]"], ["multiplication", "subtraction", "not", "6"]];
+NOTES.M409.t = [
+  ["Work out 6 + 7 + 3 in two different ways.", [["(6 + 7) + 3", 16], ["6 + (7 + 3)", 16]], "Do the brackets first each time.", ["(6 + 7) + 3 = 13 + 3 = **16**", "6 + (7 + 3) = 6 + 10 = **16**"]],
+  ["Work out 9 × 5 × 20.", 900, "Do 5 × 20 first: it makes 100.", ["9 × (5 × 20) = 9 × 100", "900"]],
+  ["Calculate:", [["a) (40 − 15) − 5", 20], ["b) 40 − (15 − 5)", 30]], "Do the brackets first each time.", ["(40 − 15) − 5 = 25 − 5 = **20**", "40 − (15 − 5) = 40 − 10 = **30**"]],
+  ["Calculate:", [["a) 48 ÷ (12 ÷ 2)", 8], ["b) (48 ÷ 12) ÷ 2", 2]], "Do the brackets first each time.", ["48 ÷ (12 ÷ 2) = 48 ÷ 6 = **8**", "(48 ÷ 12) ÷ 2 = 4 ÷ 2 = **2**"]]
+];
+NOTES.M409.g = [["For + and ×, where you put the brackets [?does not matter|doesn't matter].", "(20 − 8) − 2 = [?10] but 20 − (8 − 2) = [?14]."], ["does not matter", "matters"]];
 })();

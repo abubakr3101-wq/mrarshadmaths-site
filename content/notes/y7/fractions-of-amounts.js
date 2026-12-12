@@ -121,4 +121,21 @@ NOTES.M684 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M695.t = [
+  ["Work out {1/6} of 42.", 7, "Divide by the denominator.", ["42 ÷ 6 = 7"], { svg: bar(6, 1, { labels: ["?", "?", "?", "?", "?", "?"], total: "42", label: "A bar of 42 split into 6 equal parts. One part is shaded." }) }],
+  ["Work out {3/4} of 28.", 21, "Find {1/4} first, then times by 3.", ["28 ÷ 4 = 7", "7 × 3 = 21"]],
+  ["Sam had £45. He spent {2/9} of it on a book. How much did the book cost?", 10, "45 ÷ 9, then × 2.", ["45 ÷ 9 = 5", "5 × 2 = £10"], { pre: "£" }],
+  ["What is {3/10} of 13 as a decimal?", 3.9, "13 ÷ 10 = 1.3, then × 3.", ["13 ÷ 10 = 1.3", "1.3 × 3 = 3.9"]],
+  ["40 pupils chose a sport. {3/5} chose football. How many did not choose football?", 16, "Find {3/5} of 40, then subtract from 40. Or find {2/5} of 40.", ["40 ÷ 5 = 8, so {3/5} = 24", "40 − 24 = 16"]]
+];
+NOTES.M695.g = [["To find a fraction of an amount, divide by the [?denominator|bottom], then times by the [?numerator|top].", "{2/3} of 12 = [?8]"], ["denominator", "numerator", "8"]];
+NOTES.M684.t = [
+  ["Work out {1/8} of 2936.", 367, "2936 ÷ 8.", ["2936 ÷ 8 = 367"]],
+  ["Work out {4/7} of 1645.", 940, "1645 ÷ 7 = 235, then × 4.", ["1645 ÷ 7 = 235", "235 × 4 = 940"]],
+  ["A town has 2650 houses. {3/5} of them have a garden. How many have a garden?", 1590, "2650 ÷ 5 × 3.", ["2650 ÷ 5 = 530", "530 × 3 = 1590"]],
+  ["Work out {5/8} of 214. Give your answer as a decimal.", 133.75, "214 ÷ 8 × 5.", ["214 ÷ 8 = 26.75", "26.75 × 5 = 133.75"]]
+];
+NOTES.M684.g = [["{3/4} of 1000 = 1000 ÷ [?4] × 3 = [?750]"], null, "Divide by the bottom, times by the top."];
 })();
