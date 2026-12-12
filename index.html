@@ -224,6 +224,17 @@ a.choice:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--h
 .yourturn.right .opt[aria-pressed="true"] { background: var(--good); border-color: var(--good); }
 .yourturn.wrong .opt[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); }
 .yourturn .working { margin: 0; }
+/* KS3 notes: Fill in the gaps */
+.gap-lines { margin: 0; padding-left: 1.6em; display: grid; gap: 10px; line-height: 2; }
+.gap-lines.one { list-style: none; padding-left: 0; }
+.yourturn .gap-in { font-size: 1rem; line-height: 1.3; padding: 1px 4px; margin: 0 3px; border-width: 2px; border-radius: 7px; text-align: center; vertical-align: baseline; max-width: 100%; }
+.yt-fields.cols { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.yt-fields.cols .prac-in { width: 6.5em; max-width: 100%; }
+.yourturn.gaps .prac-in.ok { border-color: var(--good); background: var(--good-soft); color: var(--ink); opacity: 1; }
+.yourturn.gaps.wrong .prac-in.ok { background: var(--good-soft); }
+.gap-ans { color: var(--pen); border-bottom: 2px solid var(--pen); padding: 0 4px; }
+.gap-bank { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-weight: 700; }
+.gap-bank .w { border: 1.5px solid var(--ink); border-radius: 8px; padding: 1px 10px; background: var(--paper); font-weight: 400; }
 .ch { font-size: 1.2rem; margin: 28px 0 0; }
 .ch + .ch-list { margin-top: 10px; }
 .row-figs { width: 100%; display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; }
@@ -430,7 +441,7 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/notes/y7/adding-subtracting.js?v=20261207"></script>
 <script src="content/notes/y7/multiplying.js?v=20261207"></script>
 <script src="content/notes/y7/dividing.js?v=20261207"></script>
-<script src="content/notes/y7/negative-numbers.js?v=20261207"></script>
+<script src="content/notes/y7/negative-numbers.js?v=20261212"></script>
 <script src="content/notes/y7/order-of-operations.js?v=20261207"></script>
 <script src="content/notes/y7/expressions.js?v=20261207"></script>
 <script src="content/notes/y7/substitution.js?v=20261207"></script>
@@ -596,7 +607,7 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/igcse/practice/y8a.js?v=20261231"></script>
 <script src="content/ial.js?v=20261207"></script>
 <script src="content/ial-notes/helpers.js?v=20261260"></script>
-<script src="content/ial-notes/yourturn.js?v=20261261"></script>
+<script src="content/ial-notes/yourturn.js?v=20261263"></script>
 <script src="content/ial-notes/p1/ch1.js?v=20261260"></script>
 <script src="content/ial-notes/p1/ch2.js?v=20261260"></script>
 <script src="content/ial-notes/p1/ch3.js?v=20261260"></script>
@@ -619,7 +630,7 @@ footer .wrap { padding-block: 16px; font-size: 0.85rem; color: var(--ink-2); }
 <script src="content/qotd-bank.js?v=20261236"></script>
 <script src="content/qotd.js?v=20261236"></script>
 <script src="numeracy.js?v=20261241"></script>
-<script src="app.js?v=20261290"></script>
+<script src="app.js?v=20261291"></script>
 <script src="sidemenu.js?v=20261290"></script>
 <script src="search.js?v=20261280"></script>
 
