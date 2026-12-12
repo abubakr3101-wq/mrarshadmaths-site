@@ -491,4 +491,49 @@ NOTES.U854 = {
 };
 // Shared with the end of topic tests.
 window.Y8ST = { pie, equalPie, lineG, stemLeaf, blankCircle, bars };
+const DGS = { u: "°" };
+const LV = s => [s.split("").join(" "), s, s.split("").join(", ")].join("|");
+const tempB = lineG({ x0: 0, x1: 8, y0: 0, y1: 25, ystep: 5, gy: 1, uy: 10, ux: 50, xf: x => HOURS[x], xl: "Time", yl: "Temperature (°C)", series: [[[0, 12], [1, 13], [2, 15], [3, 18], [4, 20], [5, 19], [6, 17], [7, 14], [8, 11]]] }, "Line graph of temperature from 8am to 4pm: 12, 13, 15, 18, 20, 19, 17, 14 and 11 degrees.");
+const twoCafes = lineG({ x0: 0, x1: 5, y0: 0, y1: 50, ystep: 10, gy: 5, uy: 5, ux: 60, xf: x => ["Jan", "Feb", "Mar", "Apr", "May", "Jun"][x], xl: "Month", yl: "Sales", series: [[[0, 15], [1, 25], [2, 30], [3, 20], [4, 35], [5, 40]], [[0, 20], [1, 20], [2, 25], [3, 30], [4, 30], [5, 35]]], names: ["Cafe A", "Cafe B"], nameDy: [0, -2] }, "Line graph of monthly sales. Cafe A (solid line): 15, 25, 30, 20, 35, 40. Cafe B (dashed line): 20, 20, 25, 30, 30, 35.");
+NOTES.M574.t = [
+  ["30 students chose a drink: juice 14, water 10, milk 6. Work out the angles for a pie chart.", [["Juice", 168, DGS], ["Water", 120, DGS], ["Milk", 72, DGS]], "One student: 360 ÷ 30.", ["One student: 360 ÷ 30 = 12°", "Juice: 14 × 12 = 168°", "Water: 10 × 12 = 120°", "Milk: 6 × 12 = 72°", "Check: 168 + 120 + 72 = 360"]],
+  ["80 people chose a fruit: apple 30, banana 34, grape 16. Work out the angles.", [["Apple", 135, DGS], ["Banana", 153, DGS], ["Grape", 72, DGS]], "One person: 360 ÷ 80 = 4.5°.", ["One person: 360 ÷ 80 = 4.5°", "Apple: 30 × 4.5 = 135°", "Banana: 34 × 4.5 = 153°", "Grape: 16 × 4.5 = 72°"]]
+];
+NOTES.M574.g = [["The angles in a pie chart add up to [?360]°.", "If 20 people are shown, one person is 360 ÷ 20 = [?18]°."], null, "A full turn is 360°."];
+NOTES.M165.t = [
+  ["What fraction of the pie chart is blue? What percentage is this?", [["Fraction", "3/10"], ["Percentage", 30, { u: "%" }]], "Count the blue sections out of all the sections.", ["3 sections out of 10: {3/10}", "{3/10} = 30%"], { svg: equalPie(["R", "R", "B", "B", "B", "G", "G", "Y", "Y", "Y"], "A pie chart split into 10 equal sections: 2 red, 3 blue, 2 green and 3 yellow.") }],
+  ["The pie chart above shows 50 people. How many chose blue?", 15, "Find {3/10} of 50.", ["{3/10} of 50 = 50 ÷ 10 × 3", "= 15 people"], { u: "people" }],
+  ["In a pie chart, the sector for swimming is 54° and represents 12 people. How many people are there altogether?", 80, "Find the angle for 1 person first.", ["54° is 12 people, so 1 person is 54 ÷ 12 = 4.5°", "Total: 360 ÷ 4.5 = 80 people"], { u: "people" }]
+];
+NOTES.M165.g = [["A sector of 90° is [?1/4|a quarter] of the pie chart.", "A sector of 180° is [?1/2|a half] of the pie chart."], null, "Compare the angle with 360°."];
+NOTES.M183.t = [
+  ["What was the temperature at 10am? At what time was it 18°C?", [["Temperature at 10am", 15, { u: "°C" }], ["Time when it was 18°C", "11am|11 am|11:00|11"]], "Go up from the time, then across. For the second part go across from 18, then down.", ["Up from 10am, across: 15°C", "Across from 18, down: 11am"], { svg: tempB }],
+  ["What was the highest temperature, and when was it?", [["Highest temperature", 20, { u: "°C" }], ["Time", "12pm|12 pm|12:00|12|noon|midday"]], "Find the highest point on the graph.", ["The highest point: 20°C at 12pm"], { svg: tempB }],
+  ["Using the same graph, how much did the temperature rise between 8am and 11am? How much did it fall between 12pm and 4pm?", [["Rise", 6, { u: "°C" }], ["Fall", 9, { u: "°C" }]], "Read both values, then subtract.", ["Rise: 18 − 12 = 6°C", "Fall: 20 − 11 = 9°C"]],
+  ["In how many months did Cafe A sell more than Cafe B?", 4, "Find the months where the solid line is higher.", ["The solid line is higher in Feb, Mar, May and Jun", "4 months"], { svg: twoCafes, u: "months" }]
+];
+NOTES.M183.g = [["To read a value, go [?up] from the time, then across to the axis."], ["up", "down"]];
+NOTES.M648.t = [
+  ["Draw a stem-and-leaf diagram for: 34, 21, 45, 38, 27, 23, 41, 36, 29, 45. Write the leaves for each stem, in order.", [["Stem 2", LV("1379")], ["Stem 3", LV("468")], ["Stem 4", LV("155")]], "The stem is the tens digit. Put each row in order.", ["2 | 1 3 7 9", "3 | 4 6 8", "4 | 1 5 5", "Key: 2 | 1 means 21"], { label: "Leaves (like 2 5 8)" }],
+  ["Draw a stem-and-leaf diagram for: 3.6, 2.9, 3.1, 2.4, 3.8, 2.7, 4.0. Write the leaves for each stem, in order.", [["Stem 2", LV("479")], ["Stem 3", LV("168")], ["Stem 4", LV("0")]], "Stem: the whole number. Leaf: the tenths.", ["2 | 4 7 9", "3 | 1 6 8", "4 | 0", "Key: 2 | 4 means 2.4"]],
+  ["Times in seconds. Boys: 13, 18, 22, 26, 31. Girls: 11, 17, 24, 25, 29, 34. In a back-to-back diagram, which leaves go on the girls' side of stem 2? How many leaves are on the boys' side altogether?", [["Girls, stem 2", LV("459")], ["Boys' leaves altogether", 5]], "Girls' leaves go on the right. Every value has one leaf.", ["Girls, stem 2: 4 5 9", "Boys: 13, 18, 22, 26, 31 is 5 leaves"]]
+];
+NOTES.M648.g = [["In a stem-and-leaf diagram the [?leaves] must be in order.", "Always include a [?key]."], ["leaves", "key", "stems"]];
+NOTES.M210.t = [
+  ["How many people are shown in the diagram?", 14, "Count the leaves.", ["4 + 4 + 4 + 2", "= 14 people"], { svg: agesSL, u: "people" }],
+  ["How many people are older than 30? How many are younger than 20?", [["Older than 30", 6], ["Younger than 20", 4]], "Older than 30 does not include 30.", ["Older than 30: 31, 33, 33, 38, 42, 45: 6 people", "Younger than 20: 14, 17, 19, 19: 4 people"], { svg: agesSL }],
+  ["How many people are aged from 20 to 33?", 7, "From 20 to 33 includes both 20 and 33.", ["20, 22, 25, 26, 31, 33, 33", "= 7 people"], { svg: agesSL, u: "people" }]
+];
+NOTES.M210.g = [["With the key 3 | 1 means 31, the stem 4 with leaf 5 means [?45]."], null, "The stem is the tens digit."];
+NOTES.U854.t = [
+  ["What is the modal holiday destination?", "England", "The mode is the biggest sector.", ["The biggest sector is 130°", "Mode = England"], { svg: holidayPie }],
+  ["Find the range of the temperatures.", 9, "Range = highest − lowest.", ["Highest: 20°C. Lowest: 11°C", "Range = 20 − 11 = 9°C"], { svg: tempB, u: "°C" }],
+  ["Find the mode and the range of the number of books read.", [["Mode", 1, { u: "books" }], ["Range", 4, { u: "books" }]], "The mode is the tallest bar's category, not its height.", ["The tallest bar is at 1: mode = 1 book", "Range: 4 − 0 = 4 books"], { svg: booksChart }],
+  ["Find the mode and the range of the ages.", [["Mode(s)", { set: "19, 33" }], ["Range", 31]], "Look for leaves that appear twice in the same row.", ["19 and 33 both appear twice: two modes, 19 and 33", "Range: 45 − 14 = 31"], { svg: agesSL }],
+  ["Find the median age.", 25.5, "14 values: the median is halfway between the 7th and 8th.", ["7th = 25, 8th = 26", "Median = (25 + 26) ÷ 2 = 25.5"], { svg: agesSL }],
+  ["Find the mean age, to 1 decimal place.", 27.4, "Add all 14 ages, then divide by 14.", ["Total: 14 + 17 + 19 + 19 + 20 + 22 + 25 + 26 + 31 + 33 + 33 + 38 + 42 + 45 = 384", "Mean = 384 ÷ 14 = 27.4 (1 d.p.)"], { svg: agesSL }],
+  ["Find the mean number of books read.", 1.5, "Total books ÷ total people.", ["Total books: 0 × 4 + 1 × 7 + 2 × 5 + 3 × 3 + 4 × 1 = 30", "People: 4 + 7 + 5 + 3 + 1 = 20", "Mean = 30 ÷ 20 = 1.5"], { svg: booksChart, u: "books" }]
+];
+NOTES.U854.g = [["The [?mode] is the value that appears most often.", "The [?range] is the highest value − the lowest value."], ["mode", "range", "median", "mean"]];
+NOTES.M140.g = [["On a line graph, each square on an axis must be worth the [?same] amount.", "Plot each point, then join the points with straight [?lines]."], ["same", "lines", "curves"]];
 })();

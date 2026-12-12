@@ -177,4 +177,22 @@ NOTES.M419 = {
     ] }
   }
 };
+NOTES.M829.t = [
+  ["ξ = {1, 2, 3, ..., 15}. A = odd numbers. B = multiples of 5. Which numbers go in the overlap of A and B?", { set: "5, 15" }, "Odd numbers that are also multiples of 5.", ["Odd and a multiple of 5: 5, 15"], { label: "Numbers (like 2, 4)" }],
+  ["ξ = {1, 2, ..., 16}. A = square numbers. B = even numbers. How many numbers are in B? How many are in A but not B?", [["In B", 8], ["In A but not B", 2]], "B includes the overlap.", ["B: 4, 16, 2, 6, 8, 10, 12, 14, so 8 numbers", "A but not B: 1, 9, so 2 numbers"], { svg: sqVenn }],
+  ["How many have a car? How many people are there altogether?", [["Car", 25], ["Altogether", 50]], "Car includes the overlap.", ["Car: 18 + 7 = 25", "Total: 18 + 7 + 11 + 14 = 50"], { svg: carVenn }],
+  ["How many students do music? How many do exactly two subjects?", [["Music", 13], ["Exactly two", 8]], "Add every number inside the Music circle.", ["Music: 5 + 2 + 4 + 2 = 13", "Exactly two: 2 + 3 + 3 = 8"], { svg: venn3({ a: "6", b: "5", c: "7", ab: "2", ac: "3", bc: "3", abc: "2", out: "4" }, ["Art", "Music", "Drama"], "Three-set Venn diagram. Art only 6, music only 5, drama only 7, art and music only 2, art and drama only 3, music and drama only 3, all three 2, none 4.") }],
+  ["50 people were asked if they own a cat or a dog. 22 own a cat, 8 own both and 5 own neither. How many own a dog only?", 23, "Cat only = 22 − 8.", ["Cat only: 22 − 8 = 14", "Dog only: 50 − 5 − 14 − 8 = 23"]]
+];
+NOTES.M829.g = [["The [?overlap] of the circles shows things that are in both sets.", "Things in neither set go [?outside] the circles."], ["overlap", "outside", "inside"]];
+const petVenn = venn2({ a: "10", ab: "6", b: "9", out: "5" }, ["Dog", "Cat"], "Venn diagram. Dog only 10, both 6, cat only 9, neither 5.");
+NOTES.M419.t = [
+  ["ξ = {1, 2, ..., 20}. A = multiples of 5, B = even numbers. A number is picked at random. Find the probability that it is a multiple of 5 and even.", "1/10", "Count the numbers in the overlap. There are 20 numbers altogether.", ["Overlap: 10, 20, so 2 out of 20", "{2/20} = {1/10}"], { svg: mVenn }],
+  ["Using the same Venn diagram, find the probability that the number is even.", "1/2", "Count every number in B.", ["B: 10, 20, 2, 4, 6, 8, 12, 14, 16, 18: 10 out of 20", "{10/20} = {1/2}"], { svg: mVenn }],
+  ["A student is picked at random. Find the probability that they have a cat.", "1/2", "Cat: cat only + both.", ["Cat: 9 + 6 = 15", "{15/30} = {1/2}"], { svg: petVenn }],
+  ["Find the probability that the student does not have a dog.", "7/15", "Not a dog: cat only and neither.", ["Not a dog: 9 + 5 = 14", "{14/30} = {7/15}"], { svg: petVenn }],
+  ["Find the probability that a student has exactly one type of pet.", "19/30", "Dog only or cat only.", ["Dog only or cat only: 10 + 9 = 19", "{19/30}"], { svg: petVenn }],
+  ["A person is picked at random. Find the probability they chose exactly two drinks.", "1/5", "Add the three regions where exactly two circles overlap.", ["Total: 30", "Exactly two: 2 + 3 + 1 = 6", "{6/30} = {1/5}"], { svg: venn3({ a: "5", b: "6", c: "4", ab: "2", ac: "3", bc: "1", abc: "3", out: "6" }, ["Tea", "Coffee", "Juice"], "Three-set Venn diagram. Tea only 5, coffee only 6, juice only 4, tea and coffee only 2, tea and juice only 3, coffee and juice only 1, all three 3, none 6.") }]
+];
+NOTES.M419.g = [["Probability = number in the region you want ÷ the [?total]."], null, "Check the total first."];
 })();

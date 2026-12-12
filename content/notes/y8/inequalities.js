@@ -150,4 +150,29 @@ NOTES.M118 = {
 };
 // Shared with the end of topic tests.
 window.Y8IN = { nl, blank };
+const IQ = a => ({ kind: "ineq", ans: a, label: "Your answer (like x > 4)", keys: ["≤", "≥"] });
+const LG = { pick: ["<", ">"] };
+const CIRC = (open, at, right) => [["Circle at " + at, { pick: ["Open circle", "Filled circle"], i: open ? 0 : 1 }], ["Arrow", { pick: ["To the left", "To the right"], i: right ? 1 : 0 }]];
+NOTES.M384.t = [
+  ["Choose < or > for each pair: 7 □ 12, −6 □ 2, −1 □ −8, 0.4 □ 0.38", [["7 □ 12", { ...LG, i: 0 }], ["−6 □ 2", { ...LG, i: 0 }], ["−1 □ −8", { ...LG, i: 1 }], ["0.4 □ 0.38", { ...LG, i: 1 }]], "−1 is to the right of −8 on a number line. 0.4 = 0.40.", ["7 < 12", "−6 < 2", "−1 > −8", "0.4 > 0.38, because 0.40 > 0.38"]],
+  ["How would you draw p < 5 on a number line?", CIRC(true, 5, false), "Is 5 included? Is p less than or greater than 5?", ["5 is not included: open circle at 5", "Less than: arrow to the left"]],
+  ["How would you draw k ≥ −1 on a number line?", CIRC(false, "−1", true), "≥ means −1 is included.", ["−1 is included: filled circle at −1", "Greater than: arrow to the right"]],
+  ["The number line shows d. Which of these can d be? 1, 7, −2, 3, 5, 0, 10", { set: "1, −2, 3, 0" }, "Open circle at 4, arrow to the left: d < 4.", ["The line shows d < 4", "d could be 1, −2, 3 or 0"], { svg: nl(-3, 6, null, false, 4, true, "Number line: open circle at 4, arrow to the left."), label: "Numbers (like 2, 5)" }],
+  ["List the integers that satisfy −3 ≤ x < 2.", { set: "−3, −2, −1, 0, 1" }, "−3 is included, 2 is not.", ["−3 is included, 2 is not included", "−3, −2, −1, 0, 1"], { label: "Integers (like 1, 2, 3)" }]
+];
+NOTES.M384.g = [["An [?open] circle means the number is not included.", "A [?filled] circle means the number is included.", "≥ means greater than or [?equal] to."], ["open", "filled", "equal"]];
+NOTES.M118.t = [
+  ["Solve x − 7 > 2.", IQ("x > 9"), "Add 7 to both sides.", ["Add 7 to both sides", "x > 9"]],
+  ["Solve y + 6 ≤ 4.", IQ("y ≤ -2"), "Subtract 6 from both sides.", ["Subtract 6 from both sides", "y ≤ −2"]],
+  ["Solve 4m < 28.", IQ("m < 7"), "Divide both sides by 4.", ["Divide both sides by 4", "m < 7"]],
+  ["Solve ~{n/3} ≥ 5~.", IQ("n ≥ 15"), "Multiply both sides by 3.", ["Multiply both sides by 3", "n ≥ 15"]],
+  ["Solve ~{x/4} ≤ −6~.", IQ("x ≤ -24"), "Multiply both sides by 4.", ["Multiply both sides by 4", "x ≤ −24"]],
+  ["Solve y − 5 < −9.", IQ("y < -4"), "Add 5 to both sides.", ["−9 + 5 = −4", "y < −4"]],
+  ["Solve 15 > y + 7.", IQ("y < 8"), "Subtract 7, then read it from the y side.", ["Subtract 7: 8 > y", "8 is bigger than y, so y < 8"]],
+  ["Solve 56 ≤ 8a.", IQ("a ≥ 7"), "Divide by 8.", ["Divide by 8: 7 ≤ a", "a ≥ 7"]],
+  ["Solve 3a − 4 ≥ 17.", IQ("a ≥ 7"), "Add 4 first.", ["Add 4: 3a ≥ 21", "Divide by 3: a ≥ 7"]],
+  ["Solve ~{f/3} + 8 < 20~.", IQ("f < 36"), "Subtract 8 first.", ["Subtract 8: ~{f/3} < 12~", "Multiply by 3: f < 36"]],
+  ["Solve ~{x/4} − 2.5 > 1.5~.", IQ("x > 16"), "Add 2.5 first.", ["Add 2.5: ~{x/4} > 4~", "Multiply by 4: x > 16"]]
+];
+NOTES.M118.g = [["Solve an inequality like an equation: do the [?same] thing to both sides.", "9 > y is the same as y [?<] 9."], ["same", "<", ">"]];
 })();

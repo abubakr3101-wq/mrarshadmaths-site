@@ -153,4 +153,28 @@ NOTES.M533 = {
 };
 // Shared with the end of topic tests.
 window.Y8PC = Object.assign(window.Y8PC || {}, { pctBars });
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M476.t = [
+  ["Increase 270 by 10%.", 297, "Find 10%, then add it on.", ["10% of 270 = 27", "270 + 27 = 297"]],
+  ["Increase 48 by 50%.", 72, "50% is half.", ["50% of 48 = 24", "48 + 24 = 72"]],
+  ["Decrease 3000 by 1%.", 2970, "1%: divide by 100.", ["1% of 3000 = 30", "3000 − 30 = 2970"]],
+  ["Increase 600 by 5%.", 630, "5% is half of 10%.", ["10% = 60, so 5% = 30", "600 + 30 = 630"]],
+  ["Decrease 90 by 30%.", 63, "Find 10%, then 30%.", ["10% = 9, so 30% = 27", "90 − 27 = 63"]],
+  ["A sofa costs £640. In a sale its price is reduced by 15%. What is the sale price?", 544, "10% + 5%.", ["10% = £64, 5% = £32, so 15% = £96", "640 − 96 = £544"], { pre: "£" }],
+  ["Decrease 400 by 27%.", 292, "20% + 7%.", ["10% = 40, so 20% = 80", "1% = 4, so 7% = 28", "27% = 108", "400 − 108 = 292"]],
+  ["A painting was bought for £2400. Its value increased by 45%. What is its new value?", 3480, "40% + 5%.", ["10% = 240, so 40% = 960", "5% = 120", "45% = 1080", "2400 + 1080 = £3480"], { pre: "£" }]
+];
+NOTES.M476.g = [["To increase by a percentage, work out the percentage and [?add] it on.", "Decrease 50 by 10%: 50 − 5 = [?45]"], ["add", "subtract", "45"]];
+NOTES.M533.t = [
+  ["Increase 45 by 24%.", 55.8, "Multiplier: 1.24.", ["45 × 1.24 = 55.8"]],
+  ["What number is 7% larger than 62?", 66.34, "100% + 7% = 107%, multiplier 1.07.", ["62 × 1.07 = 66.34"]],
+  ["Decrease 58 by 35%.", 37.7, "100% − 35% = 65%, multiplier 0.65.", ["58 × 0.65 = 37.7"]],
+  ["What number is 3% smaller than 86?", 83.42, "100% − 3% = 97%, multiplier 0.97.", ["86 × 0.97 = 83.42"]],
+  ["A jacket costs £65. In a sale its price is reduced by 18%. What is the sale price?", 53.3, "Multiplier 0.82.", ["65 × 0.82 = 53.3", "£53.30"], { pre: "£", show: "£53.30" }],
+  ["Work out:", [["a) Increase 72 by 3.5%", 74.52], ["b) Decrease 95 by 14.2%", 81.51]], "1.035 for a), and 100 − 14.2 = 85.8% for b).", ["72 × 1.035 = **74.52**", "95 × 0.858 = **81.51**"]],
+  ["A town has 8400 people. The number decreases by 0.5%. How many people are there now?", 8358, "Multiplier: 99.5% = 0.995.", ["8400 × 0.995 = 8358"]],
+  ["A puppy weighed 6 kg. Its weight has increased by 32.5%. How much does it weigh now?", 7.95, "Multiplier 1.325.", ["6 × 1.325 = 7.95 kg"], { u: "kg" }]
+];
+NOTES.M533.g = [["To increase by 15%, multiply by [?1.15].", "To decrease by 15%, multiply by [?0.85]."], ["1.15", "0.85", "0.15"]];
 })();

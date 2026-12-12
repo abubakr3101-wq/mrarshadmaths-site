@@ -137,4 +137,27 @@ NOTES.M681 = {
     ] }
   }
 };
+
+// ---------- Your turn and Fill in the gaps ----------
+const GBP = { pre: "£" };
+NOTES.M222.t = [
+  ["Convert:", [["a) £3.68 into pence", 368, { unit: "p" }], ["b) 45p into pounds", 0.45, { pre: "£" }]], "£1 = 100p.", ["3.68 × 100 = **368p**", "45 ÷ 100 = **£0.45**"]],
+  ["Ali bought three items costing £27, £5.49 and 85p. How much did he spend in total?", 33.34, "Change 85p to £0.85 first.", ["27.00 + 5.49 + 0.85", "£33.34"], GBP],
+  ["Work out the difference between £9.20 and £4.85.", 4.35, "9.20 − 4.85.", ["£4.35"], GBP],
+  ["Mo buys a drink costing 89p and a sandwich costing £2.65. He pays with a £10 note. How much change does he get?", 6.46, "Total first: 0.89 + 2.65.", ["Total: £3.54", "10.00 − 3.54 = £6.46"], GBP],
+  ["Pizzas cost £6.75 and drinks cost £1.40. 8 people buy a pizza and 5 buy a drink. How much do they pay in total?", 61, "8 × 6.75 and 5 × 1.40.", ["8 × 6.75 = £54.00", "5 × 1.40 = £7.00", "£61.00"], { pre: "£", show: "£61.00" }]
+];
+NOTES.M222.g = [["£1 = [?100]p", "£4.05 = [?405]p", "Before adding, change pence into [?pounds]."], ["100", "405", "pounds"]];
+NOTES.M681.t = [
+  ["6 kg of potatoes cost £8.10. How much does 1 kg cost?", 1.35, "8.10 ÷ 6.", ["£1.35"], GBP],
+  ["30 g of seeds cost 12p. How much do 150 g cost?", 60, "150 g is 5 × 30 g.", ["5 × 12p = 60p"], { u: "p" }],
+  ["24 pens cost £16.80. How much do 4 pens cost?", 2.8, "4 pens is 24 ÷ 6.", ["16.80 ÷ 6 = £2.80"], { pre: "£", show: "£2.80" }],
+  ["5 tins of paint cost £32. How much do 8 tins cost?", 51.2, "1 tin: 32 ÷ 5.", ["1 tin: £6.40", "8 × 6.40 = £51.20"], { pre: "£", show: "£51.20" }],
+  ["Mugs cost £4.80 each. The offer is buy one, get one half price. How much do 2 mugs cost?", 7.2, "The second mug costs half of £4.80.", ["4.80 + 2.40 = £7.20"], { pre: "£", show: "£7.20" }],
+  ["Bulbs cost £1.85 each. The offer is buy 3, get 1 free. How much do 12 bulbs cost?", 16.65, "In every 4 bulbs you pay for 3.", ["12 bulbs: you pay for 9", "9 × 1.85 = £16.65"], GBP],
+  ["Shop A sells 5 apples for 95p. Shop B sells 7 apples for £1.26. Which is better value?", { pick: ["Shop A", "Shop B"], i: 1 }, "Find the cost of 1 apple at each shop.", ["A: 95 ÷ 5 = 19p", "B: 126 ÷ 7 = 18p", "Shop B"]],
+  ["You need 12 yoghurts. Shop A sells 4 for £1.90. Shop B sells packs of 6 for £2.70. Which is cheaper?", { pick: ["Shop A", "Shop B"], i: 1 }, "Work out the cost of 12 at each shop.", ["A: 3 × 1.90 = £5.70", "B: 2 × 2.70 = £5.40", "Shop B"]],
+  ["You need 10 books. Shop A sells them at £4 each with 25% off. Shop B sells 5 for £15.50. Which is cheaper?", { pick: ["Shop A", "Shop B"], i: 0 }, "Work out the cost of 10 at each shop.", ["A: 10 × 4 = £40, 25% off: £30", "B: 2 × 15.50 = £31", "Shop A"]]
+];
+NOTES.M681.g = [["To compare value, find the cost of the [?same] amount at each shop.", "If 4 pens cost £2, then 1 pen costs [?50]p."], ["same", "50", "25"]];
 })();

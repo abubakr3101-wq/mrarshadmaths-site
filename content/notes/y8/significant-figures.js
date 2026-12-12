@@ -226,4 +226,34 @@ NOTES.M878 = {
 };
 // Shared with the end of topic tests.
 window.Y8F = { sfBoxes };
+NOTES.M994.t = [
+  ["Round 4685 to 1 significant figure.", 5000, "The 1st s.f. is 4 (thousands). Look at the next digit.", ["Next digit is 6, so round up to 5", "5000"]],
+  ["Round 73 291 to 2 significant figures.", 73000, "The 2nd s.f. is 3 (thousands). Look at the next digit.", ["Next digit is 2, so it stays 73", "73 000"]],
+  ["A stadium holds 48 756 people. Round this to 3 significant figures.", 48800, "The 3rd s.f. is 7 (hundreds).", ["Next digit is 5, so round up to 488", "48 800"], { u: "people" }],
+  ["Round 86 247 to 1, 2 and 3 significant figures.", [["1 s.f.", 90000], ["2 s.f.", 86000], ["3 s.f.", 86200]], "Round from the original number each time.", ["1 s.f.: 90 000", "2 s.f.: 86 000", "3 s.f.: 86 200"]],
+  ["Round 30 862 to 3 significant figures.", 30900, "The 3 s.f. are 3, 0, 8.", ["Next digit is 6, so round up to 309", "30 900"]],
+  ["Round 69 512 to 2 significant figures.", 70000, "The 2 s.f. are 6, 9. The next digit is 5.", ["69 rounds up to 70", "70 000"]]
+];
+NOTES.M994.g = [["To round 3482 to 1 s.f., look at the [?second|2nd] digit.", "3482 to 1 s.f. is [?3000]."], null, "Fill the gaps with zeros."];
+NOTES.M131.t = [
+  ["Round 0.6381 to 1 significant figure.", "0.6", "The 1st s.f. is 6. Look at the next digit.", ["Next digit is 3, so it stays", "0.6"]],
+  ["Round 0.2847 to 2 significant figures.", "0.28", "The 2 s.f. are 2, 8.", ["Next digit is 4, so it stays", "0.28"]],
+  ["Round 5.4719 to 2 significant figures.", "5.5", "The 2 s.f. are 5, 4.", ["Next digit is 7, so round up", "5.5"]],
+  ["Round 38.62 to 3 significant figures.", "38.6", "The 3 s.f. are 3, 8, 6.", ["Next digit is 2, so it stays", "38.6"]],
+  ["Round 0.005286 to 3 significant figures.", "0.00529", "The zeros at the front are not significant. Start at the 5.", ["The 3 s.f. are 5, 2, 8. Next digit is 6, so round up", "0.00529"]],
+  ["Round 0.7028 to 2 significant figures.", "0.70", "The 0 after the 7 is the 2nd significant figure, so keep it.", ["The 2 s.f. are 7, 0. Next digit is 2, so it stays", "0.70"]],
+  ["Round 0.0396 to 2 significant figures.", "0.040", "39 rounds up to 40. Keep the zero to show 2 s.f.", ["The 2 s.f. are 3, 9. Next digit is 6, so 39 rounds up to 40", "0.040"]]
+].map(([q, a, h, w]) => [q, a, h, w, { label: "Your answer (keep the zeros you need)", strict: "Nearly! That is the right value, but write it to the number of significant figures asked for: keep the zero." }]);
+NOTES.M131.g = [["In 0.0042 the first significant figure is [?4].", "0.0042 to 1 s.f. is [?0.004]."], null, "Zeros at the front are not significant."];
+NOTES.M878.t = [
+  ["Estimate 621 + 289", 900, "Round each number to 1 s.f.", ["≈ 600 + 300", "= 900"]],
+  ["Estimate 9.24 − 3.61", 5, "Round each number to 1 s.f.", ["≈ 9 − 4", "= 5"]],
+  ["Estimate 52 × 29", 1500, "Round each number to 1 s.f.", ["≈ 50 × 30", "= 1500"]],
+  ["Estimate 3.8 × 612", 2400, "Round each number to 1 s.f.", ["≈ 4 × 600", "= 2400"]],
+  ["Estimate 0.31 × 79", 24, "0.31 rounds to 0.3.", ["≈ 0.3 × 80", "= 24"]],
+  ["Estimate 783 ÷ 41", 20, "Round each number to 1 s.f.", ["≈ 800 ÷ 40", "= 20"]],
+  ["Estimate 5.7 ÷ 0.29", 20, "0.29 rounds to 0.3.", ["≈ 6 ÷ 0.3", "= 20"]],
+  ["31 children each pay £8.70 for a trip. Estimate the total cost.", 270, "Round 31 and £8.70 to 1 s.f.", ["≈ 30 × £9", "= £270"], { u: "£" }]
+];
+NOTES.M878.g = [["To estimate, round every number to [?1] significant figure.", "38 × 71 ≈ 40 × 70 = [?2800]"], null, "Then do the easier calculation."];
 })();

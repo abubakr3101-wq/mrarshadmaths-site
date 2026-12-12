@@ -257,4 +257,30 @@ NOTES.M728 = {
 };
 // Shared with the end of topic tests.
 window.Y8A = { fig, paraFlat, paraUp, trap, trapDown, trapRight, trapUp };
+NOTES.M291.t = [
+  ["Find the area of a parallelogram with base 11 cm and perpendicular height 6 cm.", 66, "Base × perpendicular height.", ["11 × 6 = 66 cm²"], { u: "cm²" }],
+  ["Find the area of this parallelogram.", 32, "Do not use the slanted side.", ["Base 8 cm, perpendicular height 4 cm", "8 × 4 = 32 cm²"], { svg: paraFlat("8 cm", "4 cm", "4.5 cm", "A parallelogram with base 8 cm, perpendicular height 4 cm and slanted side 4.5 cm."), u: "cm²" }],
+  ["Find the area of this parallelogram.", 56, "The base is the 7 cm side. The height goes across.", ["7 × 8 = 56 cm²"], { svg: paraUp("7 cm", "8 cm", "A parallelogram standing up. A vertical side of 7 cm and a horizontal perpendicular height of 8 cm."), u: "cm²" }],
+  ["A parallelogram has an area of 72 cm² and a base of 8 cm. Find its perpendicular height.", 9, "8 × h = 72.", ["8 × h = 72", "h = 72 ÷ 8 = 9 cm"], { u: "cm" }]
+];
+NOTES.M291.g = [["Area of a parallelogram = base × [?perpendicular] height.", "A parallelogram with base 5 cm and height 3 cm has area [?15] cm²."], null, "The height is at right angles to the base."];
+NOTES.M705.t = [
+  ["Find the area of this trapezium.", 45, "Add the parallel sides first.", ["{1/2} × (6 + 12) × 5", "= {1/2} × 18 × 5", "= 45 cm²"], { svg: trap("6 cm", "12 cm", "5 cm", "A trapezium with parallel sides 6 cm and 12 cm and perpendicular height 5 cm."), u: "cm²" }],
+  ["Find the area of this trapezium.", 45, "a = 6, b = 12 and h = 5.", ["{1/2} × (6 + 12) × 5", "= {1/2} × 18 × 5", "= 45 cm²"], { svg: trapDown("6 cm", "12 cm", "5 cm", "A trapezium with the shorter parallel side 6 cm at the bottom, the longer side 12 cm at the top, and height 5 cm."), u: "cm²" }],
+  ["Find the area of this trapezium.", 36, "The slanted side is not needed.", ["{1/2} × (6 + 10) × 4.5", "= {1/2} × 16 × 4.5", "= 36 cm²"], { svg: trapRight("6 cm", "10 cm", "4.5 cm", "6 cm", "A right-angled trapezium with parallel sides 6 cm and 10 cm, height 4.5 cm and slanted side 6 cm."), u: "cm²" }],
+  ["Find the area of this trapezium.", 56, "The parallel sides are vertical, so the height goes across.", ["{1/2} × (9 + 5) × 8", "= {1/2} × 14 × 8", "= 56 cm²"], { svg: trapUp("9 cm", "5 cm", "8 cm", "A trapezium with vertical parallel sides 9 cm and 5 cm, 8 cm apart."), u: "cm²" }],
+  ["A trapezium has area 60 cm² and parallel sides 7 cm and 8 cm. Find its height.", 8, "{1/2} × (7 + 8) × h = 60.", ["{1/2} × 15 × h = 60", "7.5h = 60", "h = 8 cm"], { u: "cm" }]
+];
+NOTES.M705.g = [["For a trapezium, first [?add] the two parallel sides.", "Then multiply by the height and [?halve|divide by 2]."], ["add", "multiply", "halve"]];
+NOTES.M728.t = [
+  ["Convert 9 cm² into mm².", 900, "1 cm² = 100 mm².", ["9 × 100 = 900 mm²"], { u: "mm²" }],
+  ["Convert 380 mm² into cm².", 3.8, "Divide by 100.", ["380 ÷ 100 = 3.8 cm²"], { u: "cm²" }],
+  ["Convert 4.07 cm² into mm².", 407, "Multiply by 100.", ["4.07 × 100 = 407 mm²"], { u: "mm²" }],
+  ["Convert 5 m² into cm².", 50000, "1 m² = 10 000 cm².", ["5 × 10 000 = 50 000 cm²"], { u: "cm²" }],
+  ["Convert 6200 cm² into m².", 0.62, "Divide by 10 000.", ["6200 ÷ 10 000 = 0.62 m²"], { u: "m²" }],
+  ["A rectangle is 80 cm by 150 cm. Find its area in cm², then in m².", [["Area in cm²", 12000, { u: "cm²" }], ["Area in m²", 1.2, { u: "m²" }]], "Work out the area in cm² first.", ["80 × 150 = 12 000 cm²", "12 000 ÷ 10 000 = 1.2 m²"]],
+  ["Work out 1.3 m² + 4500 cm². Give your answer in m².", 1.75, "Change 4500 cm² into m² first.", ["4500 ÷ 10 000 = 0.45 m²", "1.3 + 0.45 = 1.75 m²"], { u: "m²" }],
+  ["Convert 3.4 km² into m².", 3400000, "1 km² = 1000 × 1000 m².", ["3.4 × 1 000 000 = 3 400 000 m²"], { u: "m²" }]
+];
+NOTES.M728.g = [["1 cm = 10 mm, so 1 cm² = [?100] mm².", "1 m = 100 cm, so 1 m² = [?10000|10 000] cm²."], null, "Square the length conversion."];
 })();

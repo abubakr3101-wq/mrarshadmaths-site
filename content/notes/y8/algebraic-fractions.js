@@ -147,4 +147,28 @@ NOTES.M336 = {
     ] }
   }
 };
+NOTES.M754.t = [
+  ["Fully simplify ~{5(m + 4)/15k}~.", { afr: "(m + 4)/(3k)" }, "5 is a factor of the top and of 15.", ["Cancel 5", "{m + 4/3k}"]],
+  ["Fully simplify ~{6w(3h + 2)/18w}~.", { afr: "(3h + 2)/3" }, "Cancel 6 and the w.", ["Cancel 6w", "{3h + 2/3}"]],
+  ["Fully simplify ~{8x + 12/20}~.", { afr: "(2x + 3)/5" }, "Factorise the top first: 4(2x + 3).", ["8x + 12 = 4(2x + 3)", "{4(2x + 3)/20}: cancel 4", "{2x + 3/5}"]],
+  ["Fully simplify ~{3y/12y + 5xy}~.", { afr: "3/(12 + 5x)" }, "Factorise the bottom: y(12 + 5x).", ["12y + 5xy = y(12 + 5x)", "{3y/y(12 + 5x)}: cancel y", "{3/12 + 5x}"]],
+  ["Fully simplify ~{6gk + 9g/12g}~.", { afr: "(2k + 3)/4" }, "Factorise the top: 3g(2k + 3).", ["6gk + 9g = 3g(2k + 3)", "{3g(2k + 3)/12g}: cancel 3g", "{2k + 3/4}"]],
+  ["Fully simplify ~{5p² + 5p³/15p²}~.", { afr: "(1 + p)/3" }, "Factorise the top: 5p²(1 + p).", ["5p² + 5p³ = 5p²(1 + p)", "{5p²(1 + p)/15p²}: cancel 5p²", "{1 + p/3}"]],
+  ["Fully simplify ~{6h + 18/7h + 21}~.", { afr: "6/7" }, "Factorise the top and the bottom.", ["Top: 6(h + 3). Bottom: 7(h + 3)", "Cancel (h + 3)", "{6/7}"]]
+];
+NOTES.M754.g = [["You can only cancel a [?factor] of the whole top and the whole bottom.", "So first [?factorise] the top and the bottom."], ["factor", "factorise", "term", "expand"]];
+NOTES.M336.t = [
+  ["Fully simplify ~{3/y} + {4/y}~.", { afr: "7/y" }, "The denominators are the same.", ["{7/y}"]],
+  ["Fully simplify ~{k/10} + {3k/10}~.", { afr: "2k/5" }, "Add the tops, then simplify.", ["{4k/10}", "{2k/5}"]],
+  ["Fully simplify ~{a/3} + {2/9}~.", { afr: "(3a + 2)/9" }, "Change {a/3} into ninths.", ["{a/3} = {3a/9}", "{3a + 2/9}"]],
+  ["Fully simplify ~{7m/12} − {m/4}~.", { afr: "m/3" }, "Change {m/4} into twelfths. Then simplify.", ["{m/4} = {3m/12}", "{4m/12} = {m/3}"]],
+  ["Fully simplify ~{3/4} + {x/5}~.", { afr: "(15 + 4x)/20" }, "Common denominator 20.", ["{15/20} + {4x/20}", "{15 + 4x/20}"]],
+  ["Fully simplify ~{4y/5} − {y/2}~.", { afr: "3y/10" }, "Common denominator 10.", ["{8y/10} − {5y/10}", "{3y/10}"]],
+  ["Fully simplify ~{b + 2/6} + {3b/4}~.", { afr: "(11b + 4)/12" }, "Common denominator 12. Use a bracket for the top.", ["{2(b + 2)/12} + {9b/12}", "{2b + 4 + 9b/12}", "{11b + 4/12}"]],
+  ["Fully simplify ~{2/5q} + {3/5}~.", { afr: "(2 + 3q)/(5q)" }, "Common denominator 5q.", ["{2/5q} + {3q/5q}", "{2 + 3q/5q}"]],
+  ["Fully simplify ~{4/k} − {5/3k}~.", { afr: "7/(3k)" }, "Common denominator 3k.", ["{12/3k} − {5/3k}", "{7/3k}"]],
+  ["Fully simplify ~{2/3} + {5/4w}~.", { afr: "(8w + 15)/(12w)" }, "Common denominator 12w.", ["{8w/12w} + {15/12w}", "{8w + 15/12w}"]],
+  ["Fully simplify ~{3/4a} − {2/b}~.", { afr: "(3b − 8a)/(4ab)" }, "Common denominator 4ab.", ["{3b/4ab} − {8a/4ab}", "{3b − 8a/4ab}"]]
+];
+NOTES.M336.g = [["To add {x/2} and {x/3}, use the common denominator [?6].", "So {x/2} + {x/3} = {3x/6} + {2x/6} = [?5x/6]"], null, "Multiply the top by the same number as the bottom."];
 })();

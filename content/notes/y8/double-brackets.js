@@ -76,4 +76,14 @@ NOTES.M960 = {
     ] }
   }
 };
+NOTES.M960.t = [
+  ["Expand and simplify ~(x + 3)(x + 8)~.", { alg: "x² + 11x + 24" }, "Use a grid: x², 8x, 3x, 24.", ["Grid: x², 8x, 3x, 24", "8x + 3x = 11x", "x² + 11x + 24"]],
+  ["Expand and simplify ~(y + 6)(y − 2)~.", { alg: "y² + 4y − 12" }, "Keep the sign with each term: +6 × −2 = −12.", ["y², −2y, 6y, −12", "−2y + 6y = 4y", "y² + 4y − 12"]],
+  ["Expand and simplify ~(a + 4)(9 − a)~.", { alg: "−a² + 5a + 36" }, "a × −a = −a².", ["a × 9 = 9a, a × −a = −a²", "4 × 9 = 36, 4 × −a = −4a", "9a − 4a = 5a", "−a² + 5a + 36"]],
+  ["Expand and simplify ~(5x + 2)(x + 3)~.", { alg: "5x² + 17x + 6" }, "5x × x = 5x².", ["5x × x = 5x², 5x × 3 = 15x", "2 × x = 2x, 2 × 3 = 6", "5x² + 17x + 6"]],
+  ["Expand and simplify ~(3v + 4)(2v + 5)~.", { alg: "6v² + 23v + 20" }, "Use a grid: 6v², 15v, 8v, 20.", ["6v², 15v, 8v, 20", "15v + 8v = 23v", "6v² + 23v + 20"]],
+  ["Expand and simplify ~(4u − 5)(3u − 2)~.", { alg: "12u² − 23u + 10" }, "−5 × −2 = +10.", ["4u × 3u = 12u², 4u × −2 = −8u", "−5 × 3u = −15u, −5 × −2 = +10", "−8u − 15u = −23u", "12u² − 23u + 10"]],
+  ["Expand and simplify ~(n + 7)²~.", { alg: "n² + 14n + 49" }, "Write it as (n + 7)(n + 7).", ["(n + 7)(n + 7)", "n² + 7n + 7n + 49", "n² + 14n + 49"]]
+];
+NOTES.M960.g = [["Expanding two brackets always gives [?four|4] products before you collect like terms.", "(x + 1)(x + 2) = x² + 2x + x + 2 = x² + [?3x] + 2"], null, "Multiply every term in the first bracket by every term in the second."];
 })();

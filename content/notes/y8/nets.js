@@ -257,4 +257,15 @@ NOTES.M518 = {
     ] }
   }
 };
+const fev = (f, e, v) => [["Faces", f], ["Edges", e], ["Vertices", v]];
+NOTES.M767.t = [
+  ["How many faces, edges and vertices does a triangular prism have?", fev(5, 9, 6), "Count in groups: the two ends, then the sides.", ["Faces: 2 triangles + 3 rectangles = 5", "Edges: 3 + 3 + 3 = 9", "Vertices: 3 + 3 = 6"]],
+  ["A prism has a hexagon at each end. Name the prism and find how many edges and vertices it has.", [["Name", "hexagonal prism|hexagonal"], ["Edges", 18], ["Vertices", 12]], "Count the edges on each end and the edges joining them.", ["The end is a hexagon, so it is a hexagonal prism", "Edges: 6 + 6 + 6 = 18", "Vertices: 6 + 6 = 12"]],
+  ["How many faces, edges and vertices does a pentagon-based pyramid have?", fev(6, 10, 6), "5 triangles and the base.", ["Faces: 5 triangles + 1 base = 6", "Edges: 5 round the base + 5 up to the top = 10", "Vertices: 5 + 1 = 6"]]
+];
+NOTES.M767.g = [["A cube has [?6] faces, [?12] edges and [?8] vertices.", "A [?prism] has the same cross-section all the way through."], null, "Count the edges in groups: top, bottom, sides."];
+NOTES.M518.t = [
+  ["You draw the net of a triangular prism with equilateral triangle ends of side 5 cm and length 9 cm. How many rectangles and triangles does it have, and how long is each rectangle?", [["Rectangles", 3], ["Triangles", 2], ["Length of each rectangle", 9, { u: "cm" }]], "A triangular prism has 5 faces.", ["3 rectangles, 5 cm by 9 cm", "2 equilateral triangles of side 5 cm"]]
+];
+NOTES.M518.g = [["To draw an equilateral triangle on a net, set your [?compasses] to the side length and draw two arcs.", "When the net is folded, each edge must meet an edge of the same [?length]."], ["compasses", "ruler", "length"]];
 })();

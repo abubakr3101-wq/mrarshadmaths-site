@@ -445,7 +445,7 @@ const fracForm0 = (n, raw) => /\d\.\d/.test(raw) ? "Nearly! Give your answer as 
 const nTerms = t => String(t).replace(/\s/g, "").replace(/^[−-]/, "").split(/[+−-]/).filter(Boolean).length;
 function algPart(ans, o) {
   const v = [...new Set(String(ans).match(/[a-z]/g) || [])].join("") || "x";
-  return { kind: "fx", ans: String(ans).replace(/²/g, "^2").replace(/³/g, "^3"), v, show: ans, keys: /[²³^]/.test(ans) ? ["²"] : [], test: (n, raw) => /\(/.test(raw) && !/\(/.test(ans) ? "Nearly! Multiply out the brackets." : nTerms(raw.replace(/^[a-z]\s*=/, "")) > nTerms(ans) ? "Nearly! That's equal, but simplify it fully: collect the like terms." : null, ...o };
+  return { kind: "fx", ans: String(ans).replace(/²/g, "^2").replace(/³/g, "^3"), v, show: ans, keys: /[⁰¹⁴-⁹⁻^]/.test(ans) ? ["²", "pow"] : /[²³]/.test(ans) ? ["²"] : [], test: (n, raw) => /\(/.test(raw) && !/\(/.test(ans) ? "Nearly! Multiply out the brackets." : nTerms(raw.replace(/^[a-z]\s*=/, "")) > nTerms(ans) ? "Nearly! That's equal, but simplify it fully: collect the like terms." : null, ...o };
 }
 // A fraction answer must be written like the model answer: a mixed number, or a single (maybe improper) fraction.
 const fracFor = (ans, any) => (n, raw) => (any ? (/\d\.\d/.test(raw) ? "Nearly! Give your answer as a fraction." : null) : fracForm0(n, raw)) || (isMixed(ans) && !isMixed(raw) && /\//.test(raw) ? "Nearly! Write it as a mixed number, like 2 1/3." : !isMixed(ans) && isMixed(raw) ? "Nearly! Write it as a single fraction, like 7/3." : null);
@@ -456,8 +456,18 @@ function facPart(ans, o) {
   P.test = (n, raw) => !/\(/.test(raw) ? "Nearly! Write it with a bracket, like 3(x + 4)." : pre(raw) !== pre(ans) ? "Nearly! That's equal, but factorise fully: take out the highest common factor." : null;
   return P;
 }
+// { afr: "(n + 2)/(3p)" }: an algebraic fraction, fully simplified (same numbers as the model answer).
+function afrPart(ans, o) {
+  const P = algPart(ans, o), nums = t => (String(t).replace(/\^\(?-?\d+\)?/g, "").match(/\d+/g) || []).filter(d => d !== "1").sort().join(",");
+  P.keys = /[²³]/.test(ans) ? ["²"] : [];
+  P.label = o.label || "Your answer (type it like (n + 2)/3p)";
+  P.test = (n, raw) => nums(raw) !== nums(ans) ? "Nearly! That's equal, but write it as one fraction and simplify fully: cancel any common factors." : null;
+  return P;
+}
 function kPart(a, o = {}) {
+  if (a && a.afr) return afrPart(a.afr, o);
   if (a && a.fac) return facPart(a.fac, o);
+  if (typeof a === "string" && /^[a-z\d]+[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+$/i.test(a.split("|")[0])) return { kind: "word", ans: a.split("|"), show: a.split("|")[0], keys: ["²", "pow"], ...o };
   if (typeof a === "string" && /^\d+[²³]?( × \d+[²³]?)+$/.test(a.split("|")[0])) return { kind: "word", prod: true, ans: a.split("|"), show: a.split("|")[0], keys: ["²"], ...o };
   if (a && a.set) return { kind: "word", set: true, ans: [a.set], show: a.set, ...o };
   if (a && a.alg) return algPart(a.alg, o);
@@ -473,9 +483,10 @@ function kTry(e) {
   const W = w ? w.slice() : undefined;
   if (W && W.length && !/\*\*/.test(W.join(""))) W[W.length - 1] = "**" + W[W.length - 1] + "**";
   const T = { q, hint, w: W };
+  const U = ({ u, ...r }) => u === "£" ? { pre: "£", ...r } : u ? { unit: u, ...r } : r;
   const { u, ...rest } = o;
-  if (Array.isArray(a)) T.parts = a.map(([label, x, po]) => kPart(x, { label, ...(po || {}) }));
-  else return Object.assign(T, kPart(a, u ? { unit: u, ...rest } : rest));
+  if (Array.isArray(a)) T.parts = a.map(([label, x, po]) => kPart(x, U({ label, ...(po || {}) })));
+  else return Object.assign(T, kPart(a, U(o)));
   return Object.assign(T, rest);
 }
 function withTries(N) {

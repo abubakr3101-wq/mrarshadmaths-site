@@ -106,4 +106,15 @@ NOTES.M112 = {
 };
 // Shared with the end of topic tests.
 window.Y8M = { onRuler, bus, lorry, boat, map, squared };
+NOTES.M112.t = [
+  ["In this drawing, 1 cm represents 3 m. How long is the real bus?", 24, "Multiply the length on the drawing by 3.", ["8 × 3 = 24 m"], { svg: onRuler(8, bus(8), "A drawing of a bus 8 cm long on a centimetre ruler."), u: "m" }],
+  ["On a map, 1 cm represents 20 km. Two cities are 6.5 cm apart on the map. How far apart are they in real life?", 130, "Multiply by 20.", ["6.5 × 20 = 130 km"], { u: "km" }],
+  ["A garden is 15 m long and 9 m wide. It is drawn using 1 cm represents 3 m. What are the length and width of the drawing?", [["Length", 5, { u: "cm" }], ["Width", 3, { u: "cm" }]], "Divide the real lengths by 3.", ["15 ÷ 3 = 5 cm", "9 ÷ 3 = 3 cm", "A rectangle 5 cm by 3 cm"]],
+  ["On a map, 4 cm represents 36 km. What does 1 cm represent?", 9, "Divide 36 by 4.", ["36 ÷ 4 = 9", "1 cm represents 9 km"], { u: "km" }],
+  ["A door is drawn 5 cm tall using the scale 1 : 40. How tall is the real door in metres?", 2, "5 × 40 gives centimetres.", ["5 × 40 = 200 cm", "= 2 m"], { u: "m" }],
+  ["A plane is drawn 6 cm long using the scale 1 : 600. How long is the real plane in metres?", 36, "6 × 600 gives centimetres. Then ÷ 100.", ["6 × 600 = 3600 cm", "3600 ÷ 100 = 36 m"], { u: "m" }],
+  ["A map has a scale of 1 : 50 000. A river on the map is 14 cm long. How long is the real river in km?", 7, "14 × 50 000 cm, then ÷ 100 and ÷ 1000.", ["14 × 50 000 = 700 000 cm", "÷ 100 = 7000 m, ÷ 1000 = 7 km"], { u: "km" }],
+  ["A road is 8 cm long on a map and 2 km long in real life. Write the scale of the map as a ratio 1 : n.", "1 : 25000|1:25 000|1 : 25 000", "Change 2 km into cm first.", ["2 km = 200 000 cm", "8 : 200 000", "÷ 8: 1 : 25 000"], { label: "Scale (like 1 : 500)" }]
+];
+NOTES.M112.g = [["1 m = [?100] cm and 1 km = [?1000] m.", "With the scale 1 : 200, 1 cm on the drawing is [?200] cm in real life."], null, "A ratio scale has the same units on both sides."];
 })();

@@ -152,4 +152,24 @@ NOTES.M311 = {
 };
 // Shared with the end of topic tests.
 window.Y8G = { grid };
+const PT = (x, y) => ({ kind: "pts", ans: [[x, y]], label: "Midpoint (like (2, 5))" });
+NOTES.M622.t = [
+  ["Find the midpoint of (0, 5) and (6, 5).", PT(3, 5), "The y-coordinates are the same. Halve the x-distance.", ["x: (0 + 6) ÷ 2 = 3", "(3, 5)"]],
+  ["Find the midpoint of (4, 1) and (4, 9).", PT(4, 5), "The x-coordinates are the same.", ["y: (1 + 9) ÷ 2 = 5", "(4, 5)"]],
+  ["Find the midpoint of (3, 2) and (11, 2).", PT(7, 2), "Add the x-coordinates and halve.", ["x: (3 + 11) ÷ 2 = 7", "(7, 2)"]],
+  ["Find the midpoint of (2, 1) and (6, 9).", PT(4, 5), "Do the x-coordinates and the y-coordinates separately.", ["x: (2 + 6) ÷ 2 = 4", "y: (1 + 9) ÷ 2 = 5", "(4, 5)"]],
+  ["Find the midpoint of (1, 8) and (9, 2).", PT(5, 5), "Add, then halve, for x and for y.", ["x: (1 + 9) ÷ 2 = 5", "y: (8 + 2) ÷ 2 = 5", "(5, 5)"]],
+  ["Find the midpoint of (−6, 4) and (2, −2).", PT(-2, 1), "−6 + 2 = −4.", ["x: (−6 + 2) ÷ 2 = −2", "y: (4 + −2) ÷ 2 = 1", "(−2, 1)"]],
+  ["Find the midpoint of (2, 7) and (5, 2).", PT(3.5, 4.5), "The answer can be a decimal.", ["x: (2 + 5) ÷ 2 = 3.5", "y: (7 + 2) ÷ 2 = 4.5", "(3.5, 4.5)"]]
+];
+NOTES.M622.g = [["To find a midpoint, [?add] the x-coordinates and [?halve|divide by 2], then do the same for the y-coordinates."], ["add", "subtract", "halve", "double"]];
+NOTES.M311.t = [
+  ["Find the area of the rectangle with vertices (2, 1), (9, 1), (9, 5) and (2, 5).", 28, "Width 9 − 2, height 5 − 1.", ["Width: 9 − 2 = 7", "Height: 5 − 1 = 4", "Area: 7 × 4 = 28 square units"], { u: "square units" }],
+  ["Find the area of the triangle with vertices (−3, −2), (5, −2) and (2, 4).", 24, "Base: 5 − (−3). Height: 4 − (−2).", ["Base: 5 − (−3) = 8", "Height: 4 − (−2) = 6", "Area: {1/2} × 8 × 6 = 24 square units"], { u: "square units" }],
+  ["ABCD is a rectangle. A is (2, 1), B is (8, 1) and C is (8, 6). Find D.", { kind: "pts", ans: [[2, 6]], label: "D (like (2, 5))" }, "D is level with C and directly above A.", ["D (2, 6)"]],
+  ["ABCD is a parallelogram. A is (0, 2), B is (5, 2) and C is (7, 6). Find D.", { kind: "pts", ans: [[2, 6]], label: "D (like (2, 5))" }, "Step from A the same way as from B to C.", ["B to C: +2 across, +4 up", "A to D: 0 + 2 = 2, 2 + 4 = 6", "D (2, 6)"]],
+  ["A rectangle has opposite corners (1, 2) and (9, 8). Find its centre.", { kind: "pts", ans: [[5, 5]], label: "Centre (like (2, 5))" }, "The centre is the midpoint of the opposite corners.", ["(1 + 9) ÷ 2 = 5, (2 + 8) ÷ 2 = 5", "(5, 5)"]],
+  ["A rectangle has centre (5, 4). One vertex is (2, 3). Find the opposite vertex.", { kind: "pts", ans: [[8, 5]], label: "Vertex (like (2, 5))" }, "Step from the vertex to the centre, then the same step again.", ["From (2, 3) to the centre: +3 across, +1 up", "5 + 3 = 8, 4 + 1 = 5", "(8, 5)"]]
+];
+NOTES.M311.g = [["The centre of a rectangle is the [?midpoint] of two opposite corners.", "In a parallelogram, opposite sides are [?parallel] and equal."], ["midpoint", "parallel", "perpendicular"]];
 })();

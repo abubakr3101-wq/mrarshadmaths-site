@@ -340,4 +340,45 @@ NOTES.M525 = {
 };
 // Shared with the end of topic tests.
 window.Y8R = { counters, shaded, bars, tri };
+NOTES.M885.t = [
+  ["A class has 13 boys, 9 girls and 4 teachers. What is the ratio of girls to teachers?", "9 : 4", "Write girls first.", ["Girls : teachers = 9 : 4"], { label: "Ratio (like 2 : 3)" }],
+  ["Fully simplify 8 : 28.", "2 : 7", "Divide both parts by 4.", ["÷ 4: 2 : 7"], { label: "Ratio (like 2 : 3)" }],
+  ["A box has 45 dark chocolates and 30 milk chocolates. Write the ratio of dark to milk in its simplest form.", "3 : 2", "The HCF of 45 and 30 is 15.", ["45 : 30", "÷ 15: 3 : 2"], { label: "Ratio (like 2 : 3)" }],
+  ["A tin has 18 red, 30 yellow and 42 green sweets. Write red : yellow : green in its simplest form.", "3 : 5 : 7", "Divide all three by 6.", ["18 : 30 : 42", "÷ 6: 3 : 5 : 7"], { label: "Ratio (like 2 : 3 : 4)" }],
+  ["A garden has 60 flowers: 25 roses, 15 tulips and the rest daisies. Write roses : tulips : daisies in its simplest form.", "5 : 3 : 4", "Work out the number of daisies first.", ["Daisies: 60 − 25 − 15 = 20", "25 : 15 : 20", "÷ 5: 5 : 3 : 4"], { label: "Ratio (like 2 : 3 : 4)" }],
+  ["A drink is made from 0.5 litres of orange, 1.5 litres of apple and 2 litres of water. Write the ratio in its simplest form.", "1 : 3 : 4", "Multiply by 2 to remove the decimals.", ["× 2: 1 : 3 : 4"], { label: "Ratio (like 2 : 3 : 4)" }]
+];
+NOTES.M885.g = [["To simplify 12 : 18, divide both parts by their [?highest common factor|HCF], which is [?6].", "12 : 18 in its simplest form is [?2 : 3|2:3]."], null, "6 goes into 12 and 18."];
+NOTES.M543.t = [
+  ["Write 4 : 10 in the form 1 : n.", "1 : 2.5", "Divide both parts by 4.", ["÷ 4: 1 : 2.5"], { label: "Ratio (like 1 : 3)" }],
+  ["A farm has 40 sheep and 26 cows. Write the ratio of sheep to cows in the form 1 : n.", "1 : 0.65", "Divide both parts by 40.", ["40 : 26", "÷ 40: 1 : 0.65"], { label: "Ratio (like 1 : 3)" }],
+  ["The ratio of boys to girls in a school is 263 : 79. Write it in the form n : 1, to 2 d.p.", "3.33 : 1", "Divide both parts by 79.", ["263 ÷ 79 = 3.329…", "3.33 : 1"], { label: "Ratio (like 2.5 : 1)" }],
+  ["Write 7 : 12 : 20 in the form 1 : m : n, to 2 d.p.", "1 : 1.71 : 2.86", "Divide all three parts by 7.", ["12 ÷ 7 = 1.714…, 20 ÷ 7 = 2.857…", "1 : 1.71 : 2.86"], { label: "Ratio (like 1 : 2 : 3)" }],
+  ["The table shows fiction and non-fiction books. Put the shelves in order of the proportion of non-fiction books, smallest first.", "C, A, B|CAB|C A B", "Write each as fiction : non-fiction in the form 1 : n.", ["A: 10 : 14 = 1 : 1.4", "B: 16 : 28 = 1 : 1.75", "C: 20 : 24 = 1 : 1.2", "C, A, B"], { svg: tbl([["Shelf", "A", "B", "C"], ["Fiction", "10", "16", "20"], ["Non-fiction", "14", "28", "24"]], "Books on three shelves. A: 10 fiction, 14 non-fiction. B: 16 fiction, 28 non-fiction. C: 20 fiction, 24 non-fiction.", 80), label: "Order (like A, B, C)" }]
+];
+NOTES.M543.g = [["To write 6 : 15 in the form 1 : n, divide both parts by [?6].", "6 : 15 = 1 : [?2.5]"], null, "The part that becomes 1 is the one you divide by."];
+NOTES.M267.t = [
+  ["The ratio of red to blue pens is 5 : 6. What fraction of the pens are red?", "5/11", "Add the parts to find the total.", ["Total parts: 5 + 6 = 11", "5/11"]],
+  ["{2/7} of the fruit in a bowl are apples and the rest are pears. What is the ratio of apples to pears?", "2 : 5", "Pears are 7 − 2 parts.", ["Apples 2 parts, pears 7 − 2 = 5 parts", "2 : 5"], { label: "Ratio (like 2 : 3)" }],
+  ["Jo and Ali share some money in the ratio 7 : 3. What percentage does Jo get?", 70, "Jo gets 7 out of 10 parts.", ["Jo gets {7/10}", "{7/10} = 70%"], { u: "%" }],
+  ["35% of a class walk to school and the rest do not. Write walk : do not walk in its simplest form.", "7 : 13", "35 : 65, then simplify.", ["35 : 65", "÷ 5: 7 : 13"], { label: "Ratio (like 2 : 3)" }],
+  ["Pets are cats, dogs or fish in the ratio 9 : 7 : 4. What percentage are dogs?", 35, "Total parts: 20.", ["Total parts: 9 + 7 + 4 = 20", "{7/20} = 35%"], { u: "%" }],
+  ["{1/5} of the sweets are red, 35% are yellow and the rest are orange. Write red : yellow : orange in its simplest form.", "4 : 7 : 9", "Change {1/5} into a percentage first.", ["Red 20%, yellow 35%, orange 100 − 20 − 35 = 45%", "20 : 35 : 45", "÷ 5: 4 : 7 : 9"], { label: "Ratio (like 2 : 3 : 4)" }]
+];
+NOTES.M267.g = [["In the ratio 3 : 5 there are [?8] parts altogether.", "So the first part is the fraction [?3/8] of the whole."], null, "Add the parts to find the whole."];
+NOTES.M801.t = [
+  ["The ratio of cups to plates is 1 : 3. There are 7 cups. How many plates are there?", 21, "Multiply both parts by 7.", ["1 : 3 × 7 = 7 : 21", "21 plates"], { u: "plates" }],
+  ["The ratio of cats to dogs is 5 : 3. There are 45 cats. How many dogs are there?", 27, "Find 1 part: 45 ÷ 5.", ["5 parts = 45, so 1 part = 9", "3 parts = 3 × 9 = 27 dogs"], { u: "dogs" }],
+  ["There are 8 teachers on a trip. Teachers : students = 1 : 9. How many people are on the trip in total?", 80, "Work out the number of students first.", ["Students: 8 × 9 = 72", "Total: 8 + 72 = 80"], { u: "people" }],
+  ["Red : blue : green = 4 : 3 : 7. There are 21 blue beads. How many red and green beads are there?", [["Red", 28], ["Green", 49]], "3 parts = 21, so 1 part = 7.", ["3 parts = 21, so 1 part = 7", "Red: 4 × 7 = 28, green: 7 × 7 = 49"]],
+  ["The sides of a triangle are in the ratio 2 : 3 : 4. The longest side is 20 cm. Find the perimeter.", 45, "4 parts = 20 cm.", ["4 parts = 20, so 1 part = 5", "Sides 10, 15 and 20 cm", "Perimeter = 45 cm"], { u: "cm" }]
+];
+NOTES.M801.g = [["If 4 parts = 28, then 1 part = [?7].", "So 3 parts = [?21]."], null, "Divide by the number of parts."];
+NOTES.M525.t = [
+  ["Sam and Tia share £42 in the ratio 4 : 3. How much do they each get?", [["Sam", 24, { u: "£" }], ["Tia", 18, { u: "£" }]], "There are 7 parts. Find 1 part.", ["4 + 3 = 7 parts", "1 part = 42 ÷ 7 = £6", "Sam: 4 × 6 = £24, Tia: 3 × 6 = £18"]],
+  ["Squash is concentrate and water in the ratio 1 : 4. How much concentrate is in 750 ml of squash?", 150, "5 parts = 750 ml.", ["5 parts = 750 ml, 1 part = 150 ml", "Concentrate: 1 × 150 = 150 ml"], { u: "ml" }],
+  ["Cement, sand and gravel are mixed in the ratio 1 : 3 : 4. How much of each is needed for 240 kg?", [["Cement", 30, { u: "kg" }], ["Sand", 90, { u: "kg" }], ["Gravel", 120, { u: "kg" }]], "8 parts = 240 kg.", ["8 parts, 1 part = 30 kg", "Cement 30 kg, sand 90 kg, gravel 120 kg"]],
+  ["Dan, Eve and Fay share 72 cards in the ratio 4 : 3 : 1. How many more cards does Dan get than Fay?", 27, "Dan has 3 more parts than Fay.", ["8 parts, 1 part = 9", "Dan has 3 more parts than Fay: 3 × 9 = 27"], { u: "cards" }]
+];
+NOTES.M525.g = [["To share £30 in the ratio 2 : 3, first add the parts: there are [?5] parts.", "1 part is £[?6], so the shares are £12 and £[?18]."], null, "Divide the total by the number of parts."];
 })();

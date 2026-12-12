@@ -288,4 +288,45 @@ NOTES.M568 = {
 };
 // Shared with the end of topic tests.
 window.Y8I = { raise, ladder, twoRects };
+
+// ---------- Your turn and Fill in the gaps ----------
+NOTES.M608.t = [
+  ["Write in index form:", [["a) 4 × 4 × 4 × 4", "4⁴"], ["b) 9 × 9 × 9 × 9 × 9", "9⁵"]], "Count how many times the number is multiplied.", ["**4⁴**", "**9⁵**"]],
+  ["Write down the value of:", [["a) 23¹", 23], ["b) 8⁰", 1]], "a¹ = a and a⁰ = 1.", ["23¹ = **23**", "8⁰ = **1**"]],
+  ["Write 15⁶ × 15 as a single power.", "15⁷", "15 = 15¹.", ["15⁶⁺¹", "15⁷"]],
+  ["Write as single powers:", [["a) 3⁹ × 3⁵", "3¹⁴"], ["b) 4² × 4⁶ × 4³", "4¹¹"]], "Add the indices.", ["3⁹⁺⁵ = **3¹⁴**", "4²⁺⁶⁺³ = **4¹¹**"]],
+  ["Write {7 × 7 × 7 × 7 × 7/7 × 7 × 7} as a power of 7.", "7²", "Cancel three 7s from the top and bottom.", ["7 × 7", "7²"]],
+  ["Write as single powers:", [["a) 8¹⁵ ÷ 8⁷", "8⁸"], ["b) {5¹²/5³}", "5⁹"]], "Subtract the indices.", ["8¹⁵⁻⁷ = **8⁸**", "5¹²⁻³ = **5⁹**"]],
+  ["Write {2⁹ × 2/2³} as a single power of 2.", "2⁷", "Top first: 2⁹ × 2¹ = 2¹⁰.", ["2¹⁰ ÷ 2³", "2⁷"]]
+];
+NOTES.M608.g = [["When multiplying powers of the same number, [?add] the indices.", "When dividing, [?subtract] the indices.", "Any number to the power 0 is [?1]."], ["add", "subtract", "multiply", "1", "0"]];
+NOTES.M150.t = [
+  ["Write as powers:", [["a) {1/7}", "7⁻¹"], ["b) {1/4⁹}", "4⁻⁹"]], "a⁻ⁿ = {1/aⁿ}.", ["**7⁻¹**", "**4⁻⁹**"]],
+  ["Write 2⁻⁵ as a fraction without any indices.", "1/32", "2⁻⁵ = {1/2⁵}.", ["{1/2⁵} = {1/32}"]],
+  ["Write 6¹⁰ × 6⁻⁴ as a single power.", "6⁶", "10 + (−4).", ["6⁶"]],
+  ["Write 5⁻⁷ × 5² as a single power.", "5⁻⁵", "−7 + 2.", ["5⁻⁵"]],
+  ["Write {3²/3⁸} as a single power.", "3⁻⁶", "2 − 8.", ["3⁻⁶"]]
+];
+NOTES.M150.g = [["2⁻¹ = [?1/2]", "10⁻² = {1/[?100]}", "A negative power does [?not] make a negative number."], ["not", "1/2", "100"]];
+NOTES.M120.t = [
+  ["Write t × t × t × t in index form.", "t⁴", "Count the t's.", ["t⁴"]],
+  ["Simplify:", [["a) y¹", "y"], ["b) y⁰", 1]], "x¹ = x and x⁰ = 1.", ["**y**", "**1**"]],
+  ["Simplify:", [["a) h⁵ × h⁸", { alg: "h¹³" }], ["b) w² × w × w⁷", { alg: "w¹⁰" }]], "Add the powers. w = w¹.", ["h⁵⁺⁸ = **h¹³**", "w²⁺¹⁺⁷ = **w¹⁰**"]],
+  ["Simplify:", [["a) {d¹²/d³}", { alg: "d⁹" }], ["b) e¹¹ ÷ e⁶", { alg: "e⁵" }]], "Subtract the powers.", ["d¹²⁻³ = **d⁹**", "e¹¹⁻⁶ = **e⁵**"]],
+  ["Simplify {m⁹ × m⁶/m⁴}.", { alg: "m¹¹" }, "Top first: m¹⁵.", ["m¹⁵⁻⁴", "m¹¹"]],
+  ["Simplify 5b³ × 4b⁶.", { alg: "20b⁹" }, "Multiply the numbers, add the powers.", ["5 × 4 = 20", "b³⁺⁶ = b⁹", "20b⁹"]],
+  ["Write {12f¹⁰/8f³} as a fraction in its simplest form.", { alg: "3f⁷/2", show: "{3f⁷/2}" }, "{12/8} = {3/2}. Subtract the powers.", ["{12/8} = {3/2}", "f¹⁰⁻³ = f⁷", "{3f⁷/2}"]],
+  ["Simplify 3x⁴y² × 5x³y⁶.", { alg: "15x⁷y⁸" }, "Multiply the numbers, add the powers of x, add the powers of y.", ["3 × 5 = 15", "x⁴⁺³ = x⁷, y²⁺⁶ = y⁸", "15x⁷y⁸"]]
+];
+NOTES.M120.g = [["x³ × x⁴ = x[?⁷|^7|7]", "2a × 3a = [?6a²|6a^2]"], null, "Multiply the numbers in front, add the powers."];
+NOTES.M568.t = [
+  ["Simplify:", [["a) {4y/10}", { alg: "2y/5", show: "{2y/5}" }], ["b) {12g/18c}", { alg: "2g/3c", show: "{2g/3c}" }]], "Divide the top and bottom by 2, then by 6.", ["**{2y/5}**", "**{2g/3c}**"]],
+  ["Simplify {7t/9tr}.", { alg: "7/(9r)", show: "{7/9r}" }, "t is on the top and the bottom.", ["{7/9r}"]],
+  ["Fully simplify {12xy/16x}.", { alg: "3y/4", show: "{3y/4}" }, "Divide top and bottom by 4x.", ["{3y/4}"]],
+  ["Fully simplify {a⁹/a⁴b³}.", { alg: "a⁵/b³", show: "{a⁵/b³}" }, "a⁹ ÷ a⁴ = a⁵. b³ stays on the bottom.", ["{a⁵/b³}"]],
+  ["Fully simplify {4m⁵n²p/12mn⁴p}.", { alg: "m⁴/(3n²)", show: "{m⁴/3n²}" }, "4 ÷ 12 = {1/3}. m⁵ ÷ m = m⁴. n² ÷ n⁴ leaves n² on the bottom. p cancels.", ["{m⁴/3n²}"]],
+  ["Fully simplify {10(x − 2)/5y}.", { alg: "2(x − 2)/y", show: "{2(x − 2)/y}" }, "Divide the top and bottom by 5.", ["{2(x − 2)/y}"]],
+  ["Fully simplify {8a(2b + 1)/24a}.", { alg: "(2b + 1)/3", show: "{2b + 1/3}" }, "Divide the top and bottom by 8a.", ["{2b + 1/3}"]]
+];
+NOTES.M568.g = [["You can only cancel a [?factor] of the whole top and the whole bottom.", "{6x/3} = [?2x]"], ["factor", "term", "2x"]];
 })();
