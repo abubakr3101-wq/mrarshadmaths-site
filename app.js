@@ -177,7 +177,9 @@ function papersHub() {
 function ppSessions(S) {
   const years = [...new Set(S.sessions.map(s => s.year))];
   return years.map(y => {
-    const ss = S.sessions.filter(s => s.year === y);
+    // Within a year, sessions run in calendar order: January, May/June, October/November.
+    const mo = s => ["jan", "may", "jun", "oct", "nov"].findIndex(m => s.name.toLowerCase().startsWith(MONTH[m].toLowerCase()));
+    const ss = S.sessions.filter(s => s.year === y).sort((a, b) => mo(a) - mo(b));
     const spec = ss.every(s => /specimen/i.test(s.name));
     return `<h2 class="yr" id="y-${S.U ? S.U.id : S.lvl}-${spec ? "spec" : y}">${spec ? "Sample paper" : y}</h2>
     <div class="sessions">${ss.map(s => `
